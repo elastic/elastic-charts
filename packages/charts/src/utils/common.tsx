@@ -172,6 +172,16 @@ export const degToRad = (angle: Degrees): Radian => (angle / 180) * Math.PI;
 /** @internal */
 export const radToDeg = (radian: Radian): Degrees => (radian * 180) / Math.PI;
 
+const chartIdPrefix = Math.random().toString(36).slice(2, 10);
+let chartIdCount = 0;
+
+/**
+ * An ID for a chart that was given none. No other chart of the page has it: this copy of Charts counts the IDs
+ * it makes, after a random part that tells them from those of another copy.
+ * @internal
+ */
+export const uniqueChartId = () => `chart-${chartIdPrefix}-${(chartIdCount++).toString(36)}`;
+
 /**
  * Helper function to identify never type for conditionals
  * See https://github.com/microsoft/TypeScript/issues/31751#issuecomment-498526919
