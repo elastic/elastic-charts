@@ -31,6 +31,10 @@ Use the same installed copy and module format of `@elastic/charts` for `renderCh
 use `import` for both entry points, or `require` for both. The ESM and CommonJS builds have separate chart
 contexts, so mixing components from them can cause an error or produce an empty chart.
 
+Node loads each of the two entry points as a single file, which takes it less time and memory than the hundreds
+of module files that a bundler works from. Nothing has to be set for it. A bundler still gets the module files,
+also when it builds for Node, so it can leave out what an application does not use.
+
 ## Output
 
 One root `<div class="echChart">` as a string. Inside it:
