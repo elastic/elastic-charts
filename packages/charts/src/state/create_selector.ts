@@ -6,9 +6,8 @@
  * Side Public License, v 1.
  */
 
-import { isDraft, original } from '@reduxjs/toolkit';
-
 import type { GlobalChartState } from './chart_state';
+import { isDraft, original } from './store';
 import { Logger } from '../utils/logger';
 
 /** A function of the state of a chart */

@@ -6,12 +6,11 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { getPartitionScreenReaderDataSelector } from './get_screen_reader_data';
 import { MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 import type { PrimitiveValue } from '../../layout/utils/group_by_rollup';
 
 describe('Get screen reader data', () => {

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties, RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -30,6 +28,8 @@ import { getA11ySettingsSelector } from '../../state/selectors/get_accessibility
 import { getRendererSelector } from '../../state/selectors/get_renderer';
 import { getSettingsSpecSelector } from '../../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../../state/selectors/get_tooltip_spec';
+import { bindActionCreators } from '../../state/store';
+import type { Dispatch } from '../../state/store';
 import { getSpecsFromStore } from '../../state/utils/get_specs_from_store';
 import type { Size } from '../../utils/dimensions';
 

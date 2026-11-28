@@ -6,14 +6,13 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { getElementAtCursorPositionSelector } from './get_elements_at_cursor_pos';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 
 const data = [
   { x: 0, y: 2 },

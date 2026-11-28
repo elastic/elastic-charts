@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { partitionMultiGeometries } from './geometries';
 import { createOnElementClickCaller } from './on_element_click_caller';
 import { GOLDEN_RATIO } from '../../../../common/constants';
@@ -19,6 +17,7 @@ import { onMouseDown, onMouseUp, onPointerMove } from '../../../../state/actions
 import { upsertSpec, specParsed } from '../../../../state/actions/specs';
 import { createChartStore, type GlobalChartState } from '../../../../state/chart_state';
 import { chartSelectorsRegistry } from '../../../../state/selectors/get_internal_chart_state';
+import type { Store } from '../../../../state/store';
 import type { Datum } from '../../../../utils/common';
 import { chartTypeSelectors } from '../../../chart_type_selectors';
 import { HIERARCHY_ROOT_KEY, NULL_SMALL_MULTIPLES_KEY } from '../../layout/utils/group_by_rollup';

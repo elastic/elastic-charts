@@ -6,10 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { RendererType } from '../../renderers/painter';
 import type { Dimensions } from '../../utils/dimensions';
+import { createAction } from '../store';
 
 interface UpdateChartTitles {
   title?: string;

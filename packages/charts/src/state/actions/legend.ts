@@ -6,10 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { CategoryKey } from '../../common/category';
 import type { SeriesIdentifier } from '../../common/series_id';
+import { createAction } from '../store';
 
 /** @public */
 export type LegendPathElement = { index: number; value: CategoryKey };

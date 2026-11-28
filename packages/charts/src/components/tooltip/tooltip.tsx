@@ -7,8 +7,6 @@
  */
 
 import type { Placement as PopperPlacement } from '@popperjs/core';
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useEffect, useMemo, memo, useState } from 'react';
 import { connect } from 'react-redux';
@@ -53,6 +51,8 @@ import { getTooltipSelectedItems } from '../../state/selectors/get_tooltip_selec
 import { getTooltipSettings } from '../../state/selectors/get_tooltip_settings';
 import { getTooltipSpecSelector } from '../../state/selectors/get_tooltip_spec';
 import { isBrushingSelector } from '../../state/selectors/is_brushing';
+import { bindActionCreators } from '../../state/store';
+import type { Dispatch } from '../../state/store';
 import type { Datum, Rotation } from '../../utils/common';
 import { hasMostlyRTLItems, isDefined } from '../../utils/common';
 import { LIGHT_THEME } from '../../utils/themes/light_theme';

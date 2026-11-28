@@ -71,7 +71,7 @@ export const TooltipTableBody = <D extends BaseDatum = Datum, SI extends SeriesI
           <TooltipTableRow
             key={itemId}
             isHighlighted={!pinned && !allHighlighted && isHighlighted}
-            // Because of redux toolkit/immer's immutability, we need to check by
+            // Because of immer's immutability, we need to check by
             // a unique identifier instead of the object reference.
             isSelected={pinned && selected.some((selectedItem) => createItemId(selectedItem) === itemId)}
             onSelect={displayOnly || !onSelect ? undefined : () => onSelect(item)}

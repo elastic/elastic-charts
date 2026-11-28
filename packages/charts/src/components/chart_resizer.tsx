@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -16,6 +14,8 @@ import type { ResizeListener } from '../specs/settings';
 import { updateParentDimensions } from '../state/actions/chart_settings';
 import type { GlobalChartState } from '../state/chart_state';
 import { getSettingsSpecSelector } from '../state/selectors/get_settings_spec';
+import { bindActionCreators } from '../state/store';
+import type { Dispatch } from '../state/store';
 
 interface ResizerStateProps {
   onResize?: ResizeListener;

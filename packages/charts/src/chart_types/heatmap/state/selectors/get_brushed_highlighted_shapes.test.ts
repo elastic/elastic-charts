@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { DateTime } from 'luxon';
 
 import { createOnBrushEndCaller } from './on_brush_end_caller';
@@ -15,6 +14,7 @@ import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
 import { onMouseDown, onMouseUp, onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 
 describe('Categorical heatmap brush', () => {
   let store: Store<GlobalChartState>;

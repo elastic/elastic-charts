@@ -8,9 +8,9 @@
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
-import { Provider } from 'react-redux';
 
 import { SecondaryMetric } from './secondary_metric';
+import { Provider } from '../../../../components/store_provider';
 import { createChartStore } from '../../../../state/chart_state';
 import type { SecondaryMetricLabelTooltipProps } from '../../specs';
 

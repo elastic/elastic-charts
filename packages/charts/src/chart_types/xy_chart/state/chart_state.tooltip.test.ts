@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { getHighlightedTooltipTooltipValuesSelector } from './selectors/get_tooltip_values_highlighted_geoms';
 import { MockSeriesSpec, MockGlobalSpec } from '../../../mocks/specs';
 import { ScaleType } from '../../../scales/constants';
@@ -17,6 +15,7 @@ import { onPointerMove } from '../../../state/actions/mouse';
 import { upsertSpec, specParsed } from '../../../state/actions/specs';
 import { createChartStore, type GlobalChartState } from '../../../state/chart_state';
 import { chartSelectorsRegistry } from '../../../state/selectors/get_internal_chart_state';
+import type { Store } from '../../../state/store';
 import { chartTypeSelectors } from '../../chart_type_selectors';
 
 describe('XYChart - State tooltips', () => {

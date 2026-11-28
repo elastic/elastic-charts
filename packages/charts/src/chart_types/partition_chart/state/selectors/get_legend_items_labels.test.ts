@@ -6,12 +6,11 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { getLegendItemsLabels } from './get_legend_items_labels';
 import { MockSeriesSpec, MockGlobalSpec } from '../../../../mocks/specs';
 import { MockStore } from '../../../../mocks/store';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 import type { PrimitiveValue } from '../../layout/utils/group_by_rollup';
 
 describe('Partition - Legend items labels', () => {

@@ -9,8 +9,6 @@
 /* eslint-disable-next-line eslint-comments/disable-enable-pair */
 /* eslint-disable react/no-array-index-key */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import classNames from 'classnames';
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
@@ -38,6 +36,8 @@ import { getChartThemeSelector } from '../../../../state/selectors/get_chart_the
 import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { getResolvedBackgroundColorSelector } from '../../../../state/selectors/get_resolved_background_color';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import { bindActionCreators } from '../../../../state/store';
+import type { Dispatch } from '../../../../state/store';
 import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { MetricStyle } from '../../../../utils/themes/theme';
 import type { MetricDatum, MetricSpec } from '../../specs';

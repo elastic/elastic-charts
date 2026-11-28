@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { createNextState } from '@reduxjs/toolkit';
+import { produce } from 'immer';
 
 import { onDOMElementLeave } from './actions/dom_element';
 import { onKeyPress } from './actions/key';
@@ -138,7 +138,7 @@ describe('selectors and reducers', () => {
     const selector = createCustomCachedSelector([(state: GlobalChartState) => state.parentDimensions], (d) => ({ d }));
     const state = sized(getInitialState('chart-draft'), 1);
     const result = selector(state);
-    createNextState(state, (draft) => {
+    produce(state, (draft) => {
       draft.parentDimensions.width = 2;
       expect(selector(draft as GlobalChartState)).toBe(result);
     });

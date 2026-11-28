@@ -6,11 +6,11 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { createContext } from 'react';
 
 import type { Spec } from '../specs/spec_type';
 import type { GlobalChartState } from '../state/chart_state';
+import type { Store } from '../state/store';
 import type { Dimensions } from '../utils/dimensions';
 
 /**

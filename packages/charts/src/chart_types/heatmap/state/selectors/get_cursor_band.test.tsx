@@ -6,10 +6,8 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { render } from '@testing-library/react';
 import React from 'react';
-import { Provider } from 'react-redux';
 
 import { computeChartDimensionsSelector } from './compute_chart_dimensions';
 import { computeLegendSelector } from './compute_legend';
@@ -17,6 +15,7 @@ import { getCursorBandPositionSelector } from './get_cursor_band';
 import { createOnPointerUpdateCaller } from './on_pointer_update_caller';
 import { getPickedGridCell, getPickedShapes } from './picked_shapes';
 import { Predicate } from '../../../../common/predicate';
+import { Provider } from '../../../../components/store_provider';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
@@ -27,6 +26,7 @@ import { onExternalPointerEvent } from '../../../../state/actions/events';
 import { onToggleDeselectSeriesAction } from '../../../../state/actions/legend';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 import type { Datum } from '../../../../utils/common';
 import { CursorBand } from '../../renderer/dom/cursor_band';
 

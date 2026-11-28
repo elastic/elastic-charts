@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { computeChartLayoutSelector } from './compute_chart_layout';
 import type { PanelPoints } from './get_brush_area';
 import { getPlotAreaRestrictedPoint, getPointsConstraintToSinglePanel } from './get_brush_area';
@@ -27,6 +25,7 @@ import type { DragState } from '../../../../state/pointer_states';
 import { computeSmallMultipleScalesSelector } from '../../../../state/selectors/compute_small_multiple_scales';
 import { getKeyPressedSelector } from '../../../../state/selectors/get_key_pressed';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import type { Selector } from '../../../../state/store';
 import type { Rotation } from '../../../../utils/common';
 import { clamp } from '../../../../utils/common';
 import type { Dimensions } from '../../../../utils/dimensions';

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { isTooltipVisibleSelector } from './is_tooltip_visible';
 import * as tooltipInfo from './tooltip';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
@@ -15,6 +13,7 @@ import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 
 jest.mock('./tooltip', () => ({
   getTooltipInfoSelector: jest.fn(),

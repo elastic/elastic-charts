@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { DateTime } from 'luxon';
 
 import { computeSeriesGeometriesSelector } from './selectors/compute_series_geometries';
@@ -23,6 +22,7 @@ import { onPointerMove } from '../../../state/actions/mouse';
 import { upsertSpec, specParsed } from '../../../state/actions/specs';
 import { createChartStore, type GlobalChartState } from '../../../state/chart_state';
 import { chartSelectorsRegistry } from '../../../state/selectors/get_internal_chart_state';
+import type { Store } from '../../../state/store';
 import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import { chartTypeSelectors } from '../../chart_type_selectors';
 import type { LineSeriesSpec } from '../utils/specs';

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { createOnBrushEndCaller } from './on_brush_end_caller';
 import { createOnElementClickCaller } from './on_element_click_caller';
 import { simulateBrushSequence, simulateClickSequence } from '../../../../mocks/interactions';
@@ -15,6 +13,7 @@ import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { createMockBrushEndListener, MockStore } from '../../../../mocks/store';
 import { ScaleType } from '../../../../scales/constants';
 import type { GlobalChartState } from '../../../../state/chart_state';
+import type { Store } from '../../../../state/store';
 import { getModifierKeys, type KeyPressed, noModifierKeysPressed } from '../../../../utils/keys';
 
 const metaKeyPressed = getModifierKeys({ metaKey: true });

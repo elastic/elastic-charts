@@ -6,13 +6,13 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { FC, PropsWithChildren } from 'react';
 import { useEffect } from 'react';
 import { connect } from 'react-redux';
 
 import { specParsed, specUnmounted } from '../state/actions/specs';
+import { bindActionCreators } from '../state/store';
+import type { Dispatch } from '../state/store';
 
 const SpecsParserComponent: FC<PropsWithChildren<DispatchProps>> = (props) => {
   const injected = props as DispatchProps;

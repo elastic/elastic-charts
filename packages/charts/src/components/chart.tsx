@@ -6,11 +6,9 @@
  * Side Public License, v 1.
  */
 
-import type { Unsubscribe, Store } from '@reduxjs/toolkit';
 import classNames from 'classnames';
 import type { CSSProperties, ReactNode } from 'react';
 import React, { createRef } from 'react';
-import { Provider } from 'react-redux';
 import type { OptionalKeys } from 'utility-types';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -24,6 +22,7 @@ import { HeadlessContext } from './headless_context';
 import { Legend } from './legend/legend';
 import { getElementZIndex } from './portal/utils';
 import { paintStageToCanvas } from './stage';
+import { Provider } from './store_provider';
 import { chartTypeSelectors } from '../chart_types/chart_type_selectors';
 import { Colors } from '../common/colors';
 import type { LegendPositionConfig, PointerEvent } from '../specs';
@@ -36,6 +35,7 @@ import type { StageElement } from '../state/internal_chart_renderer';
 import { getChartContainerUpdateStateSelector } from '../state/selectors/chart_container_updates';
 import { getInternalChartStateSelector, chartSelectorsRegistry } from '../state/selectors/get_internal_chart_state';
 import { getInternalIsInitializedSelector, InitStatus } from '../state/selectors/get_internal_is_intialized';
+import type { Unsubscribe, Store } from '../state/store';
 import type { ChartSize } from '../utils/chart_size';
 import { getChartSize, getFixedChartSize } from '../utils/chart_size';
 import { LayoutDirection } from '../utils/common';

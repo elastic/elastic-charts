@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { computeAreaBoundingBox, type YDefinedFn } from './utils';
 import { sortedByPosition } from '../../../mocks/geometries';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../mocks/specs';
@@ -15,6 +13,7 @@ import { MockStore } from '../../../mocks/store';
 import { ScaleType } from '../../../scales/constants';
 import type { Spec } from '../../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import type { GlobalChartState } from '../../../state/chart_state';
+import type { Store } from '../../../state/store';
 import type { PointGeometry, AreaGeometry } from '../../../utils/geometry';
 import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import { computeSeriesDomainsSelector } from '../state/selectors/compute_series_domains';

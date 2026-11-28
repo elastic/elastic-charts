@@ -6,18 +6,18 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { render } from '@testing-library/react';
 import React from 'react';
-import { Provider } from 'react-redux';
 
 import type { SettingsSpec } from './settings';
 import { Settings } from './settings';
 import { SpecsParser } from './specs_parser';
+import { Provider } from '../components/store_provider';
 import type { GlobalChartState } from '../state/chart_state';
 import { createChartStore } from '../state/chart_state';
 import { getChartThemeSelector } from '../state/selectors/get_chart_theme';
 import { getSettingsSpecSelector } from '../state/selectors/get_settings_spec';
+import type { Store } from '../state/store';
 import type { Rendering, Rotation } from '../utils/common';
 import { Position } from '../utils/common';
 import { DARK_THEME } from '../utils/themes/dark_theme';

@@ -6,14 +6,13 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { MockSeriesSpec } from '../../../mocks/specs';
 import { MockStore } from '../../../mocks/store';
 import { removeSpec, specParsed, upsertSpec } from '../../../state/actions/specs';
 import type { GlobalChartState } from '../../../state/chart_state';
 import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getLegendItemsSelector } from '../../../state/selectors/get_legend_items';
+import type { Store } from '../../../state/store';
 
 const data = [
   { x: 0, y: 10 },

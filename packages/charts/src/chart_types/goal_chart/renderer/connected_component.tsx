@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -27,6 +25,8 @@ import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme'
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
+import { bindActionCreators } from '../../../state/store';
+import type { Dispatch } from '../../../state/store';
 import type { Dimensions } from '../../../utils/dimensions';
 import { GoalSemanticDescription } from '../components/goal_semantic_description';
 import type { BandViewModel } from '../layout/types/viewmodel_types';

@@ -6,15 +6,15 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { render } from '@testing-library/react';
 import React from 'react';
-import { Provider } from 'react-redux';
 
 import { LineSeries } from './line_series';
+import { Provider } from '../../../components/store_provider';
 import { LineAnnotation, AnnotationDomainType } from '../../../specs';
 import { SpecsParser } from '../../../specs/specs_parser';
 import { createChartStore, type GlobalChartState } from '../../../state/chart_state';
+import type { Store } from '../../../state/store';
 
 function LineAnnotationChart(props: { chartStore: Store<GlobalChartState> }) {
   return (

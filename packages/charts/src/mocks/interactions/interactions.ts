@@ -6,11 +6,10 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import type { KeyPressed } from '../../specs';
 import { onMouseDown, onMouseUp, onPointerMove } from '../../state/actions/mouse';
 import type { GlobalChartState } from '../../state/chart_state';
+import type { Store } from '../../state/store';
 
 const INITIAL_POSITION = { x: 0, y: 0 };
 const POSITION = { x: 50, y: 75 };

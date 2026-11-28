@@ -6,10 +6,8 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { act, render, screen } from '@testing-library/react';
 import React, { createRef } from 'react';
-import { Provider } from 'react-redux';
 
 import { Tooltip } from './tooltip';
 import { computeChartDimensionsSelector } from '../../chart_types/heatmap/state/selectors/compute_chart_dimensions';
@@ -19,6 +17,8 @@ import { onPointerMove } from '../../state/actions/mouse';
 import { pinTooltip } from '../../state/actions/tooltip';
 import type { GlobalChartState } from '../../state/chart_state';
 import { isPinnableTooltip } from '../../state/selectors/can_pin_tooltip';
+import type { Store } from '../../state/store';
+import { Provider } from '../store_provider';
 
 jest.mock('@popperjs/core', () => {
   const actual = jest.requireActual('@popperjs/core');

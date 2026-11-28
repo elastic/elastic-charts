@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -35,6 +33,8 @@ import { getHighlightedPaths } from '../../../state/selectors/get_highlighted_pa
 import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
+import { bindActionCreators } from '../../../state/store';
+import type { Dispatch } from '../../../state/store';
 import type { Dimensions } from '../../../utils/dimensions';
 import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import type { PartitionStyle } from '../../../utils/themes/partition';

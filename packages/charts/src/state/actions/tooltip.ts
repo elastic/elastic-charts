@@ -6,9 +6,8 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { TooltipValue } from '../../specs';
+import { createAction } from '../store';
 
 /** @internal */
 export interface PinTooltipAction {

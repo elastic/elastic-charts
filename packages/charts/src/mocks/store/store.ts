@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import type { Cancelable } from 'lodash';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -20,6 +19,7 @@ import { upsertSpec, specParsed } from '../../state/actions/specs';
 import { createChartStore, type GlobalChartState } from '../../state/chart_state';
 import { chartSelectorsRegistry } from '../../state/selectors/get_internal_chart_state';
 import { getSettingsSpecSelector } from '../../state/selectors/get_settings_spec';
+import type { Store } from '../../state/store';
 import { mergePartial } from '../../utils/common';
 
 chartSelectorsRegistry.setChartSelectors(chartTypeSelectors);

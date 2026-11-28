@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { ChartType } from '../..';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../mocks/specs/specs';
 import { MockStore } from '../../../mocks/store/store';
@@ -15,6 +13,7 @@ import { ScaleType } from '../../../scales/constants';
 import { SpecType } from '../../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import { onToggleDeselectSeriesAction } from '../../../state/actions/legend';
 import type { GlobalChartState } from '../../../state/chart_state';
+import type { Store } from '../../../state/store';
 import type { RecursivePartial } from '../../../utils/common';
 import { Position } from '../../../utils/common';
 import type { AxisStyle } from '../../../utils/themes/theme';

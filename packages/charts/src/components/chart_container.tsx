@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -34,6 +32,8 @@ import { getInternalIsInitializedSelector, InitStatus } from '../state/selectors
 import { getSettingsSpecSelector } from '../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../state/selectors/get_tooltip_spec';
 import { isInternalChartEmptySelector } from '../state/selectors/is_chart_empty';
+import { bindActionCreators } from '../state/store';
+import type { Dispatch } from '../state/store';
 import { deepEqual } from '../utils/fast_deep_equal';
 
 interface ChartContainerComponentStateProps {

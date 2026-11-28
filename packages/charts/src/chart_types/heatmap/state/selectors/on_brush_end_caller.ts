@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getPickedCells } from './get_picked_cells';
 import { isBrushEndProvided } from './is_brush_available';
 import { ChartType } from '../../..';
@@ -16,6 +14,7 @@ import { createCustomCachedSelector } from '../../../../state/create_selector';
 import { getKeyPressedSelector } from '../../../../state/selectors/get_key_pressed';
 import { getLastDragSelector } from '../../../../state/selectors/get_last_drag';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import type { Selector } from '../../../../state/store';
 import type { DragCheckProps } from '../../../../utils/events';
 import { hasDragged } from '../../../../utils/events';
 

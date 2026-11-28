@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getMultipleRectangleAnnotations } from './get_multiple_rectangle_annotations';
 import { getProjectedScaledValues } from './get_projected_scaled_values';
 import { getHighlightedGeomsSelector } from './get_tooltip_values_highlighted_geoms';
@@ -20,6 +18,7 @@ import type { PointerState } from '../../../../state/pointer_states';
 import { getKeyPressedSelector } from '../../../../state/selectors/get_key_pressed';
 import { getLastClickSelector } from '../../../../state/selectors/get_last_click';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import type { Selector } from '../../../../state/store';
 import { isClicking } from '../../../../state/utils/is_clicking';
 import type { IndexedGeometry, GeometryValue } from '../../../../utils/geometry';
 import { type KeyPressed } from '../../../../utils/keys';

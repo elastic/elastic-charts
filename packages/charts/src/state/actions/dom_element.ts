@@ -6,8 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
 import type { $Values } from 'utility-types';
+
+import { createAction } from '../store';
 
 /** @internal */
 export const DOMElementType = Object.freeze({

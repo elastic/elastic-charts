@@ -6,13 +6,12 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
-
 import { MockGlobalSpec, MockSeriesSpec } from '../../../mocks/specs';
 import { MockStore } from '../../../mocks/store/store';
 import type { GlobalChartState } from '../../../state/chart_state';
 import { DEFAULT_A11Y_SETTINGS } from '../../../state/selectors/get_accessibility_config';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
+import type { Store } from '../../../state/store';
 
 describe('test accessibility prop defaults', () => {
   let store: Store<GlobalChartState>;

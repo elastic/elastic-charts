@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
+import { createAction } from '../store';
 
 /**
  * Action called on `keyup` event

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties, RefObject, WheelEventHandler } from 'react';
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
@@ -40,6 +38,8 @@ import { getA11ySettingsSelector } from '../../state/selectors/get_accessibility
 import { getChartThemeSelector } from '../../state/selectors/get_chart_theme';
 import { getSettingsSpecSelector } from '../../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../../state/selectors/get_tooltip_spec';
+import { bindActionCreators } from '../../state/store';
+import type { Dispatch } from '../../state/store';
 import { getSpecsFromStore } from '../../state/utils/get_specs_from_store';
 import { clamp, isFiniteNumber, isNil } from '../../utils/common';
 import type { Size } from '../../utils/dimensions';

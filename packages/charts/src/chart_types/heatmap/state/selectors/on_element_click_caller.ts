@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getPickedShapes } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -19,6 +17,7 @@ import type { PointerState } from '../../../../state/pointer_states';
 import { getKeyPressedSelector } from '../../../../state/selectors/get_key_pressed';
 import { getLastClickSelector } from '../../../../state/selectors/get_last_click';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import type { Selector } from '../../../../state/store';
 import { isClicking } from '../../../../state/utils/is_clicking';
 import type { Cell } from '../../layout/types/viewmodel_types';
 import { isPickedCells } from '../../layout/types/viewmodel_types';

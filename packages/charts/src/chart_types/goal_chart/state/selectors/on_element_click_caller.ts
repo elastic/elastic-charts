@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getGoalSpecSelector } from './get_goal_spec';
 import { getPickedShapesLayerValues } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -17,6 +15,7 @@ import { createCustomCachedSelector } from '../../../../state/create_selector';
 import type { PointerStates } from '../../../../state/pointer_states';
 import { getLastClickSelector } from '../../../../state/selectors/get_last_click';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
+import type { Selector } from '../../../../state/store';
 
 /**
  * Will call the onElementClick listener every time the following preconditions are met:

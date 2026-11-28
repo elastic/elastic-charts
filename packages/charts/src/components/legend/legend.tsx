@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import classNames from 'classnames';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -42,6 +40,8 @@ import { getLegendSizeSelector } from '../../state/selectors/get_legend_size';
 import { getLongestLegendFormattedValueWidthSelector } from '../../state/selectors/get_longest_legend_formatted_value';
 import { getSettingsSpecSelector } from '../../state/selectors/get_settings_spec';
 import { isBrushingSelector } from '../../state/selectors/is_brushing';
+import { bindActionCreators } from '../../state/store';
+import type { Dispatch } from '../../state/store';
 import { hasMostlyRTLItems, HorizontalAlignment, LayoutDirection, VerticalAlignment } from '../../utils/common';
 import type { Dimensions, Size } from '../../utils/dimensions';
 import { LIGHT_THEME } from '../../utils/themes/light_theme';

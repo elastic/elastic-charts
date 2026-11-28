@@ -6,10 +6,8 @@
  * Side Public License, v 1.
  */
 
-import type { Store } from '@reduxjs/toolkit';
 import { act, render, screen } from '@testing-library/react';
 import React, { createRef } from 'react';
-import { Provider } from 'react-redux';
 
 import { Tooltip } from './tooltip';
 import { MockGlobalSpec, MockSeriesSpec } from '../../mocks/specs/specs';
@@ -17,6 +15,8 @@ import { MockStore } from '../../mocks/store/store';
 import { ScaleType } from '../../scales/constants';
 import { onPointerMove } from '../../state/actions/mouse';
 import type { GlobalChartState } from '../../state/chart_state';
+import type { Store } from '../../state/store';
+import { Provider } from '../store_provider';
 
 jest.mock('@popperjs/core', () => {
   const actual = jest.requireActual('@popperjs/core');

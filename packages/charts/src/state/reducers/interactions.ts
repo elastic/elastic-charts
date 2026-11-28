@@ -6,9 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Action, ActionReducerMapBuilder, Draft } from '@reduxjs/toolkit';
-import { isDraft, original } from '@reduxjs/toolkit';
-
 import { ChartType } from '../../chart_types';
 import { drilldownActive } from '../../chart_types/partition_chart/state/selectors/drilldown_active';
 import { getPickedShapesLayerValues } from '../../chart_types/partition_chart/state/selectors/picked_shapes';
@@ -31,6 +28,8 @@ import { getInternalIsInitializedSelector, InitStatus } from '../selectors/get_i
 import { getInternalTooltipInfoSelector } from '../selectors/get_internal_tooltip_info';
 import { getLegendItemsSelector } from '../selectors/get_legend_items';
 import { getTooltipSpecSelector } from '../selectors/get_tooltip_spec';
+import { isDraft, original } from '../store';
+import type { Action, CaseBuilder, Draft } from '../store';
 import { getInitialPointerState } from '../utils/get_initial_pointer_state';
 import { getInitialTooltipState } from '../utils/get_initial_tooltip_state';
 
@@ -39,9 +38,9 @@ type InteractionsReducer<A> = (state: Draft<InteractionsState>, action: A, globa
 
 /**
  * Adds reducers of interactions. Each writes to the draft of the interactions alone, and asks selectors about
- * the state the store holds, never about a draft. `isDraft` and `original` must be those of the toolkit.
+ * the state the store holds, never about a draft.
  */
-function interactions(builder: ActionReducerMapBuilder<ChartSliceState>) {
+function interactions(builder: CaseBuilder<ChartSliceState>) {
   const reducers = {
     addCase<C extends ((...args: any[]) => Action) & { type: string }>(
       actionCreator: C,
@@ -69,7 +68,7 @@ function createItemId(item: TooltipValue<any, SeriesIdentifier>) {
 const DRAG_DETECTION_PIXEL_DELTA = 4;
 
 /** @internal */
-export const handleKeyActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
+export const handleKeyActions = (builder: CaseBuilder<ChartSliceState>) => {
   interactions(builder).addCase(onKeyPress, (state, action) => {
     if (action.payload === 'Escape') {
       if (state.tooltip.pinned) {
@@ -84,7 +83,7 @@ export const handleKeyActions = (builder: ActionReducerMapBuilder<ChartSliceStat
 };
 
 /** @internal */
-export const handleMouseActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
+export const handleMouseActions = (builder: CaseBuilder<ChartSliceState>) => {
   interactions(builder)
     .addCase(onPointerMove, (state, action) => {
       // The dragging is enabled when the delta between down and move positions is greater than a constant.
@@ -150,7 +149,7 @@ export const handleMouseActions = (builder: ActionReducerMapBuilder<ChartSliceSt
 };
 
 /** @internal */
-export const handleLegendActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
+export const handleLegendActions = (builder: CaseBuilder<ChartSliceState>) => {
   interactions(builder).addCase(onLegendItemOutAction, (state) => {
     state.highlightedLegendPath = null;
   });
@@ -169,7 +168,7 @@ export const handleLegendActions = (builder: ActionReducerMapBuilder<ChartSliceS
 };
 
 /** @internal */
-export const handleDOMElementActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
+export const handleDOMElementActions = (builder: CaseBuilder<ChartSliceState>) => {
   interactions(builder)
     .addCase(onDOMElementEnter, (state, action) => {
       state.hoveredDOMElement = action.payload;
@@ -180,7 +179,7 @@ export const handleDOMElementActions = (builder: ActionReducerMapBuilder<ChartSl
 };
 
 /** @internal */
-export const handleTooltipActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
+export const handleTooltipActions = (builder: CaseBuilder<ChartSliceState>) => {
   interactions(builder)
     .addCase(pinTooltip, (state, action, globalState) => {
       if (!action.payload.pinned) {

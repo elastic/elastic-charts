@@ -6,9 +6,8 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { PointerEvent } from '../../specs';
+import { createAction } from '../store';
 
 /** @internal */
 export const onExternalPointerEvent = createAction<PointerEvent>('EXTERNAL_POINTER_EVENT');

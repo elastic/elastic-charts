@@ -6,10 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { KeyPressed } from '../../utils/keys';
 import type { Point } from '../../utils/point';
+import { createAction } from '../store';
 
 interface MouseAction {
   position: Point;

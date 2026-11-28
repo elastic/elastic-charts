@@ -8,7 +8,6 @@
 
 /* eslint-disable jest/no-conditional-expect */
 
-import type { Store } from '@reduxjs/toolkit';
 import React from 'react';
 
 import { computeSeriesGeometriesSelector } from './selectors/compute_series_geometries';
@@ -37,6 +36,7 @@ import { onExternalPointerEvent } from '../../../state/actions/events';
 import { onPointerMove, onMouseDown, onMouseUp } from '../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../state/chart_state';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
+import type { Store } from '../../../state/store';
 import type { RecursivePartial } from '../../../utils/common';
 import { Position } from '../../../utils/common';
 import { noModifierKeysPressed } from '../../../utils/keys';
@@ -1491,12 +1491,12 @@ describe('Clickable annotations', () => {
       xScaleType: ScaleType.Ordinal,
       yScaleType: ScaleType.Linear,
     };
-    let store: Store;
+    let store: Store<GlobalChartState>;
     beforeEach(() => {
       store = MockStore.default({ width: 90, height: 100, top: 0, left: 0 });
     });
 
-    const tooltipValues = (s: Store) =>
+    const tooltipValues = (s: Store<GlobalChartState>) =>
       getHighlightedTooltipTooltipValuesSelector(s.getState()).tooltip.values.map((d) => [d.label, d.value]);
 
     it.each`

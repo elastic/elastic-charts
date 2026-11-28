@@ -6,10 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { createAction } from '@reduxjs/toolkit';
-
 import type { Color } from '../../common/colors';
 import type { SeriesKey } from '../../common/series_id';
+import { createAction } from '../store';
 
 interface SetTemporaryColor {
   keys: SeriesKey[];
