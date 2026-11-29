@@ -81,8 +81,7 @@ export const defaultGoalSpec = {
   tooltipValueFormatter: (value: number) => String(value),
 };
 
-/** @internal */
-export const nullGoalViewModel = {
+const nullGoalViewModel = {
   ...commonDefaults,
   specType: SpecType.Series,
   subtype: GoalSubtype.Goal,

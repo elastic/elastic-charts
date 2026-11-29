@@ -15,13 +15,11 @@ import type { Point } from '../../../utils/point';
 import type { Painter } from '../../painter';
 import { renderRect } from '../primitives/rect';
 
-/** @internal */
-export const DEFAULT_DEBUG_FILL: Fill = {
+const DEFAULT_DEBUG_FILL: Fill = {
   color: overrideOpacity(Colors.Violet.rgba, 0.2),
 };
 
-/** @internal */
-export const DEFAULT_DEBUG_STROKE: Stroke = {
+const DEFAULT_DEBUG_STROKE: Stroke = {
   color: [0, 0, 0, 0.2],
   width: 1,
 };

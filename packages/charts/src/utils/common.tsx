@@ -280,8 +280,7 @@ export function getAllKeys(object?: any, objects: any[] = []): Set<any> {
   );
 }
 
-/** @internal */
-export function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
+function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
   return Array.isArray(value) || value instanceof Set;
 }
 

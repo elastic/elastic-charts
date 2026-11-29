@@ -137,8 +137,7 @@ export function conjunctiveConstraint(constraints: RingSectorConstruction, c: Ci
 /** @internal */
 export const INFINITY_RADIUS = 1e4; // far enough for a sub-2px precision on a 4k screen, good enough for text bounds; 64 bit floats still work well with it
 
-/** @internal */
-export function angleToCircline(
+function angleToCircline(
   midRadius: Radius,
   alpha: Radian,
   direction: 1 | -1 /* 1 for clockwise and -1 for anticlockwise circline */,

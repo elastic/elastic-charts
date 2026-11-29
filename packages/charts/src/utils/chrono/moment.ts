@@ -10,11 +10,7 @@ import moment from 'moment-timezone';
 
 import type { CalendarIntervalUnit, CalendarObj, DateTime, FixedIntervalUnit, Minutes, UnixTimestamp } from './types';
 
-/** @internal */
-export const timeObjFromCalendarObj = (
-  yearMonthDayHour: Partial<CalendarObj>,
-  timeZone: string = 'browser',
-): moment.Moment =>
+const timeObjFromCalendarObj = (yearMonthDayHour: Partial<CalendarObj>, timeZone: string = 'browser'): moment.Moment =>
   timeZone
     ? moment.tz(
         {
@@ -28,12 +24,10 @@ export const timeObjFromCalendarObj = (
         month: typeof yearMonthDayHour.month === 'number' ? yearMonthDayHour.month - 1 : undefined,
       });
 
-/** @internal */
-export const timeObjFromUnixTimestamp = (unixTimestamp: UnixTimestamp, timeZone?: string): moment.Moment =>
+const timeObjFromUnixTimestamp = (unixTimestamp: UnixTimestamp, timeZone?: string): moment.Moment =>
   timeZone ? moment.tz(unixTimestamp, timeZone) : moment(unixTimestamp);
 
-/** @internal */
-export const timeObjFromDate = (date: Date, timeZone?: string): moment.Moment =>
+const timeObjFromDate = (date: Date, timeZone?: string): moment.Moment =>
   timeZone ? moment.tz(date, timeZone) : moment(date);
 
 /** @internal */

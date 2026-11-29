@@ -32,8 +32,7 @@ function fullBoundingBox(ctx: MeasureContext | null, geoms: Mark[]) {
   return box;
 }
 
-/** @internal */
-export const getCaptureBoundingBox = createCustomCachedSelector([getPrimitiveGeoms], (geoms): Rectangle => {
+const getCaptureBoundingBox = createCustomCachedSelector([getPrimitiveGeoms], (geoms): Rectangle => {
   return fullBoundingBox(getMeasureContext(), geoms);
 });
 

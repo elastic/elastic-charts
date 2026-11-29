@@ -101,8 +101,7 @@ export const defaultWordcloudSpec = {
   ...commonDefaults,
 };
 
-/** @internal */
-export const nullWordcloudViewModel: WordcloudViewModel = {
+const nullWordcloudViewModel: WordcloudViewModel = {
   ...commonDefaults,
   data: [],
 };

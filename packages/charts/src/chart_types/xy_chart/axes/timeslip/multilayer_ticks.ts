@@ -19,8 +19,7 @@ const WIDTH_FUDGE = 1.05; // raster bin widths are sometimes approximate, but th
 /** @internal */
 export const MAX_TIME_TICK_COUNT = 50; // this doesn't do much for narrow charts, but limits tick count to a maximum on wider ones
 
-/** @internal */
-export const MAX_TIME_GRID_COUNT = 12;
+const MAX_TIME_GRID_COUNT = 12;
 
 /** @internal */
 export const MINIMUM_TICK_PIXEL_DISTANCE = 24;

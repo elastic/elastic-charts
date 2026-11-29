@@ -14,10 +14,8 @@ import type { Point } from '../../../../utils/point';
 import type { BasicSeriesSpec } from '../../utils/specs';
 import { SeriesType } from '../../utils/specs';
 
-/** @internal */
-export const MAX_ANIMATABLE_BARS = 300;
-/** @internal */
-export const MAX_ANIMATABLE_LINES_AREA_POINTS = 600;
+const MAX_ANIMATABLE_BARS = 300;
+const MAX_ANIMATABLE_LINES_AREA_POINTS = 600;
 
 /** @internal */
 export function isHorizontalRotation(chartRotation: Rotation) {

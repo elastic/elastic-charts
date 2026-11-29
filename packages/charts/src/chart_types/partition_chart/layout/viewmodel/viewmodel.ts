@@ -71,11 +71,9 @@ export const isTreemap = (p: PartitionLayout | undefined) => p === PartitionLayo
 /** @internal */
 export const isSunburst = (p: PartitionLayout | undefined) => p === PartitionLayout.sunburst;
 
-/** @internal */
-export const isIcicle = (p: PartitionLayout | undefined) => p === PartitionLayout.icicle;
+const isIcicle = (p: PartitionLayout | undefined) => p === PartitionLayout.icicle;
 
-/** @internal */
-export const isFlame = (p: PartitionLayout | undefined) => p === PartitionLayout.flame;
+const isFlame = (p: PartitionLayout | undefined) => p === PartitionLayout.flame;
 
 /** @internal */
 export const isWaffle = (p: PartitionLayout | undefined) => p === PartitionLayout.waffle;
@@ -100,19 +98,16 @@ function rectangleFillOrigins(n: ShapeTreeNode): PointTuple {
 }
 
 /**
- * @internal
  */
-export const ringSectorInnerRadius = (n: ShapeTreeNode): Radius => n.y0px;
+const ringSectorInnerRadius = (n: ShapeTreeNode): Radius => n.y0px;
 
 /**
- * @internal
  */
-export const ringSectorOuterRadius = (n: ShapeTreeNode): Radius => n.y1px;
+const ringSectorOuterRadius = (n: ShapeTreeNode): Radius => n.y1px;
 
 /**
- * @internal
  */
-export const ringSectorMiddleRadius = (n: ShapeTreeNode): Radius => n.yMidPx;
+const ringSectorMiddleRadius = (n: ShapeTreeNode): Radius => n.yMidPx;
 
 function sectorFillOrigins(fillOutside: boolean) {
   return (node: ShapeTreeNode): [number, number] => {
@@ -129,8 +124,7 @@ function sectorFillOrigins(fillOutside: boolean) {
 
 const minRectHeightForText: Pixels = 8;
 
-/** @internal */
-export function makeQuadViewModel(
+function makeQuadViewModel(
   childNodes: ShapeTreeNode[],
   layers: Layer[],
   sectorLineWidth: Pixels,
@@ -171,8 +165,7 @@ export function makeQuadViewModel(
   });
 }
 
-/** @internal */
-export function makeOutsideLinksViewModel(
+function makeOutsideLinksViewModel(
   outsideFillNodes: ShapeTreeNode[],
   rowSets: RowSet[],
   linkLabelRadiusPadding: Distance,

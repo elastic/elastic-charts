@@ -250,8 +250,7 @@ export function isMetricWNumberArrayValues(datum: MetricDatum): datum is MetricW
   return Array.isArray(datum.value) && typeof datum.value[0] === 'number' && datum.hasOwnProperty('valueFormatter');
 }
 
-/** @internal */
-export function isMetricWStringArrayValues(datum: MetricDatum): datum is MetricWStringArrayValues {
+function isMetricWStringArrayValues(datum: MetricDatum): datum is MetricWStringArrayValues {
   return Array.isArray(datum.value) && typeof datum.value[0] === 'string';
 }
 
@@ -260,8 +259,7 @@ export function isMetricWNumber(datum: MetricDatum): datum is MetricWNumber {
   return 'value' in datum && typeof datum.value === 'number' && datum.hasOwnProperty('valueFormatter');
 }
 
-/** @internal */
-export function isMetricWText(datum: MetricDatum): datum is MetricWText {
+function isMetricWText(datum: MetricDatum): datum is MetricWText {
   return 'value' in datum && typeof datum.value === 'string';
 }
 

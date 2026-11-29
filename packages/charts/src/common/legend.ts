@@ -19,14 +19,12 @@ import { LayoutDirection, Position as PositionObj } from '../utils/common';
 import type { PointStyle } from '../utils/themes/theme';
 
 /**
- * @internal
  */
-export function isPosition(value: Position | LegendPositionConfig): value is Position {
+function isPosition(value: Position | LegendPositionConfig): value is Position {
   return Object.values(PositionObj).includes(value as Position);
 }
 
-/** @internal */
-export type LegendItemChildId = CategoryKey;
+type LegendItemChildId = CategoryKey;
 
 /** @public */
 export type LegendItemValue = { value: PrimitiveValue; label: string; type: LegendValue };

@@ -319,9 +319,8 @@ const getUniforms = (gl: WebGL2RenderingContext, program: WebGLProgram): Uniform
  * Clearing
  *
  * Clears the color, depth and/or stencil index of the canvas or a rectangular area
- * @internal
  *************/
-export const clearRect = (gl: WebGL2RenderingContext, { rect, color, depth, stencilIndex }: ClearInfo) => {
+const clearRect = (gl: WebGL2RenderingContext, { rect, color, depth, stencilIndex }: ClearInfo) => {
   // constrain clearing to a rectangle if needed
   if (rect) {
     flagSet(gl, GL.SCISSOR_TEST, true); // allow operation in a specific rectangle

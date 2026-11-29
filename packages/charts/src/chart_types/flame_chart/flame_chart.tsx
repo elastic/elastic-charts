@@ -89,8 +89,7 @@ const columnToRowPositions = ({ position1, size1 }: FlameSpec['columnarData'], i
   y1: (position1[i * 2 + 1] ?? 0) + unitRowPitch(position1),
 });
 
-/** @internal */
-export interface FocusRect {
+interface FocusRect {
   x0: number;
   x1: number;
   y0: number;

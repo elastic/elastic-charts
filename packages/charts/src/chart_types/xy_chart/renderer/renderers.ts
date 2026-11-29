@@ -25,9 +25,8 @@ import type { Painter } from '../../../renderers/painter';
 
 /**
  * Draws one frame of an XY chart, every animated value as `aCtx` resolves it.
- * @internal
  */
-export function drawXYChart(painter: Painter, props: ReactiveChartStateProps, aCtx: AnimationContext) {
+function drawXYChart(painter: Painter, props: ReactiveChartStateProps, aCtx: AnimationContext) {
   withContext(painter, () => {
     const {
       renderingArea,

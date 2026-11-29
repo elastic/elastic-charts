@@ -33,8 +33,7 @@ export function getAnnotationAxis(
   return isXDomainAnnotation ? xAxis?.position : yAxis?.position;
 }
 
-/** @internal */
-export function isXDomain(domainType: AnnotationDomainType): boolean {
+function isXDomain(domainType: AnnotationDomainType): boolean {
   return domainType === AnnotationDomainType.XDomain;
 }
 

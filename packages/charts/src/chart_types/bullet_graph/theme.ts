@@ -100,9 +100,8 @@ export function getTickFont(fontFamily: string): Font {
 
 /**
  * Approximate height of font ascent from the baseline
- * @internal
  */
-export const TEXT_ASCENT_RATIO = 0.8;
+const TEXT_ASCENT_RATIO = 0.8;
 
 /** @internal */
 export const FONT_PADDING = 8;

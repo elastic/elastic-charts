@@ -10,11 +10,9 @@ import type { TooltipValue } from '../../specs';
 import type { GlobalChartState } from '../chart_state';
 import { createCustomCachedSelector } from '../create_selector';
 
-/** @internal */
-export const getTooltipToggledItems = (state: GlobalChartState) => state.interactions.tooltip.selected;
+const getTooltipToggledItems = (state: GlobalChartState) => state.interactions.tooltip.selected;
 
-/** @internal */
-export const getTooltipPinned = (state: GlobalChartState) => state.interactions.tooltip.pinned;
+const getTooltipPinned = (state: GlobalChartState) => state.interactions.tooltip.pinned;
 
 /** @internal */
 export const getTooltipSelectedItems = createCustomCachedSelector(

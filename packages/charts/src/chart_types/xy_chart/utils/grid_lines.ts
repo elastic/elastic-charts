@@ -27,8 +27,7 @@ export const OUTSIDE_RANGE_TOLERANCE = 0.01; // can protrude from the scale rang
 /** @internal */
 export const HIDE_MINOR_TIME_GRID = false; // experimental: retain ticks but don't show grid lines for minor raster
 
-/** @internal */
-export interface GridLineGroup {
+interface GridLineGroup {
   lines: Array<Line>;
   stroke: Stroke;
   axisId: AxisId;

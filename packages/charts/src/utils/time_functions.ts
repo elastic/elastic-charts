@@ -37,8 +37,8 @@ export type TimeFunction = $Values<typeof TimeFunction>;
 
 /**
  * Unit normalized time. Value ranges between 0 and 1.
- * @internal */
-export type UnitTime = number;
+ */
+type UnitTime = number;
 
 /** @internal */
 export interface TimingFunction {

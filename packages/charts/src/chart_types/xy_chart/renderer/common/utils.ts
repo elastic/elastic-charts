@@ -21,8 +21,7 @@ const DEFAULT_ANNOTATION_ANIMATION_OPTIONS: AnimationOptions = {
   timeFunction: TimeFunction.easeInOut,
 };
 
-/** @internal */
-export interface AnnotationHoverParams {
+interface AnnotationHoverParams {
   style: GeometryStateStyle;
   isHighlighted: boolean;
   shouldTransition: boolean;

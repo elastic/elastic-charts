@@ -166,8 +166,7 @@ export const EMPTY_LEGEND_ITEM_EXTRA_VALUES: ReadonlyMap<SeriesKey, LegendItemEx
 /** @internal */
 export const EMPTY_LEGEND_LIST: ReadonlyArray<LegendItem> = [];
 
-/** @internal */
-export const EMPTY_LEGEND_ITEM_LIST: ReadonlyArray<LegendItemLabel> = [];
+const EMPTY_LEGEND_ITEM_LIST: ReadonlyArray<LegendItemLabel> = [];
 const EMPTY_DIMENSION: Readonly<Dimensions> = { top: 0, left: 0, width: 0, height: 0 };
 const EMPTY_SM_DOMAINS: Readonly<SmallMultiplesSeriesDomains> = { smVDomain: [], smHDomain: [] };
 const EMPTY_OBJ: Readonly<DebugState> = {};
