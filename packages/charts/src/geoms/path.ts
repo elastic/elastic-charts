@@ -6,25 +6,12 @@
  * Side Public License, v 1.
  */
 
-import { line, area } from 'd3-shape';
+import { area } from 'd3-shape';
 
 import type { CurveType } from '../utils/curves';
 import { getCurveFactory } from '../utils/curves';
 
 type SVGPath = string;
-
-type LineGenerator<D> = (data: D[]) => SVGPath;
-
-/** @internal */
-export function lineGenerator<D>(
-  xProject: (x: D) => number,
-  yProject: (y: D) => number,
-  defined: (d: D) => boolean,
-  curve: CurveType,
-): LineGenerator<D> {
-  const generator = line<D>().x(xProject).y(yProject).defined(defined).curve(getCurveFactory(curve));
-  return (d) => generator(d) ?? '';
-}
 
 type AreaGenerator<D> = {
   y0: (data: D[]) => SVGPath;

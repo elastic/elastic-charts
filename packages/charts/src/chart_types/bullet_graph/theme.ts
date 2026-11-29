@@ -111,16 +111,10 @@ export const FONT_PADDING = 8;
 export const TITLE_FONT_SIZE = 16;
 
 /** @internal */
-export const TITLE_FONT_ASCENT = TITLE_FONT_SIZE * TEXT_ASCENT_RATIO;
-
-/** @internal */
 export const TITLE_LINE_SPACING = 4;
 
 /** @internal */
 export const SUBTITLE_FONT_SIZE = 14;
-
-/** @internal */
-export const SUBTITLE_FONT_ASCENT = SUBTITLE_FONT_SIZE * TEXT_ASCENT_RATIO;
 
 /** @internal */
 export const VALUE_FONT_SIZE = 22;
