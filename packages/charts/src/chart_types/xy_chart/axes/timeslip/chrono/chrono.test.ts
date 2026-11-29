@@ -115,6 +115,13 @@ describe('calendar arithmetic in a time zone', () => {
     expect(ofUtc).toEqual(ofUtc.map(() => ofReykjavik));
   });
 
+  it('takes a fraction of a millisecond as a Date does, the same in UTC as in other zones', () => {
+    for (const timeZone of ['UTC', 'Etc/GMT+0', 'Atlantic/Reykjavik']) {
+      expect([timeZone, epochInSecondsToYear(timeZone, -0.0005)]).toEqual([timeZone, 1970]);
+      expect([timeZone, epochInSecondsToYear(timeZone, -0.001)]).toEqual([timeZone, 1969]);
+    }
+  });
+
   it('has no year for a moment that is beyond what a Date can be, and does not throw', () => {
     for (const timeZone of ['UTC', 'Europe/Zurich']) {
       expect(epochInSecondsToYear(timeZone, 9e12)).toBeNaN();

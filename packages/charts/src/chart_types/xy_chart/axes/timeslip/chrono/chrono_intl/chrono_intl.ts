@@ -124,8 +124,11 @@ export const timeObjFromCalendarObj = ({ year, month, day, hour = 0 }: CalendarO
     : zonedTime(timeZone, NaN, NaN);
 
 /** @internal */
-export const timeObjFromEpochSeconds = (timeZone: string, seconds: number): ZonedTime =>
-  zonedTime(timeZone, seconds * 1000, localAsUtc(timeZone, seconds * 1000));
+export const timeObjFromEpochSeconds = (timeZone: string, seconds: number): ZonedTime => {
+  // whole milliseconds, cut as a `Date` and so the formatter cut a fraction: the arithmetic has to agree with them
+  const epochMs = Math.trunc(seconds * 1000);
+  return zonedTime(timeZone, epochMs, localAsUtc(timeZone, epochMs));
+};
 
 /** @internal */
 export const timeObjToSeconds = (t: ZonedTime) => t.epochMs / 1000;
