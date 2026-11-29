@@ -129,8 +129,8 @@ export function createReducer<State>(
 export function createStore<State>(reducer: Reducer<State>): Store<State> {
   let state = reducer(undefined, { type: '@@INIT' });
   let reducing = false;
-  let lastListener = 0;
-  const listeners = new Map<number, () => void>();
+  // never written to: subscribing and unsubscribing make a new list, so one that is being gone through stays whole
+  let subscriptions: ReadonlyArray<{ listener: () => void }> = [];
   return {
     getState: () => state,
     dispatch(action) {
@@ -141,15 +141,15 @@ export function createStore<State>(reducer: Reducer<State>): Store<State> {
       } finally {
         reducing = false;
       }
-      // those that were subscribed when the action came, even if one of them unsubscribes another
-      for (const listener of [...listeners.values()]) listener();
+      // those that were subscribed when the action came, even if one of them subscribes or unsubscribes another
+      for (const { listener } of subscriptions) listener();
       return action;
     },
     subscribe(listener) {
-      const id = lastListener++;
-      listeners.set(id, listener);
+      const subscription = { listener };
+      subscriptions = [...subscriptions, subscription];
       return () => {
-        listeners.delete(id);
+        subscriptions = subscriptions.filter((other) => other !== subscription);
       };
     },
   };

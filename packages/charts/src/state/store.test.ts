@@ -106,6 +106,33 @@ describe('the store of a chart', () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
+  it('leaves a listener that subscribes while the listeners are called for the next action', () => {
+    const store = counterStore();
+    const late = jest.fn();
+    let subscribed = false;
+    store.subscribe(() => {
+      if (!subscribed) store.subscribe(late);
+      subscribed = true;
+    });
+    store.dispatch(added(1));
+    expect(late).not.toHaveBeenCalled();
+    store.dispatch(added(1));
+    expect(late).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts a listener that subscribed twice as two: each has its own way out', () => {
+    const store = counterStore();
+    const listener = jest.fn();
+    const unsubscribeFirst = store.subscribe(listener);
+    store.subscribe(listener);
+    store.dispatch(added(1));
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribeFirst();
+    unsubscribeFirst();
+    store.dispatch(added(1));
+    expect(listener).toHaveBeenCalledTimes(3);
+  });
+
   it('refuses a second case for a type of action, and an action dispatched by a case', () => {
     expect(() =>
       createReducer({ count: 0 }, (builder) => builder.addCase(added, () => {}).addCase(added, () => {})),
