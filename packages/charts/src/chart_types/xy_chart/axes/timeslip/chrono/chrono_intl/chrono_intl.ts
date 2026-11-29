@@ -43,6 +43,10 @@ const DAY_MS = 86_400_000;
 /** the farthest moment from 1970 that a `Date` can be */
 const MAX_DATE_MS = 100_000_000 * DAY_MS;
 
+/** `Date.UTC` for any year: that one takes the years 0 to 99 to be of the 1900s */
+const utcMs = (year: number, monthIndex: number, day: number, hour = 0, minute = 0, second = 0) =>
+  new Date(0).setUTCFullYear(year, monthIndex, day) + ((hour * 60 + minute) * 60 + second) * 1000;
+
 /** One formatter for each time zone that was asked about: making a formatter costs more than a hundred uses */
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
@@ -67,14 +71,18 @@ function localAsUtc(timeZone: string, epochMs: number): number {
   for (const { type, value } of formatter.formatToParts(epochMs)) {
     if (type in shown) shown[type as keyof typeof shown] = Number(value);
   }
-  return Date.UTC(shown.year, shown.month - 1, shown.day, shown.hour, shown.minute, shown.second);
+  const asUtc = (year: number) => utcMs(year, shown.month - 1, shown.day, shown.hour, shown.minute, shown.second);
+  const shownAsUtc = asUtc(shown.year);
+  // The clocks of a zone are within a day of UTC. Farther than that, the year is one before the year 1, which
+  // the formatter counts back from it: 1 BC is the year 0 here.
+  return Math.abs(shownAsUtc - epochMs) > DAY_MS ? asUtc(1 - shown.year) : shownAsUtc;
 }
 
 /** How far the clocks of the zone are ahead of UTC at a moment */
 const offsetMs = (timeZone: string, epochMs: number) =>
   localAsUtc(timeZone, epochMs) - Math.floor(epochMs / 1000) * 1000;
 
-const daysInMonth = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+const daysInMonth = (year: number, month: number) => new Date(utcMs(year, month, 0)).getUTCDate();
 
 function zonedTime(timeZone: string, epochMs: number, shownAsUtc: number): ZonedTime {
   const shown = new Date(shownAsUtc);
@@ -107,7 +115,7 @@ function timeShowing(timeZone: string, shownAsUtc: number): ZonedTime {
 /** @internal */
 export const timeObjFromCalendarObj = ({ year, month, day, hour = 0 }: CalendarObject, timeZone: string): ZonedTime =>
   month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month)
-    ? timeShowing(timeZone, Date.UTC(year, month - 1, day, hour))
+    ? timeShowing(timeZone, utcMs(year, month - 1, day, hour))
     : zonedTime(timeZone, NaN, NaN);
 
 /** @internal */

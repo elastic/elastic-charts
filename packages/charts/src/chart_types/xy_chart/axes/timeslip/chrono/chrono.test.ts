@@ -85,6 +85,20 @@ describe('calendar arithmetic in a time zone', () => {
     expect(propsFromCalendarObj({ year: 2023, month: 2, day: 29 }, 'UTC')[0]).toBeNaN();
   });
 
+  it('keeps the year of a date of the first century, or of before it', () => {
+    // 60 seconds less in Rome than a round offset: the local mean time that the zone has for then
+    expect(propsFromCalendarObj({ year: 42, month: 3, day: 1 }, 'UTC')).toEqual([-60836659200, 6]);
+    expect(propsFromCalendarObj({ year: 42, month: 3, day: 1 }, 'Europe/Rome')[0]).toBe(-60836662196);
+    expect(epochInSecondsToYear('Europe/Rome', -60836662196)).toBe(42);
+    expect(addTime({ year: 42, month: 12, day: 31 }, 'Europe/Rome', 'days', 1)).toBe(
+      propsFromCalendarObj({ year: 43, month: 1, day: 1 }, 'Europe/Rome')[0],
+    );
+    const before = propsFromCalendarObj({ year: -50, month: 3, day: 1 }, 'Europe/Rome')[0];
+    expect(before).toBe(-63739961396);
+    expect(epochInSecondsToYear('Europe/Rome', before)).toBe(-50);
+    expect(epochDaysInMonth('Europe/Rome', before)).toBe(31);
+  });
+
   it('has no year for a moment that is beyond what a Date can be, and does not throw', () => {
     for (const timeZone of ['UTC', 'Europe/Zurich']) {
       expect(epochInSecondsToYear(timeZone, 9e12)).toBeNaN();
