@@ -89,12 +89,14 @@ const offsetMs = (timeZone: string, epochMs: number) =>
 const daysInMonth = (year: number, month: number) => new Date(utcMs(year, month, 0)).getUTCDate();
 
 function zonedTime(timeZone: string, epochMs: number, shownAsUtc: number): ZonedTime {
-  const shown = new Date(shownAsUtc);
+  // a time is a moment that a `Date` can be, and so is what the clocks of the zone show at it: or it is no time
+  const isTime = Math.abs(epochMs) <= MAX_DATE_MS && Math.abs(shownAsUtc) <= MAX_DATE_MS;
+  const shown = new Date(isTime ? shownAsUtc : NaN);
   const [year, month] = [shown.getUTCFullYear(), shown.getUTCMonth() + 1];
   return {
     timeZone,
-    epochMs,
-    shownAsUtc,
+    epochMs: isTime ? epochMs : NaN,
+    shownAsUtc: shown.getTime(),
     year,
     month,
     weekday: ((shown.getUTCDay() + 6) % 7) + 1,
@@ -104,7 +106,6 @@ function zonedTime(timeZone: string, epochMs: number, shownAsUtc: number): Zoned
 
 /** The moment at which the clocks of the zone show what UTC clocks show at another */
 function timeShowing(timeZone: string, shownAsUtc: number): ZonedTime {
-  if (!Number.isFinite(shownAsUtc)) return zonedTime(timeZone, NaN, NaN);
   // the offset of a day earlier holds, unless the clocks were changed since
   const offsetBefore = offsetMs(timeZone, shownAsUtc - DAY_MS);
   const first = shownAsUtc - offsetBefore;

@@ -122,6 +122,10 @@ describe('calendar arithmetic in a time zone', () => {
       expect(epochDaysInMonth(timeZone, Infinity)).toBeNaN();
       // a moment near the end of the range still has one
       expect(epochInSecondsToYear(timeZone, 8.6e12)).toBeGreaterThan(270000);
+      // the last day that a Date can be is September 13 of the year 275760
+      const lastAugust = { year: 275760, month: 8, day: 31 };
+      expect(Number.isFinite(addTime(lastAugust, timeZone, 'days', 12))).toBe(true);
+      expect(addTime(lastAugust, timeZone, 'days', 14)).toBeNaN();
     }
   });
 });
