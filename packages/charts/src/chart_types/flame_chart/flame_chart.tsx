@@ -775,7 +775,7 @@ class FlameComponent extends React.Component<FlameProps> {
   private uploadSearchColors = () => {
     const colorSetter = this.glResources.attributes.get('color');
     if (this.glContext && colorSetter && this.currentColor.length === this.props.columnarViewModel.color.length) {
-      uploadToWebgl(this.glContext, new Map([['color', colorSetter]]), { color: this.currentColor });
+      uploadToWebgl(new Map([['color', colorSetter]]), { color: this.currentColor });
     }
   };
 
@@ -1336,7 +1336,7 @@ class FlameComponent extends React.Component<FlameProps> {
 
   private initializeGL = (gl: WebGL2RenderingContext) => {
     this.glResources = ensureWebgl(gl, Object.keys(this.props.columnarViewModel).filter(isAttributeKey));
-    uploadToWebgl(gl, this.glResources.attributes, this.props.columnarViewModel);
+    uploadToWebgl(this.glResources.attributes, this.props.columnarViewModel);
   };
 
   private restoreGL = (gl: WebGL2RenderingContext) => {
