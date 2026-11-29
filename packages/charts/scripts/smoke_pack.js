@@ -303,12 +303,24 @@ if (wordcloudSpecs.WeightFn !== WeightFn) throw new Error('WeightFn is not a val
     // for each module, of which it can leave out those that an application does not use
     const resolvedByBundler = execFileSync(
       process.execPath,
-      ['--conditions=module', '--input-type=module', '-e', "console.log(import.meta.resolve('@elastic/charts'))"],
+      [
+        '--conditions=module',
+        '--input-type=module',
+        '-e',
+        `import { createRequire } from 'node:module';
+         const resolved = [import.meta.resolve('@elastic/charts'), import.meta.resolve('@elastic/charts/headless')];
+         const require = createRequire(import.meta.url);
+         console.log([...resolved, require.resolve('@elastic/charts'), require.resolve('@elastic/charts/headless')].join(' '));`,
+      ],
       { cwd: consumer, encoding: 'utf8' },
-    ).trim();
+    )
+      .trim()
+      .split(' ')
+      .map((file) => file.replaceAll('\\', '/').replace(/^.*\/@elastic\/charts\//, ''));
     assert(
-      resolvedByBundler.endsWith('/dist/esm/index.mjs'),
-      `An import with the module condition expected dist/esm/index.mjs, got ${resolvedByBundler}`,
+      resolvedByBundler.join(' ') ===
+        'dist/esm/index.mjs dist/esm/headless/index.mjs dist/cjs/index.js dist/cjs/headless/index.js',
+      `With the module condition, imports and requires expected the builds with a file for each module, got ${resolvedByBundler.join(' ')}`,
     );
 
     const requireWeightFn = requireFromConsumer(

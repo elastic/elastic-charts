@@ -28,6 +28,7 @@
         },
         "require": {
           "types": "./dist/cjs/index.d.ts",
+          "module": "./dist/cjs/index.js",
           "default": "./dist/node/cjs/index.js"
         }
       },
@@ -49,6 +50,7 @@
         },
         "require": {
           "types": "./dist/cjs/headless/index.d.ts",
+          "module": "./dist/cjs/headless/index.js",
           "default": "./dist/node/cjs/headless/index.js"
         }
       },
