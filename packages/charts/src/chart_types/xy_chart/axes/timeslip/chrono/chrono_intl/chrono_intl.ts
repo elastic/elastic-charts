@@ -47,12 +47,16 @@ const MAX_DATE_MS = 100_000_000 * DAY_MS;
 const utcMs = (year: number, monthIndex: number, day: number, hour = 0, minute = 0, second = 0) =>
   new Date(0).setUTCFullYear(year, monthIndex, day) + ((hour * 60 + minute) * 60 + second) * 1000;
 
+const UTC = /^(etc\/)?(utc|gmt)$/i;
+
 /** One formatter for each time zone that was asked about: making a formatter costs more than a hundred uses */
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 /** What the clocks of the zone show at a moment, as the moment at which UTC clocks show the same */
 function localAsUtc(timeZone: string, epochMs: number): number {
   if (!(Math.abs(epochMs) <= MAX_DATE_MS)) return NaN;
+  // UTC clocks show UTC: nothing to ask a formatter, which costs several times the rest of the arithmetic
+  if (UTC.test(timeZone)) return Math.floor(epochMs / 1000) * 1000;
   let formatter = formatters.get(timeZone);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat('en-US', {

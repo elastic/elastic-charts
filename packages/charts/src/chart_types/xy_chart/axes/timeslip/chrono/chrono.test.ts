@@ -99,6 +99,22 @@ describe('calendar arithmetic in a time zone', () => {
     expect(epochDaysInMonth('Europe/Rome', before)).toBe(31);
   });
 
+  it('asks no time zone formatter about UTC, and answers as for any other zone without an offset', () => {
+    const formatToParts = jest.spyOn(Intl.DateTimeFormat.prototype, 'formatToParts');
+    const answers = (timeZone: string) => [
+      propsFromCalendarObj({ year: 2024, month: 2, day: 29, hour: 5 }, timeZone),
+      epochInSecondsToYear(timeZone, at('2023-12-31T23:59:59Z')),
+      epochDaysInMonth(timeZone, at('2024-02-10T00:00Z')),
+      addTime({ year: 2024, month: 12, day: 31 }, timeZone, 'days', 1),
+    ];
+    const ofUtc = ['UTC', 'utc', 'Etc/UTC', 'GMT'].map(answers);
+    expect(formatToParts).not.toHaveBeenCalled();
+    const ofReykjavik = answers('Atlantic/Reykjavik');
+    expect(formatToParts).toHaveBeenCalled();
+    formatToParts.mockRestore();
+    expect(ofUtc).toEqual(ofUtc.map(() => ofReykjavik));
+  });
+
   it('has no year for a moment that is beyond what a Date can be, and does not throw', () => {
     for (const timeZone of ['UTC', 'Europe/Zurich']) {
       expect(epochInSecondsToYear(timeZone, 9e12)).toBeNaN();
