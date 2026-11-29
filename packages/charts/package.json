@@ -84,7 +84,6 @@
     "d3-scale": "^3.3.0",
     "d3-shape": "^2.0.0",
     "immer": "11.1.8",
-    "prop-types": "^15.7.2",
     "react-redux": "9.2.0",
     "ts-debounce": "^4.0.0",
     "utility-types": "^3.10.0",
