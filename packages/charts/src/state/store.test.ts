@@ -54,6 +54,17 @@ describe('the store of a chart', () => {
     expect(before).toEqual({ count: 0, log: { steps: [] } });
   });
 
+  it('takes nothing that a case returns: a case may be a single expression that writes to the draft', () => {
+    const noted = createAction<number>('NOTED');
+    const store = createStore(
+      createReducer({ steps: [1] }, (builder) =>
+        builder.addCase(noted, (draft, { payload }) => draft.steps.push(payload)),
+      ),
+    );
+    store.dispatch(noted(2));
+    expect(store.getState()).toEqual({ steps: [1, 2] });
+  });
+
   it('keeps the state when no case is for the action, or the case writes nothing', () => {
     const store = counterStore();
     const before = store.getState();

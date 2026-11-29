@@ -117,7 +117,11 @@ export function createReducer<State>(
   return (given, action) => {
     const state = given ?? frozenInitialState;
     const caseReducer = cases.get(action.type);
-    return caseReducer ? produce(state, (draft) => caseReducer(draft, action)) : state;
+    if (!caseReducer) return state;
+    // the braces matter: a case that is one expression returns its value, which immer would take for a new state
+    return produce(state, (draft) => {
+      caseReducer(draft, action);
+    });
   };
 }
 
