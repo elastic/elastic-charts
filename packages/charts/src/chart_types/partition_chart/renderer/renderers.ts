@@ -321,7 +321,6 @@ export function renderPartition(
   }: ShapeViewModel,
   highlightedPaths: LegendPath[],
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   partitionStyle: PartitionStyle,
 ) {
   const { sectorLineWidth, sectorLineStroke, linkLabel } = style;

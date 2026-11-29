@@ -31,7 +31,6 @@ export function renderWrappedPartition(
   }: ShapeViewModel,
   highlightedPaths: LegendPath[],
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   partitionStyle: PartitionStyle,
 ) {
   const width = containerWidth * panelWidth;
