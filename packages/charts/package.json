@@ -82,7 +82,7 @@
     "d3-cloud": "^1.2.5",
     "d3-scale": "^3.3.0",
     "d3-shape": "^2.0.0",
-    "immer": "11.1.8",
+    "immer": "11.1.18",
     "react-redux": "9.2.0",
     "ts-debounce": "^4.0.0",
     "utility-types": "^3.10.0",
