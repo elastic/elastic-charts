@@ -84,4 +84,14 @@ describe('calendar arithmetic in a time zone', () => {
     expect(propsFromCalendarObj({ year: 2024, month: 2, day: 29 }, 'UTC')[0]).toBe(at('2024-02-29T00:00Z'));
     expect(propsFromCalendarObj({ year: 2023, month: 2, day: 29 }, 'UTC')[0]).toBeNaN();
   });
+
+  it('has no year for a moment that is beyond what a Date can be, and does not throw', () => {
+    for (const timeZone of ['UTC', 'Europe/Zurich']) {
+      expect(epochInSecondsToYear(timeZone, 9e12)).toBeNaN();
+      expect(epochInSecondsToYear(timeZone, -9e12)).toBeNaN();
+      expect(epochDaysInMonth(timeZone, Infinity)).toBeNaN();
+      // a moment near the end of the range still has one
+      expect(epochInSecondsToYear(timeZone, 8.6e12)).toBeGreaterThan(270000);
+    }
+  });
 });

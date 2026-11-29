@@ -40,13 +40,15 @@ interface ZonedTime {
 }
 
 const DAY_MS = 86_400_000;
+/** the farthest moment from 1970 that a `Date` can be */
+const MAX_DATE_MS = 100_000_000 * DAY_MS;
 
 /** One formatter for each time zone that was asked about: making a formatter costs more than a hundred uses */
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 /** What the clocks of the zone show at a moment, as the moment at which UTC clocks show the same */
 function localAsUtc(timeZone: string, epochMs: number): number {
-  if (!Number.isFinite(epochMs)) return NaN;
+  if (!(Math.abs(epochMs) <= MAX_DATE_MS)) return NaN;
   let formatter = formatters.get(timeZone);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat('en-US', {
