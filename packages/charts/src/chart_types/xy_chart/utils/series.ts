@@ -111,9 +111,6 @@ export type DataSeries<D extends BaseDatum = Datum> = XYChartSeriesIdentifier<D>
 };
 
 /** @internal */
-export type DataSeriesCounts = { [key in SeriesType]: number };
-
-/** @internal */
 export function getSeriesIndex(series: SeriesIdentifier[], target: SeriesIdentifier): number {
   if (!series) {
     return -1;
