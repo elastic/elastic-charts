@@ -48,7 +48,7 @@ export function renderLinearPartition(
   // Calculate which quads are highlighted for legend dimming
   const highlightedQuadSet = new Set<QuadViewModel>();
   if (highlightedPaths.length > 0) {
-    const highlighted = highlightedGeoms(legendStrategy, flatLegend, quadViewModel, highlightedPaths);
+    const highlighted = highlightedGeoms(legendStrategy, quadViewModel, highlightedPaths);
     highlighted.forEach((quad) => highlightedQuadSet.add(quad));
   }
 
