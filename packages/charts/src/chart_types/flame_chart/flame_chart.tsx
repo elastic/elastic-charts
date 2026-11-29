@@ -1360,7 +1360,6 @@ class FlameComponent extends React.Component<FlameProps> {
       glCanvas.addEventListener('webglcontextrestored', this.contextRestoreHandler, false);
 
       this.initializeGL(this.glContext);
-      // testContextLoss(this.glContext);
     }
   };
 
