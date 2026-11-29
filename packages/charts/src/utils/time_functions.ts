@@ -50,14 +50,6 @@ export interface TimingFunction {
   inverse: (value: number) => UnitTime;
 }
 
-/** @internal */
-export interface TimingFunctionValues {
-  y0?: number;
-  y1?: number;
-  t0?: number;
-  t1?: number;
-}
-
 const getBezierFn = (x1: number, y1: number, x2: number, y2: number): TimingFunction => {
   const fn: TimingFunction = bezier(x1, y1, x2, y2) as TimingFunction;
   fn.inverse = bezier(y1, x1, y2, x2);

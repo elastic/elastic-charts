@@ -69,13 +69,6 @@ export interface WordcloudViewModel {
 }
 
 /** @internal */
-export interface Datum {
-  text: string;
-  weight: number;
-  color: string;
-}
-
-/** @internal */
 export type PickFunction = (x: Pixels, y: Pixels) => Array<WordcloudViewModel>;
 
 /** @internal */

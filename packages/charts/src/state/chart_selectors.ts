@@ -219,8 +219,3 @@ export const createChartSelectorsFactory =
 
     return chartSelectors;
   };
-
-/** @internal */
-export interface ChartSelectorRegistry {
-  [chartType: string]: ChartSelectors;
-}
