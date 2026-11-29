@@ -33,7 +33,8 @@ contexts, so mixing components from them can cause an error or produce an empty 
 
 Node loads each of the two entry points as a single file, which takes it less time and memory than the hundreds
 of module files that a bundler works from. Nothing has to be set for it. A bundler still gets the module files,
-also when it builds for Node, so it can leave out what an application does not use.
+so it can leave out what an application does not use. One that builds for Node is told from Node by the `module`
+condition, which bundlers set by themselves: if yours is given a list of conditions, keep `module` in it.
 
 ## Output
 
