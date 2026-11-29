@@ -301,22 +301,22 @@ if (wordcloudSpecs.WeightFn !== WeightFn) throw new Error('WeightFn is not a val
 
     // A bundler that builds for Node sets the `module` condition next to `node`: it keeps the build with a file
     // for each module, of which it can leave out those that an application does not use
-    const resolvedByBundler = execFileSync(
-      process.execPath,
-      [
-        '--conditions=module',
-        '--input-type=module',
-        '-e',
-        `import { createRequire } from 'node:module';
+    // as JSON: a path may have a space in it
+    const resolvedByBundler = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          '--conditions=module',
+          '--input-type=module',
+          '-e',
+          `import { createRequire } from 'node:module';
          const resolved = [import.meta.resolve('@elastic/charts'), import.meta.resolve('@elastic/charts/headless')];
          const require = createRequire(import.meta.url);
-         console.log([...resolved, require.resolve('@elastic/charts'), require.resolve('@elastic/charts/headless')].join(' '));`,
-      ],
-      { cwd: consumer, encoding: 'utf8' },
-    )
-      .trim()
-      .split(' ')
-      .map((file) => file.replaceAll('\\', '/').replace(/^.*\/@elastic\/charts\//, ''));
+         console.log(JSON.stringify([...resolved, require.resolve('@elastic/charts'), require.resolve('@elastic/charts/headless')]));`,
+        ],
+        { cwd: consumer, encoding: 'utf8' },
+      ),
+    ).map((file) => file.replaceAll('\\', '/').replace(/^.*\/@elastic\/charts\//, ''));
     assert(
       resolvedByBundler.join(' ') ===
         'dist/esm/index.mjs dist/esm/headless/index.mjs dist/cjs/index.js dist/cjs/headless/index.js',
