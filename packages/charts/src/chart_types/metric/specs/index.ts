@@ -236,6 +236,9 @@ export const Metric = specComponentFactory<MetricSpec>()(
  */
 export type MetricSpecProps = ComponentProps<typeof Metric>;
 
+/**@alpha */
+export type MetricProps = ComponentProps<typeof Metric>;
+
 /** @internal */
 export function isBulletMetric(datum: MetricDatum): datum is BulletMetricWProgress {
   return (

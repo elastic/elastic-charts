@@ -23,7 +23,8 @@ export const PartitionLayout = Object.freeze({
 /** @public */
 export type PartitionLayout = $Values<typeof PartitionLayout>; // could use ValuesType<typeof HierarchicalChartTypes>
 
-type EasingFunction = (x: Ratio) => Ratio;
+/** @alpha */
+export type EasingFunction = (x: Ratio) => Ratio;
 
 /** @alpha */
 export interface AnimKeyframe {
