@@ -14,8 +14,8 @@ import type { KnipConfig } from 'knip';
  *
  * `UNUSED_SCOPE=shipped` (default): only the two public entry points keep code alive, so the report also lists what
  * only tests, mocks and stories use.
- * `UNUSED_SCOPE=repo`: tests, mocks, data samples, stories and the playground keep code alive too, so the report lists
- * what nothing uses at all.
+ * `UNUSED_SCOPE=repo`: tests, stories and the playground keep code alive too, so the report lists what nothing uses
+ * at all. Mocks and data samples are no entry points: one that no test and no story imports is reported.
  *
  * `UNUSED_EXPORTS=needless` (default): an export that only its own file uses is reported, as it needs no `export`.
  * `UNUSED_EXPORTS=dead`: such an export is not reported, so the report lists only what no file uses.
@@ -27,9 +27,15 @@ import type { KnipConfig } from 'knip';
 const repoScope = process.env.UNUSED_SCOPE === 'repo';
 const onlyDeadExports = process.env.UNUSED_EXPORTS === 'dead';
 
-const testFiles = ['src/**/*.test.*', 'src/**/__mocks__/**', 'src/mocks/**', 'src/utils/data_samples/**'];
+// what jest loads by itself: tests, and the manual mocks next to the modules they stand in for;
+// and what the page template of e2e_server imports from inside a string, which knip cannot read
+const testEntries = ['src/**/*.test.*', 'src/**/__mocks__/**', 'src/mocks/utils.ts'];
+// what only tests and stories import
+const fixtures = ['src/mocks/**', 'src/utils/data_samples/**'];
 
 const config: KnipConfig = {
+  // an export tagged `@alpha` is meant for the public API, as those tagged `@public` and `@beta`, which knip skips
+  tags: ['-alpha'],
   workspaces: {
     '.': {
       // the jest plugin fails on loading jest.tz.config.js, which requires a time zone
@@ -55,8 +61,11 @@ const config: KnipConfig = {
       storybook: false,
     },
     'packages/charts': {
-      entry: ['src/index.ts', 'src/headless/index.ts', ...(repoScope ? testFiles : [])],
-      project: ['src/**/*.{ts,tsx}', ...(repoScope ? [] : testFiles.map((pattern) => `!${pattern}`))],
+      entry: ['src/index.ts', 'src/headless/index.ts', ...(repoScope ? testEntries : [])],
+      project: [
+        'src/**/*.{ts,tsx}',
+        ...(repoScope ? [] : [...testEntries, ...fixtures].map((pattern) => `!${pattern}`)),
+      ],
       ignoreExportsUsedInFile: onlyDeadExports,
       // no source imports immer: the entry pins the version that @reduxjs/toolkit runs on
       ignoreDependencies: ['immer'],

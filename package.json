@@ -67,7 +67,7 @@
     "typecheck:all": "yarn typecheck:base && yarn typecheck:e2e && yarn typecheck:src && yarn typecheck:docs && yarn typecheck:storybook",
     "typedoc": "typedoc",
     "ts:prune": "ts-prune",
-    "unused": "knip --workspace packages/charts --workspace storybook --no-progress --no-exit-code --no-config-hints --exclude devDependencies,binaries,unlisted,unresolved",
+    "unused": "knip --workspace packages/charts --workspace storybook --no-progress --no-exit-code --no-config-hints --no-tag-hints --exclude devDependencies,binaries,unlisted,unresolved",
     "unused:dead": "UNUSED_SCOPE=repo UNUSED_EXPORTS=dead yarn unused",
     "unused:code": "eslint --no-eslintrc --config .eslintrc.unused.js --no-inline-config --ext .ts,.tsx --ignore-pattern '*.test.*' packages/charts/src"
   },
