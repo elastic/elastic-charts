@@ -24,19 +24,6 @@ export const NULL_GL_RESOURCES: GLResources = {
 };
 
 /** @internal */
-export interface ContinuousDomainFocus {
-  currentTimestamp: number;
-  currentFocusX0: number;
-  currentFocusY0: number;
-  currentFocusX1: number;
-  currentFocusY1: number;
-  prevFocusX0: number;
-  prevFocusY0: number;
-  prevFocusX1: number;
-  prevFocusY1: number;
-}
-
-/** @internal */
 export type PickFunction = (x: Pixels, y: Pixels) => number;
 
 /** @internal */
