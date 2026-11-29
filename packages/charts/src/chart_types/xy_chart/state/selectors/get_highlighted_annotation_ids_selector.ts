@@ -7,7 +7,6 @@
  */
 
 import { getMultipleRectangleAnnotations } from './get_multiple_rectangle_annotations';
-import { getAnnotationSpecsSelector } from './get_specs';
 import { getHighlightedGeomsSelector } from './get_tooltip_values_highlighted_geoms';
 import { DOMElementType } from '../../../../state/actions/dom_element';
 import type { GlobalChartState } from '../../../../state/chart_state';
@@ -18,8 +17,8 @@ const getHoveredDOMElement = (state: GlobalChartState) => state.interactions.hov
 
 /** @internal */
 export const getHighlightedAnnotationIdsSelector = createCustomCachedSelector(
-  [getHoveredDOMElement, getMultipleRectangleAnnotations, getAnnotationSpecsSelector, getHighlightedGeomsSelector],
-  (hoveredDOMElement, rectAnnotationTooltips, specs, highlightedGeoms): string[] => {
+  [getHoveredDOMElement, getMultipleRectangleAnnotations, getHighlightedGeomsSelector],
+  (hoveredDOMElement, rectAnnotationTooltips, highlightedGeoms): string[] => {
     // TODO: Remove when annotation tooltip is integrated into main tooltip
     // This check is to prevent annotation fading when annotation is behind an actively hovered geometry element
     if (highlightedGeoms.length > 0) return [];
