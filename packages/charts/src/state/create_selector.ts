@@ -91,7 +91,7 @@ export const createCustomCachedSelector = <Inputs extends readonly Selector[], R
       Logger.error(
         'A selector was called with a draft state, from inside a reducer. It used the state the draft was made from; pass that state instead.',
       );
-      state = original(asked) ?? asked;
+      state = original(asked);
     }
     const { revision, memos } = selectorMemos.chartMemos(state);
     const memo = memos.get(selector) as Memo<Result> | undefined;
