@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -226,17 +224,13 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ChartContainerComponentDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      onMouseUp: onMouseUpAction,
-      onMouseDown: onMouseDownAction,
-      onKeyPress: onKeyPressAction,
-      pinTooltip: pinTooltipAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  onMouseUp: onMouseUpAction,
+  onMouseDown: onMouseDownAction,
+  onKeyPress: onKeyPressAction,
+  pinTooltip: pinTooltipAction,
+};
 const mapStateToProps = (state: GlobalChartState): ChartContainerComponentStateProps => {
   const internalChartRenderer = state.chartType !== null ? chartTypeRenderer[state.chartType]() : null;
 

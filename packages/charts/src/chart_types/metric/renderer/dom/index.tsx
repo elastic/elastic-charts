@@ -9,8 +9,6 @@
 /* eslint-disable-next-line eslint-comments/disable-enable-pair */
 /* eslint-disable react/no-array-index-key */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import classNames from 'classnames';
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
@@ -251,13 +249,9 @@ function Component({
 
 Component.displayName = 'Metric';
 
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered: onChartRenderedAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onChartRendered: onChartRenderedAction,
+};
 
 const DEFAULT_PROPS: StateProps = {
   initialized: false,

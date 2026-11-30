@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties, RefObject, WheelEventHandler } from 'react';
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
@@ -1409,13 +1407,9 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
   };
 };
 
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onChartRendered,
+};
 
 const FlameChartLayers = connect(mapStateToProps, mapDispatchToProps)(FlameComponent);
 

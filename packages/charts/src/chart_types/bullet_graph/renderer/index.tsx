@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -146,13 +144,9 @@ const Component = (props: Props) => {
 
 Component.displayName = 'Bullet';
 
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onChartRendered,
+};
 
 const DEFAULT_PROPS: StateProps = {
   renderer: 'canvas',

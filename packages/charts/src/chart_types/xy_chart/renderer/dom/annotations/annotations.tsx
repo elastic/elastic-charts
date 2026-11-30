@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -192,15 +190,11 @@ const AnnotationsComponent = ({
 
 AnnotationsComponent.displayName = 'Annotations';
 
-const mapDispatchToProps = (dispatch: Dispatch): AnnotationsDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      onDOMElementLeave: onDOMElementLeaveAction,
-      onDOMElementEnter: onDOMElementEnterAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  onDOMElementLeave: onDOMElementLeaveAction,
+  onDOMElementEnter: onDOMElementEnterAction,
+};
 
 const mapStateToProps = (state: GlobalChartState): AnnotationsStateProps => {
   const { zIndex, chartId } = state;

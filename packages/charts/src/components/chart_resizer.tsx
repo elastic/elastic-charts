@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -67,8 +65,7 @@ class Resizer extends React.Component<ResizerProps> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ResizerDispatchProps =>
-  bindActionCreators({ updateParentDimensions }, dispatch);
+const mapDispatchToProps = { updateParentDimensions };
 
 const mapStateToProps = (state: GlobalChartState): ResizerStateProps => {
   const { onResize } = getSettingsSpecSelector(state);

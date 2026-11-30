@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { FC, PropsWithChildren } from 'react';
 import { useEffect } from 'react';
 import { connect } from 'react-redux';
@@ -35,14 +33,10 @@ interface DispatchProps {
   specUnmounted: () => void;
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps =>
-  bindActionCreators(
-    {
-      specParsed,
-      specUnmounted,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  specParsed,
+  specUnmounted,
+};
 
 /**
  * The Spec Parser component
