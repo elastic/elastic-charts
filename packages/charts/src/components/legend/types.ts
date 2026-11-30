@@ -16,7 +16,6 @@ import type {
   LegendPositionConfig,
 } from '../../specs/settings';
 import type {
-  clearTemporaryColors as clearTemporaryColorsAction,
   setTemporaryColor as setTemporaryColorAction,
   setPersistedColor as setPersistedColorAction,
 } from '../../state/actions/colors';
@@ -38,10 +37,10 @@ export interface SharedLegendItemProps {
   onClick?: LegendItemListener;
   onLegendItemMouseOver: (seriesIdentifiers: SeriesIdentifier[], path: LegendPath) => void;
   onLegendItemMouseOut: BasicListener;
-  clearTemporaryColorsAction: typeof clearTemporaryColorsAction;
-  setTemporaryColorAction: typeof setTemporaryColorAction;
-  setPersistedColorAction: typeof setPersistedColorAction;
-  toggleDeselectSeriesAction: typeof onToggleDeselectSeriesAction;
+  clearTemporaryColorsAction: () => void;
+  setTemporaryColorAction: (...args: Parameters<typeof setTemporaryColorAction>) => void;
+  setPersistedColorAction: (...args: Parameters<typeof setPersistedColorAction>) => void;
+  toggleDeselectSeriesAction: (...args: Parameters<typeof onToggleDeselectSeriesAction>) => void;
   legendTitle?: string;
   hiddenItems: number;
 }

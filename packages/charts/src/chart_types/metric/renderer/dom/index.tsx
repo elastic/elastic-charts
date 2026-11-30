@@ -64,7 +64,7 @@ interface StateProps {
 }
 
 interface DispatchProps {
-  onChartRendered: typeof onChartRenderedAction;
+  onChartRendered: () => void;
 }
 
 function getTextContrastOptions(style: MetricStyle): TextContrastOptions {

@@ -61,12 +61,12 @@ interface LegendStateProps {
 }
 
 interface LegendDispatchProps {
-  onItemOutAction: typeof onLegendItemOutAction;
-  onItemOverAction: typeof onLegendItemOverAction;
-  onToggleDeselectSeriesAction: typeof onToggleDeselectSeriesAction;
-  clearTemporaryColors: typeof clearTemporaryColors;
-  setTemporaryColor: typeof setTemporaryColor;
-  setPersistedColor: typeof setPersistedColor;
+  onItemOutAction: () => void;
+  onItemOverAction: (...args: Parameters<typeof onLegendItemOverAction>) => void;
+  onToggleDeselectSeriesAction: (...args: Parameters<typeof onToggleDeselectSeriesAction>) => void;
+  clearTemporaryColors: () => void;
+  setTemporaryColor: (...args: Parameters<typeof setTemporaryColor>) => void;
+  setPersistedColor: (...args: Parameters<typeof setPersistedColor>) => void;
 }
 
 function LegendComponent(props: LegendStateProps & LegendDispatchProps) {

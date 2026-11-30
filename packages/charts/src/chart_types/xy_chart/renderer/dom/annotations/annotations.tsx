@@ -46,9 +46,9 @@ import { isLineAnnotation } from '../../../utils/specs';
 import { getAnnotationHoverParamsFn } from '../../common/utils';
 
 interface AnnotationsDispatchProps {
-  onPointerMove: typeof onPointerMoveAction;
-  onDOMElementEnter: typeof onDOMElementEnterAction;
-  onDOMElementLeave: typeof onDOMElementLeaveAction;
+  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
+  onDOMElementEnter: (...args: Parameters<typeof onDOMElementEnterAction>) => void;
+  onDOMElementLeave: () => void;
 }
 
 interface AnnotationsStateProps {
@@ -77,8 +77,8 @@ function renderAnnotationLineMarkers(
   chartDimensions: Dimensions,
   chartId: string,
   annotationLines: AnnotationLineProps[],
-  onDOMElementEnter: typeof onDOMElementEnterAction,
-  onDOMElementLeave: typeof onDOMElementLeaveAction,
+  onDOMElementEnter: AnnotationsDispatchProps['onDOMElementEnter'],
+  onDOMElementLeave: AnnotationsDispatchProps['onDOMElementLeave'],
   hoveredIds: string[],
   sharedStyle: SharedGeometryStateStyle,
   clickable: boolean,

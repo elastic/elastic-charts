@@ -51,11 +51,11 @@ interface ChartContainerComponentStateProps {
   internalChartRenderer: ChartRenderer;
 }
 interface ChartContainerComponentDispatchProps {
-  onPointerMove: typeof onPointerMoveAction;
-  onMouseUp: typeof onMouseUpAction;
-  onMouseDown: typeof onMouseDownAction;
-  onKeyPress: typeof onKeyPressAction;
-  pinTooltip: typeof pinTooltipAction;
+  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
+  onMouseUp: (...args: Parameters<typeof onMouseUpAction>) => void;
+  onMouseDown: (...args: Parameters<typeof onMouseDownAction>) => void;
+  onKeyPress: (...args: Parameters<typeof onKeyPressAction>) => void;
+  pinTooltip: (...args: Parameters<typeof pinTooltipAction>) => void;
 }
 
 interface ChartContainerComponentOwnProps {

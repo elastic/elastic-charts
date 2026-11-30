@@ -169,7 +169,7 @@ interface StateProps {
 }
 
 interface DispatchProps {
-  onChartRendered: typeof onChartRendered;
+  onChartRendered: () => void;
 }
 
 interface OwnProps {

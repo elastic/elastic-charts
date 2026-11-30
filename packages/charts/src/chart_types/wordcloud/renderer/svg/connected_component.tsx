@@ -176,7 +176,7 @@ interface ReactiveChartStateProps {
 }
 
 interface ReactiveChartDispatchProps {
-  onChartRendered: typeof onChartRendered;
+  onChartRendered: () => void;
 }
 
 type Props = ReactiveChartStateProps & ReactiveChartDispatchProps;

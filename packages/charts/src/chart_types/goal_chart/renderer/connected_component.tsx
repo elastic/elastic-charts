@@ -48,7 +48,7 @@ interface ReactiveChartStateProps {
 }
 
 interface ReactiveChartDispatchProps {
-  onChartRendered: typeof onChartRendered;
+  onChartRendered: () => void;
 }
 
 interface ReactiveChartOwnProps {

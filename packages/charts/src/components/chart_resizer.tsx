@@ -22,7 +22,7 @@ interface ResizerStateProps {
 }
 
 interface ResizerDispatchProps {
-  updateParentDimensions: typeof updateParentDimensions;
+  updateParentDimensions: (...args: Parameters<typeof updateParentDimensions>) => void;
 }
 
 type ResizerProps = ResizerStateProps & ResizerDispatchProps;
