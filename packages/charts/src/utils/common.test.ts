@@ -42,6 +42,20 @@ describe('common utilities', () => {
     expect(ids.every((id) => /^[a-z][\da-z-]*$/.test(id))).toBe(true);
   });
 
+  test('the IDs of two copies of Charts differ also where Math.random gives both the same number', () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    const copies: Array<() => string> = [];
+    for (let copy = 0; copy < 2; copy++) {
+      jest.isolateModules(() => {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
+        copies.push((require('./common') as { uniqueChartId: () => string }).uniqueChartId);
+      });
+    }
+    random.mockRestore();
+    const ids = Array.from({ length: 100 }, (_, i) => copies[i % 2]!());
+    expect(new Set(ids).size).toBe(100);
+  });
+
   test('return value bounded above', () => {
     expect(clamp(0, 0, 1)).toBe(0);
     expect(clamp(1, 0, 1)).toBe(1);

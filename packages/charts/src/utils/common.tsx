@@ -173,14 +173,20 @@ export const degToRad = (angle: Degrees): Radian => (angle / 180) * Math.PI;
 export const radToDeg = (radian: Radian): Degrees => (radian * 180) / Math.PI;
 
 const chartIdPrefix = Math.random().toString(36).slice(2, 10);
-let chartIdCount = 0;
+/** Where every copy of Charts on a page finds the count of the IDs made, so that the copies count together */
+const chartIdCount = Symbol.for('@elastic/charts:chartIdCount');
+const chartIdCounts = globalThis as { [chartIdCount]?: number };
 
 /**
- * An ID for a chart that was given none. No other chart of the page has it: this copy of Charts counts the IDs
- * it makes, after a random part that tells them from those of another copy.
+ * An ID for a chart that was given none. No other chart of the page has it: the IDs are counted, by all copies
+ * of Charts together. The random part before the count keeps it from being an ID that a chart was given.
  * @internal
  */
-export const uniqueChartId = () => `chart-${chartIdPrefix}-${(chartIdCount++).toString(36)}`;
+export const uniqueChartId = () => {
+  const count = chartIdCounts[chartIdCount] ?? 0;
+  chartIdCounts[chartIdCount] = count + 1;
+  return `chart-${chartIdPrefix}-${count.toString(36)}`;
+};
 
 /**
  * Helper function to identify never type for conditionals
