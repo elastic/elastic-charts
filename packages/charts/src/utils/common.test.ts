@@ -56,6 +56,21 @@ describe('common utilities', () => {
     expect(new Set(ids).size).toBe(100);
   });
 
+  test('IDs are made also where the global object takes no new property: then a copy of Charts counts alone', () => {
+    const isExtensible = jest.spyOn(Object, 'isExtensible').mockReturnValue(false);
+    let ofThisCopy: () => string = uniqueChartId;
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
+      ofThisCopy = (require('./common') as { uniqueChartId: () => string }).uniqueChartId;
+    });
+    isExtensible.mockRestore();
+    const shared = uniqueChartId();
+    const alone = [ofThisCopy(), ofThisCopy(), ofThisCopy()];
+    expect(new Set(alone).size).toBe(3);
+    // the shared count went on by the one ID alone: the copy that counts alone left it as it was
+    expect(Number.parseInt(uniqueChartId().split('-')[2]!, 36)).toBe(Number.parseInt(shared.split('-')[2]!, 36) + 1);
+  });
+
   test('return value bounded above', () => {
     expect(clamp(0, 0, 1)).toBe(0);
     expect(clamp(1, 0, 1)).toBe(1);
