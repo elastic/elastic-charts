@@ -30,8 +30,7 @@ function rawTextGetter(layers: Layer[]): RawTextGetter {
   };
 }
 
-/** @internal */
-export function valueGetterFunction(valueGetter: ValueGetter) {
+function valueGetterFunction(valueGetter: ValueGetter) {
   return typeof valueGetter === 'function' ? valueGetter : VALUE_GETTERS[valueGetter];
 }
 

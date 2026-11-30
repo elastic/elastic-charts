@@ -321,7 +321,6 @@ export function renderPartition(
   }: ShapeViewModel,
   highlightedPaths: LegendPath[],
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   partitionStyle: PartitionStyle,
 ) {
   const { sectorLineWidth, sectorLineStroke, linkLabel } = style;
@@ -369,7 +368,7 @@ export function renderPartition(
     const highlightedQuadSet = new Set<QuadViewModel>();
     if (highlightedPaths.length > 0) {
       // Use highlightedGeoms to determine which quads match the highlighted path
-      const highlighted = highlightedGeoms(legendStrategy, flatLegend, quadViewModel, highlightedPaths);
+      const highlighted = highlightedGeoms(legendStrategy, quadViewModel, highlightedPaths);
       highlighted.forEach((quad) => highlightedQuadSet.add(quad));
     }
 

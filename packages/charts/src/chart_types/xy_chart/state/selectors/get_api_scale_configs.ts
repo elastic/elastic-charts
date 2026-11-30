@@ -22,8 +22,7 @@ import { groupBy } from '../../utils/group_data_series';
 import type { AxisSpec, BasicSeriesSpec, CustomXDomain, XScaleType, YDomainRange } from '../../utils/specs';
 import { getSpecDomainGroupId } from '../utils/spec';
 
-/** @internal */
-export type ScaleConfigBase<T extends ScaleType, D extends CustomXDomain | YDomainRange> = {
+type ScaleConfigBase<T extends ScaleType, D extends CustomXDomain | YDomainRange> = {
   type: T;
   nice: boolean;
   desiredTickCount: number;

@@ -10,9 +10,8 @@ import chroma from 'chroma-js';
 
 /**
  * Primitive colors from EUI theme Borealis https://github.com/elastic/eui/blob/f4892c31cdbf6112d23f11421a87ac14323de62a/packages/eui-theme-borealis/src/variables/colors/_primitive_colors.ts
- * @internal
  */
-export const PRIMITIVE_COLORS = {
+const PRIMITIVE_COLORS = {
   white: '#FFFFFF',
   blueBlack: '#07101F',
   blue30: '#BFDBFF',
@@ -86,9 +85,8 @@ const shade60RGB = chroma(SEMANTIC_COLORS.shade60).rgb().join(', ');
 /**
  * Semantic colors from EUI theme Borealis https://github.com/elastic/eui/blob/f4892c31cdbf6112d23f11421a87ac14323de62a/packages/eui-theme-borealis/src/variables/colors/_semantic_colors.ts
  *
- * @internal
  */
-export const SEMANTIC_ALPHA_COLORS = {
+const SEMANTIC_ALPHA_COLORS = {
   primary100Alpha4: `rgba(${primary100RGB}, 0.04)`,
   plainLightAlpha8: `rgba(${plainLightRGB}, 0.08)`,
   plainLightAlpha70: `rgba(${plainLightRGB}, 0.7)`,

@@ -70,8 +70,7 @@ function getValuesInRange(
   return values.slice(startIndex, endIndex);
 }
 
-/** @internal */
-export function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
+function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
   return clamp(value, lowerBound + offset, upperBound + offset) - offset;
 }
 

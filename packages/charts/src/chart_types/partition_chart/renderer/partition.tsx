@@ -68,7 +68,6 @@ interface ReactiveChartStateProps {
   background: Color;
   highlightedPaths: LegendPath[];
   legendStrategy: SettingsSpec['legendStrategy'];
-  flatLegend: SettingsSpec['flatLegend'];
   partitionStyle: PartitionStyle;
   devicePixelRatio: number;
 }
@@ -129,15 +128,8 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
   }
 
   private paint = (painter: Painter) => {
-    const {
-      background,
-      multiGeometries,
-      geometriesFoci,
-      highlightedPaths,
-      legendStrategy,
-      flatLegend,
-      partitionStyle,
-    } = this.props;
+    const { background, multiGeometries, geometriesFoci, highlightedPaths, legendStrategy, partitionStyle } =
+      this.props;
     painter.clear(background);
     multiGeometries.forEach((geometries, geometryIndex) => {
       const focus = geometriesFoci[geometryIndex];
@@ -150,15 +142,14 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
           focus,
           highlightedPaths,
           legendStrategy,
-          flatLegend,
           partitionStyle,
           this.animationState,
           this.state.drilldownTime,
         );
       } else if (isWaffle(geometries.layout)) {
-        renderWrappedPartition(painter, geometries, highlightedPaths, legendStrategy, flatLegend, partitionStyle);
+        renderWrappedPartition(painter, geometries, highlightedPaths, legendStrategy, partitionStyle);
       } else {
-        renderPartition(painter, geometries, highlightedPaths, legendStrategy, flatLegend, partitionStyle);
+        renderPartition(painter, geometries, highlightedPaths, legendStrategy, partitionStyle);
       }
     });
   };
@@ -217,7 +208,6 @@ const DEFAULT_PROPS: ReactiveChartStateProps = {
   background: Colors.Transparent.keyword,
   highlightedPaths: [],
   legendStrategy: undefined,
-  flatLegend: undefined,
   partitionStyle: LIGHT_THEME.partition,
   devicePixelRatio: 1,
 };
@@ -244,7 +234,6 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     background: theme.background.color,
     highlightedPaths: getHighlightedPaths(state),
     legendStrategy: settings.legendStrategy,
-    flatLegend: settings.flatLegend,
     partitionStyle: theme.partition,
     devicePixelRatio: getDevicePixelRatioSelector(state),
   };

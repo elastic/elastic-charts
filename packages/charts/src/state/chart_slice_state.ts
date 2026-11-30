@@ -14,13 +14,11 @@ import type { PointerEvent } from '../specs';
 import type { SpecList } from '../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import type { Dimensions } from '../utils/dimensions';
 
-/** @internal */
-export interface ExternalEventsState {
+interface ExternalEventsState {
   pointer: PointerEvent | null;
 }
 
-/** @internal */
-export type ChartId = string;
+type ChartId = string;
 
 /** @internal */
 export interface ChartSliceState {

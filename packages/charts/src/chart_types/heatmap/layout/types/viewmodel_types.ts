@@ -61,8 +61,7 @@ export type HeatmapTitleConfig = Font &
     rotation: 0 | -90;
   };
 
-/** @internal */
-export interface HeatmapViewModel extends PerPanelMap {
+interface HeatmapViewModel extends PerPanelMap {
   gridOrigin: {
     x: number;
     y: number;
@@ -84,8 +83,7 @@ export function isPickedCells(v: unknown): v is Cell[] {
   return Array.isArray(v);
 }
 
-/** @internal */
-export type PickFunction = (x: Pixels, y: Pixels) => Cell[] | TextBox;
+type PickFunction = (x: Pixels, y: Pixels) => Cell[] | TextBox;
 
 /** @internal */
 export type PickDragFunction = (points: [start: Point, end: Point]) => HeatmapBrushEvent;
@@ -113,8 +111,7 @@ export type CursorBandTarget = Pick<GridCell, 'x' | 'smHorizontalAccessorValue' 
 /** @internal */
 export type PickCursorBand = (cell: CursorBandTarget) => Rect | undefined;
 
-/** @internal */
-export type PickGridCell = (x: Pixels, y: Pixels) => GridCell | undefined;
+type PickGridCell = (x: Pixels, y: Pixels) => GridCell | undefined;
 
 /** @internal */
 export type DragShape = ReturnType<PickDragShapeFunction>;

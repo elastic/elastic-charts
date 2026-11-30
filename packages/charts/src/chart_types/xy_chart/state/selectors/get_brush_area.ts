@@ -114,8 +114,7 @@ export function getPlotAreaRestrictedPoint({ x, y }: Point, { left, top }: Dimen
   };
 }
 
-/** @internal */
-export function getBrushForXAxis(
+function getBrushForXAxis(
   chartRotation: Rotation,
   { hPanelStart, vPanelStart, hPanelWidth, vPanelHeight, start, end }: PanelPoints,
 ) {
@@ -129,8 +128,7 @@ export function getBrushForXAxis(
   };
 }
 
-/** @internal */
-export function getBrushForYAxis(
+function getBrushForYAxis(
   chartRotation: Rotation,
   { hPanelStart, vPanelStart, hPanelWidth, vPanelHeight, start, end }: PanelPoints,
 ) {
@@ -144,8 +142,7 @@ export function getBrushForYAxis(
   };
 }
 
-/** @internal */
-export function getBrushForBothAxis({ start, end }: PanelPoints) {
+function getBrushForBothAxis({ start, end }: PanelPoints) {
   return {
     left: start.x,
     top: start.y,

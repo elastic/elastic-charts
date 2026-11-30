@@ -85,8 +85,7 @@ const binsToRender = (binStarts: Iterable<Interval>, domainFrom: number, domainT
   return binStartList;
 };
 
-/** @internal */
-export const calcColumnBar = (
+const calcColumnBar = (
   getPixelX: NumericScale,
   unitBarMaxWidthPixelsSum: number,
   unitBarMaxWidthPixelsCount: number,

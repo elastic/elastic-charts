@@ -31,11 +31,9 @@ const typeToIconMap = {
   downArrow: DownArrowIcon,
 };
 
-/** @internal */
-export type IconColor = string;
+type IconColor = string;
 
-/** @internal */
-export type IconType = keyof typeof typeToIconMap;
+type IconType = keyof typeof typeToIconMap;
 
 interface IconProps {
   className?: string;

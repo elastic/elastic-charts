@@ -32,8 +32,7 @@ export function groupBy<T>(data: T[], keysOrKeyFn: GroupKeysOrKeyFn<T>, asArray:
   return asArray ? Object.values(grouped) : grouped;
 }
 
-/** @internal */
-export function getUniqueKey<T>(keys: Array<keyof T>, concat = '|') {
+function getUniqueKey<T>(keys: Array<keyof T>, concat = '|') {
   return (data: T): string => {
     return keys
       .map((key) => {

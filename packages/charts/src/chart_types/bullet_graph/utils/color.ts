@@ -229,8 +229,7 @@ Ranges are incompatible with each other such that there is either overlapping or
   );
 }
 
-/** @internal */
-export function getColorScale(
+function getColorScale(
   baseDomain: ContinuousDomain,
   config: BulletColorConfig,
   backgroundColor: Color,
@@ -266,8 +265,7 @@ export function getColorScale(
   return [(n) => (isInDomain(n) ? scale(n) : getChromaColor(fallbackBandColor)), { colors, colorBandDomain, steps }];
 }
 
-/** @internal */
-export interface BandPositions {
+interface BandPositions {
   start: number;
   end: number;
   size: number;
