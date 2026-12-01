@@ -1,3 +1,10 @@
+## [73.5.3](https://github.com/elastic/elastic-charts/compare/v73.5.2...v73.5.3) (2026-12-01)
+
+
+### Performance Improvements
+
+* a chart without an ID gets a counted one, without uuid ([#2973](https://github.com/elastic/elastic-charts/issues/2973)) ([506ed78](https://github.com/elastic/elastic-charts/commit/506ed782a9a6fa9812cc3690f10b84d0ea8aacfb))
+
 ## [73.5.2](https://github.com/elastic/elastic-charts/compare/v73.5.1...v73.5.2) (2026-11-30)
 
 
