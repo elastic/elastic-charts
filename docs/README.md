@@ -10,6 +10,8 @@ The docs are part of the repository's pnpm workspace, so install from the reposi
 $ pnpm install
 ```
 
+Run the commands below from this `docs` folder. From the repository root, `pnpm start` and `pnpm build` run the Storybook and charts package scripts instead.
+
 ### Local Development
 
 ```
