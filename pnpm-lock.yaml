@@ -677,9 +677,6 @@ importers:
       immer:
         specifier: 11.1.8
         version: 11.1.8
-      luxon:
-        specifier: ^1.25.0
-        version: 1.28.1
       react-redux:
         specifier: 9.2.0
         version: 9.2.0(@types/react@18.3.23)(react@18.3.1)(redux@5.0.1)
