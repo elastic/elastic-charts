@@ -74734,7 +74734,6 @@ exports.Chart = void 0;
 const classnames_1 = __importDefault(__webpack_require__(/*! classnames */ "../node_modules/.pnpm/classnames@2.5.1/node_modules/classnames/index.js"));
 const react_1 = __importStar(__webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js"));
 const react_redux_1 = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/cjs/index.js");
-const uuid_1 = __webpack_require__(/*! uuid */ "../node_modules/.pnpm/uuid@14.0.0/node_modules/uuid/dist/index.js");
 const chart_background_1 = __webpack_require__(/*! ./chart_background */ "../packages/charts/src/components/chart_background.tsx");
 const chart_container_1 = __webpack_require__(/*! ./chart_container */ "../packages/charts/src/components/chart_container.tsx");
 const chart_dpr_observer_1 = __webpack_require__(/*! ./chart_dpr_observer */ "../packages/charts/src/components/chart_dpr_observer.tsx");
@@ -74778,7 +74777,7 @@ class Chart extends react_1.default.Component {
         // set up the chart specific selector overrides
         get_internal_chart_state_1.chartSelectorsRegistry.setChartSelectors(chart_type_selectors_1.chartTypeSelectors);
         // set up the redux store
-        const id = props.id ?? (0, uuid_1.v4)();
+        const id = props.id ?? (0, common_1.uniqueChartId)();
         this.chartStore = headless?.store ?? (0, chart_state_1.createChartStore)(id, props.title, props.description, props.renderer);
         if (headless?.collect) {
             headless.charts += 1;
@@ -88127,7 +88126,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.clampAll = exports.inRange = exports.isWithinRange = exports.isBetween = exports.roundTo = exports.round = exports.radToDeg = exports.degToRad = exports.VerticalAlignment = exports.HorizontalAlignment = exports.ColorVariant = exports.LayoutDirection = exports.LegendLayout = exports.Position = void 0;
+exports.clampAll = exports.inRange = exports.isWithinRange = exports.isBetween = exports.roundTo = exports.round = exports.uniqueChartId = exports.radToDeg = exports.degToRad = exports.VerticalAlignment = exports.HorizontalAlignment = exports.ColorVariant = exports.LayoutDirection = exports.LegendLayout = exports.Position = void 0;
 exports.compareByValueAsc = compareByValueAsc;
 exports.clamp = clamp;
 exports.getColorFromVariant = getColorFromVariant;
@@ -88271,6 +88270,25 @@ exports.degToRad = degToRad;
 /** @internal */
 const radToDeg = (radian) => (radian * 180) / Math.PI;
 exports.radToDeg = radToDeg;
+const chartIdPrefix = Math.random().toString(36).slice(2, 10);
+/**
+ * Where every copy of Charts on a page finds the count of the IDs made, so that the copies count together. A host
+ * may have made the global object take no new property: there a copy counts alone, as the random part allows.
+ */
+const chartIdCount = Symbol.for('@elastic/charts:chartIdCount');
+const chartIdCounts = (Object.isExtensible(globalThis) ? globalThis : {});
+/**
+ * An ID for a chart that was given none. No other chart of the page has it: the IDs are counted, by all copies
+ * of Charts together. The random part before the count keeps it from being an ID that a chart was given, and
+ * tells the IDs of a copy that counts alone from those of the others.
+ * @internal
+ */
+const uniqueChartId = () => {
+    const count = chartIdCounts[chartIdCount] ?? 0;
+    chartIdCounts[chartIdCount] = count + 1;
+    return `chart-${chartIdPrefix}-${count.toString(36)}`;
+};
+exports.uniqueChartId = uniqueChartId;
 /** @internal */
 function getPartialValue(base, partial, partials = []) {
     const partialWithValue = partial !== undefined ? partial : partials.find((v) => v !== undefined);
@@ -110028,8 +110046,8 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 },
 /******/ __webpack_require__ => { // webpackRuntimeModules
 /******/ var __webpack_exec__ = (moduleId) => (__webpack_require__(__webpack_require__.s = moduleId))
-/******/ __webpack_require__.O(0, ["vendors-node_modules_pnpm_elastic_eui_99_2_0__elastic_datemath_5_0_3_moment_2_29_4___emotion_-8ec001"], () => (__webpack_exec__("../node_modules/.pnpm/@storybook+core-client@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1_typescript@5._782a020cbc6bb9230abe0f6b64fc52af/node_modules/@storybook/core-client/dist/esm/globals/polyfills.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+core-client@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1_typescript@5._782a020cbc6bb9230abe0f6b64fc52af/node_modules/@storybook/core-client/dist/esm/globals/globals.js"), __webpack_exec__("./storybook-init-framework-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+react@6.5.16_948137c9eaeed3b4456233b07d078029/node_modules/@storybook/react/dist/esm/client/docs/config-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+react@6.5.16_948137c9eaeed3b4456233b07d078029/node_modules/@storybook/react/dist/esm/client/preview/config-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-actions@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@storybook/addon-actions/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-docs@6.5.16_@babel+core@7.28.6_supports-color@8.1.1__eslint@8.57.0_sup_4c76e047435e9ff3c1e109479c8f5ef3/node_modules/@storybook/addon-docs/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-knobs@6.4.0_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__re_8a8253d7d4cb990bc111edd806381aba/node_modules/@storybook/addon-knobs/dist/preset/addDecorator.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-background-toggle@0.0.3_@storybook+addons@6.5.16_react-dom@18.3.1_react_af648a6a7d62afea3e7098cca0cee477/node_modules/storybook-addon-background-toggle/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-theme-toggle@0.0.1_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3_bb03a3457eec4e4c6c7c49d27eeec1f2/node_modules/storybook-addon-theme-toggle/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-toggles@0.0.3_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__r_0817e845178adc971c407158eb4b5a83/node_modules/storybook-addon-toggles/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("./preview.ts-generated-config-entry.js"), __webpack_exec__("./generated-stories-entry.cjs")));
+/******/ __webpack_require__.O(0, ["vendors-node_modules_pnpm_elastic_eui_99_2_0__elastic_datemath_5_0_3_moment_2_29_4___emotion_-5c3001"], () => (__webpack_exec__("../node_modules/.pnpm/@storybook+core-client@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1_typescript@5._782a020cbc6bb9230abe0f6b64fc52af/node_modules/@storybook/core-client/dist/esm/globals/polyfills.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+core-client@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1_typescript@5._782a020cbc6bb9230abe0f6b64fc52af/node_modules/@storybook/core-client/dist/esm/globals/globals.js"), __webpack_exec__("./storybook-init-framework-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+react@6.5.16_948137c9eaeed3b4456233b07d078029/node_modules/@storybook/react/dist/esm/client/docs/config-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+react@6.5.16_948137c9eaeed3b4456233b07d078029/node_modules/@storybook/react/dist/esm/client/preview/config-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-actions@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@storybook/addon-actions/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-docs@6.5.16_@babel+core@7.28.6_supports-color@8.1.1__eslint@8.57.0_sup_4c76e047435e9ff3c1e109479c8f5ef3/node_modules/@storybook/addon-docs/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/@storybook+addon-knobs@6.4.0_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__re_8a8253d7d4cb990bc111edd806381aba/node_modules/@storybook/addon-knobs/dist/preset/addDecorator.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-background-toggle@0.0.3_@storybook+addons@6.5.16_react-dom@18.3.1_react_af648a6a7d62afea3e7098cca0cee477/node_modules/storybook-addon-background-toggle/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-theme-toggle@0.0.1_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3_bb03a3457eec4e4c6c7c49d27eeec1f2/node_modules/storybook-addon-theme-toggle/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("../node_modules/.pnpm/storybook-addon-toggles@0.0.3_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__r_0817e845178adc971c407158eb4b5a83/node_modules/storybook-addon-toggles/dist/esm/preset/preview.js-generated-config-entry.js"), __webpack_exec__("./preview.ts-generated-config-entry.js"), __webpack_exec__("./generated-stories-entry.cjs")));
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.1d229476.iframe.bundle.js.map
+//# sourceMappingURL=main.c68344bf.iframe.bundle.js.map
