@@ -1,3 +1,17 @@
+## [73.5.3](https://github.com/elastic/elastic-charts/compare/v73.5.2...v73.5.3) (2026-12-01)
+
+
+### Performance Improvements
+
+* a chart without an ID gets a counted one, without uuid ([#2973](https://github.com/elastic/elastic-charts/issues/2973)) ([506ed78](https://github.com/elastic/elastic-charts/commit/506ed782a9a6fa9812cc3690f10b84d0ea8aacfb))
+
+## [73.5.2](https://github.com/elastic/elastic-charts/compare/v73.5.1...v73.5.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **heatmap:** highlight the hovered column on the matching panel ([#2943](https://github.com/elastic/elastic-charts/issues/2943)) ([ac540e6](https://github.com/elastic/elastic-charts/commit/ac540e6a2575b45d27a469c4afa50a51e72b4044))
+
 ## [73.5.1](https://github.com/elastic/elastic-charts/compare/v73.5.0...v73.5.1) (2026-11-24)
 
 
