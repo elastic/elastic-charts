@@ -22,6 +22,7 @@ void (async () => {
     'tsconfig.json',
     'package.json',
     'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
   ]);
 
   await pnpmInstall([...ROOT_PROJECTS, 'charts-e2e']);

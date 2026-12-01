@@ -26,6 +26,7 @@ function isSkippable(changes: ChangeContext): boolean | string {
   const hasTSChanges = changes.files.has('**/*.ts?(x)');
   const hasApiConfigChanges = changes.files.has([
     'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
     'package.json',
     'packages/charts/package.json',
     'tsconfig.json',

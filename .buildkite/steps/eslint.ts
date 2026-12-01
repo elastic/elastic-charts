@@ -33,6 +33,7 @@ function isSkippable(changes: ChangeContext): boolean | string {
     'tsconfig.json',
     'package.json',
     'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
   ]);
 
   if (hasTSChanges || hasLintConfigChanges) {

@@ -26,6 +26,7 @@ function isSkippable(changes: ChangeContext): boolean | string {
   const hasTSChanges = changes.files.has('packages/charts/src/**/*.ts?(x)');
   const hasJestConfigChanges = changes.files.has([
     'pnpm-lock.yaml',
+    'pnpm-workspace.yaml',
     'jest.config.js',
     'jest.tz.config.js',
     'tsconfig.jest.json',
