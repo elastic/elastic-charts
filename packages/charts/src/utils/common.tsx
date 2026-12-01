@@ -172,6 +172,26 @@ export const degToRad = (angle: Degrees): Radian => (angle / 180) * Math.PI;
 /** @internal */
 export const radToDeg = (radian: Radian): Degrees => (radian * 180) / Math.PI;
 
+const chartIdPrefix = Math.random().toString(36).slice(2, 10);
+/**
+ * Where every copy of Charts on a page finds the count of the IDs made, so that the copies count together. A host
+ * may have made the global object take no new property: there a copy counts alone, as the random part allows.
+ */
+const chartIdCount = Symbol.for('@elastic/charts:chartIdCount');
+const chartIdCounts = (Object.isExtensible(globalThis) ? globalThis : {}) as { [chartIdCount]?: number };
+
+/**
+ * An ID for a chart that was given none. No other chart of the page has it: the IDs are counted, by all copies
+ * of Charts together. The random part before the count keeps it from being an ID that a chart was given, and
+ * tells the IDs of a copy that counts alone from those of the others.
+ * @internal
+ */
+export const uniqueChartId = () => {
+  const count = chartIdCounts[chartIdCount] ?? 0;
+  chartIdCounts[chartIdCount] = count + 1;
+  return `chart-${chartIdPrefix}-${count.toString(36)}`;
+};
+
 /**
  * Helper function to identify never type for conditionals
  * See https://github.com/microsoft/TypeScript/issues/31751#issuecomment-498526919

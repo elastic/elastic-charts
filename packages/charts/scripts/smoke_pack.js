@@ -58,8 +58,7 @@ function packCharts() {
   return path.join(chartsDir, result.filename);
 }
 
-// The repo root may resolve a different major of the same package, or none at all
-// (e.g. uuid@3 from Storybook's webpack stack vs uuid@14 for @elastic/charts).
+// The repo root may resolve a different major of the same package, or none at all.
 // Resolve from the charts package so the smoke consumer gets the version a
 // real install of the tarball would get.
 function resolveInstalledPackageDir(fromDir, name) {
