@@ -31,6 +31,11 @@ allowBuilds:
   'fsevents': false # optional macOS watcher; v1 (via storybook 6 / webpack 4) needs node-gyp, polling fallback works
   'unrs-resolver': false # native build; prebuilds are sufficient
 
+# Don't link agent skills shipped by dependencies (e.g. @reduxjs/toolkit's) into
+# agent skill directories: they teach app patterns that differ from this repo's.
+skills:
+  dirs: []
+
 overrides:
   'd3-color': 'npm:@elastic/kibana-d3-color@2.0.1'
   '@storybook/addon-knobs>react-select': '4.3.1'
