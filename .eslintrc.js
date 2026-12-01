@@ -407,8 +407,7 @@ module.exports = {
           },
         ],
         'no-underscore-dangle': 2,
-        // uuid v10+ only declares `exports`, which eslint-import-resolver-node cannot read
-        'import/no-unresolved': ['error', { ignore: ['^uuid$'] }],
+        'import/no-unresolved': 'error',
         'import/no-extraneous-dependencies': 2,
         'prefer-destructuring': [
           'warn',
