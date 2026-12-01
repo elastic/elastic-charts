@@ -59141,7 +59141,7 @@ exports.TimeProp = Object.freeze({
     EpochSeconds: 0,
     DayOfWeek: 1,
 });
-const zonedDateTimeFromCache = {}; // without caching, even luxon is choppy with zoom and pan
+const zonedDateTimeFromCache = {}; // asked again on every frame of a zoom or pan
 /** @internal */
 const cachedZonedDateTimeFrom = (temporalArgs) => {
     const { timeZone, year, month, day, hour = 0 } = temporalArgs;
@@ -59155,7 +59155,7 @@ const cachedZonedDateTimeFrom = (temporalArgs) => {
     return result;
 };
 exports.cachedZonedDateTimeFrom = cachedZonedDateTimeFrom;
-const deltaTimeCache = {}; // without caching, even luxon is choppy with zoom and pan
+const deltaTimeCache = {}; // asked again on every frame of a zoom or pan
 /** @internal */
 const cachedTimeDelta = (temporalArgs, unit, count) => {
     const { timeZone, year, month, day } = temporalArgs;
@@ -59190,34 +59190,34 @@ exports.cachedTimeDelta = cachedTimeDelta;
  */
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.addTime = exports.epochDaysInMonth = exports.epochInSecondsToYear = exports.propsFromCalendarObj = void 0;
-const chrono_luxon_1 = __webpack_require__(/*! ./chrono_luxon/chrono_luxon */ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_luxon/chrono_luxon.ts");
+const chrono_intl_1 = __webpack_require__(/*! ./chrono_intl/chrono_intl */ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_intl/chrono_intl.ts");
 /**
  * library independent part
  * @internal
  */
 const propsFromCalendarObj = (calendarObj, timeZone) => {
-    const t = (0, chrono_luxon_1.timeObjFromCalendarObj)(calendarObj, timeZone);
-    return [(0, chrono_luxon_1.timeObjToSeconds)(t), (0, chrono_luxon_1.timeObjToWeekday)(t)];
+    const t = (0, chrono_intl_1.timeObjFromCalendarObj)(calendarObj, timeZone);
+    return [(0, chrono_intl_1.timeObjToSeconds)(t), (0, chrono_intl_1.timeObjToWeekday)(t)];
 };
 exports.propsFromCalendarObj = propsFromCalendarObj;
 /** @internal */
-const epochInSecondsToYear = (timeZone, seconds) => (0, chrono_luxon_1.timeObjToYear)((0, chrono_luxon_1.timeObjFromEpochSeconds)(timeZone, seconds));
+const epochInSecondsToYear = (timeZone, seconds) => (0, chrono_intl_1.timeObjToYear)((0, chrono_intl_1.timeObjFromEpochSeconds)(timeZone, seconds));
 exports.epochInSecondsToYear = epochInSecondsToYear;
 /** @internal */
-const epochDaysInMonth = (timeZone, seconds) => (0, chrono_luxon_1.timeObjFromEpochSeconds)(timeZone, seconds).daysInMonth;
+const epochDaysInMonth = (timeZone, seconds) => (0, chrono_intl_1.timeObjFromEpochSeconds)(timeZone, seconds).daysInMonth;
 exports.epochDaysInMonth = epochDaysInMonth;
 /** @internal */
-const addTime = (calendarObj, timeZone, unit, count) => (0, chrono_luxon_1.timeObjToSeconds)((0, chrono_luxon_1.addTimeToObj)((0, chrono_luxon_1.timeObjFromCalendarObj)(calendarObj, timeZone), unit, count));
+const addTime = (calendarObj, timeZone, unit, count) => (0, chrono_intl_1.timeObjToSeconds)((0, chrono_intl_1.addTimeToObj)((0, chrono_intl_1.timeObjFromCalendarObj)(calendarObj, timeZone), unit, count));
 exports.addTime = addTime;
 
 
 /***/ },
 
-/***/ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_luxon/chrono_luxon.ts"
-/*!*****************************************************************************************************!*\
-  !*** ../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_luxon/chrono_luxon.ts ***!
-  \*****************************************************************************************************/
-(__unused_webpack_module, exports, __webpack_require__) {
+/***/ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_intl/chrono_intl.ts"
+/*!***************************************************************************************************!*\
+  !*** ../packages/charts/src/chart_types/xy_chart/axes/timeslip/chrono/chrono_intl/chrono_intl.ts ***!
+  \***************************************************************************************************/
+(__unused_webpack_module, exports) {
 
 "use strict";
 
@@ -59230,15 +59230,92 @@ exports.addTime = addTime;
  */
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.addTimeToObj = exports.timeObjToYear = exports.timeObjToWeekday = exports.timeObjToSeconds = exports.timeObjFromEpochSeconds = exports.timeObjFromCalendarObj = void 0;
-const luxon_1 = __webpack_require__(/*! luxon */ "../node_modules/.pnpm/luxon@1.28.1/node_modules/luxon/build/cjs-browser/luxon.js");
+const DAY_MS = 86_400_000;
+/** the farthest moment from 1970 that a `Date` can be */
+const MAX_DATE_MS = 100_000_000 * DAY_MS;
+/** `Date.UTC` for any year: that one takes the years 0 to 99 to be of the 1900s */
+const utcMs = (year, monthIndex, day, hour = 0, minute = 0, second = 0) => new Date(0).setUTCFullYear(year, monthIndex, day) + ((hour * 60 + minute) * 60 + second) * 1000;
+const UTC = /^(etc\/)?(utc|gmt)$/i;
+/** One formatter for each time zone that was asked about: making a formatter costs more than a hundred uses */
+const formatters = new Map();
+/** What the clocks of the zone show at a moment, as the moment at which UTC clocks show the same */
+function localAsUtc(timeZone, epochMs) {
+    if (!(Math.abs(epochMs) <= MAX_DATE_MS))
+        return NaN;
+    // UTC clocks show UTC: nothing to ask a formatter, which costs several times the rest of the arithmetic
+    if (UTC.test(timeZone))
+        return Math.floor(epochMs / 1000) * 1000;
+    let formatter = formatters.get(timeZone);
+    if (!formatter) {
+        formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone,
+            hourCycle: 'h23',
+            year: 'numeric',
+            month: 'numeric',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: 'numeric',
+            second: 'numeric',
+        });
+        formatters.set(timeZone, formatter);
+    }
+    const shown = { year: 0, month: 0, day: 0, hour: 0, minute: 0, second: 0 };
+    for (const { type, value } of formatter.formatToParts(epochMs)) {
+        if (type in shown)
+            shown[type] = Number(value);
+    }
+    const asUtc = (year) => utcMs(year, shown.month - 1, shown.day, shown.hour, shown.minute, shown.second);
+    const shownAsUtc = asUtc(shown.year);
+    // The clocks of a zone are within a day of UTC. Farther than that, the year is one before the year 1, which
+    // the formatter counts back from it: 1 BC is the year 0 here.
+    return Math.abs(shownAsUtc - epochMs) > DAY_MS ? asUtc(1 - shown.year) : shownAsUtc;
+}
+/** How far the clocks of the zone are ahead of UTC at a moment */
+const offsetMs = (timeZone, epochMs) => localAsUtc(timeZone, epochMs) - Math.floor(epochMs / 1000) * 1000;
+const daysInMonth = (year, month) => new Date(utcMs(year, month, 0)).getUTCDate();
+function zonedTime(timeZone, epochMs, shownAsUtc) {
+    // a time is a moment that a `Date` can be, and so is what the clocks of the zone show at it: or it is no time
+    const isTime = Math.abs(epochMs) <= MAX_DATE_MS && Math.abs(shownAsUtc) <= MAX_DATE_MS;
+    const shown = new Date(isTime ? shownAsUtc : NaN);
+    const [year, month] = [shown.getUTCFullYear(), shown.getUTCMonth() + 1];
+    return {
+        timeZone,
+        epochMs: isTime ? epochMs : NaN,
+        shownAsUtc: shown.getTime(),
+        year,
+        month,
+        weekday: ((shown.getUTCDay() + 6) % 7) + 1,
+        daysInMonth: daysInMonth(year, month),
+    };
+}
+/** The moment at which the clocks of the zone show what UTC clocks show at another */
+function timeShowing(timeZone, shownAsUtc) {
+    // the offset of a day earlier holds, unless the clocks were changed since
+    const offsetBefore = offsetMs(timeZone, shownAsUtc - DAY_MS);
+    const first = shownAsUtc - offsetBefore;
+    const offsetAtFirst = offsetMs(timeZone, first);
+    if (offsetAtFirst === offsetBefore)
+        return zonedTime(timeZone, first, shownAsUtc);
+    const second = shownAsUtc - offsetAtFirst;
+    if (offsetMs(timeZone, second) === offsetAtFirst)
+        return zonedTime(timeZone, second, shownAsUtc);
+    // the clocks skip this time
+    return zonedTime(timeZone, first, first + offsetAtFirst);
+}
 /** @internal */
-const timeObjFromCalendarObj = (yearMonthDayHour, timeZone) => luxon_1.DateTime.fromObject({ ...yearMonthDayHour, zone: timeZone });
+const timeObjFromCalendarObj = ({ year, month, day, hour = 0 }, timeZone) => month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month)
+    ? timeShowing(timeZone, utcMs(year, month - 1, day, hour))
+    : zonedTime(timeZone, NaN, NaN);
 exports.timeObjFromCalendarObj = timeObjFromCalendarObj;
 /** @internal */
-const timeObjFromEpochSeconds = (timeZone, seconds) => luxon_1.DateTime.fromSeconds(seconds, { zone: timeZone });
+const timeObjFromEpochSeconds = (timeZone, seconds) => {
+    // whole milliseconds, cut as a `Date` and so the formatter cut a fraction: the arithmetic has to agree with them
+    const epochMs = Math.trunc(seconds * 1000);
+    return zonedTime(timeZone, epochMs, localAsUtc(timeZone, epochMs));
+};
 exports.timeObjFromEpochSeconds = timeObjFromEpochSeconds;
 /** @internal */
-const timeObjToSeconds = (t) => t.toSeconds();
+const timeObjToSeconds = (t) => t.epochMs / 1000;
 exports.timeObjToSeconds = timeObjToSeconds;
 /** @internal */
 const timeObjToWeekday = (t) => t.weekday;
@@ -59246,8 +59323,11 @@ exports.timeObjToWeekday = timeObjToWeekday;
 /** @internal */
 const timeObjToYear = (t) => t.year;
 exports.timeObjToYear = timeObjToYear;
-/** @internal */
-const addTimeToObj = (obj, unit, count) => obj.plus({ [unit]: count });
+/**
+ * The same time of the day, a number of days later by the calendar of the zone
+ * @internal
+ */
+const addTimeToObj = (t, unit, count) => timeShowing(t.timeZone, t.shownAsUtc + count * DAY_MS);
 exports.addTimeToObj = addTimeToObj;
 
 
@@ -87878,7 +87958,6 @@ exports.getUnixTimestamp = getUnixTimestamp;
 exports.startOf = startOf;
 exports.endOf = endOf;
 exports.getUTCOffset = getUTCOffset;
-// NOTE: to switch implementation just change the imported file (moment,luxon)
 const moment_1 = __webpack_require__(/*! ./moment */ "../packages/charts/src/utils/chrono/moment.ts");
 /** @internal */
 function addTime(dateTime, timeZone, unit, count) {
@@ -110050,4 +110129,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.c68344bf.iframe.bundle.js.map
+//# sourceMappingURL=main.3efbe312.iframe.bundle.js.map
