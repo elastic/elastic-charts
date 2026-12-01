@@ -59,7 +59,10 @@
     "typecheck:storybook": "pnpm --filter charts-storybook run typecheck",
     "typecheck:all": "pnpm typecheck:base && pnpm typecheck:e2e && pnpm typecheck:src && pnpm typecheck:docs && pnpm typecheck:storybook",
     "typedoc": "typedoc",
-    "ts:prune": "ts-prune"
+    "ts:prune": "ts-prune",
+    "unused": "knip --workspace packages/charts --workspace storybook --no-progress --no-exit-code --no-config-hints --no-tag-hints --exclude devDependencies,binaries,unlisted,unresolved",
+    "unused:dead": "UNUSED_SCOPE=repo UNUSED_EXPORTS=dead pnpm unused",
+    "unused:code": "eslint --no-eslintrc --config .eslintrc.unused.js --no-inline-config --ext .ts,.tsx --ignore-pattern '*.test.*' packages/charts/src"
   },
   "devDependencies": {
     "@babel/core": "^7.22.10",
@@ -92,8 +95,6 @@
     "@types/color": "^3.0.1",
     "@types/d3-array": "^1.2.6",
     "@types/d3-cloud": "^1.2.5",
-    "@types/d3-collection": "^1.0.8",
-    "@types/d3-interpolate": "^3.0.1",
     "@types/d3-scale": "^3.3.0",
     "@types/d3-shape": "^2.0.0",
     "@types/jest": "^30.0.0",
@@ -138,6 +139,7 @@
     "jest-environment-jsdom": "^30.0.0",
     "jest-extended": "^6.0.0",
     "jest-matcher-utils": "^30.0.0",
+    "knip": "^6.49.0",
     "lint-staged": "^10.5.3",
     "lodash": "^4.17.15",
     "lorem-ipsum": "^2.0.3",

@@ -10,13 +10,6 @@ import type { RgbaTuple } from '../common/color_library_wrappers';
 import type { Color } from '../common/colors';
 import type { Ratio } from '../common/geometry';
 import type { LinearGradient, TexturedStyles } from '../utils/themes/theme';
-
-/** @internal */
-export interface Text {
-  text: string;
-  x: number;
-  y: number;
-}
 /** @internal */
 export interface Line {
   x1: number;

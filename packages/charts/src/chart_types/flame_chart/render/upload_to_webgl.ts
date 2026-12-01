@@ -10,11 +10,7 @@ import type { Attributes } from '../../../common/kingly';
 import type { ColumnarViewModel } from '../flame_api';
 
 /** @internal */
-export function uploadToWebgl(
-  gl: WebGL2RenderingContext,
-  attributes: Attributes,
-  columnarViewModel: Partial<ColumnarViewModel>,
-) {
+export function uploadToWebgl(attributes: Attributes, columnarViewModel: Partial<ColumnarViewModel>) {
   attributes.forEach((setValue, key) => {
     const value = columnarViewModel[key as keyof ColumnarViewModel];
     if (value instanceof Float32Array) setValue(value);

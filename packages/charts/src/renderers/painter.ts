@@ -141,9 +141,3 @@ export interface Painter extends Ctx2d {
   /** part of the saved state, like the style properties */
   transition: PaintTransition | null;
 }
-
-/**
- * A real context is a `Ctx2d`; this is where the compiler checks it.
- * @internal
- */
-export const asCtx2d = (ctx: CanvasRenderingContext2D): Ctx2d => ctx;

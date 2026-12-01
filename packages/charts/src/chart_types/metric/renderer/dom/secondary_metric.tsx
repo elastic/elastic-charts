@@ -23,8 +23,7 @@ type SecondaryMetricInternalProps = Omit<SecondaryMetricProps, 'badgeBorderColor
   textAlign?: MetricStyle['extraTextAlign'];
 };
 
-/** @internal */
-export const getTooltipPlacement = (
+const getTooltipPlacement = (
   textAlign: MetricStyle['extraTextAlign'] = 'center',
 ): SecondaryMetricLabelTooltipProps['placement'] => {
   if (textAlign === 'left') return Placement.Right;
@@ -32,8 +31,7 @@ export const getTooltipPlacement = (
   return Placement.Top;
 };
 
-/** @internal */
-export const LabelTooltip = ({
+const LabelTooltip = ({
   label,
   anchorRef,
   placement,

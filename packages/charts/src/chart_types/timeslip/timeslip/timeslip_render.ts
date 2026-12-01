@@ -85,8 +85,7 @@ const getNullDimensions = (): ElementSize => ({
   innerSize: NaN,
 });
 
-/** @internal */
-export interface InteractionState {
+interface InteractionState {
   // remembering touch points for zoom/pam
   multitouch: Multitouch;
 

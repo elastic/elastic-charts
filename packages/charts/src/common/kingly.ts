@@ -319,9 +319,8 @@ const getUniforms = (gl: WebGL2RenderingContext, program: WebGLProgram): Uniform
  * Clearing
  *
  * Clears the color, depth and/or stencil index of the canvas or a rectangular area
- * @internal
  *************/
-export const clearRect = (gl: WebGL2RenderingContext, { rect, color, depth, stencilIndex }: ClearInfo) => {
+const clearRect = (gl: WebGL2RenderingContext, { rect, color, depth, stencilIndex }: ClearInfo) => {
   // constrain clearing to a rectangle if needed
   if (rect) {
     flagSet(gl, GL.SCISSOR_TEST, true); // allow operation in a specific rectangle
@@ -619,46 +618,4 @@ export const getRenderer = (
       gl.drawArraysInstanced(draw.geom, draw.offset, draw.count, draw.instanceCount || 1);
     }
   };
-};
-
-/***********************
- *
- * Handle context loss
- *
- **********************/
-
-/*
-const flushErrors = (gl: WebGL2RenderingContext, text: string) => {
-  let hasError;
-  let hasShownError = false;
-  do {
-    const error = gl.getError();
-    hasError = error !== gl.NO_ERROR && error !== gl.CONTEXT_LOST_WEBGL;
-    if (hasError) {
-      if (!hasShownError) {
-        // eslint-disable-next-line no-console
-        console.warn(`GL error(s) shown before ${text}`);
-        hasShownError = true;
-      }
-      // eslint-disable-next-line no-console
-      console.warn(`GL error: ${error}`);
-    }
-  } while (hasError); // clear the error code
-};
-*/
-
-/** @internal */
-export const testContextLoss = (gl: WebGL2RenderingContext) => {
-  // simulates a context loss at `lossTimeMs` and context recovery at `regainTimeMs` after that
-  const lossTimeMs = 5000;
-  const regainTimeMs = 0;
-  const ext = gl.getExtension('WEBGL_lose_context');
-  if (ext) {
-    window.setInterval(() => {
-      // eslint-disable-next-line no-console
-      console.log('Context loss test triggered, the webgl rendering will freeze or disappear');
-      ext.loseContext();
-      window.setTimeout(() => ext.restoreContext(), regainTimeMs);
-    }, lossTimeMs);
-  }
 };

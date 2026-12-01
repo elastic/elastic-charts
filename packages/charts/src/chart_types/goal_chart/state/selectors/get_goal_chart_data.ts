@@ -18,12 +18,6 @@ export type GoalChartData = {
 };
 
 /** @internal */
-export type GoalChartLabels = {
-  minorLabel: string;
-  majorLabel: string;
-};
-
-/** @internal */
 export const getGoalChartDataSelector = createCustomCachedSelector([geometries], (geoms): GoalChartData => {
   const goalChartData: GoalChartData = {
     maximum: geoms.bulletViewModel.highestValue,

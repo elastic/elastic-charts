@@ -7,24 +7,14 @@
  */
 
 import { isMosaic, isSunburst, isTreemap, isWaffle } from './viewmodel';
-import type { LegendItemExtraValues } from '../../../../common/legend';
-import { LegendValue } from '../../../../common/legend';
-import type { SeriesKey } from '../../../../common/series_id';
 import type { Relation } from '../../../../common/text_utils';
 import type { LegendPath } from '../../../../state/actions/legend';
 import type { IndexedAccessorFn } from '../../../../utils/accessor';
-import type { Datum, ValueAccessor, ValueFormatter } from '../../../../utils/common';
+import type { Datum, ValueAccessor } from '../../../../utils/common';
 import type { Layer } from '../../specs';
 import type { PartitionLayout } from '../types/config_types';
 import type { HierarchyOfArrays, NodeSorter, Sorter } from '../utils/group_by_rollup';
-import {
-  aggregators,
-  CHILDREN_KEY,
-  groupByRollup,
-  HIERARCHY_ROOT_KEY,
-  mapEntryValue,
-  mapsToArrays,
-} from '../utils/group_by_rollup';
+import { aggregators, groupByRollup, HIERARCHY_ROOT_KEY, mapEntryValue, mapsToArrays } from '../utils/group_by_rollup';
 
 function aggregateComparator(accessor: (v: any) => any, sorter: Sorter): NodeSorter {
   return (a, b) => sorter(accessor(a), accessor(b));
@@ -96,30 +86,4 @@ export function partitionTree(
     [null, ...layers.map(sorter(layout))],
     innerGroups,
   );
-}
-
-/**
- * Creates flat extra value map from nested key path
- * @internal
- */
-export function getExtraValueMap(
-  layers: Layer[],
-  valueFormatter: ValueFormatter,
-  tree: HierarchyOfArrays,
-  maxDepth: number,
-  depth: number = 0,
-  keys: Map<SeriesKey, LegendItemExtraValues> = new Map(),
-): Map<SeriesKey, LegendItemExtraValues> {
-  for (let i = 0; i < tree.length; i++) {
-    const branch = tree[i];
-    if (!branch) continue;
-    const [key, arrayNode] = branch;
-    const { value, path, [CHILDREN_KEY]: children } = arrayNode;
-    const values: LegendItemExtraValues = new Map();
-    const label = valueFormatter ? valueFormatter(value) : `${value}`;
-    values.set(key, { label, value, type: LegendValue.Value });
-    keys.set(path.map(({ index }) => index).join('__'), values);
-    if (depth < maxDepth) getExtraValueMap(layers, valueFormatter, children, maxDepth, depth + 1, keys);
-  }
-  return keys;
 }

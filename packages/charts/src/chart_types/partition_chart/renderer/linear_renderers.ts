@@ -39,7 +39,6 @@ export function renderLinearPartition(
   { currentFocusX0, currentFocusX1, prevFocusX0, prevFocusX1 }: ContinuousDomainFocus,
   highlightedPaths: LegendPath[],
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   partitionStyle: PartitionStyle,
   animationState: AnimationState,
   /** svg only: the progress of the focus change, 0 to 1, driven by the component's frame loop */
@@ -48,7 +47,7 @@ export function renderLinearPartition(
   // Calculate which quads are highlighted for legend dimming
   const highlightedQuadSet = new Set<QuadViewModel>();
   if (highlightedPaths.length > 0) {
-    const highlighted = highlightedGeoms(legendStrategy, flatLegend, quadViewModel, highlightedPaths);
+    const highlighted = highlightedGeoms(legendStrategy, quadViewModel, highlightedPaths);
     highlighted.forEach((quad) => highlightedQuadSet.add(quad));
   }
 

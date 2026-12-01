@@ -38,23 +38,6 @@ export function filtering<Elem>(
   };
 }
 
-// just like [].map except on iterables, to avoid having to materialize both input and output arrays
-/** @internal */
-export function map<InElem, OutElem>(
-  iterable: Iterable<InElem>,
-  fun: (arg: InElem /*, index: number*/) => OutElem,
-): Iterable<OutElem> {
-  return mapping(fun)(iterable);
-}
-
-/** @internal */
-export function filter<Elem>(
-  iterable: Iterable<Elem>,
-  fun: (arg: Elem /*, index: number*/) => boolean,
-): Iterable<Elem> {
-  return filtering(fun)(iterable);
-}
-
 /*
 /!** @internal *!/
 export function finallyDoing<InElem>(

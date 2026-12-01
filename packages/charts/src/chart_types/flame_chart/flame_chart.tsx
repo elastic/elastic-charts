@@ -89,8 +89,7 @@ const columnToRowPositions = ({ position1, size1 }: FlameSpec['columnarData'], i
   y1: (position1[i * 2 + 1] ?? 0) + unitRowPitch(position1),
 });
 
-/** @internal */
-export interface FocusRect {
+interface FocusRect {
   x0: number;
   x1: number;
   y0: number;
@@ -776,7 +775,7 @@ class FlameComponent extends React.Component<FlameProps> {
   private uploadSearchColors = () => {
     const colorSetter = this.glResources.attributes.get('color');
     if (this.glContext && colorSetter && this.currentColor.length === this.props.columnarViewModel.color.length) {
-      uploadToWebgl(this.glContext, new Map([['color', colorSetter]]), { color: this.currentColor });
+      uploadToWebgl(new Map([['color', colorSetter]]), { color: this.currentColor });
     }
   };
 
@@ -1337,7 +1336,7 @@ class FlameComponent extends React.Component<FlameProps> {
 
   private initializeGL = (gl: WebGL2RenderingContext) => {
     this.glResources = ensureWebgl(gl, Object.keys(this.props.columnarViewModel).filter(isAttributeKey));
-    uploadToWebgl(gl, this.glResources.attributes, this.props.columnarViewModel);
+    uploadToWebgl(this.glResources.attributes, this.props.columnarViewModel);
   };
 
   private restoreGL = (gl: WebGL2RenderingContext) => {
@@ -1361,7 +1360,6 @@ class FlameComponent extends React.Component<FlameProps> {
       glCanvas.addEventListener('webglcontextrestored', this.contextRestoreHandler, false);
 
       this.initializeGL(this.glContext);
-      // testContextLoss(this.glContext);
     }
   };
 

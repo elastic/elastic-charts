@@ -10,7 +10,6 @@ import type { ComponentType, ReactNode } from 'react';
 import React, { isValidElement } from 'react';
 import type { $Values } from 'utility-types';
 import { isPrimitive } from 'utility-types';
-import { v1 as uuidv1 } from 'uuid';
 
 import type { AdditiveNumber } from './accessor';
 import type { Point } from './point';
@@ -174,19 +173,6 @@ export const degToRad = (angle: Degrees): Radian => (angle / 180) * Math.PI;
 export const radToDeg = (radian: Radian): Degrees => (radian * 180) / Math.PI;
 
 /**
- * This function returns a function to generate ids.
- * This can be used to generate unique, but predictable ids to pair labels
- * with their inputs. It takes an optional prefix as a parameter. If you don't
- * specify it, it generates a random id prefix. If you specify a custom prefix
- * it should begin with an letter to be HTML4 compliant.
- * @internal
- */
-export function htmlIdGenerator(idPrefix?: string) {
-  const prefix = idPrefix || `i${uuidv1()}`;
-  return (suffix?: string) => `${prefix}_${suffix || uuidv1()}`;
-}
-
-/**
  * Helper function to identify never type for conditionals
  * See https://github.com/microsoft/TypeScript/issues/31751#issuecomment-498526919
  * @internal
@@ -294,8 +280,7 @@ export function getAllKeys(object?: any, objects: any[] = []): Set<any> {
   );
 }
 
-/** @internal */
-export function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
+function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
   return Array.isArray(value) || value instanceof Set;
 }
 
@@ -469,19 +454,6 @@ export type ShowAccessor = (value: PrimitiveValue) => boolean;
  */
 export function getDistance(a: Point, b: Point): number {
   return Math.sqrt(Math.pow(b.x - a.x, 2) + Math.pow(b.y - a.y, 2));
-}
-
-/** @internal */
-export function stringifyNullsUndefined(value?: PrimitiveValue): string | number {
-  if (value === undefined) {
-    return 'undefined';
-  }
-
-  if (value === null) {
-    return 'null';
-  }
-
-  return value;
 }
 
 /**
@@ -685,10 +657,6 @@ export function safeFormat<V = any>(value: V, formatter?: (value: V) => string):
 
   return `${value}`;
 }
-
-/** @internal */
-export const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.abs(Math.round((to - from) / (step || 1))) }, (_, i) => from + i * step);
 
 const oppositeAlignmentMap: Record<string, HorizontalAlignment | VerticalAlignment> = {
   [HorizontalAlignment.Left]: HorizontalAlignment.Right,

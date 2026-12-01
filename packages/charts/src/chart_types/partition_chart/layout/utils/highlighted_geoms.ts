@@ -90,7 +90,6 @@ const defaultStrategy: LegendStrategy = LegendStrategy.Path;
 /** @internal */
 export function highlightedGeoms(
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   quadViewModel: QuadViewModel[],
   highlightedPaths: LegendPath[],
 ) {

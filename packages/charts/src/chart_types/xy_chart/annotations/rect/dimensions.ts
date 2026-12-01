@@ -262,9 +262,8 @@ function getOutsideDimension({ tickLine: { visible, size } }: AxisStyle): number
 }
 
 /**
- * @internal
  */
-export function getAnnotationRectPropsId(
+function getAnnotationRectPropsId(
   specId: string,
   datum: RectAnnotationDatum,
   index: number,

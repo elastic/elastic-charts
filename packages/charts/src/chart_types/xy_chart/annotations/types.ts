@@ -27,15 +27,6 @@ export type CustomAnnotationTooltip = ComponentType<{
 }> | null;
 
 /**
- * The header and description strings for an Annotation
- * @internal
- */
-export interface AnnotationDetails {
-  headerText?: string;
-  detailsText?: string;
-}
-
-/**
  * Component to render based on annotation datum
  *
  * @public

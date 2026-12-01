@@ -16,8 +16,7 @@ import type { Dimensions } from '../../../utils/dimensions';
 import type { Point } from '../../../utils/point';
 import { isHorizontalRotation, isVerticalRotation } from '../state/utils/common';
 
-/** @internal */
-export const DEFAULT_SNAP_POSITION_BAND = 1;
+const DEFAULT_SNAP_POSITION_BAND = 1;
 
 /** @internal */
 export function getSnapPosition(
