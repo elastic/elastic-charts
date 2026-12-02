@@ -78,7 +78,7 @@ For implementation and review, read `references/best_practices.md` and `referenc
 NODE_ENV=production npx eslint --ext .ts path/to/file.ts
 ```
 
-The rule has its own test: `pnpm --filter eslint-plugin-elastic-charts test`.
+The rule's test runs in the root Jest suite (`pnpm test`, also in CI); run it alone with `pnpm --filter eslint-plugin-elastic-charts test`.
 
 ## Review output
 

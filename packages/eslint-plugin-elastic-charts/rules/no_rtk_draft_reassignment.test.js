@@ -6,7 +6,8 @@
  * Side Public License, v 1.
  */
 
-// Run with `pnpm --filter eslint-plugin-elastic-charts test`; the root Jest config only covers packages/charts/src.
+// Runs in the root Jest suite (`pnpm test`, and so in CI), where RuleTester uses Jest's describe/it.
+// Also runnable alone, without Jest: `pnpm --filter eslint-plugin-elastic-charts test`.
 const { RuleTester } = require('eslint');
 
 const rule = require('./no_rtk_draft_reassignment');
