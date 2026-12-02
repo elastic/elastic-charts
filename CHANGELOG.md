@@ -1,3 +1,13 @@
+## [74.0.0](https://github.com/elastic/elastic-charts/compare/v73.6.0...v74.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* target ES2025 and align supported browsers with Kibana (#2944)
+
+### Build System
+
+* target ES2025 and align supported browsers with Kibana ([#2944](https://github.com/elastic/elastic-charts/issues/2944)) ([6cfb8bf](https://github.com/elastic/elastic-charts/commit/6cfb8bf934d6e2b724201837adbfae5fa313cc49))
+
 # [73.6.0](https://github.com/elastic/elastic-charts/compare/v73.5.3...v73.6.0) (2026-12-02)
 
 
