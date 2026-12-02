@@ -31,6 +31,10 @@ ruleTester.run('no-rtk-draft-reassignment', rule, {
     {
       code: 'builder.addCase(a, (state) => { state.x = 1; }).addCase(b, (state, action) => { state = action.payload; return state; });',
     },
+    // an unknown builder factory keeps normal return handling: returning the state does replace it
+    {
+      code: 'const passthrough = (b) => b; passthrough(builder).addCase(done, (state, action) => { state = action.payload; return state; });',
+    },
     // mutating a wrapper's draft is fine
     { code: 'interactions(builder).addCase(done, (state) => { state.count = 1; });' },
   ],
@@ -77,6 +81,11 @@ ruleTester.run('no-rtk-draft-reassignment', rule, {
     {
       code: 'interactions(builder).addCase(done, (state, action) => { state = action.payload; });',
       errors: [{ messageId: 'reassignedInWrapper' }],
+    },
+    {
+      // an unknown builder factory gets the normal message
+      code: 'passthrough(builder).addCase(done, (state, action) => { state = action.payload; });',
+      errors: [{ messageId: 'reassigned' }],
     },
     {
       // a chained RTK builder still honours returned values

@@ -13,8 +13,9 @@
  * and nested functions are ignored. Only writes to the parameter binding itself count; a block-local variable
  * that shadows the parameter is left alone.
  *
- * `addCase` on the result of a plain function call, as in `interactions(builder).addCase(...)`, is treated as a
- * wrapper that may discard what a case returns, so a returned value does not count as a fix there.
+ * `addCase` on the result of a call to a known return-discarding wrapper (`interactions(builder).addCase(...)`)
+ * is reported with its own message, and a returned value does not count as a fix there. Any other builder factory
+ * keeps normal return handling.
  */
 
 const CASE_REDUCER_REGISTRARS = new Set(['addCase', 'addMatcher']);
@@ -40,9 +41,17 @@ function isValueReturn(argument) {
   return true;
 }
 
-function isWrapperCall(node) {
+// Wrappers known to discard what a case returns. Other builder factories keep normal return handling, because
+// a plain call receiver says nothing about the callback's return value.
+const RETURN_DISCARDING_WRAPPERS = new Set(['interactions']);
+
+function isReturnDiscardingWrapperCall(node) {
   const { object } = node.parent.callee;
-  return object.type === 'CallExpression' && object.callee.type === 'Identifier';
+  return (
+    object.type === 'CallExpression' &&
+    object.callee.type === 'Identifier' &&
+    RETURN_DISCARDING_WRAPPERS.has(object.callee.name)
+  );
 }
 
 function getScope(context, node) {
@@ -85,7 +94,7 @@ module.exports = {
           ? {
               functionNode: node,
               draftName: firstParam.name,
-              returnIgnored: isWrapperCall(node),
+              returnIgnored: isReturnDiscardingWrapperCall(node),
               reassignments: [],
               returnsValue: false,
             }
