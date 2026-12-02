@@ -1,3 +1,16 @@
+# [73.6.0](https://github.com/elastic/elastic-charts/compare/v73.5.3...v73.6.0) (2026-12-02)
+
+
+### Features
+
+* **theme:** update Borealis teal to match EUI ([#2969](https://github.com/elastic/elastic-charts/issues/2969)) ([745062b](https://github.com/elastic/elastic-charts/commit/745062bec7784fe0a14d4fa2d22a4f0c658f07a0)), closes [elastic/eui#10331](https://github.com/elastic/eui/issues/10331) [#16C5C0](https://github.com/elastic/elastic-charts/issues/16C5C0) [#00BDA0](https://github.com/elastic/elastic-charts/issues/00BDA0) [#A6EDEA](https://github.com/elastic/elastic-charts/issues/A6EDEA) [#93F0D9](https://github.com/elastic/elastic-charts/issues/93F0D9)
+
+
+### Performance Improvements
+
+* in Node, load Charts as one file instead of 657 ([#2976](https://github.com/elastic/elastic-charts/issues/2976)) ([5da33b0](https://github.com/elastic/elastic-charts/commit/5da33b082fb9993c79b68ef7877174523df6d521))
+* **xy:** the time axis uses Intl directly, without Luxon mediation ([#2974](https://github.com/elastic/elastic-charts/issues/2974)) ([6aa5faf](https://github.com/elastic/elastic-charts/commit/6aa5faf5d53e922bd2ca2c5388f57ab1f2234b2f))
+
 ## [73.5.3](https://github.com/elastic/elastic-charts/compare/v73.5.2...v73.5.3) (2026-12-01)
 
 
