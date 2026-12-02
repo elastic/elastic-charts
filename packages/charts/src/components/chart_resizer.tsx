@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -22,7 +20,7 @@ interface ResizerStateProps {
 }
 
 interface ResizerDispatchProps {
-  updateParentDimensions: typeof updateParentDimensions;
+  updateParentDimensions: (...args: Parameters<typeof updateParentDimensions>) => void;
 }
 
 type ResizerProps = ResizerStateProps & ResizerDispatchProps;
@@ -42,7 +40,7 @@ class Resizer extends React.Component<ResizerProps> {
     // created here, not in the constructor, which also runs where there is no DOM to observe
     this.ro = new ResizeObserver(this.onResize);
     if (this.containerRef.current) {
-      this.ro.observe(this.containerRef.current as Element);
+      this.ro.observe(this.containerRef.current);
     }
   }
 
@@ -67,8 +65,7 @@ class Resizer extends React.Component<ResizerProps> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ResizerDispatchProps =>
-  bindActionCreators({ updateParentDimensions }, dispatch);
+const mapDispatchToProps = { updateParentDimensions };
 
 const mapStateToProps = (state: GlobalChartState): ResizerStateProps => {
   const { onResize } = getSettingsSpecSelector(state);

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -46,9 +44,9 @@ import { isLineAnnotation } from '../../../utils/specs';
 import { getAnnotationHoverParamsFn } from '../../common/utils';
 
 interface AnnotationsDispatchProps {
-  onPointerMove: typeof onPointerMoveAction;
-  onDOMElementEnter: typeof onDOMElementEnterAction;
-  onDOMElementLeave: typeof onDOMElementLeaveAction;
+  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
+  onDOMElementEnter: (...args: Parameters<typeof onDOMElementEnterAction>) => void;
+  onDOMElementLeave: () => void;
 }
 
 interface AnnotationsStateProps {
@@ -77,8 +75,8 @@ function renderAnnotationLineMarkers(
   chartDimensions: Dimensions,
   chartId: string,
   annotationLines: AnnotationLineProps[],
-  onDOMElementEnter: typeof onDOMElementEnterAction,
-  onDOMElementLeave: typeof onDOMElementLeaveAction,
+  onDOMElementEnter: AnnotationsDispatchProps['onDOMElementEnter'],
+  onDOMElementLeave: AnnotationsDispatchProps['onDOMElementLeave'],
   hoveredIds: string[],
   sharedStyle: SharedGeometryStateStyle,
   clickable: boolean,
@@ -192,15 +190,11 @@ const AnnotationsComponent = ({
 
 AnnotationsComponent.displayName = 'Annotations';
 
-const mapDispatchToProps = (dispatch: Dispatch): AnnotationsDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      onDOMElementLeave: onDOMElementLeaveAction,
-      onDOMElementEnter: onDOMElementEnterAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  onDOMElementLeave: onDOMElementLeaveAction,
+  onDOMElementEnter: onDOMElementEnterAction,
+};
 
 const mapStateToProps = (state: GlobalChartState): AnnotationsStateProps => {
   const { zIndex, chartId } = state;

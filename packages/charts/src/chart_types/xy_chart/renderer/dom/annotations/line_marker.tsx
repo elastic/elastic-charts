@@ -14,10 +14,7 @@ import React, { useRef, useEffect, useCallback, useMemo } from 'react';
 import { getAnnotationTooltipDomId } from './annotation_tooltip';
 import { DEFAULT_CSS_CURSOR } from '../../../../../common/constants';
 import type { AnnotationClickListener } from '../../../../../specs/settings';
-import type {
-  onDOMElementEnter as onDOMElementEnterAction,
-  onDOMElementLeave as onDOMElementLeaveAction,
-} from '../../../../../state/actions/dom_element';
+import type { onDOMElementEnter as onDOMElementEnterAction } from '../../../../../state/actions/dom_element';
 import { DOMElementType } from '../../../../../state/actions/dom_element';
 import type { StageElement } from '../../../../../state/internal_chart_renderer';
 import { Position, renderWithProps } from '../../../../../utils/common';
@@ -31,8 +28,8 @@ type LineMarkerProps = Pick<AnnotationLineProps, 'id' | 'specId' | 'datum' | 'pa
   marker: AnnotationLineProps['markers'][number];
   chartAreaRef: RefObject<StageElement>;
   chartDimensions: Dimensions;
-  onDOMElementEnter: typeof onDOMElementEnterAction;
-  onDOMElementLeave: typeof onDOMElementLeaveAction;
+  onDOMElementEnter: (...args: Parameters<typeof onDOMElementEnterAction>) => void;
+  onDOMElementLeave: () => void;
   onAnnotationClick?: AnnotationClickListener;
   clickable: boolean;
   getHoverParams: GetAnnotationParamsFn;
