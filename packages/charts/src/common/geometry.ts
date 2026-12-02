@@ -84,8 +84,7 @@ export function wrapToTau(a: Radian) {
   return a > TAU ? a % TAU : a;
 }
 
-/** @internal */
-export function diffAngle(a: Radian, b: Radian) {
+function diffAngle(a: Radian, b: Radian) {
   return ((a - b + Math.PI + TAU) % TAU) - Math.PI;
 }
 

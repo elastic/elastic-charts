@@ -8,8 +8,7 @@
 
 import { isDefined } from '../../../utils/common';
 
-/** @internal */
-export const oneTwoFive = (mantissa: number) => (mantissa > 5 ? 10 : mantissa > 2 ? 5 : mantissa > 1 ? 2 : 1);
+const oneTwoFive = (mantissa: number) => (mantissa > 5 ? 10 : mantissa > 2 ? 5 : mantissa > 1 ? 2 : 1);
 /** @internal */
 export const oneFive = (mantissa: number) => (mantissa > 5 ? 10 : mantissa > 1 ? 5 : 1);
 

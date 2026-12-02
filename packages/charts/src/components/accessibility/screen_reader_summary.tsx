@@ -28,8 +28,7 @@ const ScreenReaderSummaryComponent = ({ a11ySettings, screenReaderItems }: Scree
   );
 };
 
-/** @internal */
-export const mapStateToProps = (state: GlobalChartState): ScreenReaderSummaryData => {
+const mapStateToProps = (state: GlobalChartState): ScreenReaderSummaryData => {
   return getScreenReaderSummarySelector(state);
 };
 

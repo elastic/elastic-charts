@@ -12,8 +12,7 @@ import { LegendValue } from '../../common/legend';
 const findCurrentValue = (values: LegendItemValue[]) =>
   values.find((v) => v.type === LegendValue.CurrentAndLastValue || v.type === LegendValue.Value);
 
-/** @internal */
-export function getExtra(
+function getExtra(
   extraValues: ReadonlyMap<string, LegendItemExtraValues>,
   item: LegendItem,
   totalItems: number,

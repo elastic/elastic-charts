@@ -9,8 +9,7 @@
 import { degToRad } from '../../../utils/common';
 import { PointShape, TextureShape } from '../../../utils/themes/theme';
 
-/** @internal */
-export type SVGPath = string;
+type SVGPath = string;
 
 /** @internal */
 export type SVGPathFn = (radius: number) => SVGPath;

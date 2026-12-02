@@ -36,8 +36,7 @@ import { X_SCALE_DEFAULT } from '../scales/scale_defaults';
 import type { ScaleConfigs } from '../state/selectors/get_api_scale_configs';
 import { getSpecDomainGroupId } from '../state/utils/spec';
 
-/** @internal */
-export const SERIES_DELIMITER = ' - ';
+const SERIES_DELIMITER = ' - ';
 
 /**
  * The values of a datum that were filled in, as the data had none: by a fit, or to mark a gap
@@ -111,9 +110,6 @@ export type DataSeries<D extends BaseDatum = Datum> = XYChartSeriesIdentifier<D>
 };
 
 /** @internal */
-export type DataSeriesCounts = { [key in SeriesType]: number };
-
-/** @internal */
 export function getSeriesIndex(series: SeriesIdentifier[], target: SeriesIdentifier): number {
   if (!series) {
     return -1;
@@ -124,9 +120,8 @@ export function getSeriesIndex(series: SeriesIdentifier[], target: SeriesIdentif
 
 /**
  * Returns string form of accessor. Uses index when accessor is a function.
- * @internal
  */
-export function getAccessorFieldName<D extends BaseDatum>(
+function getAccessorFieldName<D extends BaseDatum>(
   accessor: Accessor<D> | AccessorFn<D>,
   index: number,
 ): Accessor<D> | string {

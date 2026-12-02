@@ -26,8 +26,7 @@ export interface Mark {
   render: CanvasRenderer;
 }
 
-/** @internal */
-export class Section implements Mark {
+class Section implements Mark {
   protected readonly x: number;
   protected readonly y: number;
   protected readonly xTo: number;
@@ -83,8 +82,7 @@ export class Section implements Mark {
 /** @internal */
 export const initialBoundingBox = (): Rectangle => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
 
-/** @internal */
-export class Arc implements Mark {
+class Arc implements Mark {
   protected readonly x: number;
   protected readonly y: number;
   protected readonly radius: number;
@@ -172,8 +170,7 @@ export class Arc implements Mark {
   }
 }
 
-/** @internal */
-export class Text implements Mark {
+class Text implements Mark {
   protected readonly x: number;
   protected readonly y: number;
   protected readonly text: string;

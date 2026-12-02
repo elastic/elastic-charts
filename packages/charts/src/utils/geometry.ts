@@ -180,8 +180,3 @@ export function getGeometryHighlightState(key: SeriesKey, highlightedItems: Seri
   if (highlightedItems.length === 0) return 'default';
   return highlightedItems.includes(key) ? 'focused' : 'dimmed';
 }
-
-/** @internal */
-export function isDimmed(state: GeometryHighlightState): state is 'dimmed' {
-  return state === 'dimmed';
-}

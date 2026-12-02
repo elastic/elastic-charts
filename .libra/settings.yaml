@@ -9,3 +9,5 @@ paths:
   exclude:
     - e2e/screenshots/**
     - '**/__snapshots__/**'
+    - '**/pnpm-lock.yaml'
+    - '**/yarn.lock'

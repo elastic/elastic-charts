@@ -62,9 +62,8 @@ function percentFormatter(value: number) {
  * This method return a value from a DataSeries that correspond to the type of value requested.
  * It in general compute the last, min, max, avg, sum of the value in a series.
  * NOTE: not every type can work correctly with the data provided, for example a sum will not work when using the percentage chart
- * @internal
  */
-export function getLegendValue(
+function getLegendValue(
   series: DataSeries,
   xDomain: XDomain,
   type: LegendValue,

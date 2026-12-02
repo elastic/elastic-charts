@@ -36,12 +36,6 @@ import {
 import type { AxisSpec, BasicSeriesSpec, Postfixes } from '../utils/specs';
 import { StackMode, isAreaSeriesSpec, isBarSeriesSpec, isBubbleSeriesSpec, isLineSeriesSpec } from '../utils/specs';
 
-/** @internal */
-export interface FormattedLastValues {
-  y0: number | string | null;
-  y1: number | string | null;
-}
-
 function getPostfix(spec: BasicSeriesSpec): Postfixes {
   if (isAreaSeriesSpec(spec) || isBarSeriesSpec(spec)) {
     const { y0AccessorFormat = Y0_ACCESSOR_POSTFIX, y1AccessorFormat = Y1_ACCESSOR_POSTFIX } = spec;

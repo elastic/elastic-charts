@@ -214,9 +214,8 @@ const DEFAULT_PROPS: ReactiveChartStateProps = {
 
 /**
  * The props the XY renderer draws from. The chart state must be initialized.
- * @internal
  */
-export const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStateProps => {
+const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStateProps => {
   const { geometries, geometriesIndex } = computeSeriesGeometriesSelector(state);
   const { debug, locale } = getSettingsSpecSelector(state);
   const perPanelAxisGeoms = computePerPanelAxesGeomsSelector(state);

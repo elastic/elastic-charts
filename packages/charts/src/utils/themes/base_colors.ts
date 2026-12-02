@@ -36,9 +36,8 @@ const shade60RGB = chroma(SEMANTIC_COLORS.shade60).rgb().join(', ');
 
 /**
  * Alpha variants of EUI theme Borealis semantic colors
- * @internal
  */
-export const SEMANTIC_ALPHA_COLORS = {
+const SEMANTIC_ALPHA_COLORS = {
   plainLightAlpha70: `rgba(${plainLightRGB}, 0.7)`,
   shade145Alpha70: `rgba(${shade145RGB}, 0.7)`,
   shade30RGBAlpha15: `rgba(${shade30RGB}, 0.15)`,

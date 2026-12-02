@@ -79,8 +79,7 @@ export interface MetricTextDimensions {
   iconGridColumnWidth: number;
 }
 
-/** @internal */
-export const PROGRESS_BAR_TARGET_SIZE = 8; // Aligned with our CSS in _index.scss
+const PROGRESS_BAR_TARGET_SIZE = 8; // Aligned with our CSS in _index.scss
 const LINE_HEIGHT = 1.2; // Aligned with our CSS
 const HEIGHT_BP_SMALL: [number, number, BreakPoint][] = [
   [100, 150, 'xs'],
@@ -195,8 +194,7 @@ const LARGE_PANEL_PADDING: Record<BreakPoint, number> = {
   xxxl: 48,
 };
 
-/** @internal */
-export interface MetricSpacingLayout {
+interface MetricSpacingLayout {
   /** Inner padding of the metric panel, applied on all sides. */
   panelPadding: number;
   /** Vertical gap between the title and the subtitle text blocks. */

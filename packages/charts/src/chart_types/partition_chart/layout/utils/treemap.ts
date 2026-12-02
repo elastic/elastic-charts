@@ -42,8 +42,7 @@ function layVector(
   return { nodes, dependentSize, sectionSizes, sectionOffsets }; // descriptor for a vector (column or row) of elements (nodes)
 }
 
-/** @internal */
-export function leastSquarishAspectRatio({ sectionSizes, dependentSize }: LayoutElement) {
+function leastSquarishAspectRatio({ sectionSizes, dependentSize }: LayoutElement) {
   if (dependentSize === 0) {
     return 1;
   }

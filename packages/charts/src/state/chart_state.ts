@@ -38,8 +38,7 @@ import { DEFAULT_SETTINGS_SPEC } from '../specs/default_settings_spec';
 import type { Spec } from '../specs/spec_type';
 import { deepEqual } from '../utils/fast_deep_equal';
 
-export type { InteractionsState, TooltipInteractionState } from './interactions_state';
-export type { BackwardRef } from './internal_chart_renderer';
+export type { TooltipInteractionState } from './interactions_state';
 export type { TooltipVisibility } from './tooltip_visibility';
 
 /**
