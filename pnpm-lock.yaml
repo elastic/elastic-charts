@@ -422,7 +422,7 @@ importers:
         version: 10.5.3(supports-color@8.1.1)
       lodash:
         specifier: ^4.17.15
-        version: 4.17.21
+        version: 4.18.1
       lorem-ipsum:
         specifier: ^2.0.3
         version: 2.0.3
@@ -582,7 +582,7 @@ importers:
         version: 3.6.0(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       docusaurus-plugin-sass:
         specifier: ^0.2.5
-        version: 0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
+        version: 0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
       lunr:
         specifier: ^2.3.9
         version: 2.3.9
@@ -597,7 +597,7 @@ importers:
         version: 18.3.1(react@18.3.1)
       sass:
         specifier: ^1.69.5
-        version: 1.107.1
+        version: 1.77.8
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: ^3.10.0
@@ -14305,7 +14305,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve: 1.22.11
       semver: 5.7.2
       source-map: 0.5.7
@@ -15294,7 +15294,7 @@ snapshots:
       '@commitlint/read': 12.1.1
       '@commitlint/types': 12.1.1
       get-stdin: 8.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
       resolve-global: 1.0.0
       yargs: 16.2.0
@@ -15306,7 +15306,7 @@ snapshots:
   '@commitlint/ensure@12.1.1':
     dependencies:
       '@commitlint/types': 12.1.1
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   '@commitlint/execute-rule@12.1.1': {}
 
@@ -15334,7 +15334,7 @@ snapshots:
       '@commitlint/types': 12.1.1
       chalk: 4.1.2
       cosmiconfig: 7.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
 
   '@commitlint/message@12.1.1': {}
@@ -15355,7 +15355,7 @@ snapshots:
   '@commitlint/resolve-extends@12.1.1':
     dependencies:
       import-fresh: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
       resolve-global: 1.0.0
 
@@ -15821,7 +15821,7 @@ snapshots:
       html-tags: 3.3.1
       html-webpack-plugin: 5.6.8(@rspack/core@2.3.1(@swc/helpers@0.5.23))(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
       leven: 3.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       open: 8.4.0
       p-map: 4.0.0
       prompts: 2.4.2
@@ -15962,7 +15962,7 @@ snapshots:
       combine-promises: 1.2.0
       feed: 4.2.2
       fs-extra: 11.3.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       schema-dts: 1.1.5
@@ -16010,7 +16010,7 @@ snapshots:
       combine-promises: 1.2.0
       fs-extra: 11.3.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       schema-dts: 1.1.5
@@ -16384,7 +16384,7 @@ snapshots:
       clsx: 2.1.1
       copy-text-to-clipboard: 3.2.2
       infima: 0.2.0-alpha.45
-      lodash: 4.17.21
+      lodash: 4.18.1
       nprogress: 0.2.0
       postcss: 8.5.32
       prism-react-renderer: 2.4.1(react@18.3.1)
@@ -16467,7 +16467,7 @@ snapshots:
       clsx: 2.1.1
       eta: 2.2.0
       fs-extra: 11.3.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       tslib: 2.9.1
@@ -16566,7 +16566,7 @@ snapshots:
       fs-extra: 11.3.3
       joi: 17.13.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -16600,7 +16600,7 @@ snapshots:
       gray-matter: 4.0.3
       jiti: 1.21.7
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       micromatch: 4.0.8
       p-queue: 6.6.2
       prompts: 2.4.2
@@ -18120,7 +18120,7 @@ snapshots:
       '@semantic-release/error': 3.0.0
       aggregate-error: 3.1.0
       fs-extra: 9.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       semantic-release: 25.0.3(supports-color@8.1.1)(typescript@5.5.3)
 
   '@semantic-release/commit-analyzer@13.0.1(semantic-release@25.0.3(supports-color@8.1.1)(typescript@5.5.3))(supports-color@8.1.1)':
@@ -18162,7 +18162,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       dir-glob: 3.0.1
       execa: 5.1.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       micromatch: 4.0.8
       p-reduce: 2.1.0
       semantic-release: 25.0.3(supports-color@8.1.1)(typescript@5.5.3)
@@ -18285,7 +18285,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       polished: 4.3.1
       prop-types: 15.8.1
       react-inspector: 5.1.1(react@18.3.1)
@@ -18322,7 +18322,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       regenerator-runtime: 0.13.9
       remark-external-links: 8.0.0
       remark-slug: 6.1.0
@@ -18352,7 +18352,7 @@ snapshots:
       escape-html: 1.0.3
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       qs: 6.14.1
       react-colorful: 5.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -18457,7 +18457,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18630,7 +18630,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       qs: 6.14.1
       react: 18.3.1
@@ -18675,7 +18675,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18703,7 +18703,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18814,7 +18814,7 @@ snapshots:
       global: 4.4.0
       globby: 11.1.0
       ip: 2.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       node-fetch: 2.6.7
       open: 8.4.0
       pretty-hrtime: 1.0.3
@@ -18891,7 +18891,7 @@ snapshots:
 
   '@storybook/csf@0.0.2--canary.4566f4d.1':
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   '@storybook/docs-tools@6.5.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)':
     dependencies:
@@ -18900,7 +18900,7 @@ snapshots:
       '@storybook/store': 6.5.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       core-js: 3.47.0
       doctrine: 3.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       regenerator-runtime: 0.13.9
     transitivePeerDependencies:
       - react
@@ -19026,7 +19026,7 @@ snapshots:
       '@types/lodash': 4.14.144
       js-string-escape: 1.0.1
       loader-utils: 2.0.4
-      lodash: 4.17.21
+      lodash: 4.18.1
       prettier: 2.3.0
       ts-dedent: 2.1.1
     transitivePeerDependencies:
@@ -19056,7 +19056,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19108,7 +19108,7 @@ snapshots:
       fs-extra: 9.1.0
       global: 4.4.0
       html-tags: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19185,7 +19185,7 @@ snapshots:
       fs-extra: 9.1.0
       global: 4.4.0
       html-tags: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19258,7 +19258,7 @@ snapshots:
       estraverse: 5.3.0
       global: 4.4.0
       loader-utils: 2.0.4
-      lodash: 4.17.21
+      lodash: 4.18.1
       prettier: 2.3.0
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19273,7 +19273,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -20840,7 +20840,7 @@ snapshots:
   babel-plugin-react-docgen@4.2.1(supports-color@8.1.1):
     dependencies:
       ast-types: 0.14.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react-docgen: 5.3.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
@@ -21416,6 +21416,7 @@ snapshots:
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.1.1
+    optional: true
 
   chownr@1.1.4: {}
 
@@ -21631,7 +21632,7 @@ snapshots:
       glob: 7.1.4
       inquirer: 6.5.2
       is-utf8: 0.2.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       minimist: 1.2.5
       strip-bom: 4.0.0
       strip-json-comments: 3.0.1
@@ -21725,7 +21726,7 @@ snapshots:
   conventional-changelog-conventionalcommits@4.4.0:
     dependencies:
       compare-func: 2.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       q: 1.5.1
 
   conventional-changelog-writer@8.2.0:
@@ -21743,7 +21744,7 @@ snapshots:
     dependencies:
       JSONStream: 1.3.5
       is-text-path: 1.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       meow: 8.1.0
       split2: 3.2.2
       through2: 4.0.2
@@ -22458,11 +22459,11 @@ snapshots:
       unified: 9.2.2
       unist-util-is: 4.1.0
 
-  docusaurus-plugin-sass@0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
+  docusaurus-plugin-sass@0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
     dependencies:
       '@docusaurus/core': 3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5)
-      sass: 1.107.1
-      sass-loader: 16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
+      sass: 1.77.8
+      sass-loader: 16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
     transitivePeerDependencies:
       - '@rspack/core'
       - node-sass
@@ -23871,7 +23872,7 @@ snapshots:
   git-raw-commits@2.0.10:
     dependencies:
       dargs: 7.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       meow: 8.1.0
       split2: 3.2.2
       through2: 4.0.2
@@ -24429,7 +24430,7 @@ snapshots:
       '@types/webpack': 4.41.30
       html-minifier-terser: 5.1.1
       loader-utils: 1.4.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       pretty-error: 2.1.1
       tapable: 1.1.3
       util.promisify: 1.0.0
@@ -24439,7 +24440,7 @@ snapshots:
     dependencies:
       '@types/html-minifier-terser': 6.1.0
       html-minifier-terser: 6.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       pretty-error: 4.0.0
       tapable: 2.3.3
     optionalDependencies:
@@ -24655,7 +24656,7 @@ snapshots:
       cli-width: 2.2.1
       external-editor: 3.1.0
       figures: 2.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       mute-stream: 0.0.7
       run-async: 2.4.1
       rxjs: 6.6.3
@@ -24671,7 +24672,7 @@ snapshots:
       cli-width: 3.0.0
       external-editor: 3.1.0
       figures: 3.2.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       mute-stream: 0.0.8
       run-async: 2.4.1
       rxjs: 6.6.3
@@ -25606,7 +25607,7 @@ snapshots:
       '@types/lodash': 4.14.144
       is-glob: 4.0.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       minimist: 1.2.8
       prettier: 3.2.5
       tinyglobby: 0.2.17
@@ -28272,7 +28273,7 @@ snapshots:
 
   pretty-error@4.0.0:
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
       renderkid: 3.0.0
 
   pretty-format@27.5.1:
@@ -28829,7 +28830,8 @@ snapshots:
     dependencies:
       picomatch: 2.3.1
 
-  readdirp@5.1.1: {}
+  readdirp@5.1.1:
+    optional: true
 
   recma-build-jsx@1.0.0:
     dependencies:
@@ -29168,7 +29170,7 @@ snapshots:
       css-select: 4.3.0
       dom-converter: 0.2.0
       htmlparser2: 6.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       strip-ansi: 6.0.1
 
   repeat-element@1.1.4: {}
@@ -29439,7 +29441,7 @@ snapshots:
   sass-graph@3.0.5:
     dependencies:
       glob: 7.2.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       scss-tokenizer: 0.3.0
       yargs: 13.3.2
 
@@ -29454,12 +29456,12 @@ snapshots:
     optionalDependencies:
       sass: 1.77.8
 
-  sass-loader@16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
+  sass-loader@16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
     dependencies:
       neo-async: 2.6.2
     optionalDependencies:
       '@rspack/core': 2.3.1(@swc/helpers@0.5.23)
-      sass: 1.107.1
+      sass: 1.77.8
       sass-embedded: 1.107.1
       webpack: 5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)
 
@@ -29470,6 +29472,7 @@ snapshots:
       source-map-js: 1.2.2
     optionalDependencies:
       '@parcel/watcher': 2.6.0
+    optional: true
 
   sass@1.77.8:
     dependencies:
@@ -30366,7 +30369,7 @@ snapshots:
       is-regex: 1.1.4
       is-symbol: 1.0.3
       isobject: 4.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
 
   temp-dir@3.0.0: {}
@@ -30663,7 +30666,7 @@ snapshots:
       commander: 6.2.1
       cosmiconfig: 7.0.1
       json5: 2.2.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       true-myth: 4.1.1
       ts-morph: 13.0.3
 
