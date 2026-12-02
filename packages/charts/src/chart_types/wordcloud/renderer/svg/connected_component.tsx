@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import d3TagCloud from 'd3-cloud';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -176,7 +174,7 @@ interface ReactiveChartStateProps {
 }
 
 interface ReactiveChartDispatchProps {
-  onChartRendered: typeof onChartRendered;
+  onChartRendered: () => void;
 }
 
 type Props = ReactiveChartStateProps & ReactiveChartDispatchProps;
@@ -241,13 +239,9 @@ class Component extends React.Component<Props> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ReactiveChartDispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onChartRendered,
+};
 
 const DEFAULT_PROPS: ReactiveChartStateProps = {
   initialized: false,

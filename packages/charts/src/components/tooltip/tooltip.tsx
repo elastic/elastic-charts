@@ -7,8 +7,6 @@
  */
 
 import type { Placement as PopperPlacement } from '@popperjs/core';
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useEffect, useMemo, memo, useState } from 'react';
 import { connect } from 'react-redux';
@@ -352,16 +350,12 @@ const HIDDEN_TOOLTIP_PROPS: TooltipStateProps = {
   isBrushing: false,
 };
 
-const mapDispatchToProps = (dispatch: Dispatch): TooltipDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      toggleSelectedTooltipItem: toggleSelectedTooltipItemAction,
-      setSelectedTooltipItems: setSelectedTooltipItemsAction,
-      pinTooltip: (pinned: boolean, resetPointer?: boolean) => pinTooltipAction({ pinned, resetPointer }),
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  toggleSelectedTooltipItem: toggleSelectedTooltipItemAction,
+  setSelectedTooltipItems: setSelectedTooltipItemsAction,
+  pinTooltip: (pinned: boolean, resetPointer?: boolean) => pinTooltipAction({ pinned, resetPointer }),
+};
 
 type BasicTooltipProps = Omit<
   TooltipStateProps,

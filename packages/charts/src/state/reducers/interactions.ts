@@ -7,7 +7,7 @@
  */
 
 import type { Action, ActionReducerMapBuilder, Draft } from '@reduxjs/toolkit';
-import { isDraft, original } from '@reduxjs/toolkit';
+import { original } from '@reduxjs/toolkit';
 
 import { ChartType } from '../../chart_types';
 import { drilldownActive } from '../../chart_types/partition_chart/state/selectors/drilldown_active';
@@ -39,7 +39,7 @@ type InteractionsReducer<A> = (state: Draft<InteractionsState>, action: A, globa
 
 /**
  * Adds reducers of interactions. Each writes to the draft of the interactions alone, and asks selectors about
- * the state the store holds, never about a draft. `isDraft` and `original` must be those of the toolkit.
+ * the state the store holds, never about a draft. `original` must be the one used by the toolkit.
  */
 function interactions(builder: ActionReducerMapBuilder<ChartSliceState>) {
   const reducers = {
@@ -48,7 +48,7 @@ function interactions(builder: ActionReducerMapBuilder<ChartSliceState>) {
       reducer: InteractionsReducer<ReturnType<C>>,
     ) {
       builder.addCase(actionCreator, (draft, action) => {
-        const globalState = isDraft(draft) ? original(draft) ?? draft : draft;
+        const globalState = original(draft);
         if (getInternalIsInitializedSelector(globalState) !== InitStatus.Initialized) return;
         reducer(draft.interactions, action, globalState);
       });

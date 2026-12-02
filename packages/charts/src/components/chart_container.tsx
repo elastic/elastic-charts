@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -51,11 +49,11 @@ interface ChartContainerComponentStateProps {
   internalChartRenderer: ChartRenderer;
 }
 interface ChartContainerComponentDispatchProps {
-  onPointerMove: typeof onPointerMoveAction;
-  onMouseUp: typeof onMouseUpAction;
-  onMouseDown: typeof onMouseDownAction;
-  onKeyPress: typeof onKeyPressAction;
-  pinTooltip: typeof pinTooltipAction;
+  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
+  onMouseUp: (...args: Parameters<typeof onMouseUpAction>) => void;
+  onMouseDown: (...args: Parameters<typeof onMouseDownAction>) => void;
+  onKeyPress: (...args: Parameters<typeof onKeyPressAction>) => void;
+  pinTooltip: (...args: Parameters<typeof pinTooltipAction>) => void;
 }
 
 interface ChartContainerComponentOwnProps {
@@ -226,17 +224,13 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ChartContainerComponentDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      onMouseUp: onMouseUpAction,
-      onMouseDown: onMouseDownAction,
-      onKeyPress: onKeyPressAction,
-      pinTooltip: pinTooltipAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  onMouseUp: onMouseUpAction,
+  onMouseDown: onMouseDownAction,
+  onKeyPress: onKeyPressAction,
+  pinTooltip: pinTooltipAction,
+};
 const mapStateToProps = (state: GlobalChartState): ChartContainerComponentStateProps => {
   const internalChartRenderer = state.chartType !== null ? chartTypeRenderer[state.chartType]() : null;
 

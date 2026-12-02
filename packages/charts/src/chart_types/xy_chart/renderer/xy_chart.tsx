@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -88,7 +86,7 @@ export interface ReactiveChartStateProps {
 }
 
 interface ReactiveChartDispatchProps {
-  onChartRendered: typeof onChartRendered;
+  onChartRendered: () => void;
 }
 
 interface ReactiveChartOwnProps {
@@ -157,13 +155,9 @@ class XYChartComponent extends React.Component<XYChartProps> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ReactiveChartDispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onChartRendered,
+};
 
 const DEFAULT_PROPS: ReactiveChartStateProps = {
   chartId: '',
