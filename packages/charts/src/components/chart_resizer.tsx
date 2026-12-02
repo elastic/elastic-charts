@@ -42,7 +42,7 @@ class Resizer extends React.Component<ResizerProps> {
     // created here, not in the constructor, which also runs where there is no DOM to observe
     this.ro = new ResizeObserver(this.onResize);
     if (this.containerRef.current) {
-      this.ro.observe(this.containerRef.current as Element);
+      this.ro.observe(this.containerRef.current);
     }
   }
 

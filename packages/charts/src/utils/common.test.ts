@@ -32,7 +32,7 @@ describe('common utilities', () => {
   test('the IDs made for charts that were given none differ, also from those of another copy of Charts', () => {
     let ofAnotherCopy: () => string = uniqueChartId;
     jest.isolateModules(() => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
+      // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
       ofAnotherCopy = (require('./common') as { uniqueChartId: () => string }).uniqueChartId;
     });
     expect(ofAnotherCopy).not.toBe(uniqueChartId);
@@ -47,7 +47,7 @@ describe('common utilities', () => {
     const copies: Array<() => string> = [];
     for (let copy = 0; copy < 2; copy++) {
       jest.isolateModules(() => {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
+        // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
         copies.push((require('./common') as { uniqueChartId: () => string }).uniqueChartId);
       });
     }
@@ -60,7 +60,7 @@ describe('common utilities', () => {
     const isExtensible = jest.spyOn(Object, 'isExtensible').mockReturnValue(false);
     let ofThisCopy: () => string = uniqueChartId;
     jest.isolateModules(() => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
+      // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
       ofThisCopy = (require('./common') as { uniqueChartId: () => string }).uniqueChartId;
     });
     isExtensible.mockRestore();
@@ -434,7 +434,7 @@ describe('common utilities', () => {
     });
 
     test('should override base value with partial', () => {
-      expect(mergePartial(1 as number, 2)).toBe(2);
+      expect(mergePartial<number>(1, 2)).toBe(2);
     });
 
     test('should NOT return original base structure', () => {

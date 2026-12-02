@@ -86,7 +86,8 @@
     "api:extract": "node scripts/api_extract.js",
     "build": "pnpm build:ts && pnpm build:css",
     "build:ts": "pnpm build:clean && pnpm build:compile && pnpm build:check",
-    "build:check": "echo 'Type checking dist...' && node scripts/check_dts.js",
+    "build:check": "echo 'Type checking dist...' && node scripts/check_dts.js && pnpm build:check:browsers",
+    "build:check:browsers": "echo 'Checking dist against browserslist...' && es-check checkBrowser --checkFeatures --module 'dist/esm/**/*.mjs' && es-check checkBrowser --checkFeatures 'dist/cjs/**/*.js'",
     "build:css": "pnpm build:sass && pnpm autoprefix:css && pnpm concat:sass",
     "build:clean": "echo 'Cleaning dist...' && rm -rf ./dist",
     "build:compile": "echo 'Compiling...' && rslib build",
@@ -122,11 +123,18 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^9.0.0",
+    "es-check": "^9.9.1",
     "postcss": "^8.3.0",
     "postcss-cli": "^8.3.1"
   },
   "browserslist": [
-    "last 2 versions",
-    "ie 11"
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "Firefox ESR",
+    "last 2 Safari versions",
+    "last 2 Edge versions",
+    "last 1 iOS versions",
+    "last 1 ChromeAndroid versions",
+    "last 1 Samsung versions"
   ]
 }
