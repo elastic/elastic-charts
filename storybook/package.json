@@ -12,7 +12,7 @@
   "dependencies": {
     "@elastic/charts": "workspace:*",
     "@elastic/datemath": "^5.0.3",
-    "@elastic/eui": "^123.6.0",
+    "@elastic/eui": "123.6.0",
     "@emotion/css": "^11.10.5",
     "@emotion/react": "^11.10.5",
     "luxon": "^1.27.0",

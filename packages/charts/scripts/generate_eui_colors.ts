@@ -10,8 +10,8 @@
  * Generates `src/utils/themes/eui_borealis_colors.generated.ts` from `@elastic/eui-theme-borealis`.
  *
  * Usage (from packages/charts):
- *   yarn eui-colors:extract  writes the generated file
- *   yarn eui-colors:check    fails if the generated file is missing or out of date, without writing it
+ *   pnpm eui-colors:extract  writes the generated file
+ *   pnpm eui-colors:check    fails if the generated file is missing or out of date, without writing it
  */
 
 import fs from 'fs';
@@ -68,7 +68,7 @@ async function check() {
   // eslint-disable-next-line no-console
   console.error(
     `${relativePath} is ${current === null ? 'missing' : 'out of date'} for @elastic/eui-theme-borealis@${version}.\n` +
-      'Run `yarn eui-colors:extract` and commit the result.',
+      'Run `pnpm eui-colors:extract` and commit the result.',
   );
   process.exitCode = 1;
 }

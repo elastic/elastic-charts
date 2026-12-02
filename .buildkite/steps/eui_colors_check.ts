@@ -15,7 +15,7 @@ export const euiColorsCheckStep = createStep<CustomCommandStep>((ctx) => {
     label: ':art: EUI colors',
     key: 'eui_colors',
     skip: isSkippable(ctx),
-    commands: ['npx ts-node .buildkite/scripts/steps/eui_colors_check.ts'],
+    commands: ['pnpm exec ts-node .buildkite/scripts/steps/eui_colors_check.ts'],
     env: {
       ECH_CHECK_ID: 'eui_colors',
     },
@@ -24,7 +24,7 @@ export const euiColorsCheckStep = createStep<CustomCommandStep>((ctx) => {
 
 function isSkippable(changes: ChangeContext): boolean | string {
   const hasEuiColorsChanges = changes.files.has([
-    'yarn.lock',
+    'pnpm-lock.yaml',
     'package.json',
     'packages/charts/package.json',
     'packages/charts/scripts/*eui_colors*',

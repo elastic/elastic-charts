@@ -211,14 +211,14 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(moment@2.29.4)
       '@elastic/eui':
-        specifier: ^123.6.0
-        version: 123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
+        specifier: 123.6.0
+        version: 123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@elastic/eui-theme-borealis':
-        specifier: ^8.3.0
-        version: 8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 8.3.0
+        version: 8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@elastic/eui-theme-common':
-        specifier: ^10.2.0
-        version: 10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 10.2.0
+        version: 10.2.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@emotion/css':
         specifier: ^11.10.5
         version: 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
@@ -585,7 +585,7 @@ importers:
         version: 3.6.0(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       docusaurus-plugin-sass:
         specifier: ^0.2.5
-        version: 0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
+        version: 0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
       lunr:
         specifier: ^2.3.9
         version: 2.3.9
@@ -600,7 +600,7 @@ importers:
         version: 18.3.1(react@18.3.1)
       sass:
         specifier: ^1.69.5
-        version: 1.107.1
+        version: 1.77.8
     devDependencies:
       '@docusaurus/module-type-aliases':
         specifier: ^3.10.0
@@ -723,8 +723,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(moment@2.29.4)
       '@elastic/eui':
-        specifier: ^123.6.0
-        version: 123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
+        specifier: 123.6.0
+        version: 123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css':
         specifier: ^11.10.5
         version: 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
@@ -2398,18 +2398,11 @@ packages:
   '@elastic/esql-definitions@4.45.0':
     resolution: {integrity: sha512-eg/rkcwul0nQQLt9F5bvFs8khxXuopneY/aF4IPtkHhrqXej6BmqKnavOfInVhO6S0I2TLK9jnjemrUsGmGTHg==}
 
-  '@elastic/eui-theme-borealis@8.4.0':
-    resolution: {integrity: sha512-6PWQxV0dhZBOvrIikomPBRcrJ0+f7m6GnKyAT/77qMij8m84pNofuz3QERgkMVVfGlAKdzTCn4dy6zUl5uSG4Q==}
+  '@elastic/eui-theme-borealis@8.3.0':
+    resolution: {integrity: sha512-+/zQKntSvRjh3Yb/j9U+wDqWI1c81s1vDBhAxg6DOhVOq9gJjZ60FUVnqfPGkqtxEuGtszq1bxnL9lLDigUgPQ==}
 
   '@elastic/eui-theme-common@10.2.0':
     resolution: {integrity: sha512-XULzJAxWPptVFMTEd6KX3PYhCZ7AdHHzo4T76QwWziNRWFgLQTaD3DOTBv03l+LHvEztWCR2pI3JjcqjkUpoUA==}
-    peerDependencies:
-      '@emotion/react': 11.x
-      react: ^17.0 || ^18.0
-      react-dom: ^17.0 || ^18.0
-
-  '@elastic/eui-theme-common@10.3.0':
-    resolution: {integrity: sha512-jUdvVTmLrT4O4n3gRaECUnP8vi4Hvihc90IuEh3Ytvcxpq9b3HGiNw3WgWaBAw9+tKV0zynGFTQlPdtlOKHuMg==}
     peerDependencies:
       '@emotion/react': 11.x
       react: ^17.0 || ^18.0
@@ -16697,9 +16690,9 @@ snapshots:
 
   '@elastic/esql-definitions@4.45.0': {}
 
-  '@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@elastic/eui-theme-borealis@8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@elastic/eui-theme-common': 10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@elastic/eui-theme-common': 10.2.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       chroma-js: 2.4.2
     transitivePeerDependencies:
       - '@emotion/react'
@@ -16715,19 +16708,10 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@elastic/eui-theme-common@10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@emotion/react': 11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1)
-      '@types/lodash': 4.14.144
-      chroma-js: 2.4.2
-      lodash: 4.18.1
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-
-  '@elastic/eui@123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)':
+  '@elastic/eui@123.6.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)':
     dependencies:
       '@elastic/datemath': 5.0.3(moment@2.29.4)
-      '@elastic/eui-theme-borealis': 8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@elastic/eui-theme-borealis': 8.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@elastic/eui-theme-common': 10.2.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@elastic/prismjs-esql': 4.45.0
       '@emotion/css': 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
@@ -19921,7 +19905,7 @@ snapshots:
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 17.0.45
+      '@types/node': 24.19.4
 
   '@types/seedrandom@2.4.28': {}
 
@@ -21525,6 +21509,7 @@ snapshots:
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.1.1
+    optional: true
 
   chownr@1.1.4: {}
 
@@ -22573,11 +22558,11 @@ snapshots:
       unified: 9.2.2
       unist-util-is: 4.1.0
 
-  docusaurus-plugin-sass@0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
+  docusaurus-plugin-sass@0.2.6(@docusaurus/core@3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
     dependencies:
       '@docusaurus/core': 3.10.0(@mdx-js/react@3.1.1(@types/react@18.3.23)(react@18.3.1))(@rspack/core@2.3.1(@swc/helpers@0.5.23))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)(typescript@5.5.3)(uglify-js@3.13.5)
-      sass: 1.107.1
-      sass-loader: 16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
+      sass: 1.77.8
+      sass-loader: 16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
     transitivePeerDependencies:
       - '@rspack/core'
       - node-sass
@@ -28958,7 +28943,8 @@ snapshots:
     dependencies:
       picomatch: 2.3.1
 
-  readdirp@5.1.1: {}
+  readdirp@5.1.1:
+    optional: true
 
   recma-build-jsx@1.0.0:
     dependencies:
@@ -29583,12 +29569,12 @@ snapshots:
     optionalDependencies:
       sass: 1.77.8
 
-  sass-loader@16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.107.1)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
+  sass-loader@16.0.6(@rspack/core@2.3.1(@swc/helpers@0.5.23))(sass-embedded@1.107.1)(sass@1.77.8)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)):
     dependencies:
       neo-async: 2.6.2
     optionalDependencies:
       '@rspack/core': 2.3.1(@swc/helpers@0.5.23)
-      sass: 1.107.1
+      sass: 1.77.8
       sass-embedded: 1.107.1
       webpack: 5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5)
 
@@ -29599,6 +29585,7 @@ snapshots:
       source-map-js: 1.2.2
     optionalDependencies:
       '@parcel/watcher': 2.6.0
+    optional: true
 
   sass@1.77.8:
     dependencies:
