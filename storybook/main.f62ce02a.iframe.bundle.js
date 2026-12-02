@@ -28005,8 +28005,8 @@ const Example = (_, { title: storyTitle, description }) => {
     const metricColor = (0, addon_knobs_1.color)('Metric color', 'rgb(246,	217,	143)', progress_bar_story_helpers_1.metricGroup);
     const useValueColor = (0, addon_knobs_1.boolean)('Use value color', false, progress_bar_story_helpers_1.metricGroup);
     const valueColor = (0, addon_knobs_1.select)('Value color', {
-        euiColorVisText0: '#065B58',
-        euiColorVisText1: '#047471',
+        euiColorVisText0: '#035749',
+        euiColorVisText1: '#006A59',
         euiColorVisText2: '#154399',
         euiColorVisText3: '#0B64DD',
         euiColorVisText4: '#A11262',
@@ -28015,7 +28015,7 @@ const Example = (_, { title: storyTitle, description }) => {
         euiColorVisText7: '#DA3737',
         euiColorVisText8: '#6A4906',
         euiColorVisText9: '#966B03',
-    }, '#065B58', progress_bar_story_helpers_1.metricGroup);
+    }, '#035749', progress_bar_story_helpers_1.metricGroup);
     const useBlendingBackground = (0, addon_knobs_1.boolean)('Use blending background', false, progress_bar_story_helpers_1.metricGroup);
     const blendingBackground = (0, addon_knobs_1.color)('Blending background', 'rgba(255,255,255,1)', progress_bar_story_helpers_1.metricGroup);
     const progressOrTrend = (0, addon_knobs_1.select)('Visualization type', { Trend: 'trend', 'Progress bar': 'bar', None: 'none' }, 'bar', progress_bar_story_helpers_1.progressBarGroup);
@@ -28221,7 +28221,7 @@ exports.Example = void 0;
 /* eslint-disable */
 // @ts-nocheck
 // @ts-ignore
-var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { EuiToolTip } from '@elastic/eui';\nimport { select, text } from '@storybook/addon-knobs';\nimport React, { useState } from 'react';\n\nimport type { MetricWTrend, SecondaryMetricLabelTooltipProps } from '@elastic/charts';\nimport { Chart, Metric, Settings } from '@elastic/charts';\nimport { KIBANA_METRICS } from '@elastic/charts/src/utils/data_samples/test_dataset_kibana';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nconst EuiLabelTooltip = ({ children, label, placement }: SecondaryMetricLabelTooltipProps) => (\n  <EuiToolTip content={label} position={placement}>\n    {children}\n  </EuiToolTip>\n);\n\nconst SimpleLabelTooltip = ({ children, label, value, placement }: SecondaryMetricLabelTooltipProps) => {\n  const [visible, setVisible] = useState(false);\n\n  const positionStyle: React.CSSProperties =\n    placement === 'left'\n      ? { right: '100%', top: '50%', transform: 'translateY(-50%)', marginRight: 4 }\n      : placement === 'right'\n        ? { left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: 4 }\n        : { bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 4 };\n\n  return (\n    <span\n      style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}\n      onPointerEnter={() => setVisible(true)}\n      onPointerLeave={() => setVisible(false)}\n    >\n      {children}\n      {visible && (\n        <span\n          style={{\n            position: 'absolute',\n            ...positionStyle,\n            backgroundColor: 'red',\n            color: '#fff',\n            padding: '4px 8px',\n            borderRadius: 4,\n            fontSize: 12,\n            whiteSpace: 'nowrap',\n            zIndex: 100,\n            pointerEvents: 'none',\n          }}\n        >\n          {label}: {value}\n        </span>\n      )}\n    </span>\n  );\n};\n\nexport const Example: ChartsStory = (_, { title: storyTitle, description }) => {\n  const tooltipVariant = select(\n    'label tooltip variant',\n    {\n      'Default (built-in)': 'default',\n      EuiToolTip: 'eui',\n      'Simple custom': 'custom',\n    },\n    'eui',\n  );\n  const extraTextAlign = select(\n    'extra text-align (drives placement)',\n    { Left: 'left', Center: 'center', Right: 'right' },\n    'right',\n  );\n  const label = text('secondary metric label', 'Difference');\n\n  const labelTooltip =\n    tooltipVariant === 'eui' ? EuiLabelTooltip : tooltipVariant === 'custom' ? SimpleLabelTooltip : undefined;\n\n  const data: MetricWTrend = {\n    color: '#3c3c3c',\n    title: 'Cluster CPU usage',\n    subtitle: 'Last 10 minutes',\n    value: 55.23,\n    valueFormatter: (d: number) => `${d} %`,\n    trend: KIBANA_METRICS.metrics.kibana_os_load.v2.data.slice(0, 30).map(([x, y]) => ({ x, y })),\n    trendShape: 'area',\n    extra: {\n      value: '5.3%',\n      label,\n      labelPosition: 'tooltip',\n      badgeColor: '#a6edea',\n      labelTooltip,\n    },\n  };\n\n  return (\n    <Chart title={storyTitle} description={description}>\n      <Settings\n        theme={{\n          metric: {\n            extraTextAlign,\n          },\n        }}\n        baseTheme={useBaseTheme()}\n      />\n      <Metric id=\"label-tooltip\" data={[[data]]} />\n    </Chart>\n  );\n};\n\nExample.parameters = {\n  resize: {\n    height: '300px',\n    width: '300px',\n  },\n};\n";
+var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { EuiToolTip } from '@elastic/eui';\nimport { select, text } from '@storybook/addon-knobs';\nimport React, { useState } from 'react';\n\nimport type { MetricWTrend, SecondaryMetricLabelTooltipProps } from '@elastic/charts';\nimport { Chart, Metric, Settings } from '@elastic/charts';\nimport { KIBANA_METRICS } from '@elastic/charts/src/utils/data_samples/test_dataset_kibana';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nconst EuiLabelTooltip = ({ children, label, placement }: SecondaryMetricLabelTooltipProps) => (\n  <EuiToolTip content={label} position={placement}>\n    {children}\n  </EuiToolTip>\n);\n\nconst SimpleLabelTooltip = ({ children, label, value, placement }: SecondaryMetricLabelTooltipProps) => {\n  const [visible, setVisible] = useState(false);\n\n  const positionStyle: React.CSSProperties =\n    placement === 'left'\n      ? { right: '100%', top: '50%', transform: 'translateY(-50%)', marginRight: 4 }\n      : placement === 'right'\n        ? { left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: 4 }\n        : { bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 4 };\n\n  return (\n    <span\n      style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}\n      onPointerEnter={() => setVisible(true)}\n      onPointerLeave={() => setVisible(false)}\n    >\n      {children}\n      {visible && (\n        <span\n          style={{\n            position: 'absolute',\n            ...positionStyle,\n            backgroundColor: 'red',\n            color: '#fff',\n            padding: '4px 8px',\n            borderRadius: 4,\n            fontSize: 12,\n            whiteSpace: 'nowrap',\n            zIndex: 100,\n            pointerEvents: 'none',\n          }}\n        >\n          {label}: {value}\n        </span>\n      )}\n    </span>\n  );\n};\n\nexport const Example: ChartsStory = (_, { title: storyTitle, description }) => {\n  const tooltipVariant = select(\n    'label tooltip variant',\n    {\n      'Default (built-in)': 'default',\n      EuiToolTip: 'eui',\n      'Simple custom': 'custom',\n    },\n    'eui',\n  );\n  const extraTextAlign = select(\n    'extra text-align (drives placement)',\n    { Left: 'left', Center: 'center', Right: 'right' },\n    'right',\n  );\n  const label = text('secondary metric label', 'Difference');\n\n  const labelTooltip =\n    tooltipVariant === 'eui' ? EuiLabelTooltip : tooltipVariant === 'custom' ? SimpleLabelTooltip : undefined;\n\n  const data: MetricWTrend = {\n    color: '#3c3c3c',\n    title: 'Cluster CPU usage',\n    subtitle: 'Last 10 minutes',\n    value: 55.23,\n    valueFormatter: (d: number) => `${d} %`,\n    trend: KIBANA_METRICS.metrics.kibana_os_load.v2.data.slice(0, 30).map(([x, y]) => ({ x, y })),\n    trendShape: 'area',\n    extra: {\n      value: '5.3%',\n      label,\n      labelPosition: 'tooltip',\n      badgeColor: '#93f0d9',\n      labelTooltip,\n    },\n  };\n\n  return (\n    <Chart title={storyTitle} description={description}>\n      <Settings\n        theme={{\n          metric: {\n            extraTextAlign,\n          },\n        }}\n        baseTheme={useBaseTheme()}\n      />\n      <Metric id=\"label-tooltip\" data={[[data]]} />\n    </Chart>\n  );\n};\n\nExample.parameters = {\n  resize: {\n    height: '300px',\n    width: '300px',\n  },\n};\n";
 // @ts-ignore
 var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 65 }, "endLoc": { "col": 1, "line": 115 }, "startBody": { "col": 36, "line": 65 }, "endBody": { "col": 1, "line": 115 } } };
 /*
@@ -28284,7 +28284,7 @@ const Example = (_, { title: storyTitle, description }) => {
             value: '5.3%',
             label,
             labelPosition: 'tooltip',
-            badgeColor: '#a6edea',
+            badgeColor: '#93f0d9',
             labelTooltip,
         },
     };
@@ -28303,7 +28303,7 @@ exports.Example.parameters = {
         width: '300px',
     },
 };
-exports.Example.parameters = { storySource: { source: "(_, { title: storyTitle, description }) => {\n  const tooltipVariant = select(\n    'label tooltip variant',\n    {\n      'Default (built-in)': 'default',\n      EuiToolTip: 'eui',\n      'Simple custom': 'custom',\n    },\n    'eui',\n  );\n  const extraTextAlign = select(\n    'extra text-align (drives placement)',\n    { Left: 'left', Center: 'center', Right: 'right' },\n    'right',\n  );\n  const label = text('secondary metric label', 'Difference');\n\n  const labelTooltip =\n    tooltipVariant === 'eui' ? EuiLabelTooltip : tooltipVariant === 'custom' ? SimpleLabelTooltip : undefined;\n\n  const data: MetricWTrend = {\n    color: '#3c3c3c',\n    title: 'Cluster CPU usage',\n    subtitle: 'Last 10 minutes',\n    value: 55.23,\n    valueFormatter: (d: number) => `${d} %`,\n    trend: KIBANA_METRICS.metrics.kibana_os_load.v2.data.slice(0, 30).map(([x, y]) => ({ x, y })),\n    trendShape: 'area',\n    extra: {\n      value: '5.3%',\n      label,\n      labelPosition: 'tooltip',\n      badgeColor: '#a6edea',\n      labelTooltip,\n    },\n  };\n\n  return (\n    <Chart title={storyTitle} description={description}>\n      <Settings\n        theme={{\n          metric: {\n            extraTextAlign,\n          },\n        }}\n        baseTheme={useBaseTheme()}\n      />\n      <Metric id=\"label-tooltip\" data={[[data]]} />\n    </Chart>\n  );\n}" }, ...exports.Example.parameters };
+exports.Example.parameters = { storySource: { source: "(_, { title: storyTitle, description }) => {\n  const tooltipVariant = select(\n    'label tooltip variant',\n    {\n      'Default (built-in)': 'default',\n      EuiToolTip: 'eui',\n      'Simple custom': 'custom',\n    },\n    'eui',\n  );\n  const extraTextAlign = select(\n    'extra text-align (drives placement)',\n    { Left: 'left', Center: 'center', Right: 'right' },\n    'right',\n  );\n  const label = text('secondary metric label', 'Difference');\n\n  const labelTooltip =\n    tooltipVariant === 'eui' ? EuiLabelTooltip : tooltipVariant === 'custom' ? SimpleLabelTooltip : undefined;\n\n  const data: MetricWTrend = {\n    color: '#3c3c3c',\n    title: 'Cluster CPU usage',\n    subtitle: 'Last 10 minutes',\n    value: 55.23,\n    valueFormatter: (d: number) => `${d} %`,\n    trend: KIBANA_METRICS.metrics.kibana_os_load.v2.data.slice(0, 30).map(([x, y]) => ({ x, y })),\n    trendShape: 'area',\n    extra: {\n      value: '5.3%',\n      label,\n      labelPosition: 'tooltip',\n      badgeColor: '#93f0d9',\n      labelTooltip,\n    },\n  };\n\n  return (\n    <Chart title={storyTitle} description={description}>\n      <Settings\n        theme={{\n          metric: {\n            extraTextAlign,\n          },\n        }}\n        baseTheme={useBaseTheme()}\n      />\n      <Metric id=\"label-tooltip\" data={[[data]]} />\n    </Chart>\n  );\n}" }, ...exports.Example.parameters };
 
 
 /***/ },
@@ -100788,8 +100788,8 @@ exports.BOREALIS_COLORS_PALETTE = void 0;
  * @internal
  */
 exports.BOREALIS_COLORS_PALETTE = [
-    '#16C5C0',
-    '#A6EDEA',
+    '#00BDA0',
+    '#93F0D9',
     '#61A2FF',
     '#BFDBFF',
     '#EE72A6',
@@ -101051,7 +101051,7 @@ exports.DARK_THEME = {
     },
     colors: {
         vizColors: borealis_colors_1.BOREALIS_COLORS_PALETTE,
-        defaultVizColor: '#16C5C0',
+        defaultVizColor: '#00BDA0',
     },
     legend: {
         verticalWidth: 200,
@@ -102763,7 +102763,7 @@ exports.LIGHT_THEME = {
     },
     colors: {
         vizColors: borealis_colors_1.BOREALIS_COLORS_PALETTE,
-        defaultVizColor: '#16C5C0',
+        defaultVizColor: '#00BDA0',
     },
     legend: {
         verticalWidth: 200,
@@ -110129,4 +110129,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.3efbe312.iframe.bundle.js.map
+//# sourceMappingURL=main.f62ce02a.iframe.bundle.js.map
