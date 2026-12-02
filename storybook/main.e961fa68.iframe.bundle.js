@@ -74820,6 +74820,7 @@ const chart_dpr_observer_1 = __webpack_require__(/*! ./chart_dpr_observer */ "..
 const chart_resizer_1 = __webpack_require__(/*! ./chart_resizer */ "../packages/charts/src/components/chart_resizer.tsx");
 const chart_status_1 = __webpack_require__(/*! ./chart_status */ "../packages/charts/src/components/chart_status.tsx");
 const headless_context_1 = __webpack_require__(/*! ./headless_context */ "../packages/charts/src/components/headless_context.ts");
+const headless_render_1 = __webpack_require__(/*! ./headless_render */ "../packages/charts/src/components/headless_render.tsx");
 const legend_1 = __webpack_require__(/*! ./legend/legend */ "../packages/charts/src/components/legend/legend.tsx");
 const utils_1 = __webpack_require__(/*! ./portal/utils */ "../packages/charts/src/components/portal/utils.ts");
 const stage_1 = __webpack_require__(/*! ./stage */ "../packages/charts/src/components/stage.tsx");
@@ -74844,6 +74845,11 @@ class Chart extends react_1.default.Component {
     };
     /** @internal */
     static contextType = headless_context_1.HeadlessContext;
+    /**
+     * How the headless entry, a file of its own, reaches the chart it renders: through the class it is given.
+     * @internal
+     */
+    static renderHeadless = headless_render_1.renderHeadless;
     unsubscribeToStore;
     chartStore;
     headless;
@@ -75509,6 +75515,77 @@ exports.HeadlessContext = void 0;
 const react_1 = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /** @internal */
 exports.HeadlessContext = (0, react_1.createContext)(null);
+
+
+/***/ },
+
+/***/ "../packages/charts/src/components/headless_render.tsx"
+/*!*************************************************************!*\
+  !*** ../packages/charts/src/components/headless_render.tsx ***!
+  \*************************************************************/
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.renderHeadless = renderHeadless;
+const react_1 = __importDefault(__webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js"));
+const headless_context_1 = __webpack_require__(/*! ./headless_context */ "../packages/charts/src/components/headless_context.ts");
+const chart_types_1 = __webpack_require__(/*! ../chart_types */ "../packages/charts/src/chart_types/index.ts");
+const chart_settings_1 = __webpack_require__(/*! ../state/actions/chart_settings */ "../packages/charts/src/state/actions/chart_settings.ts");
+const specs_1 = __webpack_require__(/*! ../state/actions/specs */ "../packages/charts/src/state/actions/specs.ts");
+const create_selector_1 = __webpack_require__(/*! ../state/create_selector */ "../packages/charts/src/state/create_selector.ts");
+/** these draw on a canvas of their own (word cloud layout, WebGL), which needs a DOM */
+const NEEDS_A_DOM = new Set([chart_types_1.ChartType.Wordcloud, chart_types_1.ChartType.Flame, chart_types_1.ChartType.Timeslip]);
+/**
+ * Renders a `Chart` element to markup without a DOM, given the function that writes an element as markup.
+ *
+ * It is here and not in the headless entry so that the entry needs nothing of the chart but the `Chart` class:
+ * a chart keeps module state (its store, the memoized selectors), of which there has to be one copy.
+ * @internal
+ */
+function renderHeadless(chart, toMarkup) {
+    // The title and description are HTML outside the measured chart area. Omit them from both
+    // passes so that neither the markup nor chart-specific layout reserves room for them.
+    const headlessChart = react_1.default.cloneElement(chart, { title: undefined, description: undefined });
+    // effects do not run here, so a first pass gathers what they would have put into the store
+    const specs = new Map();
+    const collecting = { charts: 0, collect: (spec) => specs.set(spec.id, spec) };
+    try {
+        toMarkup(react_1.default.createElement(headless_context_1.HeadlessContext.Provider, { value: collecting }, headlessChart));
+        const { store, size, charts } = collecting;
+        if (!store || charts !== 1)
+            throw new Error(`renderChart expects one Chart, the element rendered ${charts}`);
+        if (!size || !(size.width > 0 && size.height > 0 && Number.isFinite(size.width + size.height))) {
+            throw new Error('renderChart needs a Chart with positive numeric width and height in pixels');
+        }
+        store.dispatch((0, chart_settings_1.updateRenderer)('svg'));
+        store.dispatch((0, specs_1.upsertSpecs)([...specs.values()]));
+        store.dispatch((0, specs_1.specParsed)());
+        store.dispatch((0, chart_settings_1.updateParentDimensions)({ ...size, top: 0, left: 0 }));
+        const { chartType } = store.getState();
+        if (NEEDS_A_DOM.has(chartType))
+            throw new Error(`renderChart does not support ${chartType} charts`);
+        return toMarkup(react_1.default.createElement(headless_context_1.HeadlessContext.Provider, { value: { charts: 1, store } }, headlessChart));
+    }
+    finally {
+        // The memos of this chart go at once, on every way out. Its states would keep them for a while: React
+        // holds on to the store of a render that threw until it renders again.
+        const key = collecting.store?.getState().uniqueChartKey;
+        if (key)
+            create_selector_1.selectorMemos.release(key);
+    }
+}
 
 
 /***/ },
@@ -110129,4 +110206,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.f62ce02a.iframe.bundle.js.map
+//# sourceMappingURL=main.e961fa68.iframe.bundle.js.map

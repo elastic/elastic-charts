@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Rendering without a browser | Elastic Charts</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://elastic.github.io/elastic-charts/docs/headless"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Rendering without a browser | Elastic Charts"><meta data-rh="true" name="description" content="@elastic/charts/headless renders a chart to a string in plain Node. It needs no DOM, no jsdom and no canvas."><meta data-rh="true" property="og:description" content="@elastic/charts/headless renders a chart to a string in plain Node. It needs no DOM, no jsdom and no canvas."><link data-rh="true" rel="icon" href="/elastic-charts/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://elastic.github.io/elastic-charts/docs/headless"><link data-rh="true" rel="alternate" href="https://elastic.github.io/elastic-charts/docs/headless" hreflang="en"><link data-rh="true" rel="alternate" href="https://elastic.github.io/elastic-charts/docs/headless" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rendering without a browser","item":"https://elastic.github.io/elastic-charts/docs/headless"}]}</script><link rel="stylesheet" href="/elastic-charts/assets/css/styles.a84b2b8d.css">
-<script src="/elastic-charts/assets/js/runtime~main.9c58d1ad.js" defer="defer"></script>
-<script src="/elastic-charts/assets/js/main.775bc055.js" defer="defer"></script>
+<script src="/elastic-charts/assets/js/runtime~main.1cabf10f.js" defer="defer"></script>
+<script src="/elastic-charts/assets/js/main.64192bb9.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -22,6 +22,10 @@ supported. The <code>renderer</code> prop is ignored: the chart is always drawn 
 <p>Use the same installed copy and module format of <code>@elastic/charts</code> for <code>renderChart</code> and every chart component:
 use <code>import</code> for both entry points, or <code>require</code> for both. The ESM and CommonJS builds have separate chart
 contexts, so mixing components from them can cause an error or produce an empty chart.</p>
+<p>Node loads each of the two entry points as a single file, which takes it less time and memory than the hundreds
+of module files that a bundler works from. Nothing has to be set for it. A bundler still gets the module files,
+so it can leave out what an application does not use. One that builds for Node is told from Node by the <code>module</code>
+condition, which bundlers set by themselves: if yours is given a list of conditions, keep <code>module</code> in it.</p>
 <h2 class="anchor anchorTargetStickyNavbar_CLAG" id="output">Output<a href="#output" class="hash-link" aria-label="Direct link to Output" title="Direct link to Output" translate="no">​</a></h2>
 <p>One root <code>&lt;div class=&quot;echChart&quot;&gt;</code> as a string. Inside it:</p>
 <ul>
