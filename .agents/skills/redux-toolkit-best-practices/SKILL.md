@@ -72,7 +72,7 @@ For implementation and review, read `references/best_practices.md` and `referenc
 
 ## Automated checks
 
-`elastic-charts/no-rtk-draft-reassignment` warns on standalone draft-parameter reassignment in inline `addCase` / `addMatcher` reducers that return no value. It is deliberately narrow (nested functions excluded). Run it directly to see warnings that `--quiet` hides:
+`elastic-charts/no-rtk-draft-reassignment` warns on standalone draft-parameter reassignment in inline `addCase` / `addMatcher` reducers that return no value. It is deliberately narrow: nested functions are excluded, only writes to the parameter binding count (a shadowing block variable does not), and `return undefined` / `return void 0` count as no value. For wrapper calls such as `interactions(builder).addCase(...)`, which ignore returns, a returned value does not silence the warning. Run it directly to see warnings that `--quiet` hides:
 
 ```bash
 NODE_ENV=production npx eslint --ext .ts path/to/file.ts

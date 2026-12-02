@@ -75,7 +75,7 @@ export const useAppDispatch = useDispatch.withTypes<ChartDispatch>();
 - One store per chart instance, created in `createChartStore`.
 - `GlobalChartState` inferred from the store.
 - State internals marked `@internal`, never exported from `packages/charts/src/index.ts` or the API report.
-- `ELASTIC_CHARTS_DEV_MODE`-gated DevTools.
+- `ELASTIC_CHARTS_DEV_MODE` only sets the DevTools instance name (`@elastic/charts - <chartId>`). It does not gate DevTools: with the flag unset, `devTools` is `undefined` and RTK's default (`true`) still enables them. Do not rely on the flag to disable the integration.
 
 ## How to use this list
 

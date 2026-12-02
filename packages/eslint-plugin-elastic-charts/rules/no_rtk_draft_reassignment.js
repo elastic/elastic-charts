@@ -10,7 +10,11 @@
  * Warns on `state = nextState;` inside an inline Redux Toolkit case reducer that never returns a value.
  * Reassigning the draft parameter only rebinds a local variable, so immer never sees the new state.
  * Detection is deliberately narrow: only the second argument of `.addCase()` / `.addMatcher()` is inspected,
- * and nested functions are ignored.
+ * and nested functions are ignored. Only writes to the parameter binding itself count; a block-local variable
+ * that shadows the parameter is left alone.
+ *
+ * `addCase` on the result of a plain function call, as in `interactions(builder).addCase(...)`, is treated as a
+ * wrapper that may discard what a case returns, so a returned value does not count as a fix there.
  */
 
 const CASE_REDUCER_REGISTRARS = new Set(['addCase', 'addMatcher']);
@@ -28,6 +32,33 @@ function isCaseReducerFunction(node) {
   );
 }
 
+// `undefined` and `void 0` return no replacement state, exactly like a bare `return;`
+function isValueReturn(argument) {
+  if (!argument) return false;
+  if (argument.type === 'Identifier' && argument.name === 'undefined') return false;
+  if (argument.type === 'UnaryExpression' && argument.operator === 'void') return false;
+  return true;
+}
+
+function isWrapperCall(node) {
+  const { object } = node.parent.callee;
+  return object.type === 'CallExpression' && object.callee.type === 'Identifier';
+}
+
+function getScope(context, node) {
+  const { sourceCode } = context;
+  return sourceCode && sourceCode.getScope ? sourceCode.getScope(node) : context.getScope();
+}
+
+/** the variable an identifier refers to from the scope of `node`, if declared */
+function findVariable(scope, name) {
+  for (let current = scope; current; current = current.upper) {
+    const variable = current.set.get(name);
+    if (variable) return variable;
+  }
+  return null;
+}
+
 module.exports = {
   meta: {
     type: 'problem',
@@ -38,6 +69,8 @@ module.exports = {
     messages: {
       reassigned:
         'Reassigning the draft parameter alone does not replace Redux state. Mutate the draft directly or return replacement state.',
+      reassignedInWrapper:
+        'Reassigning the draft parameter alone does not replace Redux state, and this wrapper ignores returned values. Mutate the draft directly.',
     },
   },
   create(context) {
@@ -48,15 +81,24 @@ module.exports = {
       const [firstParam] = node.params;
       const isTracked = isCaseReducerFunction(node) && firstParam && firstParam.type === 'Identifier';
       functionStack.push({
-        reducer: isTracked ? { draftName: firstParam.name, reassignments: [], returnsValue: false } : null,
+        reducer: isTracked
+          ? {
+              functionNode: node,
+              draftName: firstParam.name,
+              returnIgnored: isWrapperCall(node),
+              reassignments: [],
+              returnsValue: false,
+            }
+          : null,
       });
     }
 
     function exitFunction() {
       const { reducer } = functionStack.pop();
       if (!reducer || reducer.returnsValue) return;
+      const messageId = reducer.returnIgnored ? 'reassignedInWrapper' : 'reassigned';
       for (const node of reducer.reassignments) {
-        context.report({ node, messageId: 'reassigned' });
+        context.report({ node, messageId });
       }
     }
 
@@ -74,15 +116,20 @@ module.exports = {
       'FunctionDeclaration:exit': exitFunction,
       ReturnStatement(node) {
         const reducer = currentReducer();
-        if (reducer && node.argument) reducer.returnsValue = true;
+        if (reducer && !reducer.returnIgnored && isValueReturn(node.argument)) reducer.returnsValue = true;
       },
       AssignmentExpression(node) {
         const reducer = currentReducer();
         if (!reducer) return;
         const isStandalone = node.parent.type === 'ExpressionStatement';
-        const isDraftReassignment =
+        const isPlainIdentifierWrite =
           node.operator === '=' && node.left.type === 'Identifier' && node.left.name === reducer.draftName;
-        if (isStandalone && isDraftReassignment) reducer.reassignments.push(node);
+        if (!isStandalone || !isPlainIdentifierWrite) return;
+        // a block-local variable of the same name is not the parameter
+        const variable = findVariable(getScope(context, node), node.left.name);
+        const isParameterWrite =
+          variable && variable.defs.some((def) => def.type === 'Parameter' && def.node === reducer.functionNode);
+        if (isParameterWrite) reducer.reassignments.push(node);
       },
     };
   },

@@ -33,7 +33,7 @@ Baseline: Redux Toolkit 2.12.0, React-Redux 9.2.0, Immer 11.1.8. Confirm `packag
 
 - Existing selectors use the bespoke `createCustomCachedSelector`. It is a re-evaluate item (Reselect 5 `createSelector` with `weakMapMemoize` may cover it); do not extend it or copy it elsewhere. See `legacy_in_this_repo.md`.
 - Input selectors extract stable values; put `map`, `filter`, sorting and object construction in the combiner.
-- Never call a selector with a reducer draft: it logs an error and falls back to the original state. Pass the state the reducer was given.
+- Never call a selector with a reducer draft: it logs an error and falls back to the original state. In an RTK case reducer the `state` argument *is* the draft, so unwrap it first: `const current = isDraft(state) ? original(state) ?? state : state` (as `interactions()` in `state/reducers/interactions.ts` does), then pass `current`. `isDraft` and `original` must come from the toolkit.
 - Read state in components with pre-typed hooks in function components; `connect`, `mapStateToProps` and `bindActionCreators` are legacy here.
 - Do not return fresh objects or arrays from an un-memoized `useSelector` callback; prefer several focused subscriptions.
 - Do not memoize trivial direct lookups.
@@ -70,7 +70,7 @@ Baseline: Redux Toolkit 2.12.0, React-Redux 9.2.0, Immer 11.1.8. Confirm `packag
 | Derived values stored in state | Synchronization bugs | Derive with a selector |
 | Inline `filter` or `map` in `useSelector` | Rerenders after unrelated actions | Use a memoized selector |
 | Input selector creates arrays or objects | Memoization always misses | Extract stable inputs |
-| Selector called with a reducer draft | Memo eviction, logged error | Pass the original state |
+| Selector called with a reducer draft | Memo eviction, logged error | Unwrap with `isDraft` / `original`, pass the original state |
 | Many setter actions for one event | Invalid intermediate states | One event action |
 | Replacing default middleware accidentally | Loses thunk and dev checks | Extend defaults |
 | Introducing thunks or RTK Query without need | Parallel pattern, bundle cost | Dispatch from components |
