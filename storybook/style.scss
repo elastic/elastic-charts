@@ -1,26 +1,25 @@
-// Latin subsets only: the VRT page loads every declared font face before a story mounts
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-display: block;
-  font-weight: 100 900;
-  src: url('~@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
-}
-
+/* atkinson-hyperlegible-regular - latin */
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
-  font-display: block;
   font-weight: 400;
-  src: url('~@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  src:
+    local(''),
+    url('../public/fonts/atkinson-hyperlegible-v1-latin-regular.woff2') format('woff2'),
+    /* Chrome 26+, Opera 23+, Firefox 39+ */ url('../public/fonts/atkinson-hyperlegible-v1-latin-regular.woff')
+      format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
+/* atkinson-hyperlegible-700 - latin */
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;
-  font-display: block;
   font-weight: 700;
-  src: url('~@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+  src:
+    local(''),
+    url('../public/fonts/atkinson-hyperlegible-v1-latin-700.woff2') format('woff2'),
+    /* Chrome 26+, Opera 23+, Firefox 39+ */ url('../public/fonts/atkinson-hyperlegible-v1-latin-700.woff')
+      format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
 
 html {
