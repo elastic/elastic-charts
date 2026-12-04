@@ -12,7 +12,7 @@
   "dependencies": {
     "@elastic/charts": "workspace:*",
     "@elastic/datemath": "^5.0.3",
-    "@elastic/eui": "^99.2.0",
+    "@elastic/eui": "123.6.0",
     "@emotion/css": "^11.10.5",
     "@emotion/react": "^11.10.5",
     "luxon": "^1.27.0",
@@ -47,7 +47,7 @@
     "d3-array": "^1.2.4",
     "postcss": "^8.3.0",
     "postcss-loader": "^4.2.0",
-    "sass": "^1.49.9",
+    "sass": "~1.77.8",
     "sass-loader": "^10.1.1",
     "storybook-addon-background-toggle": "^0.0.3",
     "storybook-addon-theme-toggle": "^0.0.1",
