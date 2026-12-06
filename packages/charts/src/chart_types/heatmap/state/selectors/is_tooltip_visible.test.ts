@@ -12,6 +12,8 @@ import { isTooltipVisibleSelector } from './is_tooltip_visible';
 import * as tooltipInfo from './tooltip';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
+import * as measure from '../../../../renderers/measure';
+import { createTableMeasureContext } from '../../../../renderers/table_measure';
 import { ScaleType } from '../../../../scales/constants';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
@@ -115,5 +117,62 @@ describe('isTooltipVisibleSelector', () => {
     const result = isTooltipVisibleSelector(state);
 
     expect(result.visible).toBe(false);
+  });
+
+  describe('y-axis labels', () => {
+    const longLabel = 'An unusually long category label';
+
+    beforeEach(() => {
+      jest.spyOn(measure, 'getMeasureContext').mockReturnValue(createTableMeasureContext());
+
+      store = MockStore.default({ width: 700, height: 300, top: 0, left: 0 }, 'chartId');
+      MockStore.addSpecs(
+        [
+          MockGlobalSpec.settingsNoMargins({
+            theme: {
+              heatmap: {
+                xAxisLabel: { visible: false },
+                yAxisLabel: { visible: true, width: 50, padding: { left: 5, right: 5 } },
+              },
+            },
+          }),
+          MockSeriesSpec.heatmap({
+            data: [
+              { x: 'column', y: 'JP', value: 1 },
+              { x: 'column', y: longLabel, value: 2 },
+            ],
+            xAccessor: 'x',
+            yAccessor: 'y',
+            valueAccessor: 'value',
+            ySortPredicate: 'dataIndex',
+          }),
+        ],
+        store,
+      );
+    });
+
+    afterEach(() => jest.restoreAllMocks());
+
+    it('hides the tooltip for a label that fits', () => {
+      store.dispatch(onPointerMove({ position: { x: 25, y: 75 }, time: 0 }));
+
+      expect(isTooltipVisibleSelector(store.getState()).visible).toBe(false);
+    });
+
+    it('shows the full label when the drawn label is truncated', () => {
+      store.dispatch(onPointerMove({ position: { x: 25, y: 225 }, time: 0 }));
+
+      const state = store.getState();
+      expect(isTooltipVisibleSelector(state).visible).toBe(true);
+      expect(tooltipInfo.getTooltipInfoSelector(state).values).toEqual([
+        expect.objectContaining({ formattedValue: longLabel }),
+      ]);
+    });
+
+    it('still shows the tooltip for a heatmap cell', () => {
+      store.dispatch(onPointerMove({ position: { x: 200, y: 75 }, time: 0 }));
+
+      expect(isTooltipVisibleSelector(store.getState()).visible).toBe(true);
+    });
   });
 });

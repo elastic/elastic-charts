@@ -23,6 +23,7 @@ import {
 } from '../../../../common/panel_utils';
 import type { Box, Font } from '../../../../common/text_utils';
 import { maximiseFontSize } from '../../../../common/text_utils';
+import { wrapLines } from '../../../../renderers/canvas/primitives/text';
 import { ScaleType } from '../../../../scales/constants';
 import type { LinearScale, OrdinalScale, RasterTimeScale, BaseDatum } from '../../../../specs';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
@@ -30,7 +31,7 @@ import { addIntervalToTime, roundDateToESInterval } from '../../../../utils/chro
 import type { Datum } from '../../../../utils/common';
 import { clamp, isFiniteNumber, isNil } from '../../../../utils/common';
 import type { ChartDimensions } from '../../../../utils/dimensions';
-import { innerPad, pad } from '../../../../utils/dimensions';
+import { horizontalPad, innerPad, pad } from '../../../../utils/dimensions';
 import { Logger } from '../../../../utils/logger';
 import type { HeatmapStyle, Theme, Visible } from '../../../../utils/themes/theme';
 import type { PrimitiveValue } from '../../../partition_chart/layout/utils/group_by_rollup';
@@ -47,6 +48,7 @@ import type {
   PickHighlightedArea,
   ShapeViewModel,
   TextBox,
+  YAxisLabel,
 } from '../types/viewmodel_types';
 
 /** @public */
@@ -131,12 +133,21 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     chartPaddings,
   );
 
-  const { padding } = heatmapTheme.yAxisLabel;
+  const { yAxisLabel } = heatmapTheme;
+  const { padding, fontSize } = yAxisLabel;
+  const labelWidth = Math.max(elementSizes.yAxis.width - horizontalPad(padding), 0);
 
   // compute the position of each row label
-  const textYValues = boxedYValues.map<TextBox>((d) => {
+  const textYValues = boxedYValues.map<YAxisLabel>((d) => {
+    const displayText = yAxisLabel.visible
+      ? wrapLines(textMeasure, d.text, yAxisLabel, fontSize, labelWidth, fontSize, {
+          shouldAddEllipsis: true,
+          wrapAtWord: false,
+        }).lines[0] ?? ''
+      : d.text;
     return {
       ...d,
+      displayText,
       // position of the Y labels
       x: -pad(padding, 'right') - chartPaddings.left,
       y: cellHeight / 2 + (yScale(d.value) || 0),
@@ -294,7 +305,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
    * @param x
    * @param y
    */
-  const pickQuads = (x: Pixels, y: Pixels): Array<Cell> | TextBox => {
+  const pickQuads = (x: Pixels, y: Pixels): Array<Cell> | YAxisLabel => {
     if (isPointWithinYLabelArea(x, y)) {
       // look up for a Y axis elements
       const { y: yLabelKey } = getPanelPointCoordinates(x, y);
