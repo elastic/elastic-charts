@@ -16,6 +16,8 @@ import type { Point } from '../../../utils/point';
 /** @internal */
 export type IndexedGeometrySpatialMapPoint = [number, number];
 
+const drawnPosition = ({ x, y, transform }: PointGeometry): Point => ({ x: x + transform.x, y: y + transform.y });
+
 /** @internal */
 export class IndexedGeometrySpatialMap {
   private map: Delaunay<IndexedGeometrySpatialMapPoint> | null = null;
@@ -47,7 +49,9 @@ export class IndexedGeometrySpatialMap {
       if (isFiniteNumber(p.y)) pointGeometries.push(p);
     });
     this.points.push(
-      ...points.map<IndexedGeometrySpatialMapPoint>(({ x, y }) => {
+      ...points.map<IndexedGeometrySpatialMapPoint>((geometry) => {
+        // the position the point is drawn at, which is what the pointer is compared to
+        const { x, y } = drawnPosition(geometry);
         // TODO: handle coincident points better
         // This nonce is used to slightly offset every point such that each point
         // has a unique position in the index. This number is only used in the index.
@@ -120,7 +124,7 @@ export class IndexedGeometrySpatialMap {
       if (geometry) {
         acc.push(geometry);
         const radiusBuffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-        if (getDistance(geometry, point) < Math.min(this.maxRadius, radiusBuffer)) {
+        if (getDistance(drawnPosition(geometry), point) < Math.min(this.maxRadius, radiusBuffer)) {
           // Gets neighbors based on relation to maxRadius
           this.getRadialNeighbors(i, point, visitedIndices, pointBuffer).forEach((g) => acc.push(g));
         }
