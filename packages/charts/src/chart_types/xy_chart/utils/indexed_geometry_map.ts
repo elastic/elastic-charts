@@ -17,7 +17,6 @@ import type { IndexedGeometry } from '../../../utils/geometry';
 import { isPointGeometry } from '../../../utils/geometry';
 import type { Point } from '../../../utils/point';
 import type { PrimitiveValue } from '../../partition_chart/layout/utils/group_by_rollup';
-import { isPointOnGeometry } from '../rendering/utils';
 
 /** @internal */
 export const GeometryType = Object.freeze({
@@ -93,11 +92,12 @@ export class IndexedGeometryMap {
     // The spatial index gives the point closest to the pointer and those around it, however far they are. That's all
     // there is to show in a bubble chart, but next to geometries found by their x, only the points under the pointer
     // are of interest.
-    const closestValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
     const spatialValues =
-      point === undefined || !this.hasLinearGeometries()
-        ? closestValues
-        : closestValues.filter((geometry) => isPointOnGeometry(point.x, point.y, geometry, pointBuffer));
+      point === undefined
+        ? []
+        : this.hasLinearGeometries()
+          ? this.spatialMap.findWithin(point, pointBuffer)
+          : this.spatialMap.find(point, pointBuffer);
     const lookedUp = x === null ? [] : this.lookups.flatMap((lookup) => lookup(x));
     return [...this.linearMap.find(x), ...lookedUp, ...spatialValues].filter(
       ({ seriesIdentifier: { smHorizontalAccessorValue, smVerticalAccessorValue } }) =>

@@ -2811,6 +2811,7 @@ IndexedGeometryMap {
   "lookupKeys": Set {},
   "lookups": [],
   "spatialMap": IndexedGeometrySpatialMap {
+    "hitRadiusCache": undefined,
     "map": null,
     "maxRadius": -Infinity,
     "pointGeometries": [],

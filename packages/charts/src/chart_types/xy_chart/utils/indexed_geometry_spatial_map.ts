@@ -30,6 +30,8 @@ export class IndexedGeometrySpatialMap {
 
   private maxRadius = -Infinity;
 
+  private hitRadiusCache?: { buffer: MarkBuffer; radius: number };
+
   constructor(points: PointGeometry[] = []) {
     this.set(points);
   }
@@ -43,28 +45,25 @@ export class IndexedGeometrySpatialMap {
   }
 
   set(points: PointGeometry[]) {
-    this.maxRadius = Math.max(this.maxRadius, ...points.map(({ radius }) => radius));
-    const { pointGeometries } = this;
-    points.forEach((p) => {
-      if (isFiniteNumber(p.y)) pointGeometries.push(p);
+    points.forEach((geometry) => {
+      // the position the point is drawn at, which is what the pointer is compared to
+      const { x, y } = drawnPosition(geometry);
+      if (!isFiniteNumber(x) || !isFiniteNumber(y)) return;
+      this.pointGeometries.push(geometry);
+      this.maxRadius = Math.max(this.maxRadius, geometry.radius);
+      // TODO: handle coincident points better
+      // This nonce is used to slightly offset every point such that each point
+      // has a unique position in the index. This number is only used in the index.
+      // The other option would be to find the point(s) near a Point and add logic
+      // to account for multiple values in the pointGeometries array. This would be
+      // a very computationally expensive approach having to repeat for every point.
+      const nonce = Math.random() * 0.000001;
+      this.points.push([x + nonce, y]);
     });
-    this.points.push(
-      ...points.map<IndexedGeometrySpatialMapPoint>((geometry) => {
-        // the position the point is drawn at, which is what the pointer is compared to
-        const { x, y } = drawnPosition(geometry);
-        // TODO: handle coincident points better
-        // This nonce is used to slightly offset every point such that each point
-        // has a unique position in the index. This number is only used in the index.
-        // The other option would be to find the point(s) near a Point and add logic
-        // to account for multiple values in the pointGeometries array. This would be
-        // a very computationally expensive approach having to repeat for every point.
-        const nonce = Math.random() * 0.000001;
-        return [x + nonce, y];
-      }),
-    );
 
     // the triangulation is built when first needed, not for every point that's added
     this.map = null;
+    this.hitRadiusCache = undefined;
   }
 
   private getMap() {
@@ -102,6 +101,46 @@ export class IndexedGeometrySpatialMap {
     }
 
     return elements;
+  }
+
+  /** Find all points that can cover the pointer, including larger, more distant points. */
+  findWithin(point: Point, pointBuffer: MarkBuffer): PointGeometry[] {
+    const map = this.getMap();
+    if (!map) return [];
+
+    if (!this.hitRadiusCache || this.hitRadiusCache.buffer !== pointBuffer) {
+      let radius = 0;
+      this.pointGeometries.forEach((geometry) => {
+        const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+        radius = Math.max(radius, geometry.radius + buffer);
+      });
+      this.hitRadiusCache = { buffer: pointBuffer, radius };
+    }
+
+    const start = map.find(point.x, point.y, this.searchStartIndex);
+    this.searchStartIndex = start;
+    const pending = [start];
+    const visited = new Set(pending);
+    const result: PointGeometry[] = [];
+    while (pending.length > 0) {
+      const index = pending.pop()!;
+      const geometry = this.pointGeometries[index];
+      if (!geometry) continue;
+      const distance = getDistance(drawnPosition(geometry), point);
+      const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+      if (distance <= geometry.radius + buffer) result.push(geometry);
+      // A path through the Delaunay graph to any point in this disk stays within it.
+      // Account for the nonce used to distinguish coincident points in the index.
+      if (distance <= this.hitRadiusCache.radius + 0.000001) {
+        for (const neighbor of map.neighbors(index)) {
+          if (!visited.has(neighbor)) {
+            visited.add(neighbor);
+            pending.push(neighbor);
+          }
+        }
+      }
+    }
+    return result;
   }
 
   /**
