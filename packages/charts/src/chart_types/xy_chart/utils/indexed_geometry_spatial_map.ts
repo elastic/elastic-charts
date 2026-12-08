@@ -63,14 +63,19 @@ export class IndexedGeometrySpatialMap {
       }),
     );
 
-    if (this.points.length > 0) {
-      // TODO: handle write/read init
+    // the triangulation is built when first needed, not for every point that's added
+    this.map = null;
+  }
+
+  private getMap() {
+    if (this.map === null && this.points.length > 0) {
       this.map = Delaunay.from(this.points);
     }
+    return this.map;
   }
 
   triangulation(bounds?: Bounds) {
-    return this.map?.voronoi(bounds);
+    return this.getMap()?.voronoi(bounds);
   }
 
   getMergeData() {
@@ -83,8 +88,9 @@ export class IndexedGeometrySpatialMap {
 
   find(point: Point, pointBuffer: MarkBuffer): IndexedGeometry[] {
     const elements = [];
-    if (this.map !== null) {
-      const index = this.map.find(point.x, point.y, this.searchStartIndex);
+    const map = this.getMap();
+    if (map !== null) {
+      const index = map.find(point.x, point.y, this.searchStartIndex);
       const geometry = this.pointGeometries[index];
 
       if (geometry) {
@@ -108,11 +114,12 @@ export class IndexedGeometrySpatialMap {
     visitedIndices: Set<number>,
     pointBuffer: MarkBuffer,
   ): IndexedGeometry[] {
-    if (this.map === null) {
+    const map = this.getMap();
+    if (map === null) {
       return [];
     }
 
-    const neighbors = [...this.map.neighbors(selectedIndex)];
+    const neighbors = [...map.neighbors(selectedIndex)];
     return neighbors.reduce<IndexedGeometry[]>((acc, i) => {
       if (visitedIndices.has(i)) {
         return acc;
