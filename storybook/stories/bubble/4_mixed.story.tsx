@@ -38,6 +38,13 @@ export const Example: ChartsStory = (_, { title, description }) => {
     step: 1,
   });
 
+  const pointBuffer = number('pointBuffer', 10, {
+    range: true,
+    min: 0,
+    max: 50,
+    step: 1,
+  });
+
   return (
     <Chart title={title} description={description}>
       <Settings
@@ -52,7 +59,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
         }}
         baseTheme={useBaseTheme()}
         debug={boolean('debug', false)}
-        pointBuffer={(r) => 20 / r}
+        pointBuffer={pointBuffer}
         {...onElementListeners}
       />
       <Axis id="bottom" position={Position.Bottom} title="Bottom axis" />
