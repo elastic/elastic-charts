@@ -40,11 +40,11 @@ describe('IndexedGeometrySpatialMap', () => {
     ];
     const map = new IndexedGeometrySpatialMap(points);
 
-    expect(map.findWithin({ x: 0, y: 0 }, 10)).toEqual(expect.arrayContaining([points[0], points[2]]));
-    expect(map.findWithin({ x: 0, y: 0 }, (radius) => radius / 2)).toContain(points[2]);
+    expect(map.find({ x: 0, y: 0 }, 10)).toEqual(expect.arrayContaining([points[0], points[2]]));
+    expect(map.find({ x: 0, y: 0 }, (radius) => radius / 2)).toContain(points[2]);
   });
 
-  it('includes all overlapping points in a pure bubble chart and retains the nearest fallback', () => {
+  it('finds no point when the pointer is away from all of them', () => {
     const points = [
       MockPointGeometry.default({ x: 0, y: 0, radius: 1 }),
       MockPointGeometry.default({ x: 20, y: 0, radius: 1 }),
@@ -52,10 +52,7 @@ describe('IndexedGeometrySpatialMap', () => {
     ];
     const map = new IndexedGeometrySpatialMap(points);
 
-    const hits = map.find({ x: 0, y: 0 }, 10);
-    expect(hits).toEqual(expect.arrayContaining([points[0], points[2]]));
-    expect(new Set(hits).size).toBe(hits.length);
-    expect(map.find({ x: -100, y: 0 }, 10)).toContain(points[0]);
+    expect(map.find({ x: -100, y: 0 }, 10)).toEqual([]);
   });
 
   it('finds an overlapping bubble in the active panel despite closer points in another panel', () => {

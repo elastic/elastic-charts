@@ -89,15 +89,8 @@ export class IndexedGeometryMap {
       return [];
     }
 
-    // The spatial index gives the point closest to the pointer and those around it, however far they are. That's all
-    // there is to show in a bubble chart, but next to geometries found by their x, only the points under the pointer
-    // are of interest.
-    const spatialValues =
-      point === undefined
-        ? []
-        : this.hasLinearGeometries()
-          ? this.spatialMap.findWithin(point, pointBuffer)
-          : this.spatialMap.find(point, pointBuffer);
+    // the points under the pointer, which an external pointer event, having an x only, doesn't have
+    const spatialValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
     const lookedUp = x === null ? [] : this.lookups.flatMap((lookup) => lookup(x));
     return [...this.linearMap.find(x), ...lookedUp, ...spatialValues].filter(
       ({ seriesIdentifier: { smHorizontalAccessorValue, smVerticalAccessorValue } }) =>

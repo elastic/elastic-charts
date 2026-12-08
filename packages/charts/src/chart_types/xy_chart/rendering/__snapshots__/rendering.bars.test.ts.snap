@@ -2813,7 +2813,6 @@ IndexedGeometryMap {
   "spatialMap": IndexedGeometrySpatialMap {
     "hitRadiusCache": undefined,
     "map": null,
-    "maxRadius": -Infinity,
     "pointGeometries": [],
     "points": [],
     "searchStartIndex": 0,

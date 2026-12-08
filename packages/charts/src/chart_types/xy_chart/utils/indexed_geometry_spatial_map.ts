@@ -10,7 +10,7 @@ import type { MarkBuffer } from '../../../specs';
 import { getDistance, isFiniteNumber } from '../../../utils/common';
 import type { Bounds } from '../../../utils/d3-delaunay';
 import { Delaunay } from '../../../utils/d3-delaunay';
-import type { IndexedGeometry, PointGeometry } from '../../../utils/geometry';
+import type { PointGeometry } from '../../../utils/geometry';
 import type { Point } from '../../../utils/point';
 
 /** @internal */
@@ -27,8 +27,6 @@ export class IndexedGeometrySpatialMap {
   private pointGeometries: PointGeometry[] = [];
 
   private searchStartIndex: number = 0;
-
-  private maxRadius = -Infinity;
 
   private hitRadiusCache?: { buffer: MarkBuffer; radius: number };
 
@@ -50,7 +48,6 @@ export class IndexedGeometrySpatialMap {
       const { x, y } = drawnPosition(geometry);
       if (!isFiniteNumber(x) || !isFiniteNumber(y)) return;
       this.pointGeometries.push(geometry);
-      this.maxRadius = Math.max(this.maxRadius, geometry.radius);
       // TODO: handle coincident points better
       // This nonce is used to slightly offset every point such that each point
       // has a unique position in the index. This number is only used in the index.
@@ -85,34 +82,8 @@ export class IndexedGeometrySpatialMap {
     return this.pointGeometries.map(({ value: { x } }) => x);
   }
 
-  find(point: Point, pointBuffer: MarkBuffer): IndexedGeometry[] {
-    const elements = [];
-    const map = this.getMap();
-    if (map !== null) {
-      const index = map.find(point.x, point.y, this.searchStartIndex);
-      const geometry = this.pointGeometries[index];
-
-      if (geometry) {
-        // Set next starting search index for faster lookup
-        this.searchStartIndex = index;
-        elements.push(geometry);
-        this.getRadialNeighbors(index, point, new Set([index]), pointBuffer).forEach((g) => elements.push(g));
-        // Keep the nearest-point fallback and existing neighbors, but include every point covering the pointer.
-        const found = new Set(elements);
-        this.findWithin(point, pointBuffer).forEach((g) => {
-          if (!found.has(g)) {
-            found.add(g);
-            elements.push(g);
-          }
-        });
-      }
-    }
-
-    return elements;
-  }
-
-  /** Find all points that can cover the pointer, including larger, more distant points. */
-  findWithin(point: Point, pointBuffer: MarkBuffer): PointGeometry[] {
+  /** The points under the pointer, each with its own radius and buffer, so also large ones centered far away. */
+  find(point: Point, pointBuffer: MarkBuffer): PointGeometry[] {
     const map = this.getMap();
     if (!map) return [];
 
@@ -149,42 +120,5 @@ export class IndexedGeometrySpatialMap {
       }
     }
     return result;
-  }
-
-  /**
-   * Gets surrounding points whose radius could be within the active cursor position
-   *
-   */
-  private getRadialNeighbors(
-    selectedIndex: number,
-    point: Point,
-    visitedIndices: Set<number>,
-    pointBuffer: MarkBuffer,
-  ): IndexedGeometry[] {
-    const map = this.getMap();
-    if (map === null) {
-      return [];
-    }
-
-    const neighbors = [...map.neighbors(selectedIndex)];
-    return neighbors.reduce<IndexedGeometry[]>((acc, i) => {
-      if (visitedIndices.has(i)) {
-        return acc;
-      }
-
-      visitedIndices.add(i);
-      const geometry = this.pointGeometries[i];
-
-      if (geometry) {
-        acc.push(geometry);
-        const radiusBuffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-        if (getDistance(drawnPosition(geometry), point) < Math.min(this.maxRadius, radiusBuffer)) {
-          // Gets neighbors based on relation to maxRadius
-          this.getRadialNeighbors(i, point, visitedIndices, pointBuffer).forEach((g) => acc.push(g));
-        }
-      }
-
-      return acc;
-    }, []);
   }
 }
