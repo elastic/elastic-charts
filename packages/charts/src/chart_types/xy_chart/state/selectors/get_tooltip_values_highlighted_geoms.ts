@@ -36,6 +36,7 @@ import { defaultXYLegendSeriesSort } from '../../utils/default_series_sort_fn';
 import type { DataSeries } from '../../utils/series';
 import { isBandedSpec } from '../../utils/series';
 import type { BasicSeriesSpec, AxisSpec } from '../../utils/specs';
+import { isBubbleSeriesSpec } from '../../utils/specs';
 import { getAxesSpecForSpecId, getSpecDomainGroupId, getSpecsById } from '../utils/spec';
 import type { ComputedScales } from '../utils/types';
 
@@ -129,6 +130,7 @@ function getTooltipAndHighlightFromValue(
 
   // build the tooltip value list
   let header: PointerValue | null = null;
+  let isBubbleHeader = false;
   const highlightedGeometries: IndexedGeometry[] = [];
   const highlightedPoints: PointGeometry[] = [];
   const hoveredPointsMap = new Map<string, { geom: PointGeometry; index: number }>();
@@ -216,8 +218,11 @@ function getTooltipAndHighlightFromValue(
         yAxis,
       );
 
-      // format only one time the x value
-      if (!header) {
+      // format only one time the x value, which is the x the pointer snapped to: the bubbles next to other series are
+      // found by their position and are at an x of their own
+      const isBubble = isBubbleSeriesSpec(spec);
+      if (!header || (isBubbleHeader && !isBubble)) {
+        isBubbleHeader = isBubble;
         // if we have a tooltipHeaderFormatter, then don't pass in the xAxis as the user will define a formatter
         const formatterAxis = tooltip.headerFormatter ? undefined : xAxis;
         header = formatTooltipHeader(indexedGeometry, spec, formatterAxis);
@@ -228,7 +233,7 @@ function getTooltipAndHighlightFromValue(
       return [...acc, formattedTooltip];
     }, []);
 
-  if (values.length > 1 && xValues.size === values.length) {
+  if (isBubbleHeader && values.length > 1 && xValues.size === values.length) {
     // TODO: remove after tooltip redesign
     header = null;
   }

@@ -17,6 +17,7 @@ import type { IndexedGeometry } from '../../../utils/geometry';
 import { isPointGeometry } from '../../../utils/geometry';
 import type { Point } from '../../../utils/point';
 import type { PrimitiveValue } from '../../partition_chart/layout/utils/group_by_rollup';
+import { isPointOnGeometry } from '../rendering/utils';
 
 /** @internal */
 export const GeometryType = Object.freeze({
@@ -47,8 +48,17 @@ export class IndexedGeometryMap {
     return this.spatialMap.triangulation(bounds);
   }
 
+  /**
+   * The x values the pointer snaps to: those of the geometries found by their x. The geometries found by their
+   * position need no snapping, so their x values only count when there's nothing else, as in a bubble chart.
+   */
   keys(): Array<number | string> {
-    return [...this.linearMap.keys(), ...this.spatialMap.keys(), ...this.lookupKeys];
+    return this.hasLinearGeometries() ? [...this.linearMap.keys(), ...this.lookupKeys] : [...this.spatialMap.keys()];
+  }
+
+  /** whether there are geometries found by their x, eg. bars or the points of a line */
+  private hasLinearGeometries() {
+    return this.linearMap.size > 0 || this.lookupKeys.size > 0;
   }
 
   get size(): number {
@@ -80,7 +90,14 @@ export class IndexedGeometryMap {
       return [];
     }
 
-    const spatialValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
+    // The spatial index gives the point closest to the pointer and those around it, however far they are. That's all
+    // there is to show in a bubble chart, but next to geometries found by their x, only the points under the pointer
+    // are of interest.
+    const closestValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
+    const spatialValues =
+      point === undefined || !this.hasLinearGeometries()
+        ? closestValues
+        : closestValues.filter((geometry) => isPointOnGeometry(point.x, point.y, geometry, pointBuffer));
     const lookedUp = x === null ? [] : this.lookups.flatMap((lookup) => lookup(x));
     return [...this.linearMap.find(x), ...lookedUp, ...spatialValues].filter(
       ({ seriesIdentifier: { smHorizontalAccessorValue, smVerticalAccessorValue } }) =>

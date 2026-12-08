@@ -30,7 +30,6 @@ export function renderBubble(
   xScaleOffset: number,
   seriesStyle: BubbleSeriesStyle,
   markSizeOptions: MarkSizeOptions,
-  isMixedChart: boolean,
   pointStyleAccessor?: PointStyleAccessor,
 ): {
   bubbleGeometry: BubbleGeometry;
@@ -47,7 +46,7 @@ export function renderBubble(
     false, // there is no concept of isolated points in a bubble charts, prevents radius overrides
     hasY0Accessors,
     markSizeOptions,
-    !isMixedChart,
+    true, // bubbles are found by their position, not just by their x
     pointStyleAccessor,
   );
 

@@ -59,8 +59,8 @@ function getElementAtCursorPosition(
     if (Number.isNaN(x) || x > chartDimensions.width + chartDimensions.left || x < 0) {
       return [];
     }
-    // TODO: Handle external event with spatial points
-    return geometriesIndex.find(externalPointerEvent.x, pointBuffer, { x: -1, y: -1 });
+    // an external event has an x only, so it finds no geometry by position
+    return geometriesIndex.find(externalPointerEvent.x, pointBuffer);
   }
   const xValue = scales.xScale.invertWithStep(
     orientedProjectedPointerPosition.x,
