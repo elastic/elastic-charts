@@ -102,3 +102,47 @@ describe('xy tooltip hover sizing', () => {
     expect(narrowTooltip.style.minWidth).toBe('');
   });
 });
+
+describe('xy tooltip rows of bubbles with equal values', () => {
+  const chartRef = createRef<HTMLDivElement>();
+  // a 300 x 300 chart with no margins, 150px per x unit and 30px per y unit; A and B are 7.5px apart, with a radius
+  // of 2 and a buffer of 10
+  const data = [
+    { x: 0, y: 0, name: 'corner' },
+    { x: 1, y: 5, name: 'A' },
+    { x: 1.05, y: 5, name: 'B' },
+    { x: 2, y: 10, name: 'corner' },
+  ];
+
+  it('shows one row per bubble under the pointer, and no row of an earlier hover', () => {
+    const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'xy-tooltip');
+    MockStore.addSpecs(
+      [
+        MockGlobalSpec.settingsNoMargins(),
+        MockSeriesSpec.bubble({ data, xScaleType: ScaleType.Linear, yScaleType: ScaleType.Linear }),
+      ],
+      store,
+    );
+    render(
+      <Provider store={store}>
+        <div ref={chartRef} />
+        <Tooltip getChartContainerRef={() => chartRef} />
+      </Provider>,
+    );
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const rowsAt = (x: number) => {
+      act(() => {
+        store.dispatch(onPointerMove({ position: { x, y: 150 }, time: x }));
+      });
+      return screen.getAllByRole('row').map((row) => row.textContent);
+    };
+
+    const both = rowsAt(154);
+    expect(both).toHaveLength(2);
+    expect(both[0]).toBe(both[1]);
+    expect(rowsAt(140)).toHaveLength(1);
+    expect(rowsAt(154)).toHaveLength(2);
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
+});

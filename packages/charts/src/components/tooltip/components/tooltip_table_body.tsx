@@ -63,13 +63,14 @@ export const TooltipTableBody = <D extends BaseDatum = Datum, SI extends SeriesI
 
   return (
     <div role="rowgroup" className={classes} ref={tableBodyRef}>
-      {items.map((item) => {
+      {items.map((item, itemIndex) => {
         const { isHighlighted, isVisible, displayOnly } = item;
         if (!isVisible) return null;
         const itemId = createItemId(item);
         return (
           <TooltipTableRow
-            key={itemId}
+            // the item id is shared by the points of a series that have the same value, eg. two bubbles under the pointer
+            key={`${itemId}-${itemIndex}`}
             isHighlighted={!pinned && !allHighlighted && isHighlighted}
             // Because of redux toolkit/immer's immutability, we need to check by
             // a unique identifier instead of the object reference.
