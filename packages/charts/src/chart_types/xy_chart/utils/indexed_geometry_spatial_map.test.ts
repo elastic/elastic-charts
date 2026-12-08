@@ -44,6 +44,20 @@ describe('IndexedGeometrySpatialMap', () => {
     expect(map.findWithin({ x: 0, y: 0 }, (radius) => radius / 2)).toContain(points[2]);
   });
 
+  it('includes all overlapping points in a pure bubble chart and retains the nearest fallback', () => {
+    const points = [
+      MockPointGeometry.default({ x: 0, y: 0, radius: 1 }),
+      MockPointGeometry.default({ x: 20, y: 0, radius: 1 }),
+      MockPointGeometry.default({ x: 40, y: 0, radius: 35 }),
+    ];
+    const map = new IndexedGeometrySpatialMap(points);
+
+    const hits = map.find({ x: 0, y: 0 }, 10);
+    expect(hits).toEqual(expect.arrayContaining([points[0], points[2]]));
+    expect(new Set(hits).size).toBe(hits.length);
+    expect(map.find({ x: -100, y: 0 }, 10)).toContain(points[0]);
+  });
+
   it('finds an overlapping bubble in the active panel despite closer points in another panel', () => {
     const map = new IndexedGeometryMap();
     map.set(MockPointGeometry.default({ value: { x: 0 }, seriesIdentifier: { smHorizontalAccessorValue: 'active' } }));

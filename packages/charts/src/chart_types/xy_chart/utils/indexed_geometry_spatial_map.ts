@@ -97,6 +97,14 @@ export class IndexedGeometrySpatialMap {
         this.searchStartIndex = index;
         elements.push(geometry);
         this.getRadialNeighbors(index, point, new Set([index]), pointBuffer).forEach((g) => elements.push(g));
+        // Keep the nearest-point fallback and existing neighbors, but include every point covering the pointer.
+        const found = new Set(elements);
+        this.findWithin(point, pointBuffer).forEach((g) => {
+          if (!found.has(g)) {
+            found.add(g);
+            elements.push(g);
+          }
+        });
       }
     }
 
