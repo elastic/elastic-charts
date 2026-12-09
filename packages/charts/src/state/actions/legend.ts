@@ -40,12 +40,4 @@ export const onLegendItemOverAction = createAction<LegendPath>('ON_LEGEND_ITEM_O
 export const onLegendItemOutAction = createAction('ON_LEGEND_ITEM_OUT');
 
 /** @internal */
-export const onToggleDeselectSeriesAction = createAction(
-  'ON_TOGGLE_DESELECT_SERIES',
-  ({ legendItemIds, metaKey = false }: ToggleDeselectSeriesAction) => ({
-    payload: {
-      legendItemIds,
-      metaKey,
-    },
-  }),
-);
+export const onToggleDeselectSeriesAction = createAction<ToggleDeselectSeriesAction>('ON_TOGGLE_DESELECT_SERIES');
