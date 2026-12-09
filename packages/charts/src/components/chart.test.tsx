@@ -11,7 +11,31 @@ import React from 'react';
 
 import { Chart } from './chart';
 import { Settings, BarSeries } from '../specs';
+import type { GlobalChartState } from '../state/chart_state';
 import { selectorMemos } from '../state/create_selector';
+import { getInternalIsInitializedSelector, InitStatus } from '../state/selectors/get_internal_is_intialized';
+
+type MapState = (state: GlobalChartState) => unknown;
+
+/** The status of the chart each time the props of the XY renderer were derived from its state */
+const mockXYStatuses: InitStatus[] = [];
+
+jest.mock('react-redux', () => {
+  const reactRedux = jest.requireActual('react-redux');
+  const connect =
+    (mapState: MapState, ...rest: unknown[]) =>
+    (component: { name: string }) =>
+      component.name === 'XYChartComponent'
+        ? reactRedux.connect(
+            (state: GlobalChartState) => {
+              mockXYStatuses.push(getInternalIsInitializedSelector(state));
+              return mapState(state);
+            },
+            ...rest,
+          )(component)
+        : reactRedux.connect(mapState, ...rest)(component);
+  return { ...reactRedux, connect };
+});
 
 interface Datum {
   x: number;
@@ -51,6 +75,19 @@ describe('Chart', () => {
       </Chart>,
     );
     expect(screen.getByText('tests the series name in legend')).toBeInTheDocument();
+  });
+
+  it('derives the props of the XY renderer only from the state of an initialized chart', () => {
+    mockXYStatuses.length = 0;
+    const series = <BarSeries id="test" data={[{ x: 0, y: 2 }]} xAccessor="x" yAccessors={['y']} />;
+    const { rerender, container } = render(<Chart size={[100, 100]}>{series}</Chart>);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    // without a spec the chart has no type
+    rerender(<Chart size={[100, 100]} />);
+    expect(container.querySelector('canvas')).toBeNull();
+    rerender(<Chart size={[100, 100]}>{series}</Chart>);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    expect(new Set(mockXYStatuses)).toEqual(new Set([InitStatus.Initialized]));
   });
 
   it('lets go of the memos of its selectors when it unmounts', () => {
