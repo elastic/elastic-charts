@@ -258,6 +258,8 @@ export function getEuiVisTextPalette(isDarkTheme: boolean): Color[] {
     vars.euiColorVisText7,
     vars.euiColorVisText8,
     vars.euiColorVisText9,
+    vars.euiColorVisText10,
+    vars.euiColorVisText11,
   ];
 }
 

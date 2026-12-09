@@ -61,7 +61,7 @@ const SEVERITY_TOKENS = [
   'danger',
 ] satisfies (keyof ModeColors['severity'])[];
 
-const VIS_COLOR_COUNT = 10;
+const VIS_COLOR_COUNT = 12;
 
 function pick<T extends object, K extends keyof T>(source: T, keys: K[]): Pick<T, K> {
   return Object.fromEntries(keys.map((key) => [key, source[key]])) as Pick<T, K>;

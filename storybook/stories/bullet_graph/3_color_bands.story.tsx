@@ -39,7 +39,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
       ['#164863', '#427D9D', '#9BBEC8', '#DDF2FD'],
       ['#F1EAFF', '#E5D4FF', '#DCBFFF', '#D0A2F7'],
       ['#0802A3', '#FF4B91', '#FF7676', '#FFCD4B'],
-      euiPaletteColorBlind(),
+      euiPaletteColorBlind({ extended: true }),
       getEuiVisTextPalette(isDarkTheme),
       euiPaletteForTemperature(steps),
       euiPaletteForStatus(steps),
