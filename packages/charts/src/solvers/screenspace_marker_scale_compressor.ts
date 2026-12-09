@@ -8,8 +8,7 @@
 
 import type { Cartesian, Pixels, Ratio } from '../common/geometry';
 
-/** @internal */
-export type ArrayIndex = number;
+type ArrayIndex = number;
 
 /** @internal */
 export interface ScaleCompression {

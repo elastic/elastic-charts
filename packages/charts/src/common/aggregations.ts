@@ -87,8 +87,7 @@ export function distinctCount<D>(arr: D[], accessor: (d: D) => number | null): n
   return new Set(nonNullArray(arr, accessor)).size;
 }
 
-/** @internal */
-export function nonNullArray<D>(arr: D[], accessor: (d: D) => number | null): number[] {
+function nonNullArray<D>(arr: D[], accessor: (d: D) => number | null): number[] {
   return arr.reduce<number[]>((acc, d) => {
     const value = accessor(d);
     if (value !== null) {

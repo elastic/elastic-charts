@@ -10,7 +10,6 @@ import type { ComponentType, ReactNode } from 'react';
 import React, { isValidElement } from 'react';
 import type { $Values } from 'utility-types';
 import { isPrimitive } from 'utility-types';
-import { v1 as uuidv1 } from 'uuid';
 
 import type { AdditiveNumber } from './accessor';
 import type { Point } from './point';
@@ -173,18 +172,25 @@ export const degToRad = (angle: Degrees): Radian => (angle / 180) * Math.PI;
 /** @internal */
 export const radToDeg = (radian: Radian): Degrees => (radian * 180) / Math.PI;
 
+const chartIdPrefix = Math.random().toString(36).slice(2, 10);
 /**
- * This function returns a function to generate ids.
- * This can be used to generate unique, but predictable ids to pair labels
- * with their inputs. It takes an optional prefix as a parameter. If you don't
- * specify it, it generates a random id prefix. If you specify a custom prefix
- * it should begin with an letter to be HTML4 compliant.
+ * Where every copy of Charts on a page finds the count of the IDs made, so that the copies count together. A host
+ * may have made the global object take no new property: there a copy counts alone, as the random part allows.
+ */
+const chartIdCount = Symbol.for('@elastic/charts:chartIdCount');
+const chartIdCounts = (Object.isExtensible(globalThis) ? globalThis : {}) as { [chartIdCount]?: number };
+
+/**
+ * An ID for a chart that was given none. No other chart of the page has it: the IDs are counted, by all copies
+ * of Charts together. The random part before the count keeps it from being an ID that a chart was given, and
+ * tells the IDs of a copy that counts alone from those of the others.
  * @internal
  */
-export function htmlIdGenerator(idPrefix?: string) {
-  const prefix = idPrefix || `i${uuidv1()}`;
-  return (suffix?: string) => `${prefix}_${suffix || uuidv1()}`;
-}
+export const uniqueChartId = () => {
+  const count = chartIdCounts[chartIdCount] ?? 0;
+  chartIdCounts[chartIdCount] = count + 1;
+  return `chart-${chartIdPrefix}-${count.toString(36)}`;
+};
 
 /**
  * Helper function to identify never type for conditionals
@@ -294,8 +300,7 @@ export function getAllKeys(object?: any, objects: any[] = []): Set<any> {
   );
 }
 
-/** @internal */
-export function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
+function isArrayOrSet<T>(value: any): value is Array<T> | Set<T> {
   return Array.isArray(value) || value instanceof Set;
 }
 
@@ -469,19 +474,6 @@ export type ShowAccessor = (value: PrimitiveValue) => boolean;
  */
 export function getDistance(a: Point, b: Point): number {
   return Math.sqrt(Math.pow(b.x - a.x, 2) + Math.pow(b.y - a.y, 2));
-}
-
-/** @internal */
-export function stringifyNullsUndefined(value?: PrimitiveValue): string | number {
-  if (value === undefined) {
-    return 'undefined';
-  }
-
-  if (value === null) {
-    return 'null';
-  }
-
-  return value;
 }
 
 /**
@@ -685,10 +677,6 @@ export function safeFormat<V = any>(value: V, formatter?: (value: V) => string):
 
   return `${value}`;
 }
-
-/** @internal */
-export const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.abs(Math.round((to - from) / (step || 1))) }, (_, i) => from + i * step);
 
 const oppositeAlignmentMap: Record<string, HorizontalAlignment | VerticalAlignment> = {
   [HorizontalAlignment.Left]: HorizontalAlignment.Right,

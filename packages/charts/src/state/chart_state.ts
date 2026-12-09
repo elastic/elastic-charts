@@ -18,7 +18,7 @@ import {
 } from './actions/chart_settings';
 import { clearTemporaryColors, setTemporaryColor, setPersistedColor } from './actions/colors';
 import { onExternalPointerEvent } from './actions/events';
-import { upsertSpec, removeSpec, specParsed, specUnmounted } from './actions/specs';
+import { upsertSpec, upsertSpecs, removeSpec, specParsed, specUnmounted } from './actions/specs';
 import { onComputedZIndex } from './actions/z_index';
 import type { ChartSliceState } from './chart_slice_state';
 import { chartTypeFromSpecs } from './chart_type_from_specs';
@@ -38,8 +38,7 @@ import { DEFAULT_SETTINGS_SPEC } from '../specs/default_settings_spec';
 import type { Spec } from '../specs/spec_type';
 import { deepEqual } from '../utils/fast_deep_equal';
 
-export type { InteractionsState, TooltipInteractionState } from './interactions_state';
-export type { BackwardRef } from './internal_chart_renderer';
+export type { TooltipInteractionState } from './interactions_state';
 export type { TooltipVisibility } from './tooltip_visibility';
 
 /**
@@ -52,7 +51,7 @@ function skipImmerWalkOfSpecData(spec: Spec) {
   if (!('data' in spec)) {
     return;
   }
-  const { data } = spec as Spec & { data: unknown };
+  const { data } = spec;
   if (Array.isArray(data) && !Object.isFrozen(data)) {
     Object.freeze(data);
   }
@@ -126,6 +125,18 @@ const handleSpecsActions = (builder: ActionReducerMapBuilder<ChartSliceState>) =
         state.specs = { [DEFAULT_SETTINGS_SPEC.id]: DEFAULT_SETTINGS_SPEC, [action.payload.id]: action.payload };
       }
 
+      state.specsInitialized = false;
+      state.chartRendered = false;
+      state.specParsing = true;
+    })
+    .addCase(upsertSpecs, (state, action) => {
+      const specs = { ...(state.specParsing ? state.specs : { [DEFAULT_SETTINGS_SPEC.id]: DEFAULT_SETTINGS_SPEC }) };
+      for (const spec of action.payload) {
+        skipImmerWalkOfSpecData(spec);
+        // Define an own property even for IDs such as "__proto__".
+        Object.defineProperty(specs, spec.id, { value: spec, enumerable: true, writable: true, configurable: true });
+      }
+      state.specs = specs;
       state.specsInitialized = false;
       state.chartRendered = false;
       state.specParsing = true;

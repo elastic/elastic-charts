@@ -20,6 +20,7 @@ export const getInitialState = (
   renderer: RendererType = 'canvas',
 ): ChartSliceState => ({
   chartId,
+  uniqueChartKey: {},
   title,
   description,
   zIndex: 0,

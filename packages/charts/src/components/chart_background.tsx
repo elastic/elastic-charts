@@ -18,8 +18,7 @@ interface ChartBackgroundProps {
   backgroundColor: string;
 }
 
-/** @internal */
-export class ChartBackgroundComponent extends React.Component<ChartBackgroundProps> {
+class ChartBackgroundComponent extends React.Component<ChartBackgroundProps> {
   static displayName = 'ChartBackground';
 
   render() {

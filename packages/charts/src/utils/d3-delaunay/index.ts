@@ -826,7 +826,7 @@ class Polygon {
   }
 }
 
-export class Voronoi<P> implements VoronoiI<P> {
+class Voronoi<P> implements VoronoiI<P> {
   xmin: number;
   ymin: number;
   xmax: number;

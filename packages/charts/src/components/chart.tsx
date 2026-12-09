@@ -12,13 +12,15 @@ import type { CSSProperties, ReactNode } from 'react';
 import React, { createRef } from 'react';
 import { Provider } from 'react-redux';
 import type { OptionalKeys } from 'utility-types';
-import { v4 as uuidv4 } from 'uuid';
 
 import { ChartBackground } from './chart_background';
 import { ChartContainer } from './chart_container';
 import { ChartDPRObserver } from './chart_dpr_observer';
 import { ChartResizer } from './chart_resizer';
 import { ChartStatus } from './chart_status';
+import type { HeadlessRender } from './headless_context';
+import { HeadlessContext } from './headless_context';
+import { renderHeadless } from './headless_render';
 import { Legend } from './legend/legend';
 import { getElementZIndex } from './portal/utils';
 import { paintStageToCanvas } from './stage';
@@ -36,7 +38,7 @@ import { getInternalChartStateSelector, chartSelectorsRegistry } from '../state/
 import { getInternalIsInitializedSelector, InitStatus } from '../state/selectors/get_internal_is_intialized';
 import type { ChartSize } from '../utils/chart_size';
 import { getChartSize, getFixedChartSize } from '../utils/chart_size';
-import { LayoutDirection } from '../utils/common';
+import { LayoutDirection, uniqueChartId } from '../utils/common';
 import { deepEqual } from '../utils/fast_deep_equal';
 import { LIGHT_THEME } from '../utils/themes/light_theme';
 
@@ -69,16 +71,31 @@ export class Chart extends React.Component<ChartProps, ChartState> {
     renderer: 'canvas',
   };
 
+  /** @internal */
+  static contextType = HeadlessContext;
+
+  /**
+   * How the headless entry, a file of its own, reaches the chart it renders: through the class it is given.
+   * @internal
+   */
+  static renderHeadless = renderHeadless;
+
   private unsubscribeToStore: Unsubscribe;
 
   private chartStore: Store<GlobalChartState>;
+
+  private headless: HeadlessRender | null;
 
   private chartContainerRef: React.RefObject<HTMLDivElement>;
 
   private chartStageRef: React.RefObject<StageElement>;
 
-  constructor(props: ChartProps) {
+  constructor(props: ChartProps);
+  /** @internal */
+  constructor(props: ChartProps, headless?: HeadlessRender | null);
+  constructor(props: ChartProps, headless?: HeadlessRender | null) {
     super(props);
+    this.headless = headless ?? null;
     this.chartContainerRef = createRef();
     this.chartStageRef = createRef();
 
@@ -86,14 +103,30 @@ export class Chart extends React.Component<ChartProps, ChartState> {
     chartSelectorsRegistry.setChartSelectors(chartTypeSelectors);
 
     // set up the redux store
-    const id = props.id ?? uuidv4();
-    this.chartStore = createChartStore(id, this.props.title, this.props.description, this.props.renderer);
-    this.state = {
-      legendDirection: LayoutDirection.Vertical,
-      paddingLeft: LIGHT_THEME.chartMargins.left,
-      paddingRight: LIGHT_THEME.chartMargins.right,
-      displayTitles: true,
-    };
+    const id = props.id ?? uniqueChartId();
+    this.chartStore = headless?.store ?? createChartStore(id, props.title, props.description, props.renderer);
+    if (headless?.collect) {
+      headless.charts += 1;
+      headless.store = this.chartStore;
+      headless.size = getFixedChartSize(this.props.size);
+    }
+    // a store that is already initialized, as in a render without a DOM, is reflected from the first render
+    const state = this.chartStore.getState();
+    this.state =
+      getInternalIsInitializedSelector(state) === InitStatus.Initialized
+        ? getChartContainerUpdateStateSelector(state)
+        : {
+            legendDirection: LayoutDirection.Vertical,
+            paddingLeft: LIGHT_THEME.chartMargins.left,
+            paddingRight: LIGHT_THEME.chartMargins.right,
+            displayTitles: true,
+          };
+    // A render without a DOM draws once from a store that is already filled: nothing would re-render, and
+    // callbacks written for a browser must not run there.
+    if (headless) {
+      this.unsubscribeToStore = () => {};
+      return;
+    }
     this.unsubscribeToStore = this.chartStore.subscribe(() => {
       const state = this.chartStore.getState();
       const internalChartState = getInternalChartStateSelector(state);
@@ -183,6 +216,9 @@ export class Chart extends React.Component<ChartProps, ChartState> {
     const chartContentClassNames = classNames('echChartContent', className, {
       'echChartContent--column': this.state.legendDirection === LayoutDirection.Horizontal,
     });
+
+    // the first pass of a render without a DOM only gathers the specs
+    if (this.headless?.collect) return <Provider store={this.chartStore}>{this.props.children}</Provider>;
 
     return (
       <Provider store={this.chartStore}>

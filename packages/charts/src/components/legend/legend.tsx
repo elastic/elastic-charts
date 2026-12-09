@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import classNames from 'classnames';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -61,12 +59,12 @@ interface LegendStateProps {
 }
 
 interface LegendDispatchProps {
-  onItemOutAction: typeof onLegendItemOutAction;
-  onItemOverAction: typeof onLegendItemOverAction;
-  onToggleDeselectSeriesAction: typeof onToggleDeselectSeriesAction;
-  clearTemporaryColors: typeof clearTemporaryColors;
-  setTemporaryColor: typeof setTemporaryColor;
-  setPersistedColor: typeof setPersistedColor;
+  onItemOutAction: () => void;
+  onItemOverAction: (...args: Parameters<typeof onLegendItemOverAction>) => void;
+  onToggleDeselectSeriesAction: (...args: Parameters<typeof onToggleDeselectSeriesAction>) => void;
+  clearTemporaryColors: () => void;
+  setTemporaryColor: (...args: Parameters<typeof setTemporaryColor>) => void;
+  setPersistedColor: (...args: Parameters<typeof setPersistedColor>) => void;
 }
 
 function LegendComponent(props: LegendStateProps & LegendDispatchProps) {
@@ -202,18 +200,14 @@ function LegendComponent(props: LegendStateProps & LegendDispatchProps) {
   );
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): LegendDispatchProps =>
-  bindActionCreators(
-    {
-      onToggleDeselectSeriesAction,
-      onItemOutAction: onLegendItemOutAction,
-      onItemOverAction: onLegendItemOverAction,
-      clearTemporaryColors,
-      setTemporaryColor,
-      setPersistedColor,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onToggleDeselectSeriesAction,
+  onItemOutAction: onLegendItemOutAction,
+  onItemOverAction: onLegendItemOverAction,
+  clearTemporaryColors,
+  setTemporaryColor,
+  setPersistedColor,
+};
 
 const EMPTY_DEFAULT_STATE: LegendStateProps = {
   chartDimensions: { width: 0, height: 0, left: 0, top: 0 },

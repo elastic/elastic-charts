@@ -11,11 +11,6 @@ import type { $Values } from 'utility-types';
 import type { CalendarUnit } from './chrono';
 import { addTime, propsFromCalendarObj } from './chrono';
 
-const timeProps = ['epochSeconds', 'dayOfWeek'];
-
-/** @internal */
-export const timeProp = Object.fromEntries(timeProps.map((propName, i) => [propName, i]));
-
 /** @public */
 export const TimeProp = Object.freeze({
   EpochSeconds: 0 as const,
@@ -24,7 +19,7 @@ export const TimeProp = Object.freeze({
 /** @public */
 export type TimeProp = $Values<typeof TimeProp>;
 
-const zonedDateTimeFromCache: Record<string, [number, number]> = {}; // without caching, even luxon is choppy with zoom and pan
+const zonedDateTimeFromCache: Record<string, [number, number]> = {}; // asked again on every frame of a zoom or pan
 
 interface TemporalArgs {
   timeZone: string;
@@ -49,7 +44,7 @@ export const cachedZonedDateTimeFrom = (temporalArgs: TemporalArgs) => {
   return result;
 };
 
-const deltaTimeCache: Record<string, number> = {}; // without caching, even luxon is choppy with zoom and pan
+const deltaTimeCache: Record<string, number> = {}; // asked again on every frame of a zoom or pan
 
 /** @internal */
 export const cachedTimeDelta = (temporalArgs: TemporalArgs, unit: CalendarUnit, count: number) => {

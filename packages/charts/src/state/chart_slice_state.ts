@@ -14,20 +14,23 @@ import type { PointerEvent } from '../specs';
 import type { SpecList } from '../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import type { Dimensions } from '../utils/dimensions';
 
-/** @internal */
-export interface ExternalEventsState {
+interface ExternalEventsState {
   pointer: PointerEvent | null;
 }
 
-/** @internal */
-export type ChartId = string;
+type ChartId = string;
 
 /** @internal */
 export interface ChartSliceState {
   /**
-   * a unique ID for each chart used by re-reselect to memoize selector per chart
+   * the ID the chart was given, which several charts on a page may share
    */
   chartId: ChartId;
+  /**
+   * Tells this chart instance from every other, even one with the same chart ID. The selectors keep their
+   * memos under it weakly, which requires a type `object`: the memos go once no state of the chart is left.
+   */
+  uniqueChartKey: object;
   /**
    * Chart title
    */
