@@ -7,7 +7,7 @@
  */
 
 import { getComputedScalesSelector } from './get_computed_scales';
-import { getElementAtCursorPositionSelector } from './get_elements_at_cursor_pos';
+import { getCursorGeometriesSelector } from './get_elements_at_cursor_pos';
 import { getOrientedProjectedPointerPositionSelector } from './get_oriented_projected_pointer_position';
 import { getProjectedPointerPositionSelector } from './get_projected_pointer_position';
 import { getSiDataSeriesMapSelector } from './get_si_dataseries_map';
@@ -36,7 +36,7 @@ import { defaultXYLegendSeriesSort } from '../../utils/default_series_sort_fn';
 import type { DataSeries } from '../../utils/series';
 import { isBandedSpec } from '../../utils/series';
 import type { BasicSeriesSpec, AxisSpec } from '../../utils/specs';
-import { isBubbleSeriesSpec } from '../../utils/specs';
+import { isBubbleSeriesSpec, SeriesType } from '../../utils/specs';
 import { getAxesSpecForSpecId, getSpecDomainGroupId, getSpecsById } from '../utils/spec';
 import type { ComputedScales } from '../utils/types';
 
@@ -69,7 +69,7 @@ export const getTooltipInfoAndGeomsSelector = createCustomCachedSelector(
     getChartRotationSelector,
     hasSingleSeriesSelector,
     getComputedScalesSelector,
-    getElementAtCursorPositionSelector,
+    getCursorGeometriesSelector,
     getSiDataSeriesMapSelector,
     getExternalPointerEventStateSelector,
     getTooltipSpecSelector,
@@ -86,7 +86,7 @@ function getTooltipAndHighlightFromValue(
   chartRotation: Rotation,
   hasSingleSeries: boolean,
   scales: ComputedScales,
-  matchingGeoms: IndexedGeometry[],
+  { elements: matchingGeoms, snappedX }: ReturnType<typeof getCursorGeometriesSelector>,
   seriesIdentifierDataSeriesMap: Record<string, DataSeries>,
   externalPointerEvent: PointerEvent | null,
   tooltip: TooltipSpec,
@@ -133,7 +133,6 @@ function getTooltipAndHighlightFromValue(
   let isBubbleHeader = false;
   const highlightedGeometries: IndexedGeometry[] = [];
   const highlightedPoints: PointGeometry[] = [];
-  const hoveredPointsMap = new Map<string, { geom: PointGeometry; index: number }>();
   const xValues = new Set<any>();
   const hideNullValues = !tooltip.showNullValues;
   const values = matchingGeoms
@@ -176,31 +175,7 @@ function getTooltipAndHighlightFromValue(
 
         if (isGeometryHovered) {
           isTooltipHighlighted = true;
-
-          if (isPointGeometry(indexedGeometry)) {
-            // If Point Geometries overlap, then highlight the one with the highest sortingOrder
-            const hoveredPointKey = `${indexedGeometry.x}_${indexedGeometry.y}_${indexedGeometry.radius}`;
-            const existingGeom = hoveredPointsMap.get(hoveredPointKey);
-
-            if (!existingGeom) {
-              // No existing geometry -> add the current one
-              hoveredPointsMap.set(hoveredPointKey, { geom: indexedGeometry, index: highlightedGeometries.length });
-              highlightedGeometries.push(indexedGeometry);
-            } else {
-              // Already an existing geometry -> check if the current one has a higher sortingOrder
-              const currentDs = seriesIdentifierDataSeriesMap[indexedGeometry.seriesIdentifier.key];
-              const existingDs = seriesIdentifierDataSeriesMap[existingGeom.geom.seriesIdentifier.key];
-              const shouldReplaceExistingGeometry =
-                currentDs && existingDs && currentDs.sortOrder > existingDs.sortOrder;
-
-              if (shouldReplaceExistingGeometry) {
-                hoveredPointsMap.set(hoveredPointKey, { geom: indexedGeometry, index: existingGeom.index });
-                highlightedGeometries[existingGeom.index] = indexedGeometry;
-              }
-            }
-          } else {
-            highlightedGeometries.push(indexedGeometry);
-          }
+          highlightedGeometries.push(indexedGeometry);
         }
         if (isLineAreaPoint) {
           // Geometry is area/line point -> bucket highlight
@@ -225,15 +200,16 @@ function getTooltipAndHighlightFromValue(
         isBubbleHeader = isBubble;
         // if we have a tooltipHeaderFormatter, then don't pass in the xAxis as the user will define a formatter
         const formatterAxis = tooltip.headerFormatter ? undefined : xAxis;
-        header = formatTooltipHeader(indexedGeometry, spec, formatterAxis);
+        header = formatTooltipHeader(snappedX ?? indexedGeometry.value.x, spec, formatterAxis);
       }
 
       xValues.add(indexedGeometry.value.x);
 
-      return [...acc, formattedTooltip];
+      acc.push(formattedTooltip);
+      return acc;
     }, []);
 
-  if (isBubbleHeader && values.length > 1 && xValues.size === values.length) {
+  if (snappedX === null && isBubbleHeader && values.length > 1 && xValues.size === values.length) {
     // TODO: remove after tooltip redesign
     header = null;
   }
@@ -248,7 +224,7 @@ function getTooltipAndHighlightFromValue(
       header,
       values: sortedTooltipValues,
     },
-    highlightedGeometries,
+    highlightedGeometries: topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true),
     highlightedPoints,
   };
 }
@@ -284,6 +260,37 @@ export const getTooltipInfoSelector = createCustomCachedSelector(
 export const getHighlightedGeomsSelector = createCustomCachedSelector(
   [getHighlightedTooltipTooltipValuesSelector],
   ({ highlightedGeometries }): IndexedGeometry[] => highlightedGeometries,
+);
+
+// Overlapping line and area points use the highest series sorting order. Bubble callbacks
+// retain every hit datum, while the highlighter needs only the top marker at each position.
+function topPoints(geometries: IndexedGeometry[], series: Record<string, DataSeries>, keepBubbleData: boolean) {
+  if (geometries.length < 2) return geometries;
+  const result: IndexedGeometry[] = [];
+  const pointIndices = new Map<string, number>();
+  for (const geom of geometries) {
+    if (!isPointGeometry(geom) || (keepBubbleData && geom.seriesType === SeriesType.Bubble)) {
+      result.push(geom);
+      continue;
+    }
+    const key = `${geom.x + geom.transform.x}_${geom.y + geom.transform.y}_${geom.radius}`;
+    const index = pointIndices.get(key);
+    if (index === undefined) {
+      pointIndices.set(key, result.length);
+      result.push(geom);
+    } else {
+      const current = series[geom.seriesIdentifier.key];
+      const previous = series[result[index]!.seriesIdentifier.key];
+      if (current && previous && current.sortOrder > previous.sortOrder) result[index] = geom;
+    }
+  }
+  return result;
+}
+
+/** @internal */
+export const getHighlightMarkersSelector = createCustomCachedSelector(
+  [getHighlightedGeomsSelector, getSiDataSeriesMapSelector],
+  (geometries, series) => topPoints(geometries, series, false),
 );
 
 /** @internal */

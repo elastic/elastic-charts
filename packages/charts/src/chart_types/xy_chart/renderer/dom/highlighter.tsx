@@ -26,7 +26,7 @@ import { computeChartLayoutSelector } from '../../state/selectors/compute_chart_
 import { computeChartTransformSelector } from '../../state/selectors/compute_chart_transform';
 import { getSeriesSpecsSelector } from '../../state/selectors/get_specs';
 import {
-  getHighlightedGeomsSelector,
+  getHighlightMarkersSelector,
   getHighlightedPointsSelector,
 } from '../../state/selectors/get_tooltip_values_highlighted_geoms';
 import type { Transform } from '../../state/utils/types';
@@ -148,7 +148,7 @@ class HighlighterComponent extends React.Component<HighlighterProps> {
 
             return (
               <g
-                key={baseKey}
+                key={`${baseKey}-${geom.radius}`}
                 transform={geomTransform}
                 clipPath={geom.value.mark !== null ? `url(#${clipPathId})` : undefined}
               >
@@ -209,7 +209,7 @@ const mapStateToProps = (state: GlobalChartState): HighlighterProps => {
     chartId,
     zIndex,
     isBrushing: isBrushingSelector(state),
-    highlightedGeometries: getHighlightedGeomsSelector(state),
+    highlightedGeometries: getHighlightMarkersSelector(state),
     highlightedPoints: getHighlightedPointsSelector(state),
     chartTransform: computeChartTransformSelector(state),
     chartDimensions: computeChartLayoutSelector(state).dimensions.chartDimensions,

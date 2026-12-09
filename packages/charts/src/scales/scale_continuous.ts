@@ -214,6 +214,7 @@ export class ScaleContinuous {
 
     if (leftIndex === 0) {
       const [dataValue = NaN] = data;
+      if (this.bandwidth === 0) return { value: dataValue, withinBandwidth: true };
       const withinBandwidth = invertedValue >= dataValue;
       return {
         withinBandwidth,

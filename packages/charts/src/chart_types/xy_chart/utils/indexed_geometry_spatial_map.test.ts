@@ -32,6 +32,18 @@ describe('IndexedGeometrySpatialMap', () => {
     expect(map.find({ x: 100, y: 0 }, 10)[0]).toBe(valid);
   });
 
+  it('returns every datum at a shared center and checks each radius independently', () => {
+    const groups = [20, 50, 80].map((y) =>
+      [1, 2, 3, 4].map((radius) => MockPointGeometry.default({ x: 100, y, radius, value: { datum: { y, radius } } })),
+    );
+    const map = new IndexedGeometrySpatialMap(groups.flat());
+    for (const group of groups) {
+      const { x, y } = group[0]!;
+      expect(map.find({ x, y }, 0)).toEqual(group);
+      expect(map.find({ x: x + 3, y }, 0)).toEqual(group.slice(2));
+    }
+  });
+
   it('finds a large overlapping point beyond a smaller neighbor', () => {
     const points = [
       MockPointGeometry.default({ x: 0, y: 0, radius: 1 }),

@@ -54,6 +54,8 @@ export type ClippedRanges = [number, number][];
 
 /** @internal */
 export interface PointGeometry {
+  /** Row within the bubble data series. */
+  dataIndex?: number;
   seriesIdentifier: XYChartSeriesIdentifier;
   seriesType: SeriesType;
   x: number;

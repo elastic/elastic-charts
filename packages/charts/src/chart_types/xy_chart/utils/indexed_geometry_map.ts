@@ -56,7 +56,7 @@ export class IndexedGeometryMap {
   }
 
   /** whether there are geometries found by their x, eg. bars or the points of a line */
-  private hasLinearGeometries() {
+  hasLinearGeometries() {
     return this.linearMap.size > 0 || this.lookupKeys.size > 0;
   }
 

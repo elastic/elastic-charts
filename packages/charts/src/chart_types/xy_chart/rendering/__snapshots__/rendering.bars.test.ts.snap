@@ -2814,7 +2814,6 @@ IndexedGeometryMap {
     "hitRadiusCache": undefined,
     "map": null,
     "pointGeometries": [],
-    "points": [],
     "searchStartIndex": 0,
   },
 }

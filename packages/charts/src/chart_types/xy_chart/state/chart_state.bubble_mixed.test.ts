@@ -8,11 +8,17 @@
 
 import type { Store } from '@reduxjs/toolkit';
 
-import { getTooltipInfoAndGeomsSelector } from './selectors/get_tooltip_values_highlighted_geoms';
+import { getProjectedScaledValues } from './selectors/get_projected_scaled_values';
+import {
+  getHighlightMarkersSelector,
+  getTooltipInfoAndGeomsSelector,
+} from './selectors/get_tooltip_values_highlighted_geoms';
 import { createOnClickCaller } from './selectors/on_click_caller';
+import { createOnElementOverCaller } from './selectors/on_element_over_caller';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../mocks/specs';
 import { MockStore } from '../../../mocks/store';
 import { ScaleType } from '../../../scales/constants';
+import type { SettingsSpec } from '../../../specs';
 import { PointerEventType } from '../../../specs/settings_types';
 import { onExternalPointerEvent } from '../../../state/actions/events';
 import { onMouseDown, onMouseUp, onPointerMove } from '../../../state/actions/mouse';
@@ -34,6 +40,7 @@ const BUBBLE_D = { x: 1.2, y: 8, id: 'D' }; // at 120, 20, close to A
 
 describe('XYChart - bubble series mixed with a line series', () => {
   let store: Store<GlobalChartState>;
+  let onElementOver: jest.Mock<void, any[]>;
   let onElementClick: jest.Mock<void, any[]>;
 
   const hover = (x: number, y: number) => {
@@ -51,19 +58,30 @@ describe('XYChart - bubble series mixed with a line series', () => {
   };
   const row = (specId: string, datum: unknown, isHighlighted = false) => ({ specId, datum, isHighlighted });
 
-  const setup = (bubbleData: Array<{ x: number; y: number | null; id: string }>) => {
+  const setup = (
+    bubbleData: Array<{ x: number; y: number | null; id: string }>,
+    lineData: Array<{ x: number; y: number | null }> = LINE_DATA,
+    settings: Pick<Partial<SettingsSpec>, 'xDomain'> = {},
+    axes: ReturnType<typeof MockGlobalSpec.yAxis>[] = [],
+  ) => {
     store = MockStore.default({ width: 400, height: 100, top: 0, left: 0 });
     onElementClick = jest.fn();
     const onClick = createOnClickCaller();
-    store.subscribe(() => onClick(store.getState()));
+    onElementOver = jest.fn();
+    const onOver = createOnElementOverCaller();
+    store.subscribe(() => {
+      onClick(store.getState());
+      onOver(store.getState());
+    });
     MockStore.addSpecs(
       [
-        MockGlobalSpec.settingsNoMargins({ onElementClick }),
+        MockGlobalSpec.settingsNoMargins({ ...settings, onElementClick, onElementOver }),
+        ...axes,
         MockSeriesSpec.line({
           id: 'line',
           xScaleType: ScaleType.Linear,
           yScaleType: ScaleType.Linear,
-          data: LINE_DATA,
+          data: lineData,
         }),
         MockSeriesSpec.bubble({
           id: 'bubble',
@@ -108,6 +126,56 @@ describe('XYChart - bubble series mixed with a line series', () => {
     expect(onElementClick.mock.calls[0]?.[0].map(([value, series]: any[]) => [value.datum, series.specId])).toEqual([
       [BUBBLE_B, 'bubble'],
     ]);
+  });
+
+  it('passes every coincident bubble datum to hover and click listeners', () => {
+    const second = { ...BUBBLE_A, id: 'second trace' };
+    setup([BUBBLE_A, second]);
+    const position = { x: 100, y: 20 };
+    const { rows } = hover(position.x, position.y);
+    expect(rows.filter(({ isHighlighted }) => isHighlighted)).toEqual([
+      row('bubble', BUBBLE_A, true),
+      row('bubble', second, true),
+    ]);
+    const elements = [BUBBLE_A, second].map((datum) => [
+      expect.objectContaining({ datum }),
+      expect.objectContaining({ specId: 'bubble' }),
+    ]);
+    expect(onElementOver).toHaveBeenLastCalledWith(elements);
+    expect(getHighlightMarkersSelector(store.getState())).toHaveLength(1);
+    store.dispatch(onMouseDown({ position, time: 100 }));
+    store.dispatch(onMouseUp({ position, time: 200 }));
+    expect(onElementClick).toHaveBeenCalledWith(elements, expect.anything());
+  });
+
+  it('ignores a bubble just outside the Y domain even within the point buffer', () => {
+    setup([{ x: 2.05, y: 10.4, id: 'clipped' }], LINE_DATA, {}, [
+      MockGlobalSpec.yAxis({ domain: { min: 0, max: 10 }, hide: true }),
+    ]);
+    expect(hover(200, 2)).toEqual({ header: 2, rows: [row('line', LINE_DATA[2])], highlighted: [] });
+  });
+
+  it('keeps the snapped line X in the header when the line sample is null', () => {
+    setup(
+      [BUBBLE_C],
+      LINE_DATA.map((point) => (point.x === 2 ? { ...point, y: null } : point)),
+    );
+    expect(hover(240, 50)).toEqual({ header: 2, rows: [row('bubble', BUBBLE_C, true)], highlighted: [BUBBLE_C] });
+    expect(getProjectedScaledValues(store.getState())?.x).toBe(2);
+  });
+
+  it('picks a bubble before the first line sample with a zero minimum interval', () => {
+    const lineData = [
+      { x: 2, y: 0 },
+      { x: 4, y: 10 },
+    ];
+    setup([BUBBLE_A], lineData, { xDomain: { min: 0, max: 4, minInterval: 0 } });
+    expect(hover(100, 20)).toEqual({
+      header: 2,
+      rows: [row('line', lineData[0]), row('bubble', BUBBLE_A, true)],
+      highlighted: [BUBBLE_A],
+    });
+    expect(getProjectedScaledValues(store.getState())?.x).toBe(2);
   });
 
   it('finds valid bubbles after a bubble with a missing y', () => {

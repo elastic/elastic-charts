@@ -26,8 +26,15 @@ import type { ComputedScales } from '../utils/types';
 
 const getExternalPointerEventStateSelector = (state: GlobalChartState) => state.externalEvents.pointer;
 
+interface CursorGeometries {
+  elements: IndexedGeometry[];
+  snappedX: number | string | null;
+}
+
+const EMPTY: CursorGeometries = { elements: [], snappedX: null };
+
 /** @internal */
-export const getElementAtCursorPositionSelector = createCustomCachedSelector(
+export const getCursorGeometriesSelector = createCustomCachedSelector(
   [
     getOrientedProjectedPointerPositionSelector,
     getComputedScalesSelector,
@@ -40,6 +47,12 @@ export const getElementAtCursorPositionSelector = createCustomCachedSelector(
   getElementAtCursorPosition,
 );
 
+/** @internal */
+export const getElementAtCursorPositionSelector = createCustomCachedSelector(
+  [getCursorGeometriesSelector],
+  ({ elements }) => elements,
+);
+
 function getElementAtCursorPosition(
   orientedProjectedPointerPosition: PointerPosition,
   scales: ComputedScales,
@@ -48,35 +61,31 @@ function getElementAtCursorPosition(
   externalPointerEvent: PointerEvent | null,
   { dimensions: { chartDimensions } }: { dimensions: { chartDimensions: Dimensions } },
   { pointBuffer }: SettingsSpec,
-): IndexedGeometry[] {
+): CursorGeometries {
   if (isValidPointerOverEvent(scales.xScale, externalPointerEvent)) {
-    if (isNil(externalPointerEvent.x)) {
-      return [];
-    }
+    if (isNil(externalPointerEvent.x)) return EMPTY;
 
     const x = scales.xScale.pureScale(externalPointerEvent.x);
 
     if (Number.isNaN(x) || x > chartDimensions.width + chartDimensions.left || x < 0) {
-      return [];
+      return EMPTY;
     }
-    // an external event has an x only, so it finds no geometry by position
-    return geometriesIndex.find(externalPointerEvent.x, pointBuffer);
+    // Synced cursors use the shared domain X. Spatial picking needs a local pointer position.
+    return { elements: geometriesIndex.find(externalPointerEvent.x, pointBuffer), snappedX: externalPointerEvent.x };
   }
   const xValue = scales.xScale.invertWithStep(
     orientedProjectedPointerPosition.x,
     geometriesIndexKeys as number[],
   ).value;
-  if (isNil(xValue) || Number.isNaN(xValue)) {
-    return [];
-  }
-  // get the elements at cursor position
-  return geometriesIndex
+  const snappedX = isNil(xValue) || Number.isNaN(xValue) ? null : xValue;
+  const elements = geometriesIndex
     .find(
-      xValue,
+      snappedX,
       pointBuffer,
       orientedProjectedPointerPosition,
       orientedProjectedPointerPosition.horizontalPanelValue,
       orientedProjectedPointerPosition.verticalPanelValue,
     )
     .sort(sortClosestToPoint(orientedProjectedPointerPosition));
+  return { elements, snappedX: geometriesIndex.hasLinearGeometries() ? snappedX : null };
 }
