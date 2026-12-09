@@ -235,4 +235,5 @@ export const createChartStore = (chartId: string, title?: string, description?: 
  */
 export type GlobalChartState = ReturnType<ReturnType<typeof createChartStore>['getState']>;
 
-type ChartDispatch = ReturnType<typeof createChartStore>['dispatch'];
+/** @internal */
+export type ChartDispatch = ReturnType<typeof createChartStore>['dispatch'];
