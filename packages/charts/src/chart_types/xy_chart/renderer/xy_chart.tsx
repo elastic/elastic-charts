@@ -18,7 +18,7 @@ import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
 import { onChartRendered } from '../../../state/actions/chart';
-import type { GlobalChartState } from '../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { PanelGeoms } from '../../../state/selectors/compute_panels';
 import { computePanelsSelectors } from '../../../state/selectors/compute_panels';
@@ -81,15 +81,11 @@ export interface ReactiveChartStateProps {
   devicePixelRatio: number;
 }
 
-interface ReactiveChartDispatchProps {
-  onChartRendered: () => void;
-}
-
 interface ReactiveChartOwnProps {
   forwardCanvasRef: RefObject<StageElement>;
 }
 
-type XYChartProps = ReactiveChartStateProps & ReactiveChartDispatchProps & ReactiveChartOwnProps;
+type XYChartProps = ReactiveChartStateProps & DispatchProps & ReactiveChartOwnProps;
 
 class XYChartComponent extends React.Component<XYChartProps> {
   static displayName = 'XYChart';
@@ -121,7 +117,7 @@ class XYChartComponent extends React.Component<XYChartProps> {
       renderer,
       devicePixelRatio,
       chartId,
-      onChartRendered: rendered,
+      dispatch,
     } = this.props;
 
     if (isChartEmpty) {
@@ -140,7 +136,7 @@ class XYChartComponent extends React.Component<XYChartProps> {
             idPrefix={`${chartId}-xy`}
             forwardStageRef={forwardCanvasRef}
             paint={this.paint}
-            onRendered={rendered}
+            onRendered={() => dispatch(onChartRendered())}
           />
           {!debug && <ScreenReaderSummary />}
         </figure>
@@ -149,10 +145,6 @@ class XYChartComponent extends React.Component<XYChartProps> {
     );
   }
 }
-
-const mapDispatchToProps = {
-  onChartRendered,
-};
 
 /**
  * The props the XY renderer draws from. The chart state must be initialized.
@@ -193,4 +185,4 @@ const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStatePro
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => getXYChartRendererProps(state);
 
 /** @internal */
-export const XYChart = connect(mapStateToProps, mapDispatchToProps)(XYChartComponent);
+export const XYChart = connect(mapStateToProps)(XYChartComponent);

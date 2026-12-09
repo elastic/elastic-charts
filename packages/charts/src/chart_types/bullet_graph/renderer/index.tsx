@@ -18,7 +18,7 @@ import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
 import type { ElementOverListener } from '../../../specs';
 import { onChartRendered } from '../../../state/actions/chart';
-import type { GlobalChartState } from '../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
@@ -61,10 +61,6 @@ interface StateProps {
   devicePixelRatio: number;
 }
 
-interface DispatchProps {
-  onChartRendered: () => void;
-}
-
 interface OwnProps {
   forwardStageRef: RefObject<StageElement>;
 }
@@ -87,7 +83,7 @@ const Component = (props: Props) => {
     metricStyle,
     chartId,
     hasTitles,
-    onChartRendered: dispatchOnChartRendered,
+    dispatch,
     devicePixelRatio,
   } = props;
 
@@ -115,7 +111,7 @@ const Component = (props: Props) => {
         idPrefix={`${chartId}-bullet`}
         forwardStageRef={forwardStageRef}
         paint={paint}
-        onRendered={dispatchOnChartRendered}
+        onRendered={() => dispatch(onChartRendered())}
       />
       <ScreenReaderSummary />
       {dimensions.shouldRenderMetric && (
@@ -138,10 +134,6 @@ const Component = (props: Props) => {
 };
 
 Component.displayName = 'Bullet';
-
-const mapDispatchToProps = {
-  onChartRendered,
-};
 
 const mapStateToProps = (state: GlobalChartState): StateProps => {
   const { bulletGraph: style, metric: metricStyle } = getChartThemeSelector(state);
@@ -169,4 +161,4 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
 };
 
 /** @internal */
-export const BulletRenderer = connect(mapStateToProps, mapDispatchToProps)(Component);
+export const BulletRenderer = connect(mapStateToProps)(Component);

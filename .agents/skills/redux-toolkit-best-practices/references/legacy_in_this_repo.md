@@ -9,7 +9,7 @@ Status values: **current**, **intentional exception**, **legacy** (do not copy; 
 ### 1. `connect` + `mapStateToProps` / `mapDispatchToProps` + `bindActionCreators`
 
 - Status: legacy. React-Redux documents hooks as the default API; `connect` still works in 9.x but is not the recommended style for new code.
-- Where: `grep -rln "connect(" packages/charts/src` (28 files), `grep -rln bindActionCreators packages/charts/src` (15 files), 21 class components.
+- Where: `grep -rln "connect(" packages/charts/src` (28 files), `grep -rln mapDispatchToProps packages/charts/src` (4 files), 21 class components. Nothing calls `bindActionCreators`. The specs parser, the tooltip, the legend and the annotations give `connect` an object of action creators, because they hand the callbacks on and `connect` binds each once for the connected instance; the other connected components dispatch through the `dispatch` prop that `connect` passes when it is given no action creators.
 - Why it matters: class + `connect` prop plumbing hides which state a component reads, needs hand-written prop types, and blocks function-component features.
 - Migrate to: a function component using pre-typed hooks.
   - Class components cannot call hooks. Convert the component, or add a thin function wrapper that reads with hooks and passes props down, then remove `connect`.

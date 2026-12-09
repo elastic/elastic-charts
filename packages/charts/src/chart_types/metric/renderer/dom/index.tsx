@@ -28,7 +28,7 @@ import { colorToRgba, RGBATupleToString } from '../../../../common/color_library
 import type { Color } from '../../../../common/colors';
 import type { BasicListener, ElementClickListener, ElementOverListener } from '../../../../specs';
 import { onChartRendered as onChartRenderedAction } from '../../../../state/actions/chart';
-import type { GlobalChartState } from '../../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
@@ -57,10 +57,6 @@ interface StateProps {
   onElementOver?: ElementOverListener;
 }
 
-interface DispatchProps {
-  onChartRendered: () => void;
-}
-
 function getTextContrastOptions(style: MetricStyle): TextContrastOptions {
   return {
     text: { lightColor: colorToRgba(style.textLightColor), darkColor: colorToRgba(style.textDarkColor) },
@@ -84,10 +80,10 @@ function Component({
   onElementOut,
   onElementOver,
   locale,
-  onChartRendered,
+  dispatch,
 }: StateProps & DispatchProps) {
   useEffect(() => {
-    onChartRendered();
+    dispatch(onChartRenderedAction());
   });
 
   if (!spec || width === 0 || height === 0) {
@@ -244,10 +240,6 @@ function Component({
 
 Component.displayName = 'Metric';
 
-const mapDispatchToProps = {
-  onChartRendered: onChartRenderedAction,
-};
-
 const mapStateToProps = (state: GlobalChartState): StateProps => {
   const { onElementClick, onElementOut, onElementOver, locale } = getSettingsSpecSelector(state);
   const { metric: style } = getChartThemeSelector(state);
@@ -267,4 +259,4 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
 };
 
 /** @internal */
-export const Metric = connect(mapStateToProps, mapDispatchToProps)(Component);
+export const Metric = connect(mapStateToProps)(Component);

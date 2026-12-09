@@ -13,7 +13,7 @@ import { connect } from 'react-redux';
 import { ScreenReaderSummary } from '../../../../components/accessibility';
 import type { SettingsSpec, WordCloudElementEvent } from '../../../../specs/settings';
 import { onChartRendered } from '../../../../state/actions/chart';
-import type { GlobalChartState } from '../../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
@@ -170,21 +170,17 @@ interface ReactiveChartStateProps {
   onElementOut?: SettingsSpec['onElementOut'];
 }
 
-interface ReactiveChartDispatchProps {
-  onChartRendered: () => void;
-}
-
-type Props = ReactiveChartStateProps & ReactiveChartDispatchProps;
+type Props = ReactiveChartStateProps & DispatchProps;
 
 class Component extends React.Component<Props> {
   static displayName = 'Wordcloud';
 
   componentDidMount() {
-    this.props.onChartRendered();
+    this.props.dispatch(onChartRendered());
   }
 
   componentDidUpdate() {
-    this.props.onChartRendered();
+    this.props.dispatch(onChartRendered());
   }
 
   render() {
@@ -231,10 +227,6 @@ class Component extends React.Component<Props> {
   }
 }
 
-const mapDispatchToProps = {
-  onChartRendered,
-};
-
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
   return {
     geometries: geometries(state),
@@ -247,4 +239,4 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
 };
 
 /** @internal */
-export const Wordcloud = connect(mapStateToProps, mapDispatchToProps)(Component);
+export const Wordcloud = connect(mapStateToProps)(Component);

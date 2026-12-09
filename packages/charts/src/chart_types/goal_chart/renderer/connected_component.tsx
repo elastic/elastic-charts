@@ -16,7 +16,7 @@ import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
 import { onChartRendered } from '../../../state/actions/chart';
-import type { GlobalChartState } from '../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
@@ -42,15 +42,11 @@ interface ReactiveChartStateProps {
   devicePixelRatio: number;
 }
 
-interface ReactiveChartDispatchProps {
-  onChartRendered: () => void;
-}
-
 interface ReactiveChartOwnProps {
   forwardStageRef: RefObject<StageElement>;
 }
 
-type Props = ReactiveChartStateProps & ReactiveChartDispatchProps & ReactiveChartOwnProps;
+type Props = ReactiveChartStateProps & DispatchProps & ReactiveChartOwnProps;
 
 class Component extends React.Component<Props> {
   static displayName = 'Goal';
@@ -69,7 +65,7 @@ class Component extends React.Component<Props> {
       renderer,
       devicePixelRatio,
       chartId,
-      onChartRendered: rendered,
+      dispatch,
     } = this.props;
     if (width === 0 || height === 0) {
       return null;
@@ -84,7 +80,7 @@ class Component extends React.Component<Props> {
           idPrefix={`${chartId}-goal`}
           forwardStageRef={forwardStageRef}
           paint={this.paint}
-          onRendered={rendered}
+          onRendered={() => dispatch(onChartRendered())}
         />
         <ScreenReaderSummary />
         <GoalSemanticDescription bandLabels={bandLabels} firstValue={firstValue} {...a11ySettings} />
@@ -92,10 +88,6 @@ class Component extends React.Component<Props> {
     );
   }
 }
-
-const mapDispatchToProps = {
-  onChartRendered,
-};
 
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
   return {
@@ -112,4 +104,4 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
 };
 
 /** @internal */
-export const Goal = connect(mapStateToProps, mapDispatchToProps)(Component);
+export const Goal = connect(mapStateToProps)(Component);

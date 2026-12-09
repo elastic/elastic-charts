@@ -21,7 +21,7 @@ import type { Painter, RendererType } from '../../../renderers/painter';
 import type { SettingsSpec } from '../../../specs/settings';
 import { onChartRendered } from '../../../state/actions/chart';
 import type { LegendPath } from '../../../state/actions/legend';
-import type { GlobalChartState } from '../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
@@ -66,15 +66,11 @@ interface ReactiveChartStateProps {
   devicePixelRatio: number;
 }
 
-interface ReactiveChartDispatchProps {
-  onChartRendered: () => void;
-}
-
 interface ReactiveChartOwnProps {
   forwardStageRef: RefObject<StageElement>;
 }
 
-type PartitionProps = ReactiveChartStateProps & ReactiveChartDispatchProps & ReactiveChartOwnProps;
+type PartitionProps = ReactiveChartStateProps & DispatchProps & ReactiveChartOwnProps;
 
 /** @internal */
 export type AnimationState = { rafId: number };
@@ -157,7 +153,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
       renderer,
       devicePixelRatio,
       chartId,
-      onChartRendered: rendered,
+      dispatch,
     } = this.props;
     return width === 0 || height === 0 ? null : (
       <figure aria-labelledby={a11ySettings.labelId} aria-describedby={a11ySettings.descriptionId}>
@@ -170,7 +166,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
           idPrefix={`${chartId}-partition`}
           forwardStageRef={forwardStageRef}
           paint={this.paint}
-          onRendered={rendered}
+          onRendered={() => dispatch(onChartRendered())}
         />
         <ScreenReaderSummary />
         <ScreenReaderPartitionTable />
@@ -178,8 +174,6 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
     );
   }
 }
-
-const mapDispatchToProps = { onChartRendered };
 
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
   const multiGeometries = partitionMultiGeometries(state);
@@ -205,4 +199,4 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
 };
 
 /** @internal */
-export const Partition = connect(mapStateToProps, mapDispatchToProps)(PartitionComponent);
+export const Partition = connect(mapStateToProps)(PartitionComponent);

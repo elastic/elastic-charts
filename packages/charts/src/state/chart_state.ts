@@ -38,6 +38,14 @@ import { DEFAULT_SETTINGS_SPEC } from '../specs/default_settings_spec';
 import type { Spec } from '../specs/spec_type';
 import { deepEqual } from '../utils/fast_deep_equal';
 
+/**
+ * What a connected component gets when it is given no action creators: the dispatch of the store of its chart
+ * @internal
+ */
+export interface DispatchProps {
+  dispatch: ChartDispatch;
+}
+
 export type { TooltipInteractionState } from './interactions_state';
 export type { TooltipVisibility } from './tooltip_visibility';
 
@@ -233,3 +241,5 @@ export const createChartStore = (chartId: string, title?: string, description?: 
  * @internal
  */
 export type GlobalChartState = ReturnType<ReturnType<typeof createChartStore>['getState']>;
+
+type ChartDispatch = ReturnType<typeof createChartStore>['dispatch'];
