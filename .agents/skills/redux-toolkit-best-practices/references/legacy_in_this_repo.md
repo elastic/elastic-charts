@@ -49,20 +49,15 @@ export const useAppDispatch = useDispatch.withTypes<ChartDispatch>();
 - Do not: add new non-serializable values to state or actions, or add further check exemptions.
 - Direction: reduce what is non-serializable until the check can be re-enabled (or scoped with `ignoredPaths` for known exceptions) and close the TODO.
 
-### 6. Root `@types/react-redux`
-
-- Status: legacy. Root `package.json` has `"@types/react-redux": "^7.1.20"` while `react-redux` is 9.x, which ships its own types.
-- Action: verify (typecheck without it) and remove. Do not assume; confirm nothing imports from the old types.
-
 ## Re-evaluate before extending
 
-### 7. Raw series data in the store
+### 6. Raw series data in the store
 
 - Status: re-evaluate. Specs, including large `data` arrays, live in Redux state, and `skipImmerWalkOfSpecData` freezes the array so Immer does not walk every row.
 - The workaround is a symptom: Redux is holding bulk data it does not need to track. It is also the reason `immutableCheck` is off.
 - Do not extend the workaround to new spec fields without checking whether the data can stay outside draftable state (held by reference, or in a separate non-Redux structure) with only a stable identifier or version in the store.
 
-### 8. `createCustomCachedSelector`
+### 7. `createCustomCachedSelector`
 
 - Status: re-evaluate. 161 selector files use it. It keeps one memo per selector per chart in a module-level `WeakMap` keyed by `uniqueChartKey`, with a draft guard.
 - Likely rationale: module-level selectors are shared by many chart stores, which defeats Reselect's single-entry cache.
@@ -71,7 +66,7 @@ export const useAppDispatch = useDispatch.withTypes<ChartDispatch>();
 
 ## Intentional exceptions (keep)
 
-- `immutableCheck: false`: walking large state after every dispatch dominates update cost. This stays until item 7 is resolved.
+- `immutableCheck: false`: walking large state after every dispatch dominates update cost. This stays until item 6 is resolved.
 - One store per chart instance, created in `createChartStore`.
 - `GlobalChartState` inferred from the store.
 - State internals marked `@internal`, never exported from `packages/charts/src/index.ts` or the API report.

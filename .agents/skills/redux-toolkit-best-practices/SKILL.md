@@ -41,7 +41,6 @@ Summary of what is legacy today (details, counts and migration recipes in the re
 | Setter-style actions (`UPDATE_*`, `SET_*`) | legacy | event-style actions that describe what happened |
 | `serializableCheck: false` (TODO #2078) and functions/class instances in state | legacy debt | keep state and actions serializable; do not add more exceptions |
 | Raw series arrays in the store plus `skipImmerWalkOfSpecData` | re-evaluate | do not extend the workaround; see reference |
-| Root `@types/react-redux ^7` while react-redux 9 ships its own types | legacy | verify and remove |
 | `createCustomCachedSelector` with module-level memo registry | re-evaluate | check `createSelector` (Reselect 5 `weakMapMemoize`) first; keep its draft guard if kept |
 | `immutableCheck: false`, one store per chart, inferred `GlobalChartState`, `@internal` state | intentional / current | keep |
 
