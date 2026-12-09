@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from 'react-redux';
-
 import { getPartitionSpec } from './partition_spec';
 import { getPickedShapesLayerValues } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -25,7 +23,7 @@ import { getSettingsSpecSelector } from '../../../../state/selectors/get_setting
  */
 export function createOnElementOverCaller(): (state: GlobalChartState) => void {
   const prev: { pickedShapes: LayerValue[][] } = { pickedShapes: [] };
-  let selector: Selector<GlobalChartState, void> | null = null;
+  let selector: ((state: GlobalChartState) => void) | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Partition) {
       selector = createCustomCachedSelector(

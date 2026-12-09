@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from 'react-redux';
-
 import type { TooltipAndHighlightedGeoms } from './get_tooltip_values_highlighted_geoms';
 import { getHighlightedTooltipTooltipValuesSelector } from './get_tooltip_values_highlighted_geoms';
 import { ChartType } from '../../..';
@@ -38,7 +36,7 @@ const isOutElement = (prevProps: Props | null, nextProps: Props | null): boolean
  */
 export function createOnElementOutCaller(): (state: GlobalChartState) => void {
   let prevProps: Props | null = null;
-  let selector: Selector<GlobalChartState, void> | null = null;
+  let selector: ((state: GlobalChartState) => void) | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.XYAxis) {
       selector = createCustomCachedSelector(

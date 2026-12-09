@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getGoalSpecSelector } from './get_goal_spec';
 import { getPickedShapesLayerValues } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -27,7 +25,7 @@ import { getSettingsSpecSelector } from '../../../../state/selectors/get_setting
  */
 export function createOnElementClickCaller(): (state: GlobalChartState) => void {
   const prev: { click: PointerStates['lastClick'] } = { click: null };
-  let selector: Selector<GlobalChartState, void> | null = null;
+  let selector: ((state: GlobalChartState) => void) | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Goal) {
       selector = createCustomCachedSelector(

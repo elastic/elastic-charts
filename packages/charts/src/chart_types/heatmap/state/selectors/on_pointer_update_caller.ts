@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getPickedGridCell } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -46,7 +44,7 @@ const hasPointerEventChanged = (prev: PointerEvent, next: PointerEvent | null, c
 export function createOnPointerUpdateCaller(): (state: GlobalChartState) => void {
   let prevPointerEvent: PointerEvent | null = null;
 
-  let selector: Selector<GlobalChartState, void> | null = null;
+  let selector: ((state: GlobalChartState) => void) | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Heatmap) {
       selector = createCustomCachedSelector(

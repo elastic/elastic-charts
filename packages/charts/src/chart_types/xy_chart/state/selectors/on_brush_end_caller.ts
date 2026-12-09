@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Selector } from '@reduxjs/toolkit';
-
 import { computeChartLayoutSelector } from './compute_chart_layout';
 import type { PanelPoints } from './get_brush_area';
 import { getPlotAreaRestrictedPoint, getPointsConstraintToSinglePanel } from './get_brush_area';
@@ -46,7 +44,7 @@ const getLastDragSelector = (state: GlobalChartState) => state.interactions.poin
  */
 export function createOnBrushEndCaller(): (state: GlobalChartState) => void {
   let prevProps: DragCheckProps | null = null;
-  let selector: Selector<GlobalChartState, void> | null = null;
+  let selector: ((state: GlobalChartState) => void) | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.XYAxis) {
       if (!isBrushAvailableSelector(state)) {
