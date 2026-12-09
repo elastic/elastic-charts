@@ -21,15 +21,12 @@ import type { IndexedGeometry, PointGeometry } from '../../../../utils/geometry'
 import { isPointGeometry, isBarGeometry } from '../../../../utils/geometry';
 import type { HighlighterStyle } from '../../../../utils/themes/theme';
 import { computeChartLayoutSelector } from '../../state/selectors/compute_chart_layout';
-import { computeChartTransformSelector } from '../../state/selectors/compute_chart_transform';
-import { getSeriesSpecsSelector } from '../../state/selectors/get_specs';
 import {
   getHighlightedGeomsSelector,
   getHighlightedPointsSelector,
 } from '../../state/selectors/get_tooltip_values_highlighted_geoms';
-import type { Transform } from '../../state/utils/types';
 import { computeChartTransform } from '../../state/utils/utils';
-import { SeriesType, type BasicSeriesSpec } from '../../utils/specs';
+import { SeriesType } from '../../utils/specs';
 import { ShapeRendererFn } from '../shapes_paths';
 
 interface HighlighterProps {
@@ -38,11 +35,9 @@ interface HighlighterProps {
   isBrushing: boolean;
   highlightedGeometries: IndexedGeometry[];
   highlightedPoints: PointGeometry[];
-  chartTransform: Transform;
   chartDimensions: Dimensions;
   chartRotation: Rotation;
   style: HighlighterStyle;
-  seriesSpecs: BasicSeriesSpec[];
 }
 
 function getTransformForPanel(panel: Dimensions, rotation: Rotation, { left, top }: Pick<Dimensions, 'top' | 'left'>) {
@@ -188,11 +183,9 @@ const mapStateToProps = (state: GlobalChartState): HighlighterProps => {
     isBrushing: isBrushingSelector(state),
     highlightedGeometries: getHighlightedGeomsSelector(state),
     highlightedPoints: getHighlightedPointsSelector(state),
-    chartTransform: computeChartTransformSelector(state),
     chartDimensions: computeChartLayoutSelector(state).dimensions.chartDimensions,
     chartRotation: getChartRotationSelector(state),
     style: getChartThemeSelector(state).highlighter,
-    seriesSpecs: getSeriesSpecsSelector(state),
   };
 };
 

@@ -12,13 +12,12 @@ import React from 'react';
 import type { Rect } from '../../../../geoms/types';
 import type { Dimensions } from '../../../../utils/dimensions';
 import type { HeatmapStyle } from '../../../../utils/themes/theme';
-import type { DragShape, ShapeViewModel } from '../../layout/types/viewmodel_types';
+import type { DragShape } from '../../layout/types/viewmodel_types';
 
 /** @internal */
 export interface HighlighterCellsProps {
   chartId: string;
   canvasDimension: Dimensions;
-  geometries: ShapeViewModel;
   dragShape: DragShape | null;
   brushMaskRect: Rect;
   brushMaskStyle: HeatmapStyle['brushMask'];

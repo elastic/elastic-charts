@@ -15,7 +15,6 @@ import { getChartThemeSelector } from '../../../../state/selectors/get_chart_the
 import { computeChartDimensionsSelector } from '../../state/selectors/compute_chart_dimensions';
 import { getBrushedHighlightedShapesSelector } from '../../state/selectors/get_brushed_highlighted_shapes';
 import { getHighlightedAreaSelector } from '../../state/selectors/get_highlighted_area';
-import { getPerPanelHeatmapGeometries } from '../../state/selectors/get_per_panel_heatmap_geometries';
 
 const brushMapStateToProps = (state: GlobalChartState): HighlighterCellsProps => {
   let dragShape = getBrushedHighlightedShapesSelector(state);
@@ -26,7 +25,6 @@ const brushMapStateToProps = (state: GlobalChartState): HighlighterCellsProps =>
   }
 
   const { chartId } = state;
-  const geoms = getPerPanelHeatmapGeometries(state);
   const canvasDimension = computeChartDimensionsSelector(state).chartDimensions;
   const {
     heatmap: { brushMask: brushMaskStyle, brushArea },
@@ -42,7 +40,6 @@ const brushMapStateToProps = (state: GlobalChartState): HighlighterCellsProps =>
   return {
     chartId,
     canvasDimension,
-    geometries: geoms,
     dragShape,
     brushMaskRect,
     brushMaskStyle,

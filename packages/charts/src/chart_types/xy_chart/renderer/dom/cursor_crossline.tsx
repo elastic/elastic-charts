@@ -13,18 +13,15 @@ import type { Line } from '../../../../geoms/types';
 import { getTooltipType } from '../../../../specs';
 import { TooltipType } from '../../../../specs/constants';
 import type { GlobalChartState } from '../../../../state/chart_state';
-import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
-import type { Rotation } from '../../../../utils/common';
 import type { Theme } from '../../../../utils/themes/theme';
 import { getCursorBandPositionSelector } from '../../state/selectors/get_cursor_band';
 import { getCursorLinePositionSelector } from '../../state/selectors/get_cursor_line';
 
 interface CursorCrossLineProps {
   theme: Theme;
-  chartRotation: Rotation;
   cursorCrossLinePosition?: Line;
   tooltipType: TooltipType;
 }
@@ -73,7 +70,6 @@ const mapStateToProps = (state: GlobalChartState): CursorCrossLineProps => {
 
   return {
     theme: getChartThemeSelector(state),
-    chartRotation: getChartRotationSelector(state),
     cursorCrossLinePosition: getCursorLinePositionSelector(state),
     tooltipType,
   };

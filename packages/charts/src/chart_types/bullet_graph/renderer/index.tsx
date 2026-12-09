@@ -28,7 +28,6 @@ import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import { getResolvedBackgroundColorSelector } from '../../../state/selectors/get_resolved_background_color';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import type { Size } from '../../../utils/dimensions';
-import type { Point } from '../../../utils/point';
 import type { MetricStyle } from '../../../utils/themes/theme';
 import type { ActiveValue } from '../selectors/get_active_values';
 import { getActiveValues } from '../selectors/get_active_values';
@@ -54,7 +53,6 @@ interface StateProps {
   style: BulletStyle;
   backgroundColor: Color;
   locale: string;
-  pointerPosition?: Point;
   colorBands: BulletColorConfig;
   metricStyle: MetricStyle;
   onElementOver?: ElementOverListener;

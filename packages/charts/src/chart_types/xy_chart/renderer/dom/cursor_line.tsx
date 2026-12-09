@@ -12,20 +12,17 @@ import { connect } from 'react-redux';
 import type { Rect } from '../../../../geoms/types';
 import { TooltipType, getTooltipType } from '../../../../specs';
 import type { GlobalChartState, TooltipInteractionState } from '../../../../state/chart_state';
-import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getTooltipInteractionState } from '../../../../state/selectors/get_tooltip_interaction_state';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
 import { isBrushingSelector } from '../../../../state/selectors/is_brushing';
-import type { Rotation } from '../../../../utils/common';
 import type { Theme } from '../../../../utils/themes/theme';
 import { getCursorBandPositionSelector } from '../../state/selectors/get_cursor_band';
 
 interface CursorLineProps {
   theme: Theme;
   isBrushing: boolean;
-  chartRotation: Rotation;
   cursorPosition?: Rect;
   tooltipType: TooltipType;
   fromExternalEvent?: boolean;
@@ -85,7 +82,6 @@ const mapStateToProps = (state: GlobalChartState): CursorLineProps => {
   return {
     isBrushing: isBrushingSelector(state),
     theme: getChartThemeSelector(state),
-    chartRotation: getChartRotationSelector(state),
     cursorPosition: cursorBandPosition,
     tooltipType,
     fromExternalEvent,
