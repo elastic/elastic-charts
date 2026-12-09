@@ -17,21 +17,18 @@ import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
 import type { ElementOverListener } from '../../../specs';
-import { settingsBuildProps } from '../../../specs';
 import { onChartRendered } from '../../../state/actions/chart';
 import type { GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import { getResolvedBackgroundColorSelector } from '../../../state/selectors/get_resolved_background_color';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import type { Size } from '../../../utils/dimensions';
 import type { Point } from '../../../utils/point';
-import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import type { MetricStyle } from '../../../utils/themes/theme';
 import type { ActiveValue } from '../selectors/get_active_values';
 import { getActiveValues } from '../selectors/get_active_values';
@@ -46,7 +43,6 @@ import type { BulletColorConfig } from '../utils/color';
 
 interface StateProps {
   renderer: RendererType;
-  initialized: boolean;
   debug: boolean;
   chartId: string;
   hasTitles: boolean;
@@ -78,7 +74,6 @@ type Props = DispatchProps & StateProps & OwnProps;
 const Component = (props: Props) => {
   const {
     renderer,
-    initialized,
     debug,
     size,
     forwardStageRef,
@@ -102,7 +97,7 @@ const Component = (props: Props) => {
     [debug, spec, a11y, dimensions, activeValues, style, backgroundColor],
   );
 
-  if (!initialized || size.width === 0 || size.height === 0 || !spec) {
+  if (size.width === 0 || size.height === 0 || !spec) {
     return null;
   }
 
@@ -148,44 +143,13 @@ const mapDispatchToProps = {
   onChartRendered,
 };
 
-const DEFAULT_PROPS: StateProps = {
-  renderer: 'canvas',
-  initialized: false,
-  debug: false,
-  chartId: '',
-  spec: undefined,
-  hasTitles: false,
-  size: {
-    width: 0,
-    height: 0,
-  },
-  a11y: DEFAULT_A11Y_SETTINGS,
-  dimensions: {
-    rows: [],
-    panel: { height: 0, width: 0 },
-    layoutAlignment: [],
-    shouldRenderMetric: false,
-  },
-  activeValues: [],
-  style: LIGHT_THEME.bulletGraph,
-  metricStyle: LIGHT_THEME.metric,
-  backgroundColor: LIGHT_THEME.background.color,
-  locale: settingsBuildProps.defaults.locale,
-  colorBands: LIGHT_THEME.bulletGraph.colorBands,
-  devicePixelRatio: 1,
-};
-
 const mapStateToProps = (state: GlobalChartState): StateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   const { bulletGraph: style, metric: metricStyle } = getChartThemeSelector(state);
 
   const { debug, onElementOver, locale } = getSettingsSpecSelector(state);
 
   return {
     renderer: getRendererSelector(state),
-    initialized: true,
     debug,
     chartId: state.chartId,
     hasTitles: hasChartTitles(state),

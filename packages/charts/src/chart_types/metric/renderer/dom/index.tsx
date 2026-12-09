@@ -27,16 +27,13 @@ import { combineColors, highContrastColor } from '../../../../common/color_calcs
 import { colorToRgba, RGBATupleToString } from '../../../../common/color_library_wrappers';
 import type { Color } from '../../../../common/colors';
 import type { BasicListener, ElementClickListener, ElementOverListener } from '../../../../specs';
-import { settingsBuildProps } from '../../../../specs';
 import { onChartRendered as onChartRenderedAction } from '../../../../state/actions/chart';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
+import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { getResolvedBackgroundColorSelector } from '../../../../state/selectors/get_resolved_background_color';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { MetricStyle } from '../../../../utils/themes/theme';
 import type { MetricDatum, MetricSpec } from '../../specs';
 import { chartSize } from '../../state/selectors/chart_size';
@@ -44,7 +41,6 @@ import { getMetricSpecs } from '../../state/selectors/data';
 import { hasChartTitles } from '../../state/selectors/has_chart_titles';
 
 interface StateProps {
-  initialized: boolean;
   chartId: string;
   hasTitles: boolean;
   size: {
@@ -79,7 +75,6 @@ function getTextContrastOptions(style: MetricStyle): TextContrastOptions {
 function Component({
   chartId,
   hasTitles,
-  initialized,
   size: { width, height },
   a11y,
   specs: [spec],
@@ -95,7 +90,7 @@ function Component({
     onChartRendered();
   });
 
-  if (!initialized || !spec || width === 0 || height === 0) {
+  if (!spec || width === 0 || height === 0) {
     return null;
   }
 
@@ -253,29 +248,10 @@ const mapDispatchToProps = {
   onChartRendered: onChartRenderedAction,
 };
 
-const DEFAULT_PROPS: StateProps = {
-  initialized: false,
-  chartId: '',
-  hasTitles: false,
-  specs: [],
-  size: {
-    width: 0,
-    height: 0,
-  },
-  a11y: DEFAULT_A11Y_SETTINGS,
-  style: LIGHT_THEME.metric,
-  backgroundColor: LIGHT_THEME.background.color,
-  locale: settingsBuildProps.defaults.locale,
-};
-
 const mapStateToProps = (state: GlobalChartState): StateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   const { onElementClick, onElementOut, onElementOver, locale } = getSettingsSpecSelector(state);
   const { metric: style } = getChartThemeSelector(state);
   return {
-    initialized: true,
     chartId: state.chartId,
     hasTitles: hasChartTitles(state),
     specs: getMetricSpecs(state),

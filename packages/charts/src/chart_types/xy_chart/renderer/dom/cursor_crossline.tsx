@@ -15,11 +15,9 @@ import { TooltipType } from '../../../../specs/constants';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
 import type { Rotation } from '../../../../utils/common';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { Theme } from '../../../../utils/themes/theme';
 import { getCursorBandPositionSelector } from '../../state/selectors/get_cursor_band';
 import { getCursorLinePositionSelector } from '../../state/selectors/get_cursor_line';
@@ -67,13 +65,6 @@ class CursorCrossLineComponent extends React.Component<CursorCrossLineProps> {
 }
 
 const mapStateToProps = (state: GlobalChartState): CursorCrossLineProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      theme: LIGHT_THEME,
-      chartRotation: 0,
-      tooltipType: TooltipType.None,
-    };
-  }
   const settings = getSettingsSpecSelector(state);
   const tooltip = getTooltipSpecSelector(state);
   const cursorBandPosition = getCursorBandPositionSelector(state);

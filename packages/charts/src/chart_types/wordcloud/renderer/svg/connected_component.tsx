@@ -15,12 +15,10 @@ import type { SettingsSpec, WordCloudElementEvent } from '../../../../specs/sett
 import { onChartRendered } from '../../../../state/actions/chart';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
+import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import type { Size } from '../../../../utils/dimensions';
 import type { ShapeViewModel, Word, WordcloudViewModel } from '../../layout/types/viewmodel_types';
-import { nullShapeViewModel } from '../../layout/types/viewmodel_types';
 import { geometries } from '../../state/selectors/geometries';
 
 function getFont(d: Word) {
@@ -164,7 +162,6 @@ const View = ({
 };
 
 interface ReactiveChartStateProps {
-  initialized: boolean;
   geometries: ShapeViewModel;
   chartSize: Size;
   a11ySettings: A11ySettings;
@@ -183,20 +180,15 @@ class Component extends React.Component<Props> {
   static displayName = 'Wordcloud';
 
   componentDidMount() {
-    if (this.props.initialized) {
-      this.props.onChartRendered();
-    }
+    this.props.onChartRendered();
   }
 
   componentDidUpdate() {
-    if (this.props.initialized) {
-      this.props.onChartRendered();
-    }
+    this.props.onChartRendered();
   }
 
   render() {
     const {
-      initialized,
       chartSize,
       geometries: { wordcloudViewModel, specId },
       a11ySettings,
@@ -205,7 +197,7 @@ class Component extends React.Component<Props> {
       onElementOut,
     } = this.props;
 
-    if (!initialized || chartSize.width === 0 || chartSize.height === 0) {
+    if (chartSize.width === 0 || chartSize.height === 0) {
       return null;
     }
 
@@ -243,22 +235,8 @@ const mapDispatchToProps = {
   onChartRendered,
 };
 
-const DEFAULT_PROPS: ReactiveChartStateProps = {
-  initialized: false,
-  geometries: nullShapeViewModel(),
-  chartSize: {
-    width: 0,
-    height: 0,
-  },
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-};
-
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   return {
-    initialized: true,
     geometries: geometries(state),
     chartSize: state.parentDimensions,
     a11ySettings: getA11ySettingsSelector(state),

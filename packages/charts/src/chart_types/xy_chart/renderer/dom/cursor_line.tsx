@@ -14,14 +14,11 @@ import { TooltipType, getTooltipType } from '../../../../specs';
 import type { GlobalChartState, TooltipInteractionState } from '../../../../state/chart_state';
 import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getTooltipInteractionState } from '../../../../state/selectors/get_tooltip_interaction_state';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
 import { isBrushingSelector } from '../../../../state/selectors/is_brushing';
-import { getInitialTooltipState } from '../../../../state/utils/get_initial_tooltip_state';
 import type { Rotation } from '../../../../utils/common';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { Theme } from '../../../../utils/themes/theme';
 import { getCursorBandPositionSelector } from '../../state/selectors/get_cursor_band';
 
@@ -78,16 +75,6 @@ class CursorLineComponent extends React.Component<CursorLineProps> {
 }
 
 const mapStateToProps = (state: GlobalChartState): CursorLineProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      isBrushing: false,
-      theme: LIGHT_THEME,
-      chartRotation: 0,
-      tooltipType: TooltipType.None,
-      isLine: false,
-      tooltipState: getInitialTooltipState(),
-    };
-  }
   const settings = getSettingsSpecSelector(state);
   const tooltip = getTooltipSpecSelector(state);
   const cursorBandPosition = getCursorBandPositionSelector(state);

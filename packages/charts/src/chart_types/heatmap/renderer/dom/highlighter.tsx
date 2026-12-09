@@ -11,15 +11,12 @@ import React from 'react';
 
 import type { Rect } from '../../../../geoms/types';
 import type { Dimensions } from '../../../../utils/dimensions';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { HeatmapStyle } from '../../../../utils/themes/theme';
 import type { DragShape, ShapeViewModel } from '../../layout/types/viewmodel_types';
-import { nullShapeViewModel } from '../../layout/types/viewmodel_types';
 
 /** @internal */
 export interface HighlighterCellsProps {
   chartId: string;
-  initialized: boolean;
   canvasDimension: Dimensions;
   geometries: ShapeViewModel;
   dragShape: DragShape | null;
@@ -34,7 +31,6 @@ export interface HighlighterCellsProps {
  * Component for highlighting selected cells
  */
 export const HighlighterCellsComponent: FC<HighlighterCellsProps> = ({
-  initialized,
   dragShape,
   chartId,
   canvasDimension,
@@ -42,7 +38,7 @@ export const HighlighterCellsComponent: FC<HighlighterCellsProps> = ({
   brushMaskStyle,
   brushArea,
 }) => {
-  if (!initialized || dragShape === null) return null;
+  if (dragShape === null) return null;
 
   return (
     <svg className="echHighlighter" width="100%" height="100%">
@@ -135,16 +131,4 @@ export const HighlighterCellsComponent: FC<HighlighterCellsProps> = ({
       </g>
     </svg>
   );
-};
-
-/** @internal */
-export const DEFAULT_PROPS: HighlighterCellsProps = {
-  chartId: 'empty',
-  initialized: false,
-  canvasDimension: { width: 0, height: 0, left: 0, top: 0 },
-  geometries: nullShapeViewModel(),
-  dragShape: { x: 0, y: 0, height: 0, width: 0 },
-  brushMaskRect: { x: 0, y: 0, width: 0, height: 0 },
-  brushMaskStyle: LIGHT_THEME.heatmap.brushMask,
-  brushArea: LIGHT_THEME.heatmap.brushArea,
 };

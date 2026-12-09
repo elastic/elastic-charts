@@ -15,7 +15,6 @@ import { renderLinearPartition } from './linear_renderers';
 import { renderPartition } from './renderers';
 import { renderWrappedPartition } from './wrapped_renderers';
 import type { Color } from '../../../common/colors';
-import { Colors } from '../../../common/colors';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
@@ -25,16 +24,14 @@ import type { LegendPath } from '../../../state/actions/legend';
 import type { GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
 import { getChartContainerDimensionsSelector } from '../../../state/selectors/get_chart_container_dimensions';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getHighlightedPaths } from '../../../state/selectors/get_highlighted_paths';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import type { Dimensions } from '../../../utils/dimensions';
-import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import type { PartitionStyle } from '../../../utils/themes/partition';
 import type { ShapeViewModel, SmallMultiplesDescriptors } from '../layout/types/viewmodel_types';
 import { hasMostlyRTLLabels, nullShapeViewModel } from '../layout/types/viewmodel_types';
@@ -56,7 +53,6 @@ interface ReactiveChartStateProps {
   chartId: string;
   renderer: RendererType;
   isRTL: boolean;
-  initialized: boolean;
   geometries: ShapeViewModel;
   geometriesFoci: ContinuousDomainFocus[];
   multiGeometries: ShapeViewModel[];
@@ -155,7 +151,6 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
   render() {
     const {
       forwardStageRef,
-      initialized,
       chartDimensions: { width, height },
       a11ySettings,
       isRTL,
@@ -164,7 +159,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
       chartId,
       onChartRendered: rendered,
     } = this.props;
-    return width === 0 || height === 0 || !initialized ? null : (
+    return width === 0 || height === 0 ? null : (
       <figure aria-labelledby={a11ySettings.labelId} aria-describedby={a11ySettings.descriptionId}>
         <Stage
           renderer={renderer}
@@ -186,33 +181,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
 
 const mapDispatchToProps = { onChartRendered };
 
-const DEFAULT_PROPS: ReactiveChartStateProps = {
-  chartId: '',
-  renderer: 'canvas',
-  isRTL: false,
-  initialized: false,
-  geometries: nullShapeViewModel(),
-  geometriesFoci: [],
-  multiGeometries: [],
-  chartDimensions: {
-    width: 0,
-    height: 0,
-    left: 0,
-    top: 0,
-  },
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-  debug: false,
-  background: Colors.Transparent.keyword,
-  highlightedPaths: [],
-  legendStrategy: undefined,
-  partitionStyle: LIGHT_THEME.partition,
-  devicePixelRatio: 1,
-};
-
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   const multiGeometries = partitionMultiGeometries(state);
   const settings = getSettingsSpecSelector(state);
   const theme = getChartThemeSelector(state);
@@ -221,7 +190,6 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     chartId: state.chartId,
     renderer: getRendererSelector(state),
     isRTL: hasMostlyRTLLabels(multiGeometries),
-    initialized: true,
     geometries: multiGeometries[0] ?? nullShapeViewModel(),
     multiGeometries,
     chartDimensions: getChartContainerDimensionsSelector(state),

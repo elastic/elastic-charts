@@ -17,26 +17,23 @@ import type { SeriesKey } from '../../../common/series_id';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
-import { settingsBuildProps } from '../../../specs';
 import { onChartRendered } from '../../../state/actions/chart';
 import type { GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { PanelGeoms } from '../../../state/selectors/compute_panels';
 import { computePanelsSelectors } from '../../../state/selectors/compute_panels';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
 import { getChartContainerDimensionsSelector } from '../../../state/selectors/get_chart_container_dimensions';
 import { getChartRotationSelector } from '../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import type { Rotation } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
 import { deepEqual } from '../../../utils/fast_deep_equal';
 import type { AnnotationId, AxisId } from '../../../utils/ids';
-import { LIGHT_THEME } from '../../../utils/themes/light_theme';
 import type { Theme, AxisStyle } from '../../../utils/themes/theme';
 import type { AnnotationDimensions } from '../annotations/types';
 import { computeAnnotationDimensionsSelector } from '../state/selectors/compute_annotations';
@@ -53,7 +50,7 @@ import { getAnnotationSpecsSelector, getAxisSpecsSelector } from '../state/selec
 import { isChartEmptySelector } from '../state/selectors/is_chart_empty';
 import type { Geometries, Transform } from '../state/utils/types';
 import type { LinesGrid } from '../utils/grid_lines';
-import { IndexedGeometryMap } from '../utils/indexed_geometry_map';
+import type { IndexedGeometryMap } from '../utils/indexed_geometry_map';
 import type { AxisSpec, AnnotationSpec } from '../utils/specs';
 
 /** @internal */
@@ -61,7 +58,6 @@ export interface ReactiveChartStateProps {
   chartId: string;
   renderer: RendererType;
   isRTL: boolean;
-  initialized: boolean;
   debug: boolean;
   isChartEmpty: boolean;
   geometries: Geometries;
@@ -117,7 +113,6 @@ class XYChartComponent extends React.Component<XYChartProps> {
   render() {
     const {
       forwardCanvasRef,
-      initialized,
       isChartEmpty,
       chartContainerDimensions: { width, height },
       a11ySettings,
@@ -129,7 +124,7 @@ class XYChartComponent extends React.Component<XYChartProps> {
       onChartRendered: rendered,
     } = this.props;
 
-    if (!initialized || isChartEmpty) {
+    if (isChartEmpty) {
       return null;
     }
 
@@ -159,53 +154,6 @@ const mapDispatchToProps = {
   onChartRendered,
 };
 
-const DEFAULT_PROPS: ReactiveChartStateProps = {
-  chartId: '',
-  renderer: 'canvas',
-  isRTL: false,
-  initialized: false,
-  debug: false,
-  isChartEmpty: true,
-  geometries: {
-    areas: [],
-    bars: [],
-    lines: [],
-    bubbles: [],
-  },
-  geometriesIndex: new IndexedGeometryMap(),
-  theme: LIGHT_THEME,
-  chartContainerDimensions: {
-    width: 0,
-    height: 0,
-    left: 0,
-    top: 0,
-  },
-  rotation: 0 as const,
-  renderingArea: {
-    width: 0,
-    height: 0,
-    left: 0,
-    top: 0,
-  },
-  chartTransform: {
-    x: 0,
-    y: 0,
-    rotate: 0,
-  },
-  highlightedItems: [],
-  axesSpecs: [],
-  perPanelAxisGeoms: [],
-  perPanelGridLines: [],
-  axesStyles: new Map(),
-  hoveredAnnotationIds: [],
-  annotationDimensions: new Map(),
-  annotationSpecs: [],
-  panelGeoms: [],
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-  locale: settingsBuildProps.defaults.locale,
-  devicePixelRatio: 1,
-};
-
 /**
  * The props the XY renderer draws from. The chart state must be initialized.
  */
@@ -219,7 +167,6 @@ const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStatePro
     renderer: getRendererSelector(state),
     locale,
     isRTL: hasMostlyRTL(perPanelAxisGeoms),
-    initialized: true,
     isChartEmpty: isChartEmptySelector(state),
     debug,
     geometries,
@@ -243,8 +190,7 @@ const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStatePro
   };
 };
 
-const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps =>
-  getInternalIsInitializedSelector(state) === InitStatus.Initialized ? getXYChartRendererProps(state) : DEFAULT_PROPS;
+const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => getXYChartRendererProps(state);
 
 /** @internal */
 export const XYChart = connect(mapStateToProps, mapDispatchToProps)(XYChartComponent);

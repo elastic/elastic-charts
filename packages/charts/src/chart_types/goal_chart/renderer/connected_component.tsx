@@ -12,7 +12,6 @@ import { connect } from 'react-redux';
 
 import { renderGoal } from './renderers';
 import type { Color } from '../../../common/colors';
-import { Colors } from '../../../common/colors';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
@@ -20,10 +19,9 @@ import { onChartRendered } from '../../../state/actions/chart';
 import type { GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../state/selectors/get_internal_is_intialized';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import type { Dimensions } from '../../../utils/dimensions';
 import { GoalSemanticDescription } from '../components/goal_semantic_description';
@@ -35,7 +33,6 @@ import { getFirstTickValueSelector, getGoalChartSemanticDataSelector } from '../
 interface ReactiveChartStateProps {
   chartId: string;
   renderer: RendererType;
-  initialized: boolean;
   geoms: Mark[];
   chartContainerDimensions: Dimensions;
   a11ySettings: A11ySettings;
@@ -64,7 +61,6 @@ class Component extends React.Component<Props> {
 
   render() {
     const {
-      initialized,
       chartContainerDimensions: { width, height },
       forwardStageRef,
       a11ySettings,
@@ -75,7 +71,7 @@ class Component extends React.Component<Props> {
       chartId,
       onChartRendered: rendered,
     } = this.props;
-    if (!initialized || width === 0 || height === 0) {
+    if (width === 0 || height === 0) {
       return null;
     }
     return (
@@ -101,32 +97,10 @@ const mapDispatchToProps = {
   onChartRendered,
 };
 
-const DEFAULT_PROPS: ReactiveChartStateProps = {
-  chartId: '',
-  renderer: 'canvas',
-  initialized: false,
-  geoms: [],
-  chartContainerDimensions: {
-    width: 0,
-    height: 0,
-    left: 0,
-    top: 0,
-  },
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-  bandLabels: [],
-  firstValue: 0,
-  background: Colors.Transparent.keyword,
-  devicePixelRatio: 1,
-};
-
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   return {
     chartId: state.chartId,
     renderer: getRendererSelector(state),
-    initialized: true,
     chartContainerDimensions: state.parentDimensions,
     a11ySettings: getA11ySettingsSelector(state),
     bandLabels: getGoalChartSemanticDataSelector(state),
