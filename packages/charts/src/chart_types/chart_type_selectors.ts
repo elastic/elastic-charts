@@ -9,6 +9,7 @@
 import { ChartType } from '.';
 import { chartSelectorsFactory as bulletSelectorsFactory } from './bullet_graph/chart_selectors';
 import { chartSelectorsFactory as flameSelectorsFactory } from './flame_chart/chart_selectors';
+import { chartSelectorsFactory as funnelSelectorsFactory } from './funnel/chart_selectors';
 import { chartSelectorsFactory as goalSelectorsFactory } from './goal_chart/state/chart_selectors';
 import { chartSelectorsFactory as heatmapSelectorsFactory } from './heatmap/state/chart_selectors';
 import { chartSelectorsFactory as metricSelectorsFactory } from './metric/state/chart_selectors';
@@ -29,5 +30,6 @@ export const chartTypeSelectors: Record<ChartType, () => ChartSelectors | null> 
   [ChartType.Wordcloud]: wordcloudSelectorsFactory,
   [ChartType.Metric]: metricSelectorsFactory,
   [ChartType.Bullet]: bulletSelectorsFactory,
+  [ChartType.Funnel]: funnelSelectorsFactory,
   [ChartType.Global]: () => null,
 }; // with no default, TS signals if a new chart type isn't added here too

@@ -718,6 +718,7 @@ export const ChartType: Readonly<{
     Wordcloud: "wordcloud";
     Metric: "metric";
     Bullet: "bullet";
+    Funnel: "funnel";
 }>;
 
 // @public (undocumented)
@@ -1191,12 +1192,12 @@ export interface DomainRange {
 }
 
 // @public
-export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>, options?: {
+export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>, options?: {
     keyPressed: KeyPressed;
 }) => void;
 
 // @public (undocumented)
-export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>) => void;
+export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>) => void;
 
 // @public (undocumented)
 export const entryKey: (input: ArrayEntry) => string;
@@ -1343,6 +1344,103 @@ export const FONT_STYLES: readonly ["normal", "italic", "oblique", "inherit", "i
 
 // @public (undocumented)
 export type FontStyle = (typeof FONT_STYLES)[number];
+
+// @alpha
+export const Funnel: FC<SFProps<FunnelSpec, "chartType" | "specType", "alignment" | "valueFormatter" | "orientation" | "percentFormatter" | "labels", never, "id" | "data">>;
+
+// @alpha
+export const FunnelAlignment: Readonly<{
+    top: "top";
+    center: "center";
+    bottom: "bottom";
+}>;
+
+// @alpha
+export type FunnelAlignment = $Values<typeof FunnelAlignment>;
+
+// @alpha
+export interface FunnelDatum {
+    color?: Color;
+    // (undocumented)
+    label: string;
+    value: number;
+}
+
+// @public
+export type FunnelElementEvent = {
+    type: 'funnelElementEvent';
+    index: number;
+    part: 'step' | 'dropoff';
+};
+
+// @alpha
+export interface FunnelLabels {
+    // (undocumented)
+    dropoff: string;
+    // (undocumented)
+    ofFirst: string;
+    // (undocumented)
+    ofPrevious: string;
+    // (undocumented)
+    step: string;
+    // (undocumented)
+    value: string;
+}
+
+// @alpha
+export const FunnelOrientation: Readonly<{
+    horizontal: "horizontal";
+    vertical: "vertical";
+}>;
+
+// @alpha
+export type FunnelOrientation = $Values<typeof FunnelOrientation>;
+
+// @alpha
+export type FunnelProps = ComponentProps<typeof Funnel>;
+
+// @alpha
+export interface FunnelSpec extends Spec {
+    // (undocumented)
+    alignment: FunnelAlignment;
+    // (undocumented)
+    chartType: typeof ChartType.Funnel;
+    data: FunnelDatum[];
+    // (undocumented)
+    labels: FunnelLabels;
+    // (undocumented)
+    orientation: FunnelOrientation;
+    percentFormatter: ValueFormatter;
+    // (undocumented)
+    specType: typeof SpecType.Series;
+    valueFormatter: ValueFormatter;
+}
+
+// @alpha
+export interface FunnelStyle {
+    barSize: Ratio;
+    border: Color;
+    dropoffColor: Color;
+    dropoffOpacity: Ratio;
+    fillOpacity: Ratio;
+    // (undocumented)
+    fontFamily: string;
+    fontSize: Pixels;
+    gradient?: LinearGradient;
+    // (undocumented)
+    maxValueFontSize: Pixels;
+    minValueFontSize: Pixels;
+    strokeWidth: Pixels;
+    subduedTextColor: Color;
+    textDarkColor: Color;
+    // (undocumented)
+    textLightColor: Color;
+    titleFontSize: Pixels;
+    // Warning: (ae-forgotten-export) The symbol "FontWeight" needs to be exported by the entry point index.d.ts
+    //
+    // (undocumented)
+    titleWeight: FontWeight;
+}
 
 // @public (undocumented)
 export type GenericDomain = [start: number, end: number];
@@ -1793,6 +1891,9 @@ export const INPUT_KEY = "inputIndex";
 
 // @public
 export type IsAny<T, True, False = never> = True | False extends (T extends never ? True : False) ? True : False;
+
+// @public
+export function isFunnelElementEvent(e: Parameters<ElementClickListener>[0][0]): e is FunnelElementEvent;
 
 // @public
 export function isMetricElementEvent(e: Parameters<ElementClickListener>[0][0]): e is MetricElementEvent;
@@ -2267,8 +2368,6 @@ export type MetricElementEvent = {
     columnIndex: number;
 };
 
-// Warning: (ae-forgotten-export) The symbol "FontWeight" needs to be exported by the entry point index.d.ts
-//
 // @public
 export type MetricFontWeight = Extract<FontWeight, 'bold' | 'normal' | 500>;
 
@@ -3371,6 +3470,8 @@ export interface Theme {
     crosshair: CrosshairStyle;
     // @alpha (undocumented)
     flamegraph: FlamegraphStyle;
+    // @alpha
+    funnel: FunnelStyle;
     goal: GoalStyles;
     heatmap: HeatmapStyle;
     // (undocumented)

@@ -9,6 +9,7 @@
 import { palettes } from './legacy_colors';
 import type { Theme } from './theme';
 import { DEFAULT_CHART_MARGINS, DEFAULT_CHART_PADDING, DEFAULT_GEOMETRY_STYLES } from './theme_common';
+import { DARK_THEME_FUNNEL_STYLE } from '../../chart_types/funnel/theme';
 import { Colors } from '../../common/colors';
 import { TAU } from '../../common/constants';
 import { DEFAULT_FONT_FAMILY } from '../../common/default_theme_attributes';
@@ -457,6 +458,7 @@ export const AMSTERDAM_DARK_THEME: Theme = {
     angularTickLabelPadding: 10,
     fallbackBandColor: '#535966',
   },
+  funnel: DARK_THEME_FUNNEL_STYLE,
   tooltip: {
     maxWidth: 500,
     maxTableHeight: 120,

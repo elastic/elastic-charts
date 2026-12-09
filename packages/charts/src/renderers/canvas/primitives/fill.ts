@@ -6,8 +6,11 @@
  * Side Public License, v 1.
  */
 
-import { RGBATupleToString } from '../../../common/color_library_wrappers';
+import { colorToRgba, overrideOpacity, RGBATupleToString } from '../../../common/color_library_wrappers';
+import type { Color } from '../../../common/colors';
 import type { Fill, ResolvedLinearGradient } from '../../../geoms/types';
+import { getColorFromVariant } from '../../../utils/common';
+import type { LinearGradient } from '../../../utils/themes/theme';
 import type { Ctx2d, GradientHandle, Painter } from '../../painter';
 
 /**
@@ -56,4 +59,34 @@ export function applyCanvasFill(ctx: Painter, fill: Fill, bbox: FillBoundingBox,
       paint();
     }
   }
+}
+
+/**
+ * Resolves a themed {@link LinearGradient} into a paint-ready {@link ResolvedLinearGradient}: stop colors are
+ * resolved against the (dimmed-aware) series color and folded with the opacity.
+ * @internal
+ */
+export function resolveLinearGradient(
+  gradient: LinearGradient,
+  baseColor: Color,
+  baseOpacity: number,
+): ResolvedLinearGradient | undefined {
+  if (gradient.type !== 'linear') {
+    return undefined;
+  }
+  const { x0 = 0, y0 = 1, x1 = 0, y1 = 0, stops } = gradient;
+  return {
+    type: 'linear',
+    x0,
+    y0,
+    x1,
+    y1,
+    stops: stops.map(({ offset, color, opacity = 1 }) => ({
+      offset,
+      color: overrideOpacity(
+        colorToRgba(getColorFromVariant(baseColor, color)),
+        (currentColorOpacity) => currentColorOpacity * opacity * baseOpacity,
+      ),
+    })),
+  };
 }

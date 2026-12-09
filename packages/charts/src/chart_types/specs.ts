@@ -69,3 +69,14 @@ export {
   type BulletValueLabels,
 } from './bullet_graph/spec';
 export type { BulletStyle } from './bullet_graph/theme';
+
+export {
+  Funnel,
+  FunnelAlignment,
+  FunnelOrientation,
+  type FunnelProps,
+  type FunnelSpec,
+  type FunnelDatum,
+  type FunnelLabels,
+} from './funnel/spec';
+export type { FunnelStyle } from './funnel/theme';

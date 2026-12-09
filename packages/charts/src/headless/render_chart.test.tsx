@@ -23,6 +23,7 @@ import {
   BarSeries,
   Bullet,
   BulletSubtype,
+  Funnel,
   Goal,
   Heatmap,
   LineAnnotation,
@@ -38,7 +39,7 @@ import * as chartState from '../state/chart_state';
 import { createChartStore } from '../state/chart_state';
 import { selectorMemos } from '../state/create_selector';
 import { getSettingsSpecSelector } from '../state/selectors/get_settings_spec';
-import { Position } from '../utils/common';
+import { ColorVariant, Position } from '../utils/common';
 
 const data = [
   { x: 'alpha', y: 2_000_000, g: 'first' },
@@ -78,8 +79,12 @@ const bars = (
 );
 
 setFlagsFromString('--expose-gc');
-/** Collects all that nothing leads to any more */
-const collectGarbage: () => void = runInNewContext('gc');
+/**
+ * Collects all that nothing leads to any more. A regular collection can leave objects that only V8's own caches
+ * still point to, depending on which code ran before; the last-resort one clears those caches too.
+ */
+const gc: (options: object) => void = runInNewContext('gc');
+const collectGarbage = () => gc({ type: 'major', execution: 'sync', flavor: 'last-resort' });
 
 const count = (markup: string, pattern: RegExp) => (markup.match(pattern) ?? []).length;
 /** the svg the chart is drawn in; legend icons are small svgs of their own */
@@ -412,6 +417,125 @@ describe('renderChart without a DOM', () => {
       );
       expect(stage(markup)).toMatch(/<text[^>]*>Throughput<\/text>/);
       expect(stage(markup)).toMatch(/<text[^>]*>100<\/text>/);
+    });
+
+    it('funnel', () => {
+      const markup = renderChart(
+        <Chart id="funnel" size={size}>
+          <Funnel
+            id="funnel"
+            data={[
+              { label: 'Visited', value: 1000 },
+              { label: 'Cart', value: 800 },
+              { label: 'Paid', value: 400 },
+            ]}
+          />
+        </Chart>,
+      );
+      // a band shows what each step after the first lost
+      expect(count(stage(markup), /<path [^>]*fill-opacity="0.25"/g)).toBe(2);
+      for (const label of ['Visited', 'Cart', 'Paid', '100%', '80%', '40%', '1000', '800', '400', '-20%', '-50%']) {
+        expect(stage(markup)).toMatch(new RegExp(`<text[^>]*>${label}</text>`));
+      }
+    });
+
+    it('funnel steps, read to screen readers as a table with the caption from the settings', () => {
+      const markup = renderChart(
+        <Chart id="funnel" size={size}>
+          <Settings ariaTableCaption="Checkout funnel" />
+          <Funnel
+            id="funnel"
+            data={[
+              { label: 'Visited', value: 1000 },
+              { label: 'Cart', value: 800 },
+            ]}
+          />
+        </Chart>,
+      );
+      const rows = [...markup.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, row]) =>
+        [...row!.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>/g)].map(([, cell]) => cell),
+      );
+      expect(markup).toContain('<caption>Checkout funnel</caption>');
+      expect(rows).toEqual([
+        ['Step', 'Value', 'of first', 'of previous', 'dropoff'],
+        ['Visited', '1000', '100%', '', ''],
+        ['Cart', '800', '80%', '80%', '200 (20%)'],
+      ]);
+    });
+
+    it('funnel step names, wrapped to two lines and cut short when they still do not fit', () => {
+      const markup = renderChart(
+        <Chart id="funnel" size={{ width: 420, height: 260 }}>
+          <Funnel
+            id="funnel"
+            data={[
+              { label: '/cart', value: 10 },
+              { label: 'click on ADD TO CART button in the product page', value: 5 },
+              { label: '/checkout', value: 4 },
+              { label: '/paid', value: 3 },
+            ]}
+          />
+        </Chart>,
+      );
+      const texts = [...stage(markup).matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(([, text]) => text!);
+      const first = texts.findIndex((text) => text.startsWith('click on'));
+      expect(texts[first]).not.toContain('page');
+      expect(texts[first + 1]).toMatch(/…$/);
+    });
+
+    it('funnel flows, filled with the gradient of the theme', () => {
+      const markup = renderChart(
+        <Chart id="funnel" size={size}>
+          <Settings
+            theme={{
+              funnel: {
+                gradient: {
+                  type: 'linear',
+                  x0: 0,
+                  y0: 0,
+                  x1: 1,
+                  y1: 0,
+                  stops: [
+                    { offset: 0, color: ColorVariant.Series, opacity: 1 },
+                    { offset: 1, color: ColorVariant.Series, opacity: 0.2 },
+                  ],
+                },
+              },
+            }}
+          />
+          <Funnel
+            id="funnel"
+            data={[
+              { label: 'Visited', value: 10 },
+              { label: 'Paid', value: 5 },
+            ]}
+          />
+        </Chart>,
+      );
+      // the path from the first bar to the second
+      expect(count(stage(markup), /<linearGradient[\s>]/g)).toBe(1);
+      expect(count(stage(markup), /<path [^>]*fill="url\(#/g)).toBe(1);
+    });
+
+    it('funnel paths edged, and bars outlined, in a shade of their color that stands out from the background', () => {
+      const markup = renderChart(
+        <Chart id="funnel" size={size}>
+          <Funnel
+            id="funnel"
+            data={[
+              { label: 'Dark', value: 10, color: '#000000' },
+              { label: 'Pale', value: 5, color: '#ffffff' },
+            ]}
+          />
+        </Chart>,
+      );
+      const strokes = [...stage(markup).matchAll(/fill="none" stroke="([^"]+)"/g)].map(([, color]) =>
+        color!.toLowerCase(),
+      );
+      // the edge of the path from the dark bar, and the outline of the pale one
+      expect(strokes).toHaveLength(2);
+      expect(strokes[0]).toBe('#000000');
+      expect(strokes[1]).not.toBe('#ffffff');
     });
   });
 

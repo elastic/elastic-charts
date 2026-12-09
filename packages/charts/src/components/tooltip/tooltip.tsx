@@ -160,7 +160,8 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
 
     return {
       ...rest,
-      placement: placement ?? (rotation === 0 || rotation === 180 ? Placement.Right : Placement.Top),
+      placement:
+        placement ?? position?.placement ?? (rotation === 0 || rotation === 180 ? Placement.Right : Placement.Top),
       fallbackPlacements:
         fallbackPlacements ??
         (rotation === 0 || rotation === 180
@@ -168,7 +169,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
           : [Placement.Top, Placement.Bottom, Placement.Right, Placement.Left]),
       boundary: boundary === 'chart' ? chartRef.current ?? undefined : boundary,
     };
-  }, [settings, chartRef, rotation]);
+  }, [settings, chartRef, rotation, position?.placement]);
 
   if (!visible || isBrushing) {
     return null;

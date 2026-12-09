@@ -1,0 +1,51 @@
+---
+id: Funnel
+sidebar_position: 11
+sidebar_label: Funnel
+---
+
+# `Funnel` Spec
+
+Defines a funnel chart: ordered steps with a value each, such as the sessions that reached each page of a checkout. Each step has a column with its name, a bar at its start whose thickness is its value, its share of the first step, and its count with the change from the previous step in a pill. A path joins each bar to the next one, and what each step lost since the previous one is drawn on the free side of its bar, in `theme.funnel.dropoffColor`.
+
+## Overview {#overview}
+
+```tsx
+<Chart>
+  <Settings
+    onElementClick={([element]) => {
+      if (isFunnelElementEvent(element)) openSessions(steps[element.index], element.part);
+    }}
+  />
+  <Funnel id="checkout" data={steps} orientation={FunnelOrientation.vertical} />
+</Chart>
+```
+
+The steps go left to right by default, or top to bottom with `orientation={FunnelOrientation.vertical}`. The bars sit on the bottom by default; `alignment` puts them on the top, or centers them, like a stream. In the vertical layout the top is the side of the names and the bottom the side of the counts. Step names wrap to two lines, then end with an ellipsis; the tooltip and the screen reader table show them in full.
+
+`onElementClick` and `onElementOver` receive a `FunnelElementEvent`: the `index` of the step in `data`, and the `part` under the pointer, `'step'` for those who reached the step or `'dropoff'` for those lost since the previous one. `onElementOut` is called when the pointer leaves them.
+
+Hovering highlights the flow from the first step up to what the pointer is on: the whole column of a step from its name or its count, the step from its bar or the path to the next one, or only what its bar lost. Everything else fades to `theme.sharedStyle.unhighlighted.opacity`. The name, the count and the flow all send `part: 'step'`.
+
+The tooltip goes above the bar of the hovered step, or below its end when the steps are vertical, unless the `Tooltip` spec sets a `placement`.
+
+## Accessibility
+
+Screen readers get the chart type in the summary and the steps in a table: value, ratio to the first and to the previous step, and dropoff. Give the table a caption with `ariaTableCaption` on `Settings`, and translate its headers and the words next to the ratios with the `labels` prop.
+
+When the color of a step has less than 3:1 contrast with the background, its bar is outlined, and the edges of its path drawn, in a darker, or lighter, shade of it that does. The names and shares take `textDarkColor` or `textLightColor`, whichever contrasts most with what is behind them.
+
+## Compatible Specs
+
+`Funnel` is a standalone spec and cannot be combined with other specs except the `Settings` and `Tooltip` specs.
+
+## Overrides
+
+- `specType` -> `SpecType.Series`
+- `chartType` -> `ChartType.Funnel`
+
+## Props {#props}
+
+All props can be found via [`FunnelProps`](/all-types/type-aliases/FunnelProps) type.
+
+The theme styles are in `theme.funnel`, see [`FunnelStyle`](/all-types/interfaces/FunnelStyle). The bars take `barSize` of their column. Like areas, the paths have opaque edges, `strokeWidth` wide, over a fill at `fillOpacity`; set `gradient` to fill them with a [`LinearGradient`](/all-types/interfaces/LinearGradient) instead, whose `x` follows the steps and `y` goes across them in both orientations.
