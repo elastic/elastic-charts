@@ -8,7 +8,7 @@
 
 import type { Placement as PopperPlacement } from '@popperjs/core';
 import type { RefObject } from 'react';
-import React, { useEffect, useMemo, memo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { connect } from 'react-redux';
 
 import {
@@ -374,7 +374,7 @@ const mapStateToProps = (state: GlobalChartState): TooltipStateProps => {
 };
 
 /** @internal */
-export const Tooltip = memo(connect(mapStateToProps, mapDispatchToProps)(TooltipComponent));
+export const Tooltip = connect(mapStateToProps, mapDispatchToProps)(TooltipComponent);
 
 /** @internal */
-export const BasicTooltip = memo(connect(mapStateToPropsBasic)(TooltipComponent));
+export const BasicTooltip = connect(mapStateToPropsBasic)(TooltipComponent);

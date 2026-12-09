@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useRef, memo, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
 import type { SettingsSpec } from '../../../../specs/settings';
@@ -122,4 +122,4 @@ const mapStateToProps = (state: GlobalChartState): ScreenReaderPartitionTablePro
   };
 };
 /** @internal */
-export const ScreenReaderPartitionTable = memo(connect(mapStateToProps)(ScreenReaderPartitionTableComponent));
+export const ScreenReaderPartitionTable = connect(mapStateToProps)(ScreenReaderPartitionTableComponent);
