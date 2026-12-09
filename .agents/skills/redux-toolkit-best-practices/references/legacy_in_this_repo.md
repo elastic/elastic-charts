@@ -31,9 +31,9 @@ export const useAppDispatch = useDispatch.withTypes<ChartDispatch>();
 
 ### 3. Action and slice layout
 
-- Status: legacy. 27 standalone `createAction('ON_MOUSE_DOWN')` creators with SCREAMING_SNAKE types, and `createChartSlice` calls `createSlice` with `reducers: {}` and only `extraReducers`, so the slice is a wrapper around a reducer.
+- Status: legacy. 27 standalone `createAction('ON_MOUSE_DOWN')` creators with SCREAMING_SNAKE types. `createChartReducer` adds their cases with `createReducer`; no slice owns them.
 - Why it matters: types lack a domain prefix, so collisions are possible; actions are decoupled from the reducers that own them.
-- Migrate to: for new behavior, define the action in a slice's `reducers` (generated type `chart/pointerMoved`) or, if actions must stay shared across reducer files, use `createReducer` instead of an empty slice. Do not rename existing action types in an unrelated PR; the strings may be visible in DevTools and tests.
+- Migrate to: for new behavior, define the action in a slice's `reducers` (generated type `chart/pointerMoved`) or, if actions must stay shared across reducer files, add its case to the existing `createReducer`. Do not rename existing action types in an unrelated PR; the strings may be visible in DevTools and tests.
 
 ### 4. Setter-style actions
 

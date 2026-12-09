@@ -7,7 +7,7 @@
  */
 
 import type { ActionReducerMapBuilder } from '@reduxjs/toolkit';
-import { configureStore, createSlice } from '@reduxjs/toolkit';
+import { configureStore, createReducer } from '@reduxjs/toolkit';
 
 import { onChartRendered } from './actions/chart';
 import {
@@ -192,34 +192,27 @@ const handleEventsActions = (builder: ActionReducerMapBuilder<ChartSliceState>) 
   });
 };
 
-const createChartSlice = (initialState: ChartSliceState) =>
-  createSlice({
-    name: 'chart',
-    initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-      handleChartActions(builder);
-      handleChartSettingsActions(builder);
-      handleColorsActions(builder);
-      handleEventsActions(builder);
-      handleSpecsActions(builder);
-      handleZIndexActions(builder);
+const createChartReducer = (initialState: ChartSliceState) =>
+  createReducer(initialState, (builder) => {
+    handleChartActions(builder);
+    handleChartSettingsActions(builder);
+    handleColorsActions(builder);
+    handleEventsActions(builder);
+    handleSpecsActions(builder);
+    handleZIndexActions(builder);
 
-      // interactions
-      handleKeyActions(builder);
-      handleMouseActions(builder);
-      handleLegendActions(builder);
-      handleDOMElementActions(builder);
-      handleTooltipActions(builder);
-    },
+    // interactions
+    handleKeyActions(builder);
+    handleMouseActions(builder);
+    handleLegendActions(builder);
+    handleDOMElementActions(builder);
+    handleTooltipActions(builder);
   });
 
 /** @internal */
 export const createChartStore = (chartId: string, title?: string, description?: string, renderer?: RendererType) => {
-  const initialState = getInitialState(chartId, title, description, renderer);
-  const chartSlice = createChartSlice(initialState);
   return configureStore({
-    reducer: chartSlice.reducer,
+    reducer: createChartReducer(getInitialState(chartId, title, description, renderer)),
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         // TODO https://github.com/elastic/elastic-charts/issues/2078

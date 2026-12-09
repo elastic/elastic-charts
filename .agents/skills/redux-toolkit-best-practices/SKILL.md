@@ -37,7 +37,7 @@ Summary of what is legacy today (details, counts and migration recipes in the re
 |---|---|---|
 | `connect(mapStateToProps, mapDispatchToProps)` with `bindActionCreators`, mostly on class components | legacy | function components with pre-typed `useAppSelector` / `useAppDispatch` |
 | Untyped `useSelector((state: GlobalChartState) => ...)` with inline annotations | legacy | hooks pre-typed once with `.withTypes<GlobalChartState>()` |
-| Standalone `createAction('SCREAMING_SNAKE')` plus a `createSlice` with `reducers: {}` used only as a wrapper | legacy | slice-owned actions in `reducers`, or `createReducer`; `domain/event` type names |
+| Standalone `createAction('SCREAMING_SNAKE')` creators, their cases added in one `createReducer` | legacy | slice-owned actions in `reducers` for new behavior; `domain/event` type names |
 | Setter-style actions (`UPDATE_*`, `SET_*`) | legacy | event-style actions that describe what happened |
 | `serializableCheck: false` (TODO #2078) and functions/class instances in state | legacy debt | keep state and actions serializable; do not add more exceptions |
 | Raw series arrays in the store plus `skipImmerWalkOfSpecData` | re-evaluate | do not extend the workaround; see reference |
