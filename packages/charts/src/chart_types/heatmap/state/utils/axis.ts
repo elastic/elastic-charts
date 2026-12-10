@@ -201,6 +201,7 @@ export function getXAxisSize(
         rotation: minRotation,
         dimension,
         hideRightOverflow: false,
+        skipLastPairOverlap: false,
       });
       thinnedAxis = axisSizeFromCompression(
         fitted.dimension,
@@ -270,6 +271,7 @@ export function getXAxisSize(
     rotation: rotationRad,
     dimension: compressedScale,
     hideRightOverflow: true,
+    skipLastPairOverlap: true,
   });
 
   return axisSizeFromCompression(fitted.dimension, fitted.tickCadence, rotationRad, containerWidth, surroundingSpace);
@@ -357,6 +359,11 @@ interface FitCompressedScaleArgs {
    * Categorical axes already treat that edge as the fitted bound.
    */
   hideRightOverflow: boolean;
+  /**
+   * Time axes only. The overlap check leaves out the last two visible labels, as it did before
+   * categorical axes shared this fit, so existing time heatmaps keep their ticks.
+   */
+  skipLastPairOverlap: boolean;
 }
 
 /**
@@ -374,6 +381,7 @@ function fitCompressedScaleByCadence({
   rotation,
   dimension,
   hideRightOverflow,
+  skipLastPairOverlap,
 }: FitCompressedScaleArgs): { dimension: CompressedScale; tickCadence: number } {
   let tickCadence = 1;
   let fitted = dimension;
@@ -384,7 +392,8 @@ function fitCompressedScaleByCadence({
     // label still sticks past the container, so the cadence has to rise. On a categorical axis
     // the edge is already the fitted bound, and a label that sets it without overlapping stays visible.
     const exceedsRightBound = hideRightOverflow && fitted.overflow.right;
-    if ((!hasOverlappingLabels(fitted.labelSpans) && !exceedsRightBound) || !isFiniteNumber(fitted.width)) {
+    const checkedSpans = skipLastPairOverlap ? fitted.labelSpans.slice(0, -1) : fitted.labelSpans;
+    if ((!hasOverlappingLabels(checkedSpans) && !exceedsRightBound) || !isFiniteNumber(fitted.width)) {
       break;
     }
     fitted = computeCompressedScale(

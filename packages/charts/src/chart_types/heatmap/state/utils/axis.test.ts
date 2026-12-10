@@ -497,6 +497,33 @@ describe('Heatmap axis', () => {
       },
     );
 
+    it('should not check the last two visible labels for overlaps, to keep the ticks of existing charts', () => {
+      const style = getXStyle();
+      const containerWidth = 300;
+      const step = containerWidth / 3;
+      // left aligned labels: the middle one ends 2px before the last one, closer than the label padding
+      const middleLabelWidth = step - 2;
+      const widths = [CHAR_WIDTH, middleLabelWidth, CHAR_WIDTH];
+      const widthMeasure: TextMeasure = (text, _font, fontSize) => ({
+        width: widths[Number(text)] ?? 0,
+        height: fontSize,
+      });
+      expect(middleLabelWidth).toBeLessThan(step);
+      expect(middleLabelWidth + horizontalPad(style.padding)).toBeGreaterThan(step);
+
+      const size = getXAxisSize(false, style, formatter, [0, 1, 2], widthMeasure, containerWidth, [0, 0], true);
+      expectRenderedAxis(size, { left: 0, height: axisHeight(middleLabelWidth), tickCadence: 1, minRotation: 0 });
+
+      // the same gap between the first two labels is checked, and thins the axis
+      const firstPairWidths = [middleLabelWidth, CHAR_WIDTH, CHAR_WIDTH];
+      const firstPairMeasure: TextMeasure = (text, _font, fontSize) => ({
+        width: firstPairWidths[Number(text)] ?? 0,
+        height: fontSize,
+      });
+      const thinned = getXAxisSize(false, style, formatter, [0, 1, 2], firstPairMeasure, containerWidth, [0, 0], true);
+      expect(thinned.tickCadence).toBeGreaterThan(1);
+    });
+
     it.each([true, false])(
       'should raise the rotation but keep every rotated label that still collides regardless of showOverlappingLabels %s',
       (showOverlappingLabels) => {
