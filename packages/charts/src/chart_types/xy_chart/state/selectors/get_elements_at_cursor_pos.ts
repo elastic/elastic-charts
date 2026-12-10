@@ -26,7 +26,8 @@ import type { ComputedScales } from '../utils/types';
 
 const getExternalPointerEventStateSelector = (state: GlobalChartState) => state.externalEvents.pointer;
 
-interface CursorGeometries {
+/** @internal */
+export interface CursorGeometries {
   elements: IndexedGeometry[];
   snappedX: number | string | null;
 }

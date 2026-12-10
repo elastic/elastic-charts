@@ -7,6 +7,7 @@
  */
 
 import { getComputedScalesSelector } from './get_computed_scales';
+import type { CursorGeometries } from './get_elements_at_cursor_pos';
 import { getCursorGeometriesSelector } from './get_elements_at_cursor_pos';
 import { getOrientedProjectedPointerPositionSelector } from './get_oriented_projected_pointer_position';
 import { getProjectedPointerPositionSelector } from './get_projected_pointer_position';
@@ -86,7 +87,7 @@ function getTooltipAndHighlightFromValue(
   chartRotation: Rotation,
   hasSingleSeries: boolean,
   scales: ComputedScales,
-  { elements: matchingGeoms, snappedX }: ReturnType<typeof getCursorGeometriesSelector>,
+  { elements: matchingGeoms, snappedX }: CursorGeometries,
   seriesIdentifierDataSeriesMap: Record<string, DataSeries>,
   externalPointerEvent: PointerEvent | null,
   tooltip: TooltipSpec,
