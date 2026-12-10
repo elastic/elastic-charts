@@ -31,7 +31,7 @@ import { TooltipType } from '../../specs';
 import { SpecType } from '../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import { onChartRendered } from '../../state/actions/chart';
 import { onPointerMove } from '../../state/actions/mouse';
-import type { GlobalChartState } from '../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../state/chart_state';
 import type { BackwardRef, StageElement } from '../../state/internal_chart_renderer';
 import { isPinnableTooltip } from '../../state/selectors/can_pin_tooltip';
 import { getA11ySettingsSelector } from '../../state/selectors/get_accessibility_config';
@@ -164,10 +164,6 @@ interface StateProps {
   onElementClick: NonNullable<SettingsSpec['onElementClick']>;
   onElementOut: NonNullable<SettingsSpec['onElementOut']>;
   onRenderChange: NonNullable<SettingsSpec['onRenderChange']>;
-}
-
-interface DispatchProps {
-  onChartRendered: () => void;
 }
 
 interface OwnProps {
@@ -413,7 +409,7 @@ class FlameComponent extends React.Component<FlameProps> {
     }
 
     this.drawCanvas();
-    this.props.onChartRendered();
+    this.props.dispatch(onChartRendered());
     this.setupDevicePixelRatioChangeListener();
     this.props.containerRef().current?.addEventListener('wheel', this.preventScroll, { passive: false });
   };
@@ -1407,11 +1403,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
   };
 };
 
-const mapDispatchToProps = {
-  onChartRendered,
-};
-
-const FlameChartLayers = connect(mapStateToProps, mapDispatchToProps)(FlameComponent);
+const FlameChartLayers = connect(mapStateToProps)(FlameComponent);
 
 /** @internal */
 export const FlameWithTooltip = (containerRef: BackwardRef, forwardStageRef: RefObject<StageElement>) => (

@@ -18,7 +18,7 @@ import { isContinuousScale } from '../../../../scales/types';
 import type { SettingsSpec, TickFormatter } from '../../../../specs';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
 import type { Rotation } from '../../../../utils/common';
-import { isFiniteNumber, isNil, isUniqueArray, mergePartial } from '../../../../utils/common';
+import { isFiniteNumber, isNil, mergePartial } from '../../../../utils/common';
 import type { Dimensions, Size } from '../../../../utils/dimensions';
 import type { AreaGeometry, BarGeometry, BubbleGeometry, LineGeometry, PerPanel } from '../../../../utils/geometry';
 import type { GroupId, SpecId } from '../../../../utils/ids';
@@ -348,7 +348,6 @@ function renderGeometries(
   const lines: Array<PerPanel<LineGeometry>> = [];
   const bubbles: Array<PerPanel<BubbleGeometry>> = [];
   const geometriesIndex = new IndexedGeometryMap();
-  const isMixedChart = isUniqueArray(seriesSpecs, ({ seriesType }) => seriesType) && seriesSpecs.length > 1;
   const geometriesCounts: GeometriesCounts = {
     points: 0,
     bars: 0,
@@ -464,7 +463,6 @@ function renderGeometries(
           enabled: spec.markSizeAccessor !== undefined,
           ratio: chartTheme.markSizeRatio,
         },
-        isMixedChart,
         spec.pointStyleAccessor,
       );
       geometriesIndex.merge(renderedBubbles.indexedGeometryMap);

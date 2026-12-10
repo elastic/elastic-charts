@@ -214,6 +214,8 @@ export class ScaleContinuous {
 
     if (leftIndex === 0) {
       const [dataValue = NaN] = data;
+      // without a step to count back by, the closest value is the first one
+      if (this.bandwidth === 0 && this.minInterval === 0) return { value: dataValue, withinBandwidth: true };
       const withinBandwidth = invertedValue >= dataValue;
       return {
         withinBandwidth,

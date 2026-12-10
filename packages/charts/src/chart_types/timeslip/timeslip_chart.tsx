@@ -22,7 +22,7 @@ import type { SettingsSpec } from '../../specs';
 import { TooltipType } from '../../specs';
 import { SpecType } from '../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import { onChartRendered } from '../../state/actions/chart';
-import type { GlobalChartState } from '../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../state/chart_state';
 import type { BackwardRef, ChartRenderer, StageElement } from '../../state/internal_chart_renderer';
 import { getA11ySettingsSelector } from '../../state/selectors/get_accessibility_config';
 import { getRendererSelector } from '../../state/selectors/get_renderer';
@@ -42,10 +42,6 @@ interface StateProps {
   onElementClick: NonNullable<SettingsSpec['onElementClick']>;
   onElementOut: NonNullable<SettingsSpec['onElementOut']>;
   onRenderChange: NonNullable<SettingsSpec['onRenderChange']>;
-}
-
-interface DispatchProps {
-  onChartRendered: () => void;
 }
 
 interface OwnProps {
@@ -92,7 +88,7 @@ class TimeslipComponent extends React.Component<TimeslipProps> {
 
   componentDidMount = () => {
     this.props.onRenderChange(true); // emit API callback
-    this.props.onChartRendered();
+    this.props.dispatch(onChartRendered());
     this.props.containerRef().current?.addEventListener('wheel', this.preventWheel, { passive: false });
     this.startFrameLoop();
   };
@@ -193,11 +189,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
   };
 };
 
-const mapDispatchToProps = {
-  onChartRendered,
-};
-
-const TimeslipChartLayers = connect(mapStateToProps, mapDispatchToProps)(TimeslipComponent);
+const TimeslipChartLayers = connect(mapStateToProps)(TimeslipComponent);
 
 /** @internal */
 export const chartRenderer: ChartRenderer = (containerRef: BackwardRef, forwardStageRef: RefObject<StageElement>) => (
