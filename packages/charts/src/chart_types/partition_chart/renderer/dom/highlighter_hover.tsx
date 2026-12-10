@@ -9,18 +9,13 @@
 import { connect } from 'react-redux';
 
 import type { HighlighterProps } from './highlighter';
-import { DEFAULT_PROPS, HighlighterComponent, highlightSetMapper } from './highlighter';
+import { HighlighterComponent, highlightSetMapper } from './highlighter';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import { getChartContainerDimensionsSelector } from '../../../../state/selectors/get_chart_container_dimensions';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { partitionDrilldownFocus, partitionMultiGeometries } from '../../state/selectors/geometries';
 import { getPickedShapes } from '../../state/selectors/picked_shapes';
 
 const hoverMapStateToProps = (state: GlobalChartState): HighlighterProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
-
   const canvasDimension = getChartContainerDimensionsSelector(state);
   const { chartId } = state;
 
@@ -32,7 +27,6 @@ const hoverMapStateToProps = (state: GlobalChartState): HighlighterProps => {
 
   return {
     chartId,
-    initialized: true,
     renderAsOverlay: true,
     canvasDimension,
     highlightSets,
