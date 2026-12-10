@@ -119,6 +119,7 @@ export function renderPoints(
         panel,
         isolated: isPointIsolated,
         seriesType: dataSeries.seriesType,
+        ...(useSpatialIndex && { dataIndex }),
       };
       // draw the point only if the yDatum in contained in the current yScale domain
       const isDrawn =
@@ -149,6 +150,7 @@ export function renderPoints(
 
       if (isDownsampled(dataSeries)) drawnXs.push(datum.x);
       points.forEach(([pointGeometry, isDrawn]) => {
+        if (useSpatialIndex && !isDrawn) return;
         if (!isDownsampled(dataSeries)) indexedGeometryMap.set(pointGeometry, geometryType);
         if (isDrawn) acc.pointGeometries.push(pointGeometry);
       });

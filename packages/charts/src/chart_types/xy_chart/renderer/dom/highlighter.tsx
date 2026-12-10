@@ -13,39 +13,31 @@ import { RGBATupleToString } from '../../../../common/color_library_wrappers';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
-import { InitStatus, getInternalIsInitializedSelector } from '../../../../state/selectors/get_internal_is_intialized';
 import { isBrushingSelector } from '../../../../state/selectors/is_brushing';
 import type { Rotation } from '../../../../utils/common';
 import { getColorFromVariant } from '../../../../utils/common';
 import type { Dimensions } from '../../../../utils/dimensions';
 import type { IndexedGeometry, PointGeometry } from '../../../../utils/geometry';
 import { isPointGeometry, isBarGeometry } from '../../../../utils/geometry';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { HighlighterStyle } from '../../../../utils/themes/theme';
 import { computeChartLayoutSelector } from '../../state/selectors/compute_chart_layout';
-import { computeChartTransformSelector } from '../../state/selectors/compute_chart_transform';
-import { getSeriesSpecsSelector } from '../../state/selectors/get_specs';
 import {
-  getHighlightedGeomsSelector,
+  getHighlightMarkersSelector,
   getHighlightedPointsSelector,
 } from '../../state/selectors/get_tooltip_values_highlighted_geoms';
-import type { Transform } from '../../state/utils/types';
 import { computeChartTransform } from '../../state/utils/utils';
-import { SeriesType, type BasicSeriesSpec } from '../../utils/specs';
+import { SeriesType } from '../../utils/specs';
 import { ShapeRendererFn } from '../shapes_paths';
 
 interface HighlighterProps {
-  initialized: boolean;
   chartId: string;
   zIndex: number;
   isBrushing: boolean;
   highlightedGeometries: IndexedGeometry[];
   highlightedPoints: PointGeometry[];
-  chartTransform: Transform;
   chartDimensions: Dimensions;
   chartRotation: Rotation;
   style: HighlighterStyle;
-  seriesSpecs: BasicSeriesSpec[];
 }
 
 function getTransformForPanel(panel: Dimensions, rotation: Rotation, { left, top }: Pick<Dimensions, 'top' | 'left'>) {
@@ -148,7 +140,7 @@ class HighlighterComponent extends React.Component<HighlighterProps> {
 
             return (
               <g
-                key={baseKey}
+                key={`${baseKey}-${geom.radius}`}
                 transform={geomTransform}
                 clipPath={geom.value.mark !== null ? `url(#${clipPathId})` : undefined}
               >
@@ -184,38 +176,16 @@ class HighlighterComponent extends React.Component<HighlighterProps> {
 
 const mapStateToProps = (state: GlobalChartState): HighlighterProps => {
   const { chartId, zIndex } = state;
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      initialized: false,
-      chartId,
-      zIndex,
-      isBrushing: false,
-      highlightedGeometries: [],
-      highlightedPoints: [],
-      chartTransform: {
-        x: 0,
-        y: 0,
-        rotate: 0,
-      },
-      chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-      chartRotation: 0,
-      style: LIGHT_THEME.highlighter,
-      seriesSpecs: [],
-    };
-  }
 
   return {
-    initialized: true,
     chartId,
     zIndex,
     isBrushing: isBrushingSelector(state),
-    highlightedGeometries: getHighlightedGeomsSelector(state),
+    highlightedGeometries: getHighlightMarkersSelector(state),
     highlightedPoints: getHighlightedPointsSelector(state),
-    chartTransform: computeChartTransformSelector(state),
     chartDimensions: computeChartLayoutSelector(state).dimensions.chartDimensions,
     chartRotation: getChartRotationSelector(state),
     style: getChartThemeSelector(state).highlighter,
-    seriesSpecs: getSeriesSpecsSelector(state),
   };
 };
 

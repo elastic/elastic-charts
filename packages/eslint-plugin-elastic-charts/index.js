@@ -12,5 +12,6 @@ module.exports = {
     'require-release-tag': require('./rules/require_release_tag'),
     'require-documentation': require('./rules/require_documentation'),
     'no-different-release-tag': require('./rules/no_different_release_tag'),
+    'no-rtk-draft-reassignment': require('./rules/no_rtk_draft_reassignment'),
   },
 };

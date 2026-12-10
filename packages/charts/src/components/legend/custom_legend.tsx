@@ -7,21 +7,16 @@
  */
 
 import React from 'react';
-import { connect } from 'react-redux';
 
 import type { CustomLegend as CustomLegendType, CustomLegendProps } from '../../specs';
-import type { GlobalChartState } from '../../state/chart_state';
+import { useAppSelector } from '../../state/hooks';
 import { getPointerValueSelector } from '../../state/selectors/get_pointer_value';
 
-interface Props extends CustomLegendProps {
+interface Props extends Omit<CustomLegendProps, 'pointerValue'> {
   component: CustomLegendType;
 }
 
-const CustomLegendComponent: React.FC<Props> = ({ component: Component, ...props }) => <Component {...props} />;
-
-const mapStateToProps = (state: GlobalChartState) => ({
-  pointerValue: getPointerValueSelector(state),
-});
-
 /** @internal */
-export const CustomLegend = connect(mapStateToProps)(CustomLegendComponent);
+export const CustomLegend = ({ component: Component, ...props }: Props) => (
+  <Component {...props} pointerValue={useAppSelector(getPointerValueSelector)} />
+);

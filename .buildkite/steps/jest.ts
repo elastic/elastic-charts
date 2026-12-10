@@ -34,6 +34,7 @@ function isSkippable(changes: ChangeContext): boolean | string {
     'packages/charts/src/tsconfig.json',
     'package.json',
     'packages/charts/package.json',
+    'packages/eslint-plugin-elastic-charts/**',
   ]);
 
   if (hasTSChanges || hasJestConfigChanges) {
