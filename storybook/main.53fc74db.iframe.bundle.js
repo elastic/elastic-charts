@@ -42731,21 +42731,18 @@ const TICK_LABEL_PADDING = 3;
 /* harmony import */ var _metric_grid__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./metric_grid */ "../packages/charts/src/chart_types/bullet_graph/renderer/metric_grid.tsx");
 /* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
 /* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
-/* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../specs */ "../packages/charts/src/specs/default_settings_spec.ts");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
-/* harmony import */ var _state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_resolved_background_color */ "../packages/charts/src/state/selectors/get_resolved_background_color.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _selectors_get_active_values__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../selectors/get_active_values */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_active_values.ts");
-/* harmony import */ var _selectors_get_bullet_spec__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../selectors/get_bullet_spec */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_bullet_spec.ts");
-/* harmony import */ var _selectors_get_chart_size__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../selectors/get_chart_size */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_chart_size.ts");
-/* harmony import */ var _selectors_get_panel_dimensions__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../selectors/get_panel_dimensions */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_panel_dimensions.ts");
-/* harmony import */ var _selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../selectors/has_chart_titles */ "../packages/charts/src/chart_types/bullet_graph/selectors/has_chart_titles.ts");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
+/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
+/* harmony import */ var _state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_resolved_background_color */ "../packages/charts/src/state/selectors/get_resolved_background_color.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _selectors_get_active_values__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../selectors/get_active_values */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_active_values.ts");
+/* harmony import */ var _selectors_get_bullet_spec__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../selectors/get_bullet_spec */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_bullet_spec.ts");
+/* harmony import */ var _selectors_get_chart_size__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../selectors/get_chart_size */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_chart_size.ts");
+/* harmony import */ var _selectors_get_panel_dimensions__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../selectors/get_panel_dimensions */ "../packages/charts/src/chart_types/bullet_graph/selectors/get_panel_dimensions.ts");
+/* harmony import */ var _selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../selectors/has_chart_titles */ "../packages/charts/src/chart_types/bullet_graph/selectors/has_chart_titles.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -42771,79 +42768,43 @@ const TICK_LABEL_PADDING = 3;
 
 
 
-
-
-
 const Component = (props) => {
-    const { renderer, initialized, debug, size, forwardStageRef, a11y, dimensions, activeValues, spec, style, backgroundColor, locale, metricStyle, chartId, hasTitles, onChartRendered: dispatchOnChartRendered, devicePixelRatio, } = props;
+    const { renderer, debug, size, forwardStageRef, a11y, dimensions, activeValues, spec, style, backgroundColor, locale, metricStyle, chartId, hasTitles, dispatch, devicePixelRatio, } = props;
     const paint = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((painter) => (0,_bullet__WEBPACK_IMPORTED_MODULE_2__.renderBullet)(painter, { debug, spec, a11y, dimensions, activeValues, style, backgroundColor }), [debug, spec, a11y, dimensions, activeValues, style, backgroundColor]);
-    if (!initialized || size.width === 0 || size.height === 0 || !spec) {
+    if (size.width === 0 || size.height === 0 || !spec) {
         return null;
     }
     return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11y.labelId, "aria-describedby": a11y.descriptionId, style: { width: '100%', height: '100%' } },
-        react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: size.width, height: size.height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-bullet`, forwardStageRef: forwardStageRef, paint: paint, onRendered: dispatchOnChartRendered }),
+        react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: size.width, height: size.height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-bullet`, forwardStageRef: forwardStageRef, paint: paint, onRendered: () => dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_6__.onChartRendered)()) }),
         react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_4__.ScreenReaderSummary, null),
         dimensions.shouldRenderMetric && (react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", { className: "echBulletAsMetric", style: { width: '100%', height: '100%' } },
             react__WEBPACK_IMPORTED_MODULE_0__.createElement(_metric_grid__WEBPACK_IMPORTED_MODULE_3__.BulletMetricGrid, { dimensions: dimensions, style: style, spec: spec, metricStyle: metricStyle, size: size, locale: locale, chartId: chartId, hasTitles: hasTitles, backgroundColor: backgroundColor })))));
 };
 Component.displayName = 'Bullet';
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_7__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    renderer: 'canvas',
-    initialized: false,
-    debug: false,
-    chartId: '',
-    spec: undefined,
-    hasTitles: false,
-    size: {
-        width: 0,
-        height: 0,
-    },
-    a11y: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_A11Y_SETTINGS,
-    dimensions: {
-        rows: [],
-        panel: { height: 0, width: 0 },
-        layoutAlignment: [],
-        shouldRenderMetric: false,
-    },
-    activeValues: [],
-    style: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_15__.LIGHT_THEME.bulletGraph,
-    metricStyle: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_15__.LIGHT_THEME.metric,
-    backgroundColor: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_15__.LIGHT_THEME.background.color,
-    locale: _specs__WEBPACK_IMPORTED_MODULE_6__.settingsBuildProps.defaults.locale,
-    colorBands: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_15__.LIGHT_THEME.bulletGraph.colorBands,
-    devicePixelRatio: 1,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
-    const { bulletGraph: style, metric: metricStyle } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_9__.getChartThemeSelector)(state);
-    const { debug, onElementOver, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_14__.getSettingsSpecSelector)(state);
+    const { bulletGraph: style, metric: metricStyle } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__.getChartThemeSelector)(state);
+    const { debug, onElementOver, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_12__.getSettingsSpecSelector)(state);
     return {
-        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_12__.getRendererSelector)(state),
-        initialized: true,
+        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_10__.getRendererSelector)(state),
         debug,
         chartId: state.chartId,
-        hasTitles: (0,_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_20__.hasChartTitles)(state),
-        spec: (0,_selectors_get_bullet_spec__WEBPACK_IMPORTED_MODULE_17__.getBulletSpec)(state),
-        size: (0,_selectors_get_chart_size__WEBPACK_IMPORTED_MODULE_18__.getChartSize)(state),
-        a11y: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__.getA11ySettingsSelector)(state),
-        dimensions: (0,_selectors_get_panel_dimensions__WEBPACK_IMPORTED_MODULE_19__.getPanelDimensions)(state),
-        activeValues: (0,_selectors_get_active_values__WEBPACK_IMPORTED_MODULE_16__.getActiveValues)(state),
+        hasTitles: (0,_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_17__.hasChartTitles)(state),
+        spec: (0,_selectors_get_bullet_spec__WEBPACK_IMPORTED_MODULE_14__.getBulletSpec)(state),
+        size: (0,_selectors_get_chart_size__WEBPACK_IMPORTED_MODULE_15__.getChartSize)(state),
+        a11y: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__.getA11ySettingsSelector)(state),
+        dimensions: (0,_selectors_get_panel_dimensions__WEBPACK_IMPORTED_MODULE_16__.getPanelDimensions)(state),
+        activeValues: (0,_selectors_get_active_values__WEBPACK_IMPORTED_MODULE_13__.getActiveValues)(state),
         style,
         locale,
-        backgroundColor: (0,_state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_13__.getResolvedBackgroundColorSelector)(state),
+        backgroundColor: (0,_state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_11__.getResolvedBackgroundColorSelector)(state),
         colorBands: style.colorBands,
         onElementOver,
         metricStyle,
-        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_10__.getDevicePixelRatioSelector)(state),
+        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__.getDevicePixelRatioSelector)(state),
     };
 };
 /** @internal */
-const BulletRenderer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(Component);
+const BulletRenderer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(Component);
 
 
 /***/ },
@@ -45376,7 +45337,7 @@ class FlameComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             this.searchForText(false);
         }
         this.drawCanvas();
-        this.props.onChartRendered();
+        this.props.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_16__.onChartRendered)());
         this.setupDevicePixelRatioChangeListener();
         this.props.containerRef().current?.addEventListener('wheel', this.preventScroll, { passive: false });
     };
@@ -46137,10 +46098,7 @@ const mapStateToProps = (state) => {
         onRenderChange: settingsSpec.onRenderChange ?? (() => { }), // todo eventually also update data props on a local .echChartStatus element: data-ech-render-complete={rendered} data-ech-render-count={renderedCount} data-ech-debug-state={debugStateString}
     };
 };
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_16__.onChartRendered,
-};
-const FlameChartLayers = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(FlameComponent);
+const FlameChartLayers = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(FlameComponent);
 /** @internal */
 const FlameWithTooltip = (containerRef, forwardStageRef) => (react__WEBPACK_IMPORTED_MODULE_0__.createElement(FlameChartLayers, { forwardStageRef: forwardStageRef, containerRef: containerRef }));
 
@@ -47655,18 +47613,16 @@ function getDesiredTicks(subtype, angleStart, angleEnd) {
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _renderers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderers */ "../packages/charts/src/chart_types/goal_chart/renderer/renderers.ts");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/colors */ "../packages/charts/src/common/colors.tsx");
-/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
-/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
-/* harmony import */ var _components_goal_semantic_description__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../components/goal_semantic_description */ "../packages/charts/src/chart_types/goal_chart/components/goal_semantic_description.tsx");
-/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../state/selectors/geometries */ "../packages/charts/src/chart_types/goal_chart/state/selectors/geometries.ts");
-/* harmony import */ var _state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../state/selectors/get_goal_chart_data */ "../packages/charts/src/chart_types/goal_chart/state/selectors/get_goal_chart_data.ts");
+/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
+/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
+/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
+/* harmony import */ var _components_goal_semantic_description__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../components/goal_semantic_description */ "../packages/charts/src/chart_types/goal_chart/components/goal_semantic_description.tsx");
+/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../state/selectors/geometries */ "../packages/charts/src/chart_types/goal_chart/state/selectors/geometries.ts");
+/* harmony import */ var _state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../state/selectors/get_goal_chart_data */ "../packages/charts/src/chart_types/goal_chart/state/selectors/get_goal_chart_data.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -47687,63 +47643,37 @@ function getDesiredTicks(subtype, angleStart, angleEnd) {
 
 
 
-
-
 class Component extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     static displayName = 'Goal';
     paint = (painter) => {
         (0,_renderers__WEBPACK_IMPORTED_MODULE_2__.renderGoal)(painter, this.props.geoms, this.props.background);
     };
     render() {
-        const { initialized, chartContainerDimensions: { width, height }, forwardStageRef, a11ySettings, bandLabels, firstValue, renderer, devicePixelRatio, chartId, onChartRendered: rendered, } = this.props;
-        if (!initialized || width === 0 || height === 0) {
+        const { chartContainerDimensions: { width, height }, forwardStageRef, a11ySettings, bandLabels, firstValue, renderer, devicePixelRatio, chartId, dispatch, } = this.props;
+        if (width === 0 || height === 0) {
             return null;
         }
         return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11ySettings.labelId, "aria-describedby": a11ySettings.descriptionId },
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-goal`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: rendered }),
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_4__.ScreenReaderSummary, null),
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_goal_semantic_description__WEBPACK_IMPORTED_MODULE_12__.GoalSemanticDescription, { bandLabels: bandLabels, firstValue: firstValue, ...a11ySettings })));
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_4__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-goal`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: () => dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_5__.onChartRendered)()) }),
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_3__.ScreenReaderSummary, null),
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_goal_semantic_description__WEBPACK_IMPORTED_MODULE_10__.GoalSemanticDescription, { bandLabels: bandLabels, firstValue: firstValue, ...a11ySettings })));
     }
 }
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    chartId: '',
-    renderer: 'canvas',
-    initialized: false,
-    geoms: [],
-    chartContainerDimensions: {
-        width: 0,
-        height: 0,
-        left: 0,
-        top: 0,
-    },
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_A11Y_SETTINGS,
-    bandLabels: [],
-    firstValue: 0,
-    background: _common_colors__WEBPACK_IMPORTED_MODULE_3__.Colors.Transparent.keyword,
-    devicePixelRatio: 1,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
     return {
         chartId: state.chartId,
-        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_11__.getRendererSelector)(state),
-        initialized: true,
+        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_9__.getRendererSelector)(state),
         chartContainerDimensions: state.parentDimensions,
-        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__.getA11ySettingsSelector)(state),
-        bandLabels: (0,_state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_14__.getGoalChartSemanticDataSelector)(state),
-        firstValue: (0,_state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_14__.getFirstTickValueSelector)(state),
-        geoms: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_13__.getPrimitiveGeoms)(state),
-        background: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__.getChartThemeSelector)(state).background.color,
-        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__.getDevicePixelRatioSelector)(state),
+        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_6__.getA11ySettingsSelector)(state),
+        bandLabels: (0,_state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_12__.getGoalChartSemanticDataSelector)(state),
+        firstValue: (0,_state_selectors_get_goal_chart_data__WEBPACK_IMPORTED_MODULE_12__.getFirstTickValueSelector)(state),
+        geoms: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_11__.getPrimitiveGeoms)(state),
+        background: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__.getChartThemeSelector)(state).background.color,
+        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_8__.getDevicePixelRatioSelector)(state),
     };
 };
 /** @internal */
-const Goal = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(Component);
+const Goal = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(Component);
 
 
 /***/ },
@@ -49177,24 +49107,20 @@ function getXTicks(spec, style, scale, values, chartMargins, chartPaddings) {
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _renderers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./renderers */ "../packages/charts/src/chart_types/heatmap/renderer/renderers.ts");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../common/colors */ "../packages/charts/src/common/colors.tsx");
-/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
-/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/heatmap/layout/types/viewmodel_types.ts");
-/* harmony import */ var _state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../state/selectors/compute_chart_dimensions */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_dimensions.ts");
-/* harmony import */ var _state_selectors_compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../state/selectors/compute_chart_element_sizes */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_element_sizes.ts");
-/* harmony import */ var _state_selectors_get_heatmap_container_size__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../state/selectors/get_heatmap_container_size */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_container_size.ts");
-/* harmony import */ var _state_selectors_get_highlighted_legend_bands__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../state/selectors/get_highlighted_legend_bands */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_legend_bands.ts");
-/* harmony import */ var _state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../state/selectors/get_per_panel_heatmap_geometries */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_per_panel_heatmap_geometries.ts");
+/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
+/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
+/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
+/* harmony import */ var _state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../state/selectors/compute_chart_dimensions */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_dimensions.ts");
+/* harmony import */ var _state_selectors_compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../state/selectors/compute_chart_element_sizes */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_element_sizes.ts");
+/* harmony import */ var _state_selectors_get_heatmap_container_size__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../state/selectors/get_heatmap_container_size */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_container_size.ts");
+/* harmony import */ var _state_selectors_get_highlighted_legend_bands__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../state/selectors/get_highlighted_legend_bands */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_legend_bands.ts");
+/* harmony import */ var _state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../state/selectors/get_per_panel_heatmap_geometries */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_per_panel_heatmap_geometries.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -49219,74 +49145,43 @@ function getXTicks(spec, style, scale, values, chartMargins, chartPaddings) {
 
 
 
-
-
-
-
 class Component extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     static displayName = 'Heatmap';
     shouldComponentUpdate(nextProps) {
-        return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_13__.deepEqual)(this.props, nextProps);
+        return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_11__.deepEqual)(this.props, nextProps);
     }
     paint = (painter) => {
         (0,_renderers__WEBPACK_IMPORTED_MODULE_2__.renderHeatmap)(painter, this.props);
     };
     // eslint-disable-next-line @typescript-eslint/member-ordering
     render() {
-        const { initialized, chartContainerDimensions: { width, height }, forwardStageRef, a11ySettings, renderer, devicePixelRatio, chartId, onChartRendered: rendered, } = this.props;
-        if (!initialized || width === 0 || height === 0) {
+        const { chartContainerDimensions: { width, height }, forwardStageRef, a11ySettings, renderer, devicePixelRatio, chartId, dispatch, } = this.props;
+        if (width === 0 || height === 0) {
             return null;
         }
         return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11ySettings.labelId, "aria-describedby": a11ySettings.descriptionId },
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-heatmap`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: rendered }),
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_4__.ScreenReaderSummary, null)));
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_4__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, idPrefix: `${chartId}-heatmap`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: () => dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_5__.onChartRendered)()) }),
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_3__.ScreenReaderSummary, null)));
     }
 }
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    chartId: '',
-    renderer: 'canvas',
-    initialized: false,
-    geometries: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_15__.nullShapeViewModel)(),
-    chartContainerDimensions: { width: 0, height: 0, left: 0, top: 0 },
-    theme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_14__.LIGHT_THEME,
-    highlightedLegendBands: [],
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_A11Y_SETTINGS,
-    background: _common_colors__WEBPACK_IMPORTED_MODULE_3__.Colors.Transparent.keyword,
-    elementSizes: {
-        xAxis: { width: 0, height: 0, left: 0, top: 0 },
-        yAxis: { width: 0, height: 0, left: 0, top: 0 },
-        xAxisTickCadence: 1,
-        xLabelRotation: 0,
-    },
-    debug: false,
-    chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-    devicePixelRatio: 1,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_10__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
     return {
         chartId: state.chartId,
-        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_11__.getRendererSelector)(state),
-        initialized: true,
-        geometries: (0,_state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_20__.getPerPanelHeatmapGeometries)(state),
-        chartContainerDimensions: (0,_state_selectors_get_heatmap_container_size__WEBPACK_IMPORTED_MODULE_18__.getHeatmapContainerSizeSelector)(state),
-        highlightedLegendBands: (0,_state_selectors_get_highlighted_legend_bands__WEBPACK_IMPORTED_MODULE_19__.getHighlightedLegendBandsSelector)(state),
-        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__.getChartThemeSelector)(state),
-        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_7__.getA11ySettingsSelector)(state),
-        background: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_8__.getChartThemeSelector)(state).background.color,
-        elementSizes: (0,_state_selectors_compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_17__.computeChartElementSizesSelector)(state),
-        debug: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_12__.getSettingsSpecSelector)(state).debug,
-        chartDimensions: (0,_state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_16__.computeChartDimensionsSelector)(state).chartDimensions,
-        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_9__.getDevicePixelRatioSelector)(state),
+        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_9__.getRendererSelector)(state),
+        geometries: (0,_state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_16__.getPerPanelHeatmapGeometries)(state),
+        chartContainerDimensions: (0,_state_selectors_get_heatmap_container_size__WEBPACK_IMPORTED_MODULE_14__.getHeatmapContainerSizeSelector)(state),
+        highlightedLegendBands: (0,_state_selectors_get_highlighted_legend_bands__WEBPACK_IMPORTED_MODULE_15__.getHighlightedLegendBandsSelector)(state),
+        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__.getChartThemeSelector)(state),
+        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_6__.getA11ySettingsSelector)(state),
+        background: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__.getChartThemeSelector)(state).background.color,
+        elementSizes: (0,_state_selectors_compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_13__.computeChartElementSizesSelector)(state),
+        debug: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_10__.getSettingsSpecSelector)(state).debug,
+        chartDimensions: (0,_state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_12__.computeChartDimensionsSelector)(state).chartDimensions,
+        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_8__.getDevicePixelRatioSelector)(state),
     };
 };
 /** @internal */
-const Heatmap = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(Component);
+const Heatmap = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(Component);
 
 
 /***/ },
@@ -49401,11 +49296,9 @@ const renderHeatmapDebugElements = ({ ctx, container, chart, margins, paddings, 
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/tooltip.ts");
 /* harmony import */ var _specs_constants__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../specs/constants */ "../packages/charts/src/specs/constants.ts");
 /* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_cursor_band.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
+/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_cursor_band.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -49413,8 +49306,6 @@ const renderHeatmapDebugElements = ({ ctx, container, chart, margins, paddings, 
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
 
 
 
@@ -49441,15 +49332,9 @@ class CursorBandComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
 }
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__.InitStatus.Initialized) {
-        return {
-            bandStyle: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_8__.LIGHT_THEME.crosshair.band,
-            tooltipType: _specs_constants__WEBPACK_IMPORTED_MODULE_3__.TooltipType.None,
-        };
-    }
-    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__.getSettingsSpecSelector)(state);
-    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__.getTooltipSpecSelector)(state);
-    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__.getCursorBandPositionSelector)(state);
+    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__.getSettingsSpecSelector)(state);
+    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_6__.getTooltipSpecSelector)(state);
+    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_7__.getCursorBandPositionSelector)(state);
     const fromExternalEvent = cursorBandPosition?.fromExternalEvent;
     const tooltipType = (0,_specs__WEBPACK_IMPORTED_MODULE_2__.getTooltipType)(tooltip, settings, fromExternalEvent);
     return {
@@ -49473,12 +49358,9 @@ const CursorBand = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   DEFAULT_PROPS: () => (/* binding */ DEFAULT_PROPS),
 /* harmony export */   HighlighterCellsComponent: () => (/* binding */ HighlighterCellsComponent)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/heatmap/layout/types/viewmodel_types.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -49487,15 +49369,13 @@ const CursorBand = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
  * Side Public License, v 1.
  */
 
-
-
 /**
  * @internal
  *
  * Component for highlighting selected cells
  */
-const HighlighterCellsComponent = ({ initialized, dragShape, chartId, canvasDimension, brushMaskRect, brushMaskStyle, brushArea, }) => {
-    if (!initialized || dragShape === null)
+const HighlighterCellsComponent = ({ dragShape, chartId, canvasDimension, brushMaskRect, brushMaskStyle, brushArea, }) => {
+    if (dragShape === null)
         return null;
     return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", { className: "echHighlighter", width: "100%", height: "100%" },
         react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null,
@@ -49511,17 +49391,6 @@ const HighlighterCellsComponent = ({ initialized, dragShape, chartId, canvasDime
                 react__WEBPACK_IMPORTED_MODULE_0__.createElement("line", { x1: dragShape.x, y1: dragShape.y + dragShape.height, x2: dragShape.x + dragShape.width, y2: dragShape.y + dragShape.height, stroke: brushArea.stroke, strokeWidth: brushArea.strokeWidth }),
                 react__WEBPACK_IMPORTED_MODULE_0__.createElement("line", { x1: dragShape.x, y1: dragShape.y, x2: dragShape.x, y2: dragShape.y + dragShape.height, stroke: brushArea.stroke, strokeWidth: brushArea.strokeWidth }),
                 react__WEBPACK_IMPORTED_MODULE_0__.createElement("line", { x1: dragShape.x + dragShape.width, y1: dragShape.y, x2: dragShape.x + dragShape.width, y2: dragShape.y + dragShape.height, stroke: brushArea.stroke, strokeWidth: brushArea.strokeWidth }))))));
-};
-/** @internal */
-const DEFAULT_PROPS = {
-    chartId: 'empty',
-    initialized: false,
-    canvasDimension: { width: 0, height: 0, left: 0, top: 0 },
-    geometries: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_2__.nullShapeViewModel)(),
-    dragShape: { x: 0, y: 0, height: 0, width: 0 },
-    brushMaskRect: { x: 0, y: 0, width: 0, height: 0 },
-    brushMaskStyle: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_1__.LIGHT_THEME.heatmap.brushMask,
-    brushArea: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_1__.LIGHT_THEME.heatmap.brushArea,
 };
 
 
@@ -49540,11 +49409,9 @@ const DEFAULT_PROPS = {
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _highlighter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./highlighter */ "../packages/charts/src/chart_types/heatmap/renderer/dom/highlighter.tsx");
 /* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../state/selectors/compute_chart_dimensions */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_dimensions.ts");
-/* harmony import */ var _state_selectors_get_brushed_highlighted_shapes__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../state/selectors/get_brushed_highlighted_shapes */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_brushed_highlighted_shapes.ts");
-/* harmony import */ var _state_selectors_get_highlighted_area__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../state/selectors/get_highlighted_area */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_area.ts");
-/* harmony import */ var _state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../state/selectors/get_per_panel_heatmap_geometries */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_per_panel_heatmap_geometries.ts");
+/* harmony import */ var _state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../state/selectors/compute_chart_dimensions */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_dimensions.ts");
+/* harmony import */ var _state_selectors_get_brushed_highlighted_shapes__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../state/selectors/get_brushed_highlighted_shapes */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_brushed_highlighted_shapes.ts");
+/* harmony import */ var _state_selectors_get_highlighted_area__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../state/selectors/get_highlighted_area */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_area.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -49558,20 +49425,14 @@ const DEFAULT_PROPS = {
 
 
 
-
-
 const brushMapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.InitStatus.Initialized) {
-        return _highlighter__WEBPACK_IMPORTED_MODULE_1__.DEFAULT_PROPS;
-    }
-    let dragShape = (0,_state_selectors_get_brushed_highlighted_shapes__WEBPACK_IMPORTED_MODULE_5__.getBrushedHighlightedShapesSelector)(state);
-    const highlightedArea = (0,_state_selectors_get_highlighted_area__WEBPACK_IMPORTED_MODULE_6__.getHighlightedAreaSelector)(state);
+    let dragShape = (0,_state_selectors_get_brushed_highlighted_shapes__WEBPACK_IMPORTED_MODULE_4__.getBrushedHighlightedShapesSelector)(state);
+    const highlightedArea = (0,_state_selectors_get_highlighted_area__WEBPACK_IMPORTED_MODULE_5__.getHighlightedAreaSelector)(state);
     if (highlightedArea) {
         dragShape = highlightedArea;
     }
     const { chartId } = state;
-    const geoms = (0,_state_selectors_get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_7__.getPerPanelHeatmapGeometries)(state);
-    const canvasDimension = (0,_state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_4__.computeChartDimensionsSelector)(state).chartDimensions;
+    const canvasDimension = (0,_state_selectors_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_3__.computeChartDimensionsSelector)(state).chartDimensions;
     const { heatmap: { brushMask: brushMaskStyle, brushArea }, } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_2__.getChartThemeSelector)(state);
     const brushMaskRect = {
         x: 0,
@@ -49581,9 +49442,7 @@ const brushMapStateToProps = (state) => {
     };
     return {
         chartId,
-        initialized: true,
         canvasDimension,
-        geometries: geoms,
         dragShape,
         brushMaskRect,
         brushMaskStyle,
@@ -52254,17 +52113,14 @@ const Badge = ({ className, value, backgroundColor, textColor, borderColor, icon
 /* harmony import */ var _text_measurements__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./text_measurements */ "../packages/charts/src/chart_types/metric/renderer/dom/text_measurements.tsx");
 /* harmony import */ var _common_color_calcs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../common/color_calcs */ "../packages/charts/src/common/color_calcs.ts");
 /* harmony import */ var _common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../common/color_library_wrappers */ "../packages/charts/src/common/color_library_wrappers.ts");
-/* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/default_settings_spec.ts");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../state/selectors/get_resolved_background_color */ "../packages/charts/src/state/selectors/get_resolved_background_color.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_chart_size__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../state/selectors/chart_size */ "../packages/charts/src/chart_types/metric/state/selectors/chart_size.ts");
-/* harmony import */ var _state_selectors_data__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../state/selectors/data */ "../packages/charts/src/chart_types/metric/state/selectors/data.ts");
-/* harmony import */ var _state_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../state/selectors/has_chart_titles */ "../packages/charts/src/chart_types/metric/state/selectors/has_chart_titles.ts");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../state/selectors/get_resolved_background_color */ "../packages/charts/src/state/selectors/get_resolved_background_color.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_chart_size__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/selectors/chart_size */ "../packages/charts/src/chart_types/metric/state/selectors/chart_size.ts");
+/* harmony import */ var _state_selectors_data__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/data */ "../packages/charts/src/chart_types/metric/state/selectors/data.ts");
+/* harmony import */ var _state_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../state/selectors/has_chart_titles */ "../packages/charts/src/chart_types/metric/state/selectors/has_chart_titles.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -52274,9 +52130,6 @@ const Badge = ({ className, value, backgroundColor, textColor, borderColor, icon
  */
 /* eslint-disable-next-line eslint-comments/disable-enable-pair */
 /* eslint-disable react/no-array-index-key */
-
-
-
 
 
 
@@ -52302,11 +52155,11 @@ function getTextContrastOptions(style) {
         extra: { lightColor: (0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_6__.colorToRgba)(style.textExtraLightColor), darkColor: (0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_6__.colorToRgba)(style.textExtraDarkColor) },
     };
 }
-function Component({ chartId, hasTitles, initialized, size: { width, height }, a11y, specs: [spec], style, backgroundColor, onElementClick, onElementOut, onElementOver, locale, onChartRendered, }) {
+function Component({ chartId, hasTitles, size: { width, height }, a11y, specs: [spec], style, backgroundColor, onElementClick, onElementOut, onElementOver, locale, dispatch, }) {
     (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
-        onChartRendered();
+        dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_7__.onChartRendered)());
     });
-    if (!initialized || !spec || width === 0 || height === 0) {
+    if (!spec || width === 0 || height === 0) {
         return null;
     }
     const { data } = spec;
@@ -52382,46 +52235,25 @@ function Component({ chartId, hasTitles, initialized, size: { width, height }, a
     })));
 }
 Component.displayName = 'Metric';
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_8__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    initialized: false,
-    chartId: '',
-    hasTitles: false,
-    specs: [],
-    size: {
-        width: 0,
-        height: 0,
-    },
-    a11y: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_A11Y_SETTINGS,
-    style: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_14__.LIGHT_THEME.metric,
-    backgroundColor: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_14__.LIGHT_THEME.background.color,
-    locale: _specs__WEBPACK_IMPORTED_MODULE_7__.settingsBuildProps.defaults.locale,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_11__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
-    const { onElementClick, onElementOut, onElementOver, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_13__.getSettingsSpecSelector)(state);
-    const { metric: style } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_10__.getChartThemeSelector)(state);
+    const { onElementClick, onElementOut, onElementOver, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_11__.getSettingsSpecSelector)(state);
+    const { metric: style } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_9__.getChartThemeSelector)(state);
     return {
-        initialized: true,
         chartId: state.chartId,
-        hasTitles: (0,_state_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_17__.hasChartTitles)(state),
-        specs: (0,_state_selectors_data__WEBPACK_IMPORTED_MODULE_16__.getMetricSpecs)(state),
-        size: (0,_state_selectors_chart_size__WEBPACK_IMPORTED_MODULE_15__.chartSize)(state),
-        a11y: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__.getA11ySettingsSelector)(state),
+        hasTitles: (0,_state_selectors_has_chart_titles__WEBPACK_IMPORTED_MODULE_14__.hasChartTitles)(state),
+        specs: (0,_state_selectors_data__WEBPACK_IMPORTED_MODULE_13__.getMetricSpecs)(state),
+        size: (0,_state_selectors_chart_size__WEBPACK_IMPORTED_MODULE_12__.chartSize)(state),
+        a11y: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__.getA11ySettingsSelector)(state),
         onElementClick,
         onElementOver,
         onElementOut,
-        backgroundColor: (0,_state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_12__.getResolvedBackgroundColorSelector)(state),
+        backgroundColor: (0,_state_selectors_get_resolved_background_color__WEBPACK_IMPORTED_MODULE_10__.getResolvedBackgroundColorSelector)(state),
         style,
         locale,
     };
 };
 /** @internal */
-const Metric = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.connect)(mapStateToProps, mapDispatchToProps)(Component);
+const Metric = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.connect)(mapStateToProps)(Component);
 
 
 /***/ },
@@ -52788,12 +52620,12 @@ function getDirectionalClasses(element, isVertical, progressBarSize) {
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! classnames */ "../node_modules/.pnpm/classnames@2.5.1/node_modules/classnames/index.js");
 /* harmony import */ var classnames__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(classnames__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _badge__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./badge */ "../packages/charts/src/chart_types/metric/renderer/dom/badge.tsx");
-/* harmony import */ var _components_portal__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../components/portal */ "../packages/charts/src/components/portal/tooltip_portal.tsx");
-/* harmony import */ var _components_portal__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../components/portal */ "../packages/charts/src/components/portal/types.ts");
-/* harmony import */ var _components_tooltip__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../components/tooltip */ "../packages/charts/src/components/tooltip/components/tooltip_container.tsx");
-/* harmony import */ var _components_tooltip__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../components/tooltip */ "../packages/charts/src/components/tooltip/components/tooltip_header.tsx");
+/* harmony import */ var _badge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./badge */ "../packages/charts/src/chart_types/metric/renderer/dom/badge.tsx");
+/* harmony import */ var _components_portal__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../components/portal */ "../packages/charts/src/components/portal/tooltip_portal.tsx");
+/* harmony import */ var _components_portal__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../components/portal */ "../packages/charts/src/components/portal/types.ts");
+/* harmony import */ var _components_tooltip__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../components/tooltip */ "../packages/charts/src/components/tooltip/components/tooltip_container.tsx");
+/* harmony import */ var _components_tooltip__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../components/tooltip */ "../packages/charts/src/components/tooltip/components/tooltip_header.tsx");
+/* harmony import */ var _state_hooks__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/hooks */ "../packages/charts/src/state/hooks.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -52809,21 +52641,21 @@ function getDirectionalClasses(element, isVertical, progressBarSize) {
 
 const getTooltipPlacement = (textAlign = 'center') => {
     if (textAlign === 'left')
-        return _components_portal__WEBPACK_IMPORTED_MODULE_5__.Placement.Right;
+        return _components_portal__WEBPACK_IMPORTED_MODULE_4__.Placement.Right;
     if (textAlign === 'right')
-        return _components_portal__WEBPACK_IMPORTED_MODULE_5__.Placement.Left;
-    return _components_portal__WEBPACK_IMPORTED_MODULE_5__.Placement.Top;
+        return _components_portal__WEBPACK_IMPORTED_MODULE_4__.Placement.Left;
+    return _components_portal__WEBPACK_IMPORTED_MODULE_4__.Placement.Top;
 };
 const LabelTooltip = ({ label, anchorRef, placement, visible, }) => {
-    const chartId = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)((state) => state.chartId);
-    const zIndex = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.useSelector)((state) => state.zIndex);
+    const chartId = (0,_state_hooks__WEBPACK_IMPORTED_MODULE_7__.useAppSelector)((state) => state.chartId);
+    const zIndex = (0,_state_hooks__WEBPACK_IMPORTED_MODULE_7__.useAppSelector)((state) => state.zIndex);
     if (!visible) {
         return null;
     }
-    return (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_portal__WEBPACK_IMPORTED_MODULE_4__.TooltipPortal, { scope: "SecondaryMetricLabel", anchor: anchorRef, chartId: chartId, zIndex: zIndex + 100, visible: true, settings: { placement } },
+    return (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_portal__WEBPACK_IMPORTED_MODULE_3__.TooltipPortal, { scope: "SecondaryMetricLabel", anchor: anchorRef, chartId: chartId, zIndex: zIndex + 100, visible: true, settings: { placement } },
         react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", { "aria-hidden": "true", className: "echSecondaryMetric__tooltip" },
-            react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_tooltip__WEBPACK_IMPORTED_MODULE_6__.TooltipContainer, null,
-                react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_tooltip__WEBPACK_IMPORTED_MODULE_7__.TooltipHeader, null, label)))));
+            react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_tooltip__WEBPACK_IMPORTED_MODULE_5__.TooltipContainer, null,
+                react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_tooltip__WEBPACK_IMPORTED_MODULE_6__.TooltipHeader, null, label)))));
 };
 /** @internal */
 const SecondaryMetric = ({ value, label, badgeColor, badgeTextColor, labelPosition = 'before', style, ariaDescription, badgeBorderColor, icon, iconPosition, textAlign, labelTooltip: LabelTooltipComponent, }) => {
@@ -52850,7 +52682,7 @@ const SecondaryMetric = ({ value, label, badgeColor, badgeTextColor, labelPositi
             : {}), ...(style ? { style } : {}), ...(ariaDescription ? { 'aria-describedby': ariaDescription } : {}) },
         labelPosition === 'before' && labelNode,
         hasTooltipLabel && react__WEBPACK_IMPORTED_MODULE_1__.createElement("span", { className: "echScreenReaderOnly" }, label),
-        badgeColor ? (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_badge__WEBPACK_IMPORTED_MODULE_3__.Badge, { className: classnames__WEBPACK_IMPORTED_MODULE_0___default()('echSecondaryMetric__value', {
+        badgeColor ? (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_badge__WEBPACK_IMPORTED_MODULE_2__.Badge, { className: classnames__WEBPACK_IMPORTED_MODULE_0___default()('echSecondaryMetric__value', {
                 'echSecondaryMetric__value--full': !hasInlineLabel,
             }), value: value, backgroundColor: badgeColor, textColor: badgeTextColor, borderColor: badgeBorderColor, icon: icon, iconPosition: iconPosition })) : (react__WEBPACK_IMPORTED_MODULE_1__.createElement("span", { className: classnames__WEBPACK_IMPORTED_MODULE_0___default()('echSecondaryMetric__value', 'echSecondaryMetric__truncate', {
                 'echSecondaryMetric__value--full': !hasInlineLabel,
@@ -54018,9 +53850,9 @@ const PartitionLayout = Object.freeze({
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   hasMostlyRTLLabels: () => (/* binding */ hasMostlyRTLLabels),
-/* harmony export */   nullPartitionSmallMultiplesModel: () => (/* binding */ nullPartitionSmallMultiplesModel),
 /* harmony export */   nullShapeViewModel: () => (/* binding */ nullShapeViewModel)
 /* harmony export */ });
+/* unused harmony export nullPartitionSmallMultiplesModel */
 /* harmony import */ var _config_types__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./config_types */ "../packages/charts/src/chart_types/partition_chart/layout/types/config_types.ts");
 /* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../common/colors */ "../packages/charts/src/common/colors.tsx");
 /* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
@@ -56013,15 +55845,13 @@ function partToShapeTreeNode(treemapLayout, innerRadius, ringThickness) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   DEFAULT_PROPS: () => (/* binding */ DEFAULT_PROPS),
 /* harmony export */   HighlighterComponent: () => (/* binding */ HighlighterComponent),
 /* harmony export */   highlightSetMapper: () => (/* binding */ highlightSetMapper)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../common/colors */ "../packages/charts/src/common/colors.tsx");
 /* harmony import */ var _common_constants__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../common/constants */ "../packages/charts/src/common/constants.ts");
-/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/partition_chart/layout/types/viewmodel_types.ts");
-/* harmony import */ var _layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../layout/viewmodel/viewmodel */ "../packages/charts/src/chart_types/partition_chart/layout/viewmodel/viewmodel.ts");
+/* harmony import */ var _layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../layout/viewmodel/viewmodel */ "../packages/charts/src/chart_types/partition_chart/layout/viewmodel/viewmodel.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -56029,7 +55859,6 @@ function partToShapeTreeNode(treemapLayout, innerRadius, ringThickness) {
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
 
 
 
@@ -56098,8 +55927,8 @@ function renderSector(geometry, key, { color, fillClassName, strokeClassName }) 
 function renderGeometries(geoms, partitionLayout, style, foci, width) {
     const maxDepth = geoms.reduce((acc, geom) => Math.max(acc, geom.depth), 0);
     // we should render only the deepest geometries of the tree to avoid overlaying highlighted geometries
-    const highlightedGeoms = (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_4__.isTreemap)(partitionLayout) || (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_4__.isMosaic)(partitionLayout) ? geoms.filter((g) => g.depth >= maxDepth) : geoms;
-    const renderGeom = (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_4__.isSunburst)(partitionLayout) ? renderSector : renderRectangles;
+    const highlightedGeoms = (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_3__.isTreemap)(partitionLayout) || (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_3__.isMosaic)(partitionLayout) ? geoms.filter((g) => g.depth >= maxDepth) : geoms;
+    const renderGeom = (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_3__.isSunburst)(partitionLayout) ? renderSector : renderRectangles;
     return highlightedGeoms.map((geometry, index) => renderGeom(geometry, `${index}`, style, foci[0] ?? {
         currentFocusX0: NaN,
         currentFocusX1: NaN,
@@ -56123,7 +55952,7 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
                 react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", { transform: `translate(${diskCenter.x}, ${diskCenter.y})` }, renderGeometries(geometries, layout, { color: _common_colors__WEBPACK_IMPORTED_MODULE_1__.Colors.Black.keyword }, geometriesFoci, width)))))),
             renderedHighlightSet
                 .filter(({ outerRadius }) => outerRadius > 0)
-                .map(({ diskCenter, outerRadius, index, innerIndex, layout, marginLeftPx, marginTopPx, panel: { innerWidth, innerHeight }, }) => (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_4__.isSunburst)(layout) ? (react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", { key: `${index}__${innerIndex}`, cx: diskCenter.x, cy: diskCenter.y, r: outerRadius, mask: `url(#${maskId(index, innerIndex)})`, className: "echHighlighter__mask" })) : (react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", { key: `${index}__${innerIndex}`, x: marginLeftPx, y: marginTopPx, width: innerWidth, height: innerHeight, mask: `url(#${maskId(index, innerIndex)})`, className: "echHighlighter__mask" })))));
+                .map(({ diskCenter, outerRadius, index, innerIndex, layout, marginLeftPx, marginTopPx, panel: { innerWidth, innerHeight }, }) => (0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_3__.isSunburst)(layout) ? (react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", { key: `${index}__${innerIndex}`, cx: diskCenter.x, cy: diskCenter.y, r: outerRadius, mask: `url(#${maskId(index, innerIndex)})`, className: "echHighlighter__mask" })) : (react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", { key: `${index}__${innerIndex}`, x: marginLeftPx, y: marginTopPx, width: innerWidth, height: innerHeight, mask: `url(#${maskId(index, innerIndex)})`, className: "echHighlighter__mask" })))));
     }
     renderAsOverlay() {
         const { canvasDimension: { width }, } = this.props;
@@ -56138,30 +55967,6 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
         return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", { className: "echHighlighter", width: "100%", height: "100%" }, this.props.renderAsOverlay ? this.renderAsOverlay() : this.renderAsMask()));
     }
 }
-/** @internal */
-const DEFAULT_PROPS = {
-    chartId: 'empty',
-    initialized: false,
-    renderAsOverlay: false,
-    canvasDimension: {
-        width: 0,
-        height: 0,
-        left: 0,
-        top: 0,
-    },
-    highlightSets: [
-        {
-            ...(0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_3__.nullPartitionSmallMultiplesModel)(),
-            geometries: [],
-            geometriesFoci: [],
-            diskCenter: {
-                x: 0,
-                y: 0,
-            },
-            outerRadius: 10,
-        },
-    ],
-};
 /** @internal */
 function highlightSetMapper(geometries, foci) {
     return (vm) => {
@@ -56190,9 +55995,8 @@ function highlightSetMapper(geometries, foci) {
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _highlighter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./highlighter */ "../packages/charts/src/chart_types/partition_chart/renderer/dom/highlighter.tsx");
 /* harmony import */ var _state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_container_dimensions */ "../packages/charts/src/state/selectors/get_chart_container_dimensions.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../state/selectors/geometries */ "../packages/charts/src/chart_types/partition_chart/state/selectors/geometries.ts");
-/* harmony import */ var _state_selectors_picked_shapes__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../state/selectors/picked_shapes */ "../packages/charts/src/chart_types/partition_chart/state/selectors/picked_shapes.ts");
+/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../state/selectors/geometries */ "../packages/charts/src/chart_types/partition_chart/state/selectors/geometries.ts");
+/* harmony import */ var _state_selectors_picked_shapes__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../state/selectors/picked_shapes */ "../packages/charts/src/chart_types/partition_chart/state/selectors/picked_shapes.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -56205,20 +56009,15 @@ function highlightSetMapper(geometries, foci) {
 
 
 
-
 const hoverMapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.InitStatus.Initialized) {
-        return _highlighter__WEBPACK_IMPORTED_MODULE_1__.DEFAULT_PROPS;
-    }
     const canvasDimension = (0,_state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_2__.getChartContainerDimensionsSelector)(state);
     const { chartId } = state;
-    const allGeometries = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_4__.partitionMultiGeometries)(state);
-    const geometriesFoci = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_4__.partitionDrilldownFocus)(state);
-    const pickedGeometries = (0,_state_selectors_picked_shapes__WEBPACK_IMPORTED_MODULE_5__.getPickedShapes)(state);
+    const allGeometries = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_3__.partitionMultiGeometries)(state);
+    const geometriesFoci = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_3__.partitionDrilldownFocus)(state);
+    const pickedGeometries = (0,_state_selectors_picked_shapes__WEBPACK_IMPORTED_MODULE_4__.getPickedShapes)(state);
     const highlightSets = allGeometries.map((0,_highlighter__WEBPACK_IMPORTED_MODULE_1__.highlightSetMapper)(pickedGeometries, geometriesFoci));
     return {
         chartId,
-        initialized: true,
         renderAsOverlay: true,
         canvasDimension,
         highlightSets,
@@ -56285,10 +56084,9 @@ const chartRenderer = (containerRef, forwardStageRef) => (react__WEBPACK_IMPORTE
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _state_selectors_get_screen_reader_data__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../state/selectors/get_screen_reader_data */ "../packages/charts/src/chart_types/partition_chart/state/selectors/get_screen_reader_data.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _state_selectors_get_screen_reader_data__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../state/selectors/get_screen_reader_data */ "../packages/charts/src/chart_types/partition_chart/state/selectors/get_screen_reader_data.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -56296,7 +56094,6 @@ const chartRenderer = (containerRef, forwardStageRef) => (react__WEBPACK_IMPORTE
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
 
 
 
@@ -56328,7 +56125,7 @@ const ScreenReaderPartitionTableComponent = ({ a11ySettings, partitionData, debu
             : countOfCol;
     return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", { className: `echScreenReaderOnly ${debug ? 'echScreenReaderOnlyDebug' : ''} echScreenReaderTable`, "data-testid": "echScreenReaderTable" },
         react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", null,
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement("caption", null, (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isNil)(tableCaption)
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement("caption", null, (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isNil)(tableCaption)
                 ? `The table ${showMoreRows
                     ? `represents only ${rowLimit} of the ${tableLength} data points`
                     : `fully represents the dataset of ${tableLength} data point${tableLength > 1 ? 's' : ''}`}`
@@ -56357,27 +56154,15 @@ const ScreenReaderPartitionTableComponent = ({ a11ySettings, partitionData, debu
                     react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", { colSpan: totalColumns },
                         react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", { type: "submit", onClick: () => handleMoreData(), tabIndex: -1 }, "Click to show more data"))))))));
 };
-const DEFAULT_SCREEN_READER_SUMMARY = {
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_A11Y_SETTINGS,
-    partitionData: {
-        isSmallMultiple: false,
-        hasMultipleLayers: false,
-        data: [],
-    },
-    debug: false,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_3__.InitStatus.Initialized) {
-        return DEFAULT_SCREEN_READER_SUMMARY;
-    }
     return {
         a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_2__.getA11ySettingsSelector)(state),
-        partitionData: (0,_state_selectors_get_screen_reader_data__WEBPACK_IMPORTED_MODULE_6__.getPartitionScreenReaderDataSelector)(state),
-        debug: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_4__.getSettingsSpecSelector)(state).debug,
+        partitionData: (0,_state_selectors_get_screen_reader_data__WEBPACK_IMPORTED_MODULE_5__.getPartitionScreenReaderDataSelector)(state),
+        debug: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_3__.getSettingsSpecSelector)(state).debug,
     };
 };
 /** @internal */
-const ScreenReaderPartitionTable = (0,react__WEBPACK_IMPORTED_MODULE_0__.memo)((0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(ScreenReaderPartitionTableComponent));
+const ScreenReaderPartitionTable = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(ScreenReaderPartitionTableComponent);
 
 
 /***/ },
@@ -56515,22 +56300,19 @@ svgTime = 1) {
 /* harmony import */ var _linear_renderers__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./linear_renderers */ "../packages/charts/src/chart_types/partition_chart/renderer/linear_renderers.ts");
 /* harmony import */ var _renderers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./renderers */ "../packages/charts/src/chart_types/partition_chart/renderer/renderers.ts");
 /* harmony import */ var _wrapped_renderers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./wrapped_renderers */ "../packages/charts/src/chart_types/partition_chart/renderer/wrapped_renderers.ts");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../common/colors */ "../packages/charts/src/common/colors.tsx");
-/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
-/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_chart_container_dimensions */ "../packages/charts/src/state/selectors/get_chart_container_dimensions.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
-/* harmony import */ var _state_selectors_get_highlighted_paths__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_highlighted_paths */ "../packages/charts/src/state/selectors/get_highlighted_paths.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/partition_chart/layout/types/viewmodel_types.ts");
-/* harmony import */ var _layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../layout/viewmodel/viewmodel */ "../packages/charts/src/chart_types/partition_chart/layout/viewmodel/viewmodel.ts");
-/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../state/selectors/geometries */ "../packages/charts/src/chart_types/partition_chart/state/selectors/geometries.ts");
+/* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
+/* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_chart_container_dimensions */ "../packages/charts/src/state/selectors/get_chart_container_dimensions.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
+/* harmony import */ var _state_selectors_get_highlighted_paths__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_highlighted_paths */ "../packages/charts/src/state/selectors/get_highlighted_paths.ts");
+/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/partition_chart/layout/types/viewmodel_types.ts");
+/* harmony import */ var _layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../layout/viewmodel/viewmodel */ "../packages/charts/src/chart_types/partition_chart/layout/viewmodel/viewmodel.ts");
+/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../state/selectors/geometries */ "../packages/charts/src/chart_types/partition_chart/state/selectors/geometries.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -56538,9 +56320,6 @@ svgTime = 1) {
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
-
 
 
 
@@ -56598,10 +56377,10 @@ class PartitionComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             const focus = geometriesFoci[geometryIndex];
             if (!focus)
                 return;
-            if ((0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_20__.isSimpleLinear)(geometries.layout, geometries.style.fillLabel, geometries.layers)) {
+            if ((0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_17__.isSimpleLinear)(geometries.layout, geometries.style.fillLabel, geometries.layers)) {
                 (0,_linear_renderers__WEBPACK_IMPORTED_MODULE_3__.renderLinearPartition)(painter, geometries, focus, highlightedPaths, legendStrategy, partitionStyle, this.animationState, this.state.drilldownTime);
             }
-            else if ((0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_20__.isWaffle)(geometries.layout)) {
+            else if ((0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_17__.isWaffle)(geometries.layout)) {
                 (0,_wrapped_renderers__WEBPACK_IMPORTED_MODULE_5__.renderWrappedPartition)(painter, geometries, highlightedPaths, legendStrategy, partitionStyle);
             }
             else {
@@ -56610,63 +56389,36 @@ class PartitionComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
         });
     };
     render() {
-        const { forwardStageRef, initialized, chartDimensions: { width, height }, a11ySettings, isRTL, renderer, devicePixelRatio, chartId, onChartRendered: rendered, } = this.props;
-        return width === 0 || height === 0 || !initialized ? null : (react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11ySettings.labelId, "aria-describedby": a11ySettings.descriptionId },
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_8__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, dir: isRTL ? 'rtl' : 'ltr', idPrefix: `${chartId}-partition`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: rendered }),
-            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_7__.ScreenReaderSummary, null),
+        const { forwardStageRef, chartDimensions: { width, height }, a11ySettings, isRTL, renderer, devicePixelRatio, chartId, dispatch, } = this.props;
+        return width === 0 || height === 0 ? null : (react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11ySettings.labelId, "aria-describedby": a11ySettings.descriptionId },
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_7__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, dir: isRTL ? 'rtl' : 'ltr', idPrefix: `${chartId}-partition`, forwardStageRef: forwardStageRef, paint: this.paint, onRendered: () => dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_8__.onChartRendered)()) }),
+            react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_6__.ScreenReaderSummary, null),
             react__WEBPACK_IMPORTED_MODULE_0__.createElement(_dom_screen_reader_partition_table__WEBPACK_IMPORTED_MODULE_2__.ScreenReaderPartitionTable, null)));
     }
 }
-const mapDispatchToProps = { onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_9__.onChartRendered };
-const DEFAULT_PROPS = {
-    chartId: '',
-    renderer: 'canvas',
-    isRTL: false,
-    initialized: false,
-    geometries: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_19__.nullShapeViewModel)(),
-    geometriesFoci: [],
-    multiGeometries: [],
-    chartDimensions: {
-        width: 0,
-        height: 0,
-        left: 0,
-        top: 0,
-    },
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_A11Y_SETTINGS,
-    debug: false,
-    background: _common_colors__WEBPACK_IMPORTED_MODULE_6__.Colors.Transparent.keyword,
-    highlightedPaths: [],
-    legendStrategy: undefined,
-    partitionStyle: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_18__.LIGHT_THEME.partition,
-    devicePixelRatio: 1,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_15__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_15__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
-    const multiGeometries = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_21__.partitionMultiGeometries)(state);
-    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_17__.getSettingsSpecSelector)(state);
-    const theme = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_12__.getChartThemeSelector)(state);
+    const multiGeometries = (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_18__.partitionMultiGeometries)(state);
+    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_15__.getSettingsSpecSelector)(state);
+    const theme = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_11__.getChartThemeSelector)(state);
     return {
         chartId: state.chartId,
-        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_16__.getRendererSelector)(state),
-        isRTL: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_19__.hasMostlyRTLLabels)(multiGeometries),
-        initialized: true,
-        geometries: multiGeometries[0] ?? (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_19__.nullShapeViewModel)(),
+        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_14__.getRendererSelector)(state),
+        isRTL: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_16__.hasMostlyRTLLabels)(multiGeometries),
+        geometries: multiGeometries[0] ?? (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_16__.nullShapeViewModel)(),
         multiGeometries,
-        chartDimensions: (0,_state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_11__.getChartContainerDimensionsSelector)(state),
-        geometriesFoci: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_21__.partitionDrilldownFocus)(state),
-        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_10__.getA11ySettingsSelector)(state),
+        chartDimensions: (0,_state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_10__.getChartContainerDimensionsSelector)(state),
+        geometriesFoci: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_18__.partitionDrilldownFocus)(state),
+        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__.getA11ySettingsSelector)(state),
         debug: settings.debug,
         background: theme.background.color,
-        highlightedPaths: (0,_state_selectors_get_highlighted_paths__WEBPACK_IMPORTED_MODULE_14__.getHighlightedPaths)(state),
+        highlightedPaths: (0,_state_selectors_get_highlighted_paths__WEBPACK_IMPORTED_MODULE_13__.getHighlightedPaths)(state),
         legendStrategy: settings.legendStrategy,
         partitionStyle: theme.partition,
-        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_13__.getDevicePixelRatioSelector)(state),
+        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_12__.getDevicePixelRatioSelector)(state),
     };
 };
 /** @internal */
-const Partition = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(PartitionComponent);
+const Partition = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(PartitionComponent);
 
 
 /***/ },
@@ -59825,7 +59577,7 @@ class TimeslipComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
     componentDidMount = () => {
         this.props.onRenderChange(true); // emit API callback
-        this.props.onChartRendered();
+        this.props.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_9__.onChartRendered)());
         this.props.containerRef().current?.addEventListener('wheel', this.preventWheel, { passive: false });
         this.startFrameLoop();
     };
@@ -59891,10 +59643,7 @@ const mapStateToProps = (state) => {
         onRenderChange: settingsSpec.onRenderChange ?? (() => { }), // todo eventually also update data props on a local .echChartStatus element: data-ech-render-complete={rendered} data-ech-render-count={renderedCount} data-ech-debug-state={debugStateString}
     };
 };
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_9__.onChartRendered,
-};
-const TimeslipChartLayers = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(TimeslipComponent);
+const TimeslipChartLayers = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(TimeslipComponent);
 /** @internal */
 const chartRenderer = (containerRef, forwardStageRef) => (react__WEBPACK_IMPORTED_MODULE_0__.createElement(TimeslipChartLayers, { forwardStageRef: forwardStageRef, containerRef: containerRef }));
 
@@ -60203,10 +59952,8 @@ function shapeViewModel(spec, theme, chartDimensions) {
 /* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
 /* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
 /* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../layout/types/viewmodel_types */ "../packages/charts/src/chart_types/wordcloud/layout/types/viewmodel_types.ts");
-/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/selectors/geometries */ "../packages/charts/src/chart_types/wordcloud/state/selectors/geometries.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_geometries__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../state/selectors/geometries */ "../packages/charts/src/chart_types/wordcloud/state/selectors/geometries.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -60214,8 +59961,6 @@ function shapeViewModel(spec, theme, chartDimensions) {
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
 
 
 
@@ -60324,18 +60069,14 @@ const View = ({ words, size: { height, width }, actions: { onElementClick, onEle
 class Component extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
     static displayName = 'Wordcloud';
     componentDidMount() {
-        if (this.props.initialized) {
-            this.props.onChartRendered();
-        }
+        this.props.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_4__.onChartRendered)());
     }
     componentDidUpdate() {
-        if (this.props.initialized) {
-            this.props.onChartRendered();
-        }
+        this.props.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_4__.onChartRendered)());
     }
     render() {
-        const { initialized, chartSize, geometries: { wordcloudViewModel, specId }, a11ySettings, onElementClick, onElementOver, onElementOut, } = this.props;
-        if (!initialized || chartSize.width === 0 || chartSize.height === 0) {
+        const { chartSize, geometries: { wordcloudViewModel, specId }, a11ySettings, onElementClick, onElementOver, onElementOut, } = this.props;
+        if (chartSize.width === 0 || chartSize.height === 0) {
             return null;
         }
         const layout = layoutMaker(wordcloudViewModel, chartSize);
@@ -60352,34 +60093,18 @@ class Component extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
             react__WEBPACK_IMPORTED_MODULE_1__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_3__.ScreenReaderSummary, null)));
     }
 }
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_4__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    initialized: false,
-    geometries: (0,_layout_types_viewmodel_types__WEBPACK_IMPORTED_MODULE_8__.nullShapeViewModel)(),
-    chartSize: {
-        width: 0,
-        height: 0,
-    },
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_5__.DEFAULT_A11Y_SETTINGS,
-};
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.InitStatus.Initialized) {
-        return DEFAULT_PROPS;
-    }
     return {
-        initialized: true,
-        geometries: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_9__.geometries)(state),
+        geometries: (0,_state_selectors_geometries__WEBPACK_IMPORTED_MODULE_7__.geometries)(state),
         chartSize: state.parentDimensions,
         a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_5__.getA11ySettingsSelector)(state),
-        onElementClick: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state).onElementClick,
-        onElementOver: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state).onElementOver,
-        onElementOut: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state).onElementOut,
+        onElementClick: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__.getSettingsSpecSelector)(state).onElementClick,
+        onElementOver: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__.getSettingsSpecSelector)(state).onElementOver,
+        onElementOut: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__.getSettingsSpecSelector)(state).onElementOut,
     };
 };
 /** @internal */
-const Wordcloud = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.connect)(mapStateToProps, mapDispatchToProps)(Component);
+const Wordcloud = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__.connect)(mapStateToProps)(Component);
 
 
 /***/ },
@@ -65103,18 +64828,16 @@ const AnnotationTooltip = ({ state, chartRef, chartId, onScroll, zIndex }) => {
 /* harmony import */ var _state_actions_dom_element__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../state/actions/dom_element */ "../packages/charts/src/state/actions/dom_element.ts");
 /* harmony import */ var _state_actions_mouse__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../state/actions/mouse */ "../packages/charts/src/state/actions/mouse.ts");
 /* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/compute_annotations */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_annotations.ts");
-/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
-/* harmony import */ var _state_selectors_get_annotation_tooltip_state__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_annotation_tooltip_state */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_annotation_tooltip_state.ts");
-/* harmony import */ var _state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_highlighted_annotation_ids_selector */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_annotation_ids_selector.ts");
-/* harmony import */ var _state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_specs */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_specs.ts");
-/* harmony import */ var _state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../state/selectors/is_chart_empty */ "../packages/charts/src/chart_types/xy_chart/state/selectors/is_chart_empty.ts");
-/* harmony import */ var _state_utils_spec__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../../state/utils/spec */ "../packages/charts/src/chart_types/xy_chart/state/utils/spec.ts");
-/* harmony import */ var _utils_specs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../../utils/specs */ "../packages/charts/src/chart_types/xy_chart/utils/specs.ts");
-/* harmony import */ var _common_utils__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../common/utils */ "../packages/charts/src/chart_types/xy_chart/renderer/common/utils.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/compute_annotations */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_annotations.ts");
+/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
+/* harmony import */ var _state_selectors_get_annotation_tooltip_state__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_annotation_tooltip_state */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_annotation_tooltip_state.ts");
+/* harmony import */ var _state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_highlighted_annotation_ids_selector */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_annotation_ids_selector.ts");
+/* harmony import */ var _state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_specs */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_specs.ts");
+/* harmony import */ var _state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/is_chart_empty */ "../packages/charts/src/chart_types/xy_chart/state/selectors/is_chart_empty.ts");
+/* harmony import */ var _state_utils_spec__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/utils/spec */ "../packages/charts/src/chart_types/xy_chart/state/utils/spec.ts");
+/* harmony import */ var _utils_specs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../utils/specs */ "../packages/charts/src/chart_types/xy_chart/utils/specs.ts");
+/* harmony import */ var _common_utils__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../common/utils */ "../packages/charts/src/chart_types/xy_chart/renderer/common/utils.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -65139,10 +64862,8 @@ const AnnotationTooltip = ({ state, chartRef, chartId, onScroll, zIndex }) => {
 
 
 
-
-
 function renderAnnotationLineMarkers(chartAreaRef, chartDimensions, chartId, annotationLines, onDOMElementEnter, onDOMElementLeave, hoveredIds, sharedStyle, clickable, onAnnotationClick, animations) {
-    const getHoverParams = (0,_common_utils__WEBPACK_IMPORTED_MODULE_18__.getAnnotationHoverParamsFn)(hoveredIds, sharedStyle, animations);
+    const getHoverParams = (0,_common_utils__WEBPACK_IMPORTED_MODULE_16__.getAnnotationHoverParamsFn)(hoveredIds, sharedStyle, animations);
     return annotationLines.reduce((acc, { markers, ...props }) => {
         if (!markers[0])
             return acc;
@@ -65154,11 +64875,11 @@ const AnnotationsComponent = ({ tooltipState, isChartEmpty, chartDimensions, ann
     const renderAnnotationMarkers = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => {
         const markers = [];
         annotationDimensions.forEach((dimensions, id) => {
-            const annotationSpec = (0,_state_utils_spec__WEBPACK_IMPORTED_MODULE_16__.getSpecsById)(annotationSpecs, id);
+            const annotationSpec = (0,_state_utils_spec__WEBPACK_IMPORTED_MODULE_14__.getSpecsById)(annotationSpecs, id);
             if (!annotationSpec) {
                 return;
             }
-            if ((0,_utils_specs__WEBPACK_IMPORTED_MODULE_17__.isLineAnnotation)(annotationSpec)) {
+            if ((0,_utils_specs__WEBPACK_IMPORTED_MODULE_15__.isLineAnnotation)(annotationSpec)) {
                 const annotationLines = dimensions;
                 const lineMarkers = renderAnnotationLineMarkers(chartAreaRef, chartDimensions, chartId, annotationLines, onDOMElementEnter, onDOMElementLeave, hoveredAnnotationIds, sharedStyle, clickable, onAnnotationClick, annotationSpec.animations);
                 lineMarkers.forEach((m) => markers.push(m));
@@ -65196,33 +64917,18 @@ const mapDispatchToProps = {
 };
 const mapStateToProps = (state) => {
     const { zIndex, chartId } = state;
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_7__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_7__.InitStatus.Initialized) {
-        return {
-            isChartEmpty: true,
-            chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-            sharedStyle: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__.LIGHT_THEME.sharedStyle,
-            annotationDimensions: new Map(),
-            annotationSpecs: [],
-            tooltipState: null,
-            chartId,
-            zIndex,
-            hoveredAnnotationIds: [],
-            clickable: false,
-            onAnnotationClick: undefined,
-        };
-    }
     return {
-        isChartEmpty: (0,_state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_15__.isChartEmptySelector)(state),
-        chartDimensions: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_11__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
+        isChartEmpty: (0,_state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_13__.isChartEmptySelector)(state),
+        chartDimensions: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_9__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
         sharedStyle: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_6__.getChartThemeSelector)(state).sharedStyle,
-        annotationDimensions: (0,_state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_10__.computeAnnotationDimensionsSelector)(state),
-        annotationSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_14__.getAnnotationSpecsSelector)(state),
-        tooltipState: (0,_state_selectors_get_annotation_tooltip_state__WEBPACK_IMPORTED_MODULE_12__.getAnnotationTooltipStateSelector)(state),
+        annotationDimensions: (0,_state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_8__.computeAnnotationDimensionsSelector)(state),
+        annotationSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_12__.getAnnotationSpecsSelector)(state),
+        tooltipState: (0,_state_selectors_get_annotation_tooltip_state__WEBPACK_IMPORTED_MODULE_10__.getAnnotationTooltipStateSelector)(state),
         chartId,
         zIndex,
-        hoveredAnnotationIds: (0,_state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_13__.getHighlightedAnnotationIdsSelector)(state),
-        clickable: Boolean((0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_8__.getSettingsSpecSelector)(state).onAnnotationClick),
-        onAnnotationClick: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_8__.getSettingsSpecSelector)(state).onAnnotationClick,
+        hoveredAnnotationIds: (0,_state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_11__.getHighlightedAnnotationIdsSelector)(state),
+        clickable: Boolean((0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state).onAnnotationClick),
+        onAnnotationClick: (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state).onAnnotationClick,
     };
 };
 /** @internal */
@@ -65468,16 +65174,12 @@ const TooltipContent = ({ annotationType, datum, customTooltip: CustomTooltip, c
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/constants.ts");
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/tooltip.ts");
-/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_interaction_state */ "../packages/charts/src/state/selectors/get_tooltip_interaction_state.ts");
-/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
-/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
-/* harmony import */ var _state_utils_get_initial_tooltip_state__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../state/utils/get_initial_tooltip_state */ "../packages/charts/src/state/utils/get_initial_tooltip_state.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_interaction_state */ "../packages/charts/src/state/selectors/get_tooltip_interaction_state.ts");
+/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
+/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
+/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -65485,10 +65187,6 @@ const TooltipContent = ({ annotationType, datum, customTooltip: CustomTooltip, c
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
-
-
 
 
 
@@ -65519,28 +65217,18 @@ class CursorBandComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
 }
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.InitStatus.Initialized) {
-        return {
-            isBrushing: false,
-            theme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_12__.LIGHT_THEME,
-            chartRotation: 0,
-            tooltipType: _specs__WEBPACK_IMPORTED_MODULE_2__.TooltipType.None,
-            tooltipState: (0,_state_utils_get_initial_tooltip_state__WEBPACK_IMPORTED_MODULE_11__.getInitialTooltipState)(),
-        };
-    }
-    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state);
-    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_9__.getTooltipSpecSelector)(state);
-    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_13__.getCursorBandPositionSelector)(state);
+    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__.getSettingsSpecSelector)(state);
+    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__.getTooltipSpecSelector)(state);
+    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__.getCursorBandPositionSelector)(state);
     const fromExternalEvent = cursorBandPosition?.fromExternalEvent;
     const tooltipType = (0,_specs__WEBPACK_IMPORTED_MODULE_3__.getTooltipType)(tooltip, settings, fromExternalEvent);
     return {
-        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_10__.isBrushingSelector)(state),
-        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__.getChartThemeSelector)(state),
-        chartRotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__.getChartRotationSelector)(state),
+        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_8__.isBrushingSelector)(state),
+        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__.getChartThemeSelector)(state),
         cursorPosition: cursorBandPosition,
         tooltipType,
         fromExternalEvent,
-        tooltipState: (0,_state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_8__.getTooltipInteractionState)(state),
+        tooltipState: (0,_state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_6__.getTooltipInteractionState)(state),
     };
 };
 /** @internal */
@@ -65563,14 +65251,11 @@ const CursorBand = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/tooltip.ts");
 /* harmony import */ var _specs_constants__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../specs/constants */ "../packages/charts/src/specs/constants.ts");
-/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
-/* harmony import */ var _state_selectors_get_cursor_line__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../state/selectors/get_cursor_line */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_line.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
+/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
+/* harmony import */ var _state_selectors_get_cursor_line__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../state/selectors/get_cursor_line */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_line.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -65578,9 +65263,6 @@ const CursorBand = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
-
 
 
 
@@ -65611,22 +65293,14 @@ class CursorCrossLineComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Compon
     }
 }
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.InitStatus.Initialized) {
-        return {
-            theme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__.LIGHT_THEME,
-            chartRotation: 0,
-            tooltipType: _specs_constants__WEBPACK_IMPORTED_MODULE_3__.TooltipType.None,
-        };
-    }
-    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state);
-    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_8__.getTooltipSpecSelector)(state);
-    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_10__.getCursorBandPositionSelector)(state);
+    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__.getSettingsSpecSelector)(state);
+    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_6__.getTooltipSpecSelector)(state);
+    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_7__.getCursorBandPositionSelector)(state);
     const fromExternalEvent = cursorBandPosition?.fromExternalEvent;
     const tooltipType = (0,_specs__WEBPACK_IMPORTED_MODULE_2__.getTooltipType)(tooltip, settings, fromExternalEvent);
     return {
-        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__.getChartThemeSelector)(state),
-        chartRotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__.getChartRotationSelector)(state),
-        cursorCrossLinePosition: (0,_state_selectors_get_cursor_line__WEBPACK_IMPORTED_MODULE_11__.getCursorLinePositionSelector)(state),
+        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__.getChartThemeSelector)(state),
+        cursorCrossLinePosition: (0,_state_selectors_get_cursor_line__WEBPACK_IMPORTED_MODULE_8__.getCursorLinePositionSelector)(state),
         tooltipType,
     };
 };
@@ -65650,16 +65324,12 @@ const CursorCrossLine = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(map
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/constants.ts");
 /* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../specs */ "../packages/charts/src/specs/tooltip.ts");
-/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_interaction_state */ "../packages/charts/src/state/selectors/get_tooltip_interaction_state.ts");
-/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
-/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
-/* harmony import */ var _state_utils_get_initial_tooltip_state__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../state/utils/get_initial_tooltip_state */ "../packages/charts/src/state/utils/get_initial_tooltip_state.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_interaction_state */ "../packages/charts/src/state/selectors/get_tooltip_interaction_state.ts");
+/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
+/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
+/* harmony import */ var _state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/selectors/get_cursor_band */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_cursor_band.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -65667,10 +65337,6 @@ const CursorCrossLine = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(map
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
-
-
 
 
 
@@ -65701,31 +65367,20 @@ class CursorLineComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     }
 }
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_6__.InitStatus.Initialized) {
-        return {
-            isBrushing: false,
-            theme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_12__.LIGHT_THEME,
-            chartRotation: 0,
-            tooltipType: _specs__WEBPACK_IMPORTED_MODULE_2__.TooltipType.None,
-            isLine: false,
-            tooltipState: (0,_state_utils_get_initial_tooltip_state__WEBPACK_IMPORTED_MODULE_11__.getInitialTooltipState)(),
-        };
-    }
-    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_7__.getSettingsSpecSelector)(state);
-    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_9__.getTooltipSpecSelector)(state);
-    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_13__.getCursorBandPositionSelector)(state);
+    const settings = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_5__.getSettingsSpecSelector)(state);
+    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_7__.getTooltipSpecSelector)(state);
+    const cursorBandPosition = (0,_state_selectors_get_cursor_band__WEBPACK_IMPORTED_MODULE_9__.getCursorBandPositionSelector)(state);
     const fromExternalEvent = cursorBandPosition?.fromExternalEvent;
     const tooltipType = (0,_specs__WEBPACK_IMPORTED_MODULE_3__.getTooltipType)(tooltip, settings, fromExternalEvent);
     const isLine = cursorBandPosition?.width === 0 || cursorBandPosition?.height === 0;
     return {
-        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_10__.isBrushingSelector)(state),
-        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__.getChartThemeSelector)(state),
-        chartRotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_4__.getChartRotationSelector)(state),
+        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_8__.isBrushingSelector)(state),
+        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__.getChartThemeSelector)(state),
         cursorPosition: cursorBandPosition,
         tooltipType,
         fromExternalEvent,
         isLine,
-        tooltipState: (0,_state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_8__.getTooltipInteractionState)(state),
+        tooltipState: (0,_state_selectors_get_tooltip_interaction_state__WEBPACK_IMPORTED_MODULE_6__.getTooltipInteractionState)(state),
     };
 };
 /** @internal */
@@ -65749,18 +65404,14 @@ const CursorLine = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
 /* harmony import */ var _common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../common/color_library_wrappers */ "../packages/charts/src/common/color_library_wrappers.ts");
 /* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
 /* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_geometry__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../utils/geometry */ "../packages/charts/src/utils/geometry.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
-/* harmony import */ var _state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../state/selectors/compute_chart_transform */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_transform.ts");
-/* harmony import */ var _state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/selectors/get_specs */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_specs.ts");
-/* harmony import */ var _state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_values_highlighted_geoms */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_tooltip_values_highlighted_geoms.ts");
-/* harmony import */ var _state_utils_utils__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../state/utils/utils */ "../packages/charts/src/chart_types/xy_chart/state/utils/utils.ts");
-/* harmony import */ var _utils_specs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../utils/specs */ "../packages/charts/src/chart_types/xy_chart/utils/specs.ts");
-/* harmony import */ var _shapes_paths__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../shapes_paths */ "../packages/charts/src/chart_types/xy_chart/renderer/shapes_paths.ts");
+/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_geometry__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../utils/geometry */ "../packages/charts/src/utils/geometry.ts");
+/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
+/* harmony import */ var _state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_values_highlighted_geoms */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_tooltip_values_highlighted_geoms.ts");
+/* harmony import */ var _state_utils_utils__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../state/utils/utils */ "../packages/charts/src/chart_types/xy_chart/state/utils/utils.ts");
+/* harmony import */ var _utils_specs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../utils/specs */ "../packages/charts/src/chart_types/xy_chart/utils/specs.ts");
+/* harmony import */ var _shapes_paths__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../shapes_paths */ "../packages/charts/src/chart_types/xy_chart/renderer/shapes_paths.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -65781,17 +65432,13 @@ const CursorLine = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapState
 
 
 
-
-
-
-
 function getTransformForPanel(panel, rotation, { left, top }) {
-    const { x, y } = (0,_state_utils_utils__WEBPACK_IMPORTED_MODULE_14__.computeChartTransform)(panel, rotation);
+    const { x, y } = (0,_state_utils_utils__WEBPACK_IMPORTED_MODULE_10__.computeChartTransform)(panel, rotation);
     return `translate(${left + panel.left + x}, ${top + panel.top + y}) rotate(${rotation})`;
 }
 function renderPath(geom, radius) {
     // keep the highlighter radius to a minimum
-    const [shapeFn, rotate] = _shapes_paths__WEBPACK_IMPORTED_MODULE_16__.ShapeRendererFn[geom.style.shape];
+    const [shapeFn, rotate] = _shapes_paths__WEBPACK_IMPORTED_MODULE_12__.ShapeRendererFn[geom.style.shape];
     return {
         d: shapeFn(radius),
         rotate,
@@ -65808,7 +65455,7 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
         const clipPathId = `echHighlighterClipPath__${chartId}`;
         const seenBarSeries = new Set();
         const highlightedGeometries = this.props.highlightedGeometries.filter((geom) => {
-            if (!(0,_utils_geometry__WEBPACK_IMPORTED_MODULE_8__.isBarGeometry)(geom))
+            if (!(0,_utils_geometry__WEBPACK_IMPORTED_MODULE_7__.isBarGeometry)(geom))
                 return true;
             const seen = seenBarSeries.has(geom.seriesIdentifier.key);
             seenBarSeries.add(geom.seriesIdentifier.key);
@@ -65824,8 +65471,8 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
                 const y = geom.y + geom.transform.y;
                 const geomTransform = getTransformForPanel(panel, chartRotation, chartDimensions);
                 const baseKey = `${geom.seriesIdentifier.key}-${geom.value.x}-${geom.value.y}-bucket`;
-                const bucketHighlightedFillColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.fill);
-                const bucketHighlightedStrokeColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.stroke);
+                const bucketHighlightedFillColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.fill);
+                const bucketHighlightedStrokeColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.stroke);
                 const bucketHighlightedRadius = Math.max(geom.radius, style.point.radius || 0);
                 const { d: bucketHighlightedD, rotate: bucketHighlightedRotate } = renderPath(geom, bucketHighlightedRadius);
                 return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", { key: baseKey, transform: geomTransform, clipPath: geom.value.mark !== null ? `url(#${clipPathId})` : undefined },
@@ -65837,10 +65484,10 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
                 const y = geom.y + geom.transform.y;
                 const geomTransform = getTransformForPanel(panel, chartRotation, chartDimensions);
                 const baseKey = `${geom.seriesIdentifier.key}-${geom.value.x}-${geom.value.y}-hovered`;
-                if ((0,_utils_geometry__WEBPACK_IMPORTED_MODULE_8__.isPointGeometry)(geom)) {
+                if ((0,_utils_geometry__WEBPACK_IMPORTED_MODULE_7__.isPointGeometry)(geom)) {
                     // Use fill.color for bubbles, stroke.color for line/area
-                    const fillColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.seriesType === _utils_specs__WEBPACK_IMPORTED_MODULE_15__.SeriesType.Bubble ? geom.style.fill.color : geom.style.stroke.color), style.point.onHover.fill);
-                    const strokeColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.onHover.stroke);
+                    const fillColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.seriesType === _utils_specs__WEBPACK_IMPORTED_MODULE_11__.SeriesType.Bubble ? geom.style.fill.color : geom.style.stroke.color), style.point.onHover.fill);
+                    const strokeColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.onHover.stroke);
                     const radius = Math.max(geom.radius, style.point.onHover.radius);
                     const { d, rotate } = renderPath(geom, radius);
                     return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", { key: baseKey, transform: geomTransform, clipPath: geom.value.mark !== null ? `url(#${clipPathId})` : undefined },
@@ -65852,37 +65499,15 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
 }
 const mapStateToProps = (state) => {
     const { chartId, zIndex } = state;
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_5__.InitStatus.Initialized) {
-        return {
-            initialized: false,
-            chartId,
-            zIndex,
-            isBrushing: false,
-            highlightedGeometries: [],
-            highlightedPoints: [],
-            chartTransform: {
-                x: 0,
-                y: 0,
-                rotate: 0,
-            },
-            chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-            chartRotation: 0,
-            style: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_9__.LIGHT_THEME.highlighter,
-            seriesSpecs: [],
-        };
-    }
     return {
-        initialized: true,
         chartId,
         zIndex,
-        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_6__.isBrushingSelector)(state),
-        highlightedGeometries: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_13__.getHighlightedGeomsSelector)(state),
-        highlightedPoints: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_13__.getHighlightedPointsSelector)(state),
-        chartTransform: (0,_state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_11__.computeChartTransformSelector)(state),
-        chartDimensions: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_10__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
+        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_5__.isBrushingSelector)(state),
+        highlightedGeometries: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__.getHighlightedGeomsSelector)(state),
+        highlightedPoints: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__.getHighlightedPointsSelector)(state),
+        chartDimensions: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_8__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
         chartRotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_3__.getChartRotationSelector)(state),
         style: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_4__.getChartThemeSelector)(state).highlighter,
-        seriesSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_12__.getSeriesSpecsSelector)(state),
     };
 };
 /** @internal */
@@ -67115,31 +66740,27 @@ function getTextBorderSize(fill) {
 /* harmony import */ var _utils_has_mostly_rtl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./utils/has_mostly_rtl */ "../packages/charts/src/chart_types/xy_chart/renderer/utils/has_mostly_rtl.ts");
 /* harmony import */ var _components_accessibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../components/accessibility */ "../packages/charts/src/components/accessibility/screen_reader_summary.tsx");
 /* harmony import */ var _components_stage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../components/stage */ "../packages/charts/src/components/stage.tsx");
-/* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../specs */ "../packages/charts/src/specs/default_settings_spec.ts");
-/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
-/* harmony import */ var _state_selectors_compute_panels__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/compute_panels */ "../packages/charts/src/state/selectors/compute_panels.ts");
-/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
-/* harmony import */ var _state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_chart_container_dimensions */ "../packages/charts/src/state/selectors/get_chart_container_dimensions.ts");
-/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
-/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
-/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../state/selectors/compute_annotations */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_annotations.ts");
-/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
-/* harmony import */ var _state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../state/selectors/compute_chart_transform */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_transform.ts");
-/* harmony import */ var _state_selectors_compute_per_panel_axes_geoms__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../state/selectors/compute_per_panel_axes_geoms */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_per_panel_axes_geoms.ts");
-/* harmony import */ var _state_selectors_compute_series_geometries__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../state/selectors/compute_series_geometries */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_series_geometries.ts");
-/* harmony import */ var _state_selectors_get_axis_styles__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../state/selectors/get_axis_styles */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_axis_styles.ts");
-/* harmony import */ var _state_selectors_get_grid_lines__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../state/selectors/get_grid_lines */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_grid_lines.ts");
-/* harmony import */ var _state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../state/selectors/get_highlighted_annotation_ids_selector */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_annotation_ids_selector.ts");
-/* harmony import */ var _state_selectors_get_highlighted_series__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../state/selectors/get_highlighted_series */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_series.ts");
-/* harmony import */ var _state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../state/selectors/get_specs */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_specs.ts");
-/* harmony import */ var _state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../state/selectors/is_chart_empty */ "../packages/charts/src/chart_types/xy_chart/state/selectors/is_chart_empty.ts");
-/* harmony import */ var _utils_indexed_geometry_map__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../utils/indexed_geometry_map */ "../packages/charts/src/chart_types/xy_chart/utils/indexed_geometry_map.ts");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_selectors_compute_panels__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../state/selectors/compute_panels */ "../packages/charts/src/state/selectors/compute_panels.ts");
+/* harmony import */ var _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../state/selectors/get_accessibility_config */ "../packages/charts/src/state/selectors/get_accessibility_config.ts");
+/* harmony import */ var _state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../state/selectors/get_chart_container_dimensions */ "../packages/charts/src/state/selectors/get_chart_container_dimensions.ts");
+/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../state/selectors/get_device_pixel_ratio */ "../packages/charts/src/state/selectors/get_device_pixel_ratio.ts");
+/* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
+/* harmony import */ var _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../state/selectors/get_settings_spec */ "../packages/charts/src/state/selectors/get_settings_spec.ts");
+/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
+/* harmony import */ var _state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../state/selectors/compute_annotations */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_annotations.ts");
+/* harmony import */ var _state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../state/selectors/compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
+/* harmony import */ var _state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../state/selectors/compute_chart_transform */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_transform.ts");
+/* harmony import */ var _state_selectors_compute_per_panel_axes_geoms__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../state/selectors/compute_per_panel_axes_geoms */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_per_panel_axes_geoms.ts");
+/* harmony import */ var _state_selectors_compute_series_geometries__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../state/selectors/compute_series_geometries */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_series_geometries.ts");
+/* harmony import */ var _state_selectors_get_axis_styles__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../state/selectors/get_axis_styles */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_axis_styles.ts");
+/* harmony import */ var _state_selectors_get_grid_lines__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../state/selectors/get_grid_lines */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_grid_lines.ts");
+/* harmony import */ var _state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../state/selectors/get_highlighted_annotation_ids_selector */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_annotation_ids_selector.ts");
+/* harmony import */ var _state_selectors_get_highlighted_series__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../state/selectors/get_highlighted_series */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_highlighted_series.ts");
+/* harmony import */ var _state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../state/selectors/get_specs */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_specs.ts");
+/* harmony import */ var _state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../state/selectors/is_chart_empty */ "../packages/charts/src/chart_types/xy_chart/state/selectors/is_chart_empty.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -67174,15 +66795,11 @@ function getTextBorderSize(fill) {
 
 
 
-
-
-
-
 class XYChartComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     static displayName = 'XYChart';
     animationState = { rafId: NaN, pool: new Map() };
     shouldComponentUpdate(nextProps) {
-        return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_17__.deepEqual)(this.props, nextProps);
+        return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_15__.deepEqual)(this.props, nextProps);
     }
     componentWillUnmount() {
         window.cancelAnimationFrame(this.animationState.rafId);
@@ -67193,104 +66810,54 @@ class XYChartComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     };
     // eslint-disable-next-line @typescript-eslint/member-ordering
     render() {
-        const { forwardCanvasRef, initialized, isChartEmpty, chartContainerDimensions: { width, height }, a11ySettings, debug, isRTL, renderer, devicePixelRatio, chartId, onChartRendered: rendered, } = this.props;
-        if (!initialized || isChartEmpty) {
+        const { forwardCanvasRef, isChartEmpty, chartContainerDimensions: { width, height }, a11ySettings, debug, isRTL, renderer, devicePixelRatio, chartId, dispatch, } = this.props;
+        if (isChartEmpty) {
             return null;
         }
         return (react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null,
             react__WEBPACK_IMPORTED_MODULE_0__.createElement("figure", { "aria-labelledby": a11ySettings.labelId, "aria-describedby": a11ySettings.descriptionId },
-                react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, dir: isRTL ? 'rtl' : 'ltr', idPrefix: `${chartId}-xy`, forwardStageRef: forwardCanvasRef, paint: this.paint, onRendered: rendered }),
+                react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_stage__WEBPACK_IMPORTED_MODULE_5__.Stage, { renderer: renderer, width: width, height: height, devicePixelRatio: devicePixelRatio, dir: isRTL ? 'rtl' : 'ltr', idPrefix: `${chartId}-xy`, forwardStageRef: forwardCanvasRef, paint: this.paint, onRendered: () => dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_6__.onChartRendered)()) }),
                 !debug && react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_4__.ScreenReaderSummary, null)),
             debug && react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_accessibility__WEBPACK_IMPORTED_MODULE_4__.ScreenReaderSummary, null)));
     }
 }
-const mapDispatchToProps = {
-    onChartRendered: _state_actions_chart__WEBPACK_IMPORTED_MODULE_7__.onChartRendered,
-};
-const DEFAULT_PROPS = {
-    chartId: '',
-    renderer: 'canvas',
-    isRTL: false,
-    initialized: false,
-    debug: false,
-    isChartEmpty: true,
-    geometries: {
-        areas: [],
-        bars: [],
-        lines: [],
-        bubbles: [],
-    },
-    geometriesIndex: new _utils_indexed_geometry_map__WEBPACK_IMPORTED_MODULE_30__.IndexedGeometryMap(),
-    theme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_18__.LIGHT_THEME,
-    chartContainerDimensions: {
-        width: 0,
-        height: 0,
-        left: 0,
-        top: 0,
-    },
-    rotation: 0,
-    renderingArea: {
-        width: 0,
-        height: 0,
-        left: 0,
-        top: 0,
-    },
-    chartTransform: {
-        x: 0,
-        y: 0,
-        rotate: 0,
-    },
-    highlightedItems: [],
-    axesSpecs: [],
-    perPanelAxisGeoms: [],
-    perPanelGridLines: [],
-    axesStyles: new Map(),
-    hoveredAnnotationIds: [],
-    annotationDimensions: new Map(),
-    annotationSpecs: [],
-    panelGeoms: [],
-    a11ySettings: _state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__.DEFAULT_A11Y_SETTINGS,
-    locale: _specs__WEBPACK_IMPORTED_MODULE_6__.settingsBuildProps.defaults.locale,
-    devicePixelRatio: 1,
-};
 /**
  * The props the XY renderer draws from. The chart state must be initialized.
  */
 const getXYChartRendererProps = (state) => {
-    const { geometries, geometriesIndex } = (0,_state_selectors_compute_series_geometries__WEBPACK_IMPORTED_MODULE_23__.computeSeriesGeometriesSelector)(state);
-    const { debug, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_16__.getSettingsSpecSelector)(state);
-    const perPanelAxisGeoms = (0,_state_selectors_compute_per_panel_axes_geoms__WEBPACK_IMPORTED_MODULE_22__.computePerPanelAxesGeomsSelector)(state);
+    const { geometries, geometriesIndex } = (0,_state_selectors_compute_series_geometries__WEBPACK_IMPORTED_MODULE_20__.computeSeriesGeometriesSelector)(state);
+    const { debug, locale } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_14__.getSettingsSpecSelector)(state);
+    const perPanelAxisGeoms = (0,_state_selectors_compute_per_panel_axes_geoms__WEBPACK_IMPORTED_MODULE_19__.computePerPanelAxesGeomsSelector)(state);
     return {
         chartId: state.chartId,
-        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_15__.getRendererSelector)(state),
+        renderer: (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_13__.getRendererSelector)(state),
         locale,
         isRTL: (0,_utils_has_mostly_rtl__WEBPACK_IMPORTED_MODULE_3__.hasMostlyRTL)(perPanelAxisGeoms),
-        initialized: true,
-        isChartEmpty: (0,_state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_29__.isChartEmptySelector)(state),
+        isChartEmpty: (0,_state_selectors_is_chart_empty__WEBPACK_IMPORTED_MODULE_26__.isChartEmptySelector)(state),
         debug,
         geometries,
         geometriesIndex,
-        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_12__.getChartThemeSelector)(state),
-        chartContainerDimensions: (0,_state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_10__.getChartContainerDimensionsSelector)(state),
-        highlightedItems: (0,_state_selectors_get_highlighted_series__WEBPACK_IMPORTED_MODULE_27__.getHighlightedSeriesSelector)(state),
-        hoveredAnnotationIds: (0,_state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_26__.getHighlightedAnnotationIdsSelector)(state),
-        rotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_11__.getChartRotationSelector)(state),
-        renderingArea: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_20__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
-        chartTransform: (0,_state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_21__.computeChartTransformSelector)(state),
-        axesSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_28__.getAxisSpecsSelector)(state),
+        theme: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_11__.getChartThemeSelector)(state),
+        chartContainerDimensions: (0,_state_selectors_get_chart_container_dimensions__WEBPACK_IMPORTED_MODULE_9__.getChartContainerDimensionsSelector)(state),
+        highlightedItems: (0,_state_selectors_get_highlighted_series__WEBPACK_IMPORTED_MODULE_24__.getHighlightedSeriesSelector)(state),
+        hoveredAnnotationIds: (0,_state_selectors_get_highlighted_annotation_ids_selector__WEBPACK_IMPORTED_MODULE_23__.getHighlightedAnnotationIdsSelector)(state),
+        rotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_10__.getChartRotationSelector)(state),
+        renderingArea: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_17__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
+        chartTransform: (0,_state_selectors_compute_chart_transform__WEBPACK_IMPORTED_MODULE_18__.computeChartTransformSelector)(state),
+        axesSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_25__.getAxisSpecsSelector)(state),
         perPanelAxisGeoms,
-        perPanelGridLines: (0,_state_selectors_get_grid_lines__WEBPACK_IMPORTED_MODULE_25__.getGridLinesSelector)(state),
-        axesStyles: (0,_state_selectors_get_axis_styles__WEBPACK_IMPORTED_MODULE_24__.getAxesStylesSelector)(state),
-        annotationDimensions: (0,_state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_19__.computeAnnotationDimensionsSelector)(state),
-        annotationSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_28__.getAnnotationSpecsSelector)(state),
-        panelGeoms: (0,_state_selectors_compute_panels__WEBPACK_IMPORTED_MODULE_8__.computePanelsSelectors)(state),
-        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_9__.getA11ySettingsSelector)(state),
-        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_13__.getDevicePixelRatioSelector)(state),
+        perPanelGridLines: (0,_state_selectors_get_grid_lines__WEBPACK_IMPORTED_MODULE_22__.getGridLinesSelector)(state),
+        axesStyles: (0,_state_selectors_get_axis_styles__WEBPACK_IMPORTED_MODULE_21__.getAxesStylesSelector)(state),
+        annotationDimensions: (0,_state_selectors_compute_annotations__WEBPACK_IMPORTED_MODULE_16__.computeAnnotationDimensionsSelector)(state),
+        annotationSpecs: (0,_state_selectors_get_specs__WEBPACK_IMPORTED_MODULE_25__.getAnnotationSpecsSelector)(state),
+        panelGeoms: (0,_state_selectors_compute_panels__WEBPACK_IMPORTED_MODULE_7__.computePanelsSelectors)(state),
+        a11ySettings: (0,_state_selectors_get_accessibility_config__WEBPACK_IMPORTED_MODULE_8__.getA11ySettingsSelector)(state),
+        devicePixelRatio: (0,_state_selectors_get_device_pixel_ratio__WEBPACK_IMPORTED_MODULE_12__.getDevicePixelRatioSelector)(state),
     };
 };
-const mapStateToProps = (state) => (0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_14__.getInternalIsInitializedSelector)(state) === _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_14__.InitStatus.Initialized ? getXYChartRendererProps(state) : DEFAULT_PROPS;
+const mapStateToProps = (state) => getXYChartRendererProps(state);
 /** @internal */
-const XYChart = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(XYChartComponent);
+const XYChart = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(XYChartComponent);
 
 
 /***/ },
@@ -78554,11 +78121,8 @@ const ScreenReaderSummaryComponent = ({ a11ySettings, screenReaderItems }) => {
         react__WEBPACK_IMPORTED_MODULE_0__.createElement(_screen_reader_description__WEBPACK_IMPORTED_MODULE_2__.ScreenReaderDescription, { ...a11ySettings }),
         react__WEBPACK_IMPORTED_MODULE_0__.createElement(_screen_reader_items__WEBPACK_IMPORTED_MODULE_3__.ScreenReaderItems, { ...a11ySettings, screenReaderItems: screenReaderItems })));
 };
-const mapStateToProps = (state) => {
-    return (0,_state_selectors_get_screen_reader_summary__WEBPACK_IMPORTED_MODULE_4__.getScreenReaderSummarySelector)(state);
-};
 /** @internal */
-const ScreenReaderSummary = (0,react__WEBPACK_IMPORTED_MODULE_0__.memo)((0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(ScreenReaderSummaryComponent));
+const ScreenReaderSummary = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(_state_selectors_get_screen_reader_summary__WEBPACK_IMPORTED_MODULE_4__.getScreenReaderSummarySelector)(ScreenReaderSummaryComponent);
 
 
 /***/ },
@@ -78958,8 +78522,8 @@ function Titles({ displayTitles, title, description, paddingLeft, paddingRight, 
 /* harmony export */   ChartBackground: () => (/* binding */ ChartBackground)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/colors */ "../packages/charts/src/common/colors.tsx");
+/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/colors */ "../packages/charts/src/common/colors.tsx");
+/* harmony import */ var _state_hooks__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../state/hooks */ "../packages/charts/src/state/hooks.ts");
 /* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
 /* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
 /*
@@ -78974,25 +78538,13 @@ function Titles({ displayTitles, title, description, paddingLeft, paddingRight, 
 
 
 
-class ChartBackgroundComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
-    static displayName = 'ChartBackground';
-    render() {
-        const { backgroundColor } = this.props;
-        return react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", { className: "echChartBackground", style: { backgroundColor } });
-    }
-}
-const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_4__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_4__.InitStatus.Initialized) {
-        return {
-            backgroundColor: _common_colors__WEBPACK_IMPORTED_MODULE_2__.Colors.Transparent.keyword,
-        };
-    }
-    return {
-        backgroundColor: (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_3__.getChartThemeSelector)(state).background.color,
-    };
-};
 /** @internal */
-const ChartBackground = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(ChartBackgroundComponent);
+function ChartBackground() {
+    const backgroundColor = (0,_state_hooks__WEBPACK_IMPORTED_MODULE_2__.useAppSelector)((state) => (0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_4__.getInternalIsInitializedSelector)(state) === _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_4__.InitStatus.Initialized
+        ? (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_3__.getChartThemeSelector)(state).background.color
+        : _common_colors__WEBPACK_IMPORTED_MODULE_1__.Colors.Transparent.keyword);
+    return react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", { className: "echChartBackground", style: { backgroundColor } });
+}
 
 
 /***/ },
@@ -79055,30 +78607,30 @@ class ChartContainerComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Compone
         return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_16__.deepEqual)(this.props, nextProps);
     }
     handleMouseMove = ({ nativeEvent: { offsetX, offsetY, timeStamp }, }) => {
-        const { isChartEmpty, disableInteractions, onPointerMove, internalChartRenderer } = this.props;
+        const { isChartEmpty, disableInteractions, dispatch, internalChartRenderer } = this.props;
         if (isChartEmpty || disableInteractions || internalChartRenderer.name === 'FlameWithTooltip') {
             // Flame chart does its own event handling, and panning temporarily attaches
             // an event handler onto `window`. So this `chart_container.handleMouseMove`
             // can not be avoided with `e.stopPropagation()`. So we should avoid emission
             return;
         }
-        onPointerMove({
+        dispatch((0,_state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onPointerMove)({
             position: { x: offsetX, y: offsetY },
             time: timeStamp,
-        });
+        }));
     };
     handleMouseLeave = ({ nativeEvent: { timeStamp } }) => {
-        const { isChartEmpty, disableInteractions, onPointerMove, isBrushing } = this.props;
+        const { isChartEmpty, disableInteractions, dispatch, isBrushing } = this.props;
         if (isChartEmpty || disableInteractions || isBrushing) {
             return;
         }
-        onPointerMove({
+        dispatch((0,_state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onPointerMove)({
             position: { x: -1, y: -1 },
             time: timeStamp,
-        });
+        }));
     };
     handleMouseDown = ({ nativeEvent: { offsetX, offsetY, timeStamp, button, shiftKey, ctrlKey, altKey, metaKey }, }) => {
-        const { isChartEmpty, disableInteractions, onMouseDown, isBrushingAvailable, tooltipState } = this.props;
+        const { isChartEmpty, disableInteractions, dispatch, isBrushingAvailable, tooltipState } = this.props;
         // button 2 to block brushing on right click
         if (tooltipState.pinned || button === _common_constants__WEBPACK_IMPORTED_MODULE_5__.SECONDARY_BUTTON || ctrlKey || isChartEmpty || disableInteractions)
             return;
@@ -79086,18 +78638,18 @@ class ChartContainerComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Compone
             window.addEventListener('mouseup', this.handleBrushEnd);
         }
         window.addEventListener('keyup', this.handleKeyUp);
-        onMouseDown({
+        dispatch((0,_state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onMouseDown)({
             position: { x: offsetX, y: offsetY },
             time: timeStamp,
             keyPressed: { shiftKey, ctrlKey, altKey, metaKey },
-        });
+        }));
     };
     handleUnpinningTooltip = () => {
         window.removeEventListener('keyup', this.handleKeyUp);
         window.removeEventListener('click', this.handleUnpinningTooltip);
         window.removeEventListener('scroll', this.handleUnpinningTooltip);
         window.removeEventListener('visibilitychange', this.handleUnpinningTooltip);
-        this.props.pinTooltip({ pinned: false, resetPointer: true });
+        this.props.dispatch((0,_state_actions_tooltip__WEBPACK_IMPORTED_MODULE_8__.pinTooltip)({ pinned: false, resetPointer: true }));
     };
     handleContextMenu = (e) => {
         const { isChartEmpty, disableInteractions, tooltipState } = this.props;
@@ -79113,36 +78665,36 @@ class ChartContainerComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Compone
         window.addEventListener('click', this.handleUnpinningTooltip);
         window.addEventListener('scroll', this.handleUnpinningTooltip);
         window.addEventListener('visibilitychange', this.handleUnpinningTooltip);
-        this.props.pinTooltip({ pinned: true });
+        this.props.dispatch((0,_state_actions_tooltip__WEBPACK_IMPORTED_MODULE_8__.pinTooltip)({ pinned: true }));
     };
     handleMouseUp = ({ nativeEvent: { offsetX, offsetY, timeStamp } }) => {
-        const { isChartEmpty, disableInteractions, onMouseUp, tooltipState } = this.props;
+        const { isChartEmpty, disableInteractions, dispatch, tooltipState } = this.props;
         if (tooltipState.pinned || isChartEmpty || disableInteractions) {
             return;
         }
         window.removeEventListener('keyup', this.handleKeyUp);
-        onMouseUp({
+        dispatch((0,_state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onMouseUp)({
             position: { x: offsetX, y: offsetY },
             time: timeStamp,
-        });
+        }));
     };
     handleKeyUp = ({ key }) => {
         if (!ChartContainerComponent.watchedKeys.includes(key))
             return;
         window.removeEventListener('keyup', this.handleKeyUp);
-        const { isChartEmpty, disableInteractions, onKeyPress } = this.props;
+        const { isChartEmpty, disableInteractions, dispatch } = this.props;
         if (isChartEmpty || disableInteractions) {
             return;
         }
-        onKeyPress(key);
+        dispatch((0,_state_actions_key__WEBPACK_IMPORTED_MODULE_6__.onKeyPress)(key));
     };
     handleBrushEnd = () => {
-        const { onMouseUp } = this.props;
+        const { dispatch } = this.props;
         window.removeEventListener('mouseup', this.handleBrushEnd);
-        onMouseUp({
+        dispatch((0,_state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onMouseUp)({
             position: { x: -1, y: -1 },
             time: Date.now(),
-        });
+        }));
     };
     render() {
         const { status, isChartEmpty, settings, initialized } = this.props;
@@ -79162,13 +78714,6 @@ class ChartContainerComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Compone
             }, onMouseMove: this.handleMouseMove, onMouseLeave: this.handleMouseLeave, onMouseDown: this.handleMouseDown, onMouseUp: this.handleMouseUp, onContextMenu: this.props.canPinTooltip ? this.handleContextMenu : undefined }, internalChartRenderer(getChartContainerRef, forwardStageRef)));
     }
 }
-const mapDispatchToProps = {
-    onPointerMove: _state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onPointerMove,
-    onMouseUp: _state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onMouseUp,
-    onMouseDown: _state_actions_mouse__WEBPACK_IMPORTED_MODULE_7__.onMouseDown,
-    onKeyPress: _state_actions_key__WEBPACK_IMPORTED_MODULE_6__.onKeyPress,
-    pinTooltip: _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_8__.pinTooltip,
-};
 const mapStateToProps = (state) => {
     const internalChartRenderer = state.chartType !== null ? _chart_types_chart_type_renderers__WEBPACK_IMPORTED_MODULE_4__.chartTypeRenderer[state.chartType]() : null;
     const internalChartState = (0,_state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_10__.getInternalChartStateSelector)(state);
@@ -79208,7 +78753,7 @@ const mapStateToProps = (state) => {
     };
 };
 /** @internal */
-const ChartContainer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(ChartContainerComponent);
+const ChartContainer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(ChartContainerComponent);
 
 
 /***/ },
@@ -79224,8 +78769,8 @@ const ChartContainer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapS
 /* harmony export */   ChartDPRObserver: () => (/* binding */ ChartDPRObserver)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../state/actions/chart_settings */ "../packages/charts/src/state/actions/chart_settings.ts");
+/* harmony import */ var _state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../state/actions/chart_settings */ "../packages/charts/src/state/actions/chart_settings.ts");
+/* harmony import */ var _state_hooks__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../state/hooks */ "../packages/charts/src/state/hooks.ts");
 /* harmony import */ var _state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../state/selectors/get_renderer */ "../packages/charts/src/state/selectors/get_renderer.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
@@ -79240,18 +78785,18 @@ const ChartContainer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapS
 
 /** @internal */
 function ChartDPRObserver() {
-    const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.useDispatch)();
-    const renderer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.useSelector)((state) => (0,_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_3__.getRendererSelector)(state));
+    const dispatch = (0,_state_hooks__WEBPACK_IMPORTED_MODULE_2__.useAppDispatch)();
+    const renderer = (0,_state_hooks__WEBPACK_IMPORTED_MODULE_2__.useAppSelector)(_state_selectors_get_renderer__WEBPACK_IMPORTED_MODULE_3__.getRendererSelector);
     (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
         // an svg stage is resolution independent
         if (renderer === 'svg' || typeof window.matchMedia !== 'function')
             return;
         // the ratio is not tracked while the stage is svg, so a switch back to canvas starts from the current one
-        dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_2__.updateDevicePixelRatio)(window.devicePixelRatio));
+        dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_1__.updateDevicePixelRatio)(window.devicePixelRatio));
         // the query matches the current ratio only, so it is replaced after each change
         let query;
         const onChange = () => {
-            dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_2__.updateDevicePixelRatio)(window.devicePixelRatio));
+            dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_1__.updateDevicePixelRatio)(window.devicePixelRatio));
             listen();
         };
         const listen = () => {
@@ -79318,20 +78863,19 @@ class Resizer extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
             return;
         }
         const { width, height } = entries[0].contentRect;
-        this.props.updateParentDimensions({ width, height, top: 0, left: 0 });
+        this.props.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_2__.updateParentDimensions)({ width, height, top: 0, left: 0 }));
         this.props.onResize?.();
     };
     render() {
         return react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", { ref: this.containerRef, className: "echChartResizer" });
     }
 }
-const mapDispatchToProps = { updateParentDimensions: _state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_2__.updateParentDimensions };
 const mapStateToProps = (state) => {
     const { onResize } = (0,_state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_3__.getSettingsSpecSelector)(state);
     return { onResize };
 };
 /** @internal */
-const ChartResizer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(Resizer);
+const ChartResizer = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(Resizer);
 
 
 /***/ },
@@ -79952,7 +79496,7 @@ const LEGEND_HIERARCHY_MARGIN = 10;
 /* harmony export */   CustomLegend: () => (/* binding */ CustomLegend)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
+/* harmony import */ var _state_hooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../state/hooks */ "../packages/charts/src/state/hooks.ts");
 /* harmony import */ var _state_selectors_get_pointer_value__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../state/selectors/get_pointer_value */ "../packages/charts/src/state/selectors/get_pointer_value.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
@@ -79964,12 +79508,8 @@ const LEGEND_HIERARCHY_MARGIN = 10;
 
 
 
-const CustomLegendComponent = ({ component: Component, ...props }) => react__WEBPACK_IMPORTED_MODULE_0__.createElement(Component, { ...props });
-const mapStateToProps = (state) => ({
-    pointerValue: (0,_state_selectors_get_pointer_value__WEBPACK_IMPORTED_MODULE_2__.getPointerValueSelector)(state),
-});
 /** @internal */
-const CustomLegend = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps)(CustomLegendComponent);
+const CustomLegend = ({ component: Component, ...props }) => (react__WEBPACK_IMPORTED_MODULE_0__.createElement(Component, { ...props, pointerValue: (0,_state_hooks__WEBPACK_IMPORTED_MODULE_1__.useAppSelector)(_state_selectors_get_pointer_value__WEBPACK_IMPORTED_MODULE_2__.getPointerValueSelector) }));
 
 
 /***/ },
@@ -82897,25 +82437,21 @@ function getStylesFromPlacement(actionable, { maxWidth }, placement) {
 /* harmony import */ var _components__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components */ "../packages/charts/src/components/tooltip/components/tooltip_table.tsx");
 /* harmony import */ var _components_tooltip_provider__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/tooltip_provider */ "../packages/charts/src/components/tooltip/components/tooltip_provider.tsx");
 /* harmony import */ var _placement__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./placement */ "../packages/charts/src/components/tooltip/placement.ts");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../common/colors */ "../packages/charts/src/common/colors.tsx");
-/* harmony import */ var _specs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../specs */ "../packages/charts/src/specs/tooltip.ts");
-/* harmony import */ var _state_actions_mouse__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../state/actions/mouse */ "../packages/charts/src/state/actions/mouse.ts");
-/* harmony import */ var _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/actions/tooltip */ "../packages/charts/src/state/actions/tooltip.ts");
-/* harmony import */ var _state_selectors_can_pin_tooltip__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/can_pin_tooltip */ "../packages/charts/src/state/selectors/can_pin_tooltip.ts");
-/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../state/selectors/get_internal_is_tooltip_visible */ "../packages/charts/src/state/selectors/get_internal_is_tooltip_visible.ts");
-/* harmony import */ var _state_selectors_get_internal_tooltip_anchor_position__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../state/selectors/get_internal_tooltip_anchor_position */ "../packages/charts/src/state/selectors/get_internal_tooltip_anchor_position.ts");
-/* harmony import */ var _state_selectors_get_internal_tooltip_info__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../state/selectors/get_internal_tooltip_info */ "../packages/charts/src/state/selectors/get_internal_tooltip_info.ts");
-/* harmony import */ var _state_selectors_get_tooltip_selected_items__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_selected_items */ "../packages/charts/src/state/selectors/get_tooltip_selected_items.ts");
-/* harmony import */ var _state_selectors_get_tooltip_settings__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_settings */ "../packages/charts/src/state/selectors/get_tooltip_settings.ts");
-/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
-/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
-/* harmony import */ var _portal__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../portal */ "../packages/charts/src/components/portal/tooltip_portal.tsx");
-/* harmony import */ var _portal__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../portal */ "../packages/charts/src/components/portal/types.ts");
+/* harmony import */ var _state_actions_mouse__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../state/actions/mouse */ "../packages/charts/src/state/actions/mouse.ts");
+/* harmony import */ var _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../state/actions/tooltip */ "../packages/charts/src/state/actions/tooltip.ts");
+/* harmony import */ var _state_selectors_can_pin_tooltip__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../state/selectors/can_pin_tooltip */ "../packages/charts/src/state/selectors/can_pin_tooltip.ts");
+/* harmony import */ var _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/selectors/get_chart_rotation */ "../packages/charts/src/state/selectors/get_chart_rotation.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../state/selectors/get_internal_is_tooltip_visible */ "../packages/charts/src/state/selectors/get_internal_is_tooltip_visible.ts");
+/* harmony import */ var _state_selectors_get_internal_tooltip_anchor_position__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../state/selectors/get_internal_tooltip_anchor_position */ "../packages/charts/src/state/selectors/get_internal_tooltip_anchor_position.ts");
+/* harmony import */ var _state_selectors_get_internal_tooltip_info__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../state/selectors/get_internal_tooltip_info */ "../packages/charts/src/state/selectors/get_internal_tooltip_info.ts");
+/* harmony import */ var _state_selectors_get_tooltip_selected_items__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_selected_items */ "../packages/charts/src/state/selectors/get_tooltip_selected_items.ts");
+/* harmony import */ var _state_selectors_get_tooltip_settings__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_settings */ "../packages/charts/src/state/selectors/get_tooltip_settings.ts");
+/* harmony import */ var _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../state/selectors/get_tooltip_spec */ "../packages/charts/src/state/selectors/get_tooltip_spec.ts");
+/* harmony import */ var _state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../state/selectors/is_brushing */ "../packages/charts/src/state/selectors/is_brushing.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _portal__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../portal */ "../packages/charts/src/components/portal/tooltip_portal.tsx");
+/* harmony import */ var _portal__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../portal */ "../packages/charts/src/components/portal/types.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -82923,10 +82459,6 @@ function getStylesFromPlacement(actionable, { maxWidth }, placement) {
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
-
-
-
 
 
 
@@ -82972,18 +82504,18 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
         const { placement, fallbackPlacements, boundary, ...rest } = settings;
         return {
             ...rest,
-            placement: placement ?? (rotation === 0 || rotation === 180 ? _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Right : _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Top),
+            placement: placement ?? (rotation === 0 || rotation === 180 ? _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Right : _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Top),
             fallbackPlacements: fallbackPlacements ??
                 (rotation === 0 || rotation === 180
-                    ? [_portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Right, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Left, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Top, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Bottom]
-                    : [_portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Top, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Bottom, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Right, _portal__WEBPACK_IMPORTED_MODULE_27__.Placement.Left]),
+                    ? [_portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Right, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Left, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Top, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Bottom]
+                    : [_portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Top, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Bottom, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Right, _portal__WEBPACK_IMPORTED_MODULE_23__.Placement.Left]),
             boundary: boundary === 'chart' ? chartRef.current ?? undefined : boundary,
         };
     }, [settings, chartRef, rotation]);
     if (!visible || isBrushing) {
         return null;
     }
-    const isMostlyRTL = (0,_utils_common__WEBPACK_IMPORTED_MODULE_24__.hasMostlyRTLItems)(info?.values?.map?.(({ label }) => label) ?? []);
+    const isMostlyRTL = (0,_utils_common__WEBPACK_IMPORTED_MODULE_21__.hasMostlyRTLItems)(info?.values?.map?.(({ label }) => label) ?? []);
     const textDirectionality = isMostlyRTL ? 'rtl' : 'ltr';
     const columns = [
         {
@@ -83019,7 +82551,7 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
                 paddingLeft: 0,
             },
             hidden: (items) => items.every(({ markValue }) => !markValue),
-            cell: ({ markValue, formattedMarkValue }) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_24__.isDefined)(markValue) ? react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", { className: "echTooltip__markValue" },
+            cell: ({ markValue, formattedMarkValue }) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_21__.isDefined)(markValue) ? react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", { className: "echTooltip__markValue" },
                 "\u00A0(",
                 formattedMarkValue,
                 ")") : null,
@@ -83037,7 +82569,7 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
     const hasFooter = TooltipCustomFooter !== 'default' && TooltipCustomFooter !== 'none';
     const headerBottomDividerVisibility = hasHeader && (hasBody || hasFooter);
     const bodyBottomDividerVisibility = hasBody && hasFooter;
-    return (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_portal__WEBPACK_IMPORTED_MODULE_26__.TooltipPortal, { scope: "MainTooltip", 
+    return (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_portal__WEBPACK_IMPORTED_MODULE_22__.TooltipPortal, { scope: "MainTooltip", 
         // increasing by 100 the tooltip portal zIndex to avoid conflicts with highlighters and other elements in the DOM
         zIndex: zIndex + 100, anchor: anchorRef ?? { position, appendRef: chartRef }, settings: popperSettings, chartId: chartId, visible: visible, onPlacementChange: setComputedPlacement },
         react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components_tooltip_provider__WEBPACK_IMPORTED_MODULE_7__.TooltipProvider, { backgroundColor: backgroundColor, dir: textDirectionality, pinned: pinned, actionable: actionable, canPinTooltip: canPinTooltip, selected: selected, setSelection: setSelectedTooltipItems, toggleSelected: toggleSelectedTooltipItem, values: info?.values ?? [], pinTooltip: pinTooltip, theme: tooltipTheme, maxItems: maxVisibleTooltipItems },
@@ -83051,66 +82583,45 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
                     react__WEBPACK_IMPORTED_MODULE_0__.createElement(TooltipCustomFooter, { items: info.values, header: info.header })))))))));
 };
 TooltipComponent.displayName = 'Tooltip';
-const HIDDEN_TOOLTIP_PROPS = {
-    tooltip: _specs__WEBPACK_IMPORTED_MODULE_10__.DEFAULT_TOOLTIP_SPEC,
-    zIndex: 0,
-    visible: false,
-    isExternal: false,
-    info: undefined,
-    position: null,
-    settings: {},
-    rotation: 0,
-    chartId: '',
-    canPinTooltip: false,
-    backgroundColor: _common_colors__WEBPACK_IMPORTED_MODULE_9__.Colors.Transparent.keyword,
-    pinned: false,
-    selected: [],
-    tooltipTheme: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_25__.LIGHT_THEME.tooltip,
-    isBrushing: false,
-};
 const mapDispatchToProps = {
-    onPointerMove: _state_actions_mouse__WEBPACK_IMPORTED_MODULE_11__.onPointerMove,
-    toggleSelectedTooltipItem: _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_12__.toggleSelectedTooltipItem,
-    setSelectedTooltipItems: _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_12__.setSelectedTooltipItems,
-    pinTooltip: (pinned, resetPointer) => (0,_state_actions_tooltip__WEBPACK_IMPORTED_MODULE_12__.pinTooltip)({ pinned, resetPointer }),
+    onPointerMove: _state_actions_mouse__WEBPACK_IMPORTED_MODULE_9__.onPointerMove,
+    toggleSelectedTooltipItem: _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_10__.toggleSelectedTooltipItem,
+    setSelectedTooltipItems: _state_actions_tooltip__WEBPACK_IMPORTED_MODULE_10__.setSelectedTooltipItems,
+    pinTooltip: (pinned, resetPointer) => (0,_state_actions_tooltip__WEBPACK_IMPORTED_MODULE_10__.pinTooltip)({ pinned, resetPointer }),
 };
 const mapStateToPropsBasic = (state) => {
-    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_22__.getTooltipSpecSelector)(state);
-    const { background: { color: backgroundColor }, tooltip: tooltipTheme, } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_15__.getChartThemeSelector)(state);
-    const { isExternal } = (0,_state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_17__.getInternalIsTooltipVisibleSelector)(state);
-    return (0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_16__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_16__.InitStatus.Initialized
-        ? HIDDEN_TOOLTIP_PROPS
-        : {
-            tooltip,
-            isExternal,
-            isBrushing: false,
-            zIndex: state.zIndex,
-            settings: (0,_state_selectors_get_tooltip_settings__WEBPACK_IMPORTED_MODULE_21__.getTooltipSettings)(state),
-            tooltipTheme,
-            rotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_14__.getChartRotationSelector)(state),
-            chartId: state.chartId,
-            backgroundColor,
-        };
+    const tooltip = (0,_state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_19__.getTooltipSpecSelector)(state);
+    const { background: { color: backgroundColor }, tooltip: tooltipTheme, } = (0,_state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_13__.getChartThemeSelector)(state);
+    const { isExternal } = (0,_state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_14__.getInternalIsTooltipVisibleSelector)(state);
+    return {
+        tooltip,
+        isExternal,
+        isBrushing: false,
+        zIndex: state.zIndex,
+        settings: (0,_state_selectors_get_tooltip_settings__WEBPACK_IMPORTED_MODULE_18__.getTooltipSettings)(state),
+        tooltipTheme,
+        rotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_12__.getChartRotationSelector)(state),
+        chartId: state.chartId,
+        backgroundColor,
+    };
 };
 const mapStateToProps = (state) => {
-    if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_16__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_16__.InitStatus.Initialized)
-        return HIDDEN_TOOLTIP_PROPS;
-    const { visible } = (0,_state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_17__.getInternalIsTooltipVisibleSelector)(state);
+    const { visible } = (0,_state_selectors_get_internal_is_tooltip_visible__WEBPACK_IMPORTED_MODULE_14__.getInternalIsTooltipVisibleSelector)(state);
     return {
         ...mapStateToPropsBasic(state),
         visible,
-        position: (0,_state_selectors_get_internal_tooltip_anchor_position__WEBPACK_IMPORTED_MODULE_18__.getInternalTooltipAnchorPositionSelector)(state),
-        info: (0,_state_selectors_get_internal_tooltip_info__WEBPACK_IMPORTED_MODULE_19__.getInternalTooltipInfoSelector)(state),
+        position: (0,_state_selectors_get_internal_tooltip_anchor_position__WEBPACK_IMPORTED_MODULE_15__.getInternalTooltipAnchorPositionSelector)(state),
+        info: (0,_state_selectors_get_internal_tooltip_info__WEBPACK_IMPORTED_MODULE_16__.getInternalTooltipInfoSelector)(state),
         pinned: state.interactions.tooltip.pinned,
-        selected: (0,_state_selectors_get_tooltip_selected_items__WEBPACK_IMPORTED_MODULE_20__.getTooltipSelectedItems)(state),
-        canPinTooltip: (0,_state_selectors_can_pin_tooltip__WEBPACK_IMPORTED_MODULE_13__.isPinnableTooltip)(state),
-        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_23__.isBrushingSelector)(state),
+        selected: (0,_state_selectors_get_tooltip_selected_items__WEBPACK_IMPORTED_MODULE_17__.getTooltipSelectedItems)(state),
+        canPinTooltip: (0,_state_selectors_can_pin_tooltip__WEBPACK_IMPORTED_MODULE_11__.isPinnableTooltip)(state),
+        isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_20__.isBrushingSelector)(state),
     };
 };
 /** @internal */
-const Tooltip = (0,react__WEBPACK_IMPORTED_MODULE_0__.memo)((0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(TooltipComponent));
+const Tooltip = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToProps, mapDispatchToProps)(TooltipComponent);
 /** @internal */
-const BasicTooltip = (0,react__WEBPACK_IMPORTED_MODULE_0__.memo)((0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToPropsBasic)(TooltipComponent));
+const BasicTooltip = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateToPropsBasic)(TooltipComponent);
 
 
 /***/ },
@@ -88067,12 +87578,7 @@ const onLegendItemOverAction = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.
 /** @internal */
 const onLegendItemOutAction = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('ON_LEGEND_ITEM_OUT');
 /** @internal */
-const onToggleDeselectSeriesAction = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('ON_TOGGLE_DESELECT_SERIES', ({ legendItemIds, metaKey = false }) => ({
-    payload: {
-        legendItemIds,
-        metaKey,
-    },
-}));
+const onToggleDeselectSeriesAction = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('ON_TOGGLE_DESELECT_SERIES');
 
 
 /***/ },
@@ -88185,12 +87691,7 @@ const specUnmounted = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAct
  */
 
 /** @internal */
-const pinTooltip = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('PIN_TOOLTIP', ({ pinned, resetPointer = false }) => ({
-    payload: {
-        pinned,
-        resetPointer,
-    },
-}));
+const pinTooltip = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('PIN_TOOLTIP');
 /** @internal */
 const toggleSelectedTooltipItem = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('TOGGLE_SELECTED_TOOLTIP_ITEM');
 /** @internal */
@@ -88482,31 +87983,24 @@ const handleEventsActions = (builder) => {
         state.interactions.tooltip = (0,_utils_get_initial_tooltip_state__WEBPACK_IMPORTED_MODULE_11__.getInitialTooltipState)();
     });
 };
-const createChartSlice = (initialState) => (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createSlice)({
-    name: 'chart',
-    initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-        handleChartActions(builder);
-        handleChartSettingsActions(builder);
-        handleColorsActions(builder);
-        handleEventsActions(builder);
-        handleSpecsActions(builder);
-        handleZIndexActions(builder);
-        // interactions
-        (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleKeyActions)(builder);
-        (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleMouseActions)(builder);
-        (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleLegendActions)(builder);
-        (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleDOMElementActions)(builder);
-        (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleTooltipActions)(builder);
-    },
+const createChartReducer = (initialState) => (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createReducer)(initialState, (builder) => {
+    handleChartActions(builder);
+    handleChartSettingsActions(builder);
+    handleColorsActions(builder);
+    handleEventsActions(builder);
+    handleSpecsActions(builder);
+    handleZIndexActions(builder);
+    // interactions
+    (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleKeyActions)(builder);
+    (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleMouseActions)(builder);
+    (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleLegendActions)(builder);
+    (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleDOMElementActions)(builder);
+    (0,_reducers_interactions__WEBPACK_IMPORTED_MODULE_9__.handleTooltipActions)(builder);
 });
 /** @internal */
 const createChartStore = (chartId, title, description, renderer) => {
-    const initialState = (0,_get_initial_state__WEBPACK_IMPORTED_MODULE_8__.getInitialState)(chartId, title, description, renderer);
-    const chartSlice = createChartSlice(initialState);
     return (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.configureStore)({
-        reducer: chartSlice.reducer,
+        reducer: createChartReducer((0,_get_initial_state__WEBPACK_IMPORTED_MODULE_8__.getInitialState)(chartId, title, description, renderer)),
         middleware: (getDefaultMiddleware) => getDefaultMiddleware({
             // TODO https://github.com/elastic/elastic-charts/issues/2078
             serializableCheck: false,
@@ -88724,6 +88218,34 @@ const getInitialState = (chartId, title, description, renderer = 'canvas') => ({
 
 /***/ },
 
+/***/ "../packages/charts/src/state/hooks.ts"
+/*!*********************************************!*\
+  !*** ../packages/charts/src/state/hooks.ts ***!
+  \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAppDispatch: () => (/* binding */ useAppDispatch),
+/* harmony export */   useAppSelector: () => (/* binding */ useAppSelector)
+/* harmony export */ });
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+/** @internal */
+const useAppSelector = react_redux__WEBPACK_IMPORTED_MODULE_0__.useSelector.withTypes();
+/** @internal */
+const useAppDispatch = react_redux__WEBPACK_IMPORTED_MODULE_0__.useDispatch.withTypes();
+
+
+/***/ },
+
 /***/ "../packages/charts/src/state/reducers/interactions.ts"
 /*!*************************************************************!*\
   !*** ../packages/charts/src/state/reducers/interactions.ts ***!
@@ -88838,7 +88360,6 @@ const handleMouseActions = (builder) => {
         state.prevDrilldown = state.drilldown;
         state.drilldown = getDrilldownData(globalState);
         state.pointer.dragging = false;
-        state.pointer.up = null;
         state.pointer.down = {
             position: action.payload.position,
             time: action.payload.time,
@@ -88874,10 +88395,6 @@ const handleMouseActions = (builder) => {
                 : null;
         state.pointer.dragging = false;
         state.pointer.down = null;
-        state.pointer.up = {
-            position: action.payload.position,
-            time: action.payload.time,
-        };
         // Do not update state.pointer.keyPressed here, only the mouseDown event should store the pressed keys
     });
 };
@@ -91058,8 +90575,8 @@ const isExternalTooltipVisibleSelector = (0,_create_selector__WEBPACK_IMPORTED_M
 /* harmony export */   useSpecFactory: () => (/* binding */ useSpecFactory)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-redux */ "../node_modules/.pnpm/react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1/node_modules/react-redux/dist/react-redux.mjs");
-/* harmony import */ var _actions_specs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./actions/specs */ "../packages/charts/src/state/actions/specs.ts");
+/* harmony import */ var _actions_specs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./actions/specs */ "../packages/charts/src/state/actions/specs.ts");
+/* harmony import */ var _hooks__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./hooks */ "../packages/charts/src/state/hooks.ts");
 /* harmony import */ var _components_headless_context__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/headless_context */ "../packages/charts/src/components/headless_context.ts");
 /* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/common */ "../packages/charts/src/utils/common.tsx");
 /*
@@ -91079,14 +90596,14 @@ const isExternalTooltipVisibleSelector = (0,_create_selector__WEBPACK_IMPORTED_M
  * @internal
  */
 function useSpecFactory(props) {
-    const dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.useDispatch)();
+    const dispatch = (0,_hooks__WEBPACK_IMPORTED_MODULE_2__.useAppDispatch)();
     // effects do not run without a DOM, where the spec is handed over while rendering
     (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(_components_headless_context__WEBPACK_IMPORTED_MODULE_3__.HeadlessContext)?.collect?.(props);
     (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-        dispatch((0,_actions_specs__WEBPACK_IMPORTED_MODULE_2__.upsertSpec)(props));
+        dispatch((0,_actions_specs__WEBPACK_IMPORTED_MODULE_1__.upsertSpec)(props));
     });
     (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => () => {
-        dispatch((0,_actions_specs__WEBPACK_IMPORTED_MODULE_2__.removeSpec)(props.id));
+        dispatch((0,_actions_specs__WEBPACK_IMPORTED_MODULE_1__.removeSpec)(props.id));
     }, []);
 }
 /**
@@ -91160,7 +90677,6 @@ const getInitialPointerState = () => ({
     current: { position: { x: -1, y: -1 }, time: 0 },
     pinned: null,
     down: null,
-    up: null,
     lastDrag: null,
     lastClick: null,
     keyPressed: _utils_keys__WEBPACK_IMPORTED_MODULE_0__.noModifierKeysPressed,
@@ -113834,4 +113350,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.2f85cb3f.iframe.bundle.js.map
+//# sourceMappingURL=main.53fc74db.iframe.bundle.js.map
