@@ -37,6 +37,8 @@ export interface TooltipValue<D extends BaseDatum = Datum, SI extends SeriesIden
    * The label of the tooltip value
    */
   label: string;
+  /** Row within the bubble series, used to identify overlapping tooltip rows. @internal */
+  dataIndex?: number;
   /**
    * The mark value
    */
