@@ -205,7 +205,6 @@ describe('getVisibleTicks', () => {
       0,
       ticks,
       adaptiveTickCount,
-      0,
     );
 
     expect(result.map((tick) => tick.label)).toEqual(['0', '', '50', '', '100']);
