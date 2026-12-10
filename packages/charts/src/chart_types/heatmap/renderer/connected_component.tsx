@@ -64,16 +64,35 @@ class Component extends React.Component<Props> {
     return !deepEqual(this.props, nextProps);
   }
 
+  private pendingFontLoad?: Promise<FontFaceSet>;
+
   componentDidMount() {
-    document.fonts?.addEventListener('loadingdone', this.onFontsLoaded);
+    const { fonts } = document;
+    fonts?.addEventListener('loading', this.onFontsLoading);
+    if (fonts?.status === 'loading') {
+      this.onFontsLoading();
+    }
   }
 
   componentWillUnmount() {
-    document.fonts?.removeEventListener('loadingdone', this.onFontsLoaded);
+    document.fonts?.removeEventListener('loading', this.onFontsLoading);
+    this.pendingFontLoad = undefined;
   }
 
-  private onFontsLoaded = () => {
-    this.props.dispatch(onChartFontsLoaded());
+  private onFontsLoading = () => {
+    const { ready } = document.fonts;
+    if (this.pendingFontLoad === ready) {
+      return;
+    }
+    this.pendingFontLoad = ready;
+    // WebKit can resolve font readiness without emitting a completion event.
+    void ready.then(() => {
+      if (this.pendingFontLoad !== ready) {
+        return undefined;
+      }
+      this.pendingFontLoad = undefined;
+      return this.props.dispatch(onChartFontsLoaded());
+    });
   };
 
   private paint = (painter: Painter) => {
