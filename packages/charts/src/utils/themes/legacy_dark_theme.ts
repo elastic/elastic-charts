@@ -16,6 +16,7 @@ import {
   LEGACY_CHART_PADDING,
 } from './theme_common';
 import { DARK_THEME_BULLET_STYLE } from '../../chart_types/bullet_graph/theme';
+import { DARK_THEME_FUNNEL_STYLE } from '../../chart_types/funnel/theme';
 import { Colors } from '../../common/colors';
 import { GOLDEN_RATIO, TAU } from '../../common/constants';
 import { ColorVariant } from '../common';
@@ -451,6 +452,7 @@ export const LEGACY_DARK_THEME: Theme = {
     titleWeight: 500,
   },
   bulletGraph: DARK_THEME_BULLET_STYLE,
+  funnel: DARK_THEME_FUNNEL_STYLE,
   tooltip: {
     maxWidth: 500,
     maxTableHeight: 120,

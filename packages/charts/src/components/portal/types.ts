@@ -56,6 +56,10 @@ export type AnchorPosition = {
    * the height of the anchor
    */
   height: number;
+  /**
+   * where the tooltip goes around the anchor when the tooltip settings do not say
+   */
+  placement?: Placement;
 };
 
 /**

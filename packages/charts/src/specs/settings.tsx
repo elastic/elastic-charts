@@ -159,6 +159,25 @@ export type MetricElementEvent = {
 };
 
 /**
+ * The step of a funnel chart that the pointer is on, or its dropoff: what was lost since the previous step
+ * @public
+ */
+export type FunnelElementEvent = {
+  type: 'funnelElementEvent';
+  /** the index of the step in the data array */
+  index: number;
+  part: 'step' | 'dropoff';
+};
+
+/**
+ * A type-guard for FunnelElementEvents
+ * @public
+ */
+export function isFunnelElementEvent(e: Parameters<ElementClickListener>[0][0]): e is FunnelElementEvent {
+  return 'type' in e && e.type === 'funnelElementEvent';
+}
+
+/**
  * A type-guard for MetricElementEvents
  * @public
  */
@@ -191,6 +210,7 @@ export type ElementClickListener = (
     | HeatmapElementEvent
     | WordCloudElementEvent
     | MetricElementEvent
+    | FunnelElementEvent
   >,
   options?: { keyPressed: KeyPressed },
 ) => void;
@@ -204,6 +224,7 @@ export type ElementOverListener = (
     | HeatmapElementEvent
     | WordCloudElementEvent
     | MetricElementEvent
+    | FunnelElementEvent
   >,
 ) => void;
 
