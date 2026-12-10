@@ -18389,9 +18389,9 @@ __webpack_require__.r(__webpack_exports__);
 /* eslint-disable */
 // @ts-nocheck
 // @ts-ignore
-var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { action } from '@storybook/addon-actions';\nimport { number, boolean } from '@storybook/addon-knobs';\nimport React from 'react';\n\nimport { Axis, Chart, BubbleSeries, Position, ScaleType, Settings, LineSeries } from '@elastic/charts';\nimport { SeededDataGenerator, getRandomNumberGenerator } from '@elastic/charts/src/mocks/utils';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nconst dg = new SeededDataGenerator();\nconst rng = getRandomNumberGenerator();\nconst lineData = dg.generateGroupedSeries(100, 2);\nconst bubbleData = new Array(100).fill(0).map((_, i) => ({\n  x: i,\n  y: rng(0, 10),\n  z: rng(0, 100),\n}));\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const onElementListeners = {\n    onElementClick: action('onElementClick'),\n    onElementOver: action('onElementOver'),\n    onElementOut: action('onElementOut'),\n  };\n  const markSizeRatio = number('markSizeRatio', 30, {\n    range: true,\n    min: 1,\n    max: 100,\n    step: 1,\n  });\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        showLegend\n        theme={{\n          markSizeRatio,\n          bubbleSeriesStyle: {\n            point: {\n              opacity: 0.6,\n            },\n          },\n        }}\n        baseTheme={useBaseTheme()}\n        debug={boolean('debug', false)}\n        pointBuffer={(r) => 20 / r}\n        {...onElementListeners}\n      />\n      <Axis id=\"bottom\" position={Position.Bottom} title=\"Bottom axis\" />\n      <Axis id=\"left2\" title=\"Left axis\" position={Position.Left} tickFormat={(d) => Number(d).toFixed(2)} />\n\n      <BubbleSeries\n        id=\"bubbles\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        markSizeAccessor=\"z\"\n        data={bubbleData}\n      />\n      <LineSeries\n        id=\"lines\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        splitSeriesAccessors={['g']}\n        data={lineData}\n      />\n    </Chart>\n  );\n};\n";
+var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { action } from '@storybook/addon-actions';\nimport { number, boolean } from '@storybook/addon-knobs';\nimport React from 'react';\n\nimport { Axis, Chart, BubbleSeries, Position, ScaleType, Settings, LineSeries } from '@elastic/charts';\nimport { SeededDataGenerator, getRandomNumberGenerator } from '@elastic/charts/src/mocks/utils';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nconst dg = new SeededDataGenerator();\nconst rng = getRandomNumberGenerator();\nconst lineData = dg.generateGroupedSeries(100, 2);\nconst bubbleData = new Array(100).fill(0).map((_, i) => ({\n  x: i,\n  y: rng(0, 10),\n  z: rng(0, 100),\n}));\n// the same bubbles at x values that fall between those of the lines, as eg. events over a bucketed metric do\nconst scatteredBubbleData = bubbleData.map((datum) => ({ ...datum, x: rng(0, 99, 2) }));\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const onElementListeners = {\n    onElementClick: action('onElementClick'),\n    onElementOver: action('onElementOver'),\n    onElementOut: action('onElementOut'),\n  };\n  const markSizeRatio = number('markSizeRatio', 30, {\n    range: true,\n    min: 1,\n    max: 100,\n    step: 1,\n  });\n\n  const pointBuffer = number('pointBuffer', 10, {\n    range: true,\n    min: 0,\n    max: 50,\n    step: 1,\n  });\n\n  const hasScatteredX = boolean('bubbles at random x values', false);\n  const hasSameRadius = boolean('same radius for all bubbles', false);\n  const radius = number('radius, when the same for all bubbles', 5, {\n    range: true,\n    min: 1,\n    max: 20,\n    step: 1,\n  });\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        showLegend\n        theme={{\n          markSizeRatio,\n          bubbleSeriesStyle: {\n            point: {\n              opacity: 0.6,\n              ...(hasSameRadius && { radius }),\n            },\n          },\n        }}\n        baseTheme={useBaseTheme()}\n        debug={boolean('debug', false)}\n        pointBuffer={pointBuffer}\n        {...onElementListeners}\n      />\n      <Axis id=\"bottom\" position={Position.Bottom} title=\"Bottom axis\" />\n      <Axis id=\"left2\" title=\"Left axis\" position={Position.Left} tickFormat={(d) => Number(d).toFixed(2)} />\n\n      <BubbleSeries\n        id=\"bubbles\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        markSizeAccessor={hasSameRadius ? undefined : 'z'}\n        data={hasScatteredX ? scatteredBubbleData : bubbleData}\n      />\n      <LineSeries\n        id=\"lines\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        splitSeriesAccessors={['g']}\n        data={lineData}\n      />\n    </Chart>\n  );\n};\n";
 // @ts-ignore
-var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 28 }, "endLoc": { "col": 1, "line": 81 }, "startBody": { "col": 36, "line": 28 }, "endBody": { "col": 1, "line": 81 } } };
+var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 30 }, "endLoc": { "col": 1, "line": 100 }, "startBody": { "col": 36, "line": 30 }, "endBody": { "col": 1, "line": 100 } } };
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -18413,6 +18413,8 @@ const bubbleData = new Array(100).fill(0).map((_, i) => ({
     y: rng(0, 10),
     z: rng(0, 100),
 }));
+// the same bubbles at x values that fall between those of the lines, as eg. events over a bucketed metric do
+const scatteredBubbleData = bubbleData.map((datum) => ({ ...datum, x: rng(0, 99, 2) }));
 const Example = (_, { title, description }) => {
     const onElementListeners = {
         onElementClick: (0,_storybook_addon_actions__WEBPACK_IMPORTED_MODULE_0__.action)('onElementClick'),
@@ -18425,21 +18427,36 @@ const Example = (_, { title, description }) => {
         max: 100,
         step: 1,
     });
+    const pointBuffer = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('pointBuffer', 10, {
+        range: true,
+        min: 0,
+        max: 50,
+        step: 1,
+    });
+    const hasScatteredX = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('bubbles at random x values', false);
+    const hasSameRadius = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('same radius for all bubbles', false);
+    const radius = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('radius, when the same for all bubbles', 5, {
+        range: true,
+        min: 1,
+        max: 20,
+        step: 1,
+    });
     return (react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Chart, { title: title, description: description },
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_5__.Settings, { showLegend: true, theme: {
                 markSizeRatio,
                 bubbleSeriesStyle: {
                     point: {
                         opacity: 0.6,
+                        ...(hasSameRadius && { radius }),
                     },
                 },
-            }, baseTheme: (0,_use_base_theme__WEBPACK_IMPORTED_MODULE_11__.useBaseTheme)(), debug: (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('debug', false), pointBuffer: (r) => 20 / r, ...onElementListeners }),
+            }, baseTheme: (0,_use_base_theme__WEBPACK_IMPORTED_MODULE_11__.useBaseTheme)(), debug: (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('debug', false), pointBuffer: pointBuffer, ...onElementListeners }),
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.Axis, { id: "bottom", position: _elastic_charts__WEBPACK_IMPORTED_MODULE_9__.Position.Bottom, title: "Bottom axis" }),
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.Axis, { id: "left2", title: "Left axis", position: _elastic_charts__WEBPACK_IMPORTED_MODULE_9__.Position.Left, tickFormat: (d) => Number(d).toFixed(2) }),
-        react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_6__.BubbleSeries, { id: "bubbles", xScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, yScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, xAccessor: "x", yAccessors: ['y'], markSizeAccessor: "z", data: bubbleData }),
+        react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_6__.BubbleSeries, { id: "bubbles", xScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, yScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, xAccessor: "x", yAccessors: ['y'], markSizeAccessor: hasSameRadius ? undefined : 'z', data: hasScatteredX ? scatteredBubbleData : bubbleData }),
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_7__.LineSeries, { id: "lines", xScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, yScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_8__.ScaleType.Linear, xAccessor: "x", yAccessors: ['y'], splitSeriesAccessors: ['g'], data: lineData })));
 };
-Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const onElementListeners = {\n    onElementClick: action('onElementClick'),\n    onElementOver: action('onElementOver'),\n    onElementOut: action('onElementOut'),\n  };\n  const markSizeRatio = number('markSizeRatio', 30, {\n    range: true,\n    min: 1,\n    max: 100,\n    step: 1,\n  });\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        showLegend\n        theme={{\n          markSizeRatio,\n          bubbleSeriesStyle: {\n            point: {\n              opacity: 0.6,\n            },\n          },\n        }}\n        baseTheme={useBaseTheme()}\n        debug={boolean('debug', false)}\n        pointBuffer={(r) => 20 / r}\n        {...onElementListeners}\n      />\n      <Axis id=\"bottom\" position={Position.Bottom} title=\"Bottom axis\" />\n      <Axis id=\"left2\" title=\"Left axis\" position={Position.Left} tickFormat={(d) => Number(d).toFixed(2)} />\n\n      <BubbleSeries\n        id=\"bubbles\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        markSizeAccessor=\"z\"\n        data={bubbleData}\n      />\n      <LineSeries\n        id=\"lines\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        splitSeriesAccessors={['g']}\n        data={lineData}\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
+Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const onElementListeners = {\n    onElementClick: action('onElementClick'),\n    onElementOver: action('onElementOver'),\n    onElementOut: action('onElementOut'),\n  };\n  const markSizeRatio = number('markSizeRatio', 30, {\n    range: true,\n    min: 1,\n    max: 100,\n    step: 1,\n  });\n\n  const pointBuffer = number('pointBuffer', 10, {\n    range: true,\n    min: 0,\n    max: 50,\n    step: 1,\n  });\n\n  const hasScatteredX = boolean('bubbles at random x values', false);\n  const hasSameRadius = boolean('same radius for all bubbles', false);\n  const radius = number('radius, when the same for all bubbles', 5, {\n    range: true,\n    min: 1,\n    max: 20,\n    step: 1,\n  });\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        showLegend\n        theme={{\n          markSizeRatio,\n          bubbleSeriesStyle: {\n            point: {\n              opacity: 0.6,\n              ...(hasSameRadius && { radius }),\n            },\n          },\n        }}\n        baseTheme={useBaseTheme()}\n        debug={boolean('debug', false)}\n        pointBuffer={pointBuffer}\n        {...onElementListeners}\n      />\n      <Axis id=\"bottom\" position={Position.Bottom} title=\"Bottom axis\" />\n      <Axis id=\"left2\" title=\"Left axis\" position={Position.Left} tickFormat={(d) => Number(d).toFixed(2)} />\n\n      <BubbleSeries\n        id=\"bubbles\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        markSizeAccessor={hasSameRadius ? undefined : 'z'}\n        data={hasScatteredX ? scatteredBubbleData : bubbleData}\n      />\n      <LineSeries\n        id=\"lines\"\n        xScaleType={ScaleType.Linear}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        splitSeriesAccessors={['g']}\n        data={lineData}\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
 
 
 /***/ },
@@ -65490,7 +65507,7 @@ class HighlighterComponent extends react__WEBPACK_IMPORTED_MODULE_0__.Component 
                     const strokeColor = (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.getColorFromVariant)((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.RGBATupleToString)(geom.style.stroke.color), style.point.onHover.stroke);
                     const radius = Math.max(geom.radius, style.point.onHover.radius);
                     const { d, rotate } = renderPath(geom, radius);
-                    return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", { key: baseKey, transform: geomTransform, clipPath: geom.value.mark !== null ? `url(#${clipPathId})` : undefined },
+                    return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", { key: `${baseKey}-${geom.radius}`, transform: geomTransform, clipPath: geom.value.mark !== null ? `url(#${clipPathId})` : undefined },
                         react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", { d: d, transform: `translate(${x}, ${y}) rotate(${rotate || 0})`, fill: fillColor, stroke: strokeColor, strokeWidth: style.point.onHover.strokeWidth, opacity: style.point.onHover.opacity })));
                 }
                 return (react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", { key: baseKey, x: x, y: geom.y, width: geom.width, height: geom.height, transform: geomTransform, className: "echHighlighterOverlay__fill", clipPath: `url(#${clipPathId})` }));
@@ -65503,7 +65520,7 @@ const mapStateToProps = (state) => {
         chartId,
         zIndex,
         isBrushing: (0,_state_selectors_is_brushing__WEBPACK_IMPORTED_MODULE_5__.isBrushingSelector)(state),
-        highlightedGeometries: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__.getHighlightedGeomsSelector)(state),
+        highlightedGeometries: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__.getHighlightMarkersSelector)(state),
         highlightedPoints: (0,_state_selectors_get_tooltip_values_highlighted_geoms__WEBPACK_IMPORTED_MODULE_9__.getHighlightedPointsSelector)(state),
         chartDimensions: (0,_state_selectors_compute_chart_layout__WEBPACK_IMPORTED_MODULE_8__.computeChartLayoutSelector)(state).dimensions.chartDimensions,
         chartRotation: (0,_state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_3__.getChartRotationSelector)(state),
@@ -67164,9 +67181,10 @@ function getBarStyleOverrides(datum, seriesIdentifier, seriesStyle, styleAccesso
 
 
 /** @internal */
-function renderBubble(shift, dataSeries, xScale, yScale, color, panel, hasY0Accessors, xScaleOffset, seriesStyle, markSizeOptions, isMixedChart, pointStyleAccessor) {
+function renderBubble(shift, dataSeries, xScale, yScale, color, panel, hasY0Accessors, xScaleOffset, seriesStyle, markSizeOptions, pointStyleAccessor) {
     const { pointGeometries, indexedGeometryMap } = (0,_points__WEBPACK_IMPORTED_MODULE_0__.renderPoints)(shift - xScaleOffset, dataSeries, xScale, yScale, panel, color, seriesStyle.point, false, // there is no concept of isolated points in a bubble charts, prevents radius overrides
-    hasY0Accessors, markSizeOptions, !isMixedChart, pointStyleAccessor);
+    hasY0Accessors, markSizeOptions, true, // bubbles are found by their position, not just by their x
+    pointStyleAccessor);
     const bubbleGeometry = {
         points: pointGeometries,
         color,
@@ -67436,6 +67454,7 @@ function renderPoints(shift, dataSeries, xScale, yScale, panel, color, pointStyl
                 panel,
                 isolated: isPointIsolated,
                 seriesType: dataSeries.seriesType,
+                ...(useSpatialIndex && { dataIndex }),
             };
             // draw the point only if the yDatum in contained in the current yScale domain
             const isDrawn = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(y) &&
@@ -67459,6 +67478,8 @@ function renderPoints(shift, dataSeries, xScale, yScale, panel, color, pointStyl
         if ((0,_utils_m4__WEBPACK_IMPORTED_MODULE_7__.isDownsampled)(dataSeries))
             drawnXs.push(datum.x);
         points.forEach(([pointGeometry, isDrawn]) => {
+            if (useSpatialIndex && !isDrawn)
+                return;
             if (!(0,_utils_m4__WEBPACK_IMPORTED_MODULE_7__.isDownsampled)(dataSeries))
                 indexedGeometryMap.set(pointGeometry, geometryType);
             if (isDrawn)
@@ -70170,8 +70191,9 @@ function hasVisibleStyle({ visible = true, fill = '#fff', stroke = '#fff', opaci
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   getElementAtCursorPositionSelector: () => (/* binding */ getElementAtCursorPositionSelector)
+/* harmony export */   getCursorGeometriesSelector: () => (/* binding */ getCursorGeometriesSelector)
 /* harmony export */ });
+/* unused harmony export getElementAtCursorPositionSelector */
 /* harmony import */ var _compute_chart_layout__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./compute_chart_layout */ "../packages/charts/src/chart_types/xy_chart/state/selectors/compute_chart_layout.ts");
 /* harmony import */ var _get_computed_scales__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./get_computed_scales */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_computed_scales.ts");
 /* harmony import */ var _get_geometries_index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get_geometries_index */ "../packages/charts/src/chart_types/xy_chart/state/selectors/get_geometries_index.ts");
@@ -70200,8 +70222,9 @@ function hasVisibleStyle({ visible = true, fill = '#fff', stroke = '#fff', opaci
 
 
 const getExternalPointerEventStateSelector = (state) => state.externalEvents.pointer;
+const EMPTY = { elements: [], snappedX: null };
 /** @internal */
-const getElementAtCursorPositionSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_5__.createCustomCachedSelector)([
+const getCursorGeometriesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_5__.createCustomCachedSelector)([
     _get_oriented_projected_pointer_position__WEBPACK_IMPORTED_MODULE_4__.getOrientedProjectedPointerPositionSelector,
     _get_computed_scales__WEBPACK_IMPORTED_MODULE_1__.getComputedScalesSelector,
     _get_geometries_index_keys__WEBPACK_IMPORTED_MODULE_3__.getGeometriesIndexKeysSelector,
@@ -70210,26 +70233,25 @@ const getElementAtCursorPositionSelector = (0,_state_create_selector__WEBPACK_IM
     _compute_chart_layout__WEBPACK_IMPORTED_MODULE_0__.computeChartLayoutSelector,
     _state_selectors_get_settings_spec__WEBPACK_IMPORTED_MODULE_6__.getSettingsSpecSelector,
 ], getElementAtCursorPosition);
+/** @internal */
+const getElementAtCursorPositionSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_5__.createCustomCachedSelector)([getCursorGeometriesSelector], ({ elements }) => elements);
 function getElementAtCursorPosition(orientedProjectedPointerPosition, scales, geometriesIndexKeys, geometriesIndex, externalPointerEvent, { dimensions: { chartDimensions } }, { pointBuffer }) {
     if ((0,_utils_events__WEBPACK_IMPORTED_MODULE_8__.isValidPointerOverEvent)(scales.xScale, externalPointerEvent)) {
-        if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.isNil)(externalPointerEvent.x)) {
-            return [];
-        }
+        if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.isNil)(externalPointerEvent.x))
+            return EMPTY;
         const x = scales.xScale.pureScale(externalPointerEvent.x);
         if (Number.isNaN(x) || x > chartDimensions.width + chartDimensions.left || x < 0) {
-            return [];
+            return EMPTY;
         }
-        // TODO: Handle external event with spatial points
-        return geometriesIndex.find(externalPointerEvent.x, pointBuffer, { x: -1, y: -1 });
+        // Synced cursors use the shared domain X. Spatial picking needs a local pointer position.
+        return { elements: geometriesIndex.find(externalPointerEvent.x, pointBuffer), snappedX: externalPointerEvent.x };
     }
     const xValue = scales.xScale.invertWithStep(orientedProjectedPointerPosition.x, geometriesIndexKeys).value;
-    if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.isNil)(xValue) || Number.isNaN(xValue)) {
-        return [];
-    }
-    // get the elements at cursor position
-    return geometriesIndex
-        .find(xValue, pointBuffer, orientedProjectedPointerPosition, orientedProjectedPointerPosition.horizontalPanelValue, orientedProjectedPointerPosition.verticalPanelValue)
+    const snappedX = (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.isNil)(xValue) || Number.isNaN(xValue) ? null : xValue;
+    const elements = geometriesIndex
+        .find(snappedX, pointBuffer, orientedProjectedPointerPosition, orientedProjectedPointerPosition.horizontalPanelValue, orientedProjectedPointerPosition.verticalPanelValue)
         .sort((0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.sortClosestToPoint)(orientedProjectedPointerPosition));
+    return { elements, snappedX: geometriesIndex.hasLinearGeometries() ? snappedX : null };
 }
 
 
@@ -70938,6 +70960,7 @@ const getTooltipAnchorPositionSelector = (0,_state_create_selector__WEBPACK_IMPO
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getHighlightMarkersSelector: () => (/* binding */ getHighlightMarkersSelector),
 /* harmony export */   getHighlightedGeomsSelector: () => (/* binding */ getHighlightedGeomsSelector),
 /* harmony export */   getHighlightedPointsSelector: () => (/* binding */ getHighlightedPointsSelector),
 /* harmony export */   getHighlightedTooltipTooltipValuesSelector: () => (/* binding */ getHighlightedTooltipTooltipValuesSelector),
@@ -70966,7 +70989,8 @@ const getTooltipAnchorPositionSelector = (0,_state_create_selector__WEBPACK_IMPO
 /* harmony import */ var _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../tooltip/tooltip */ "../packages/charts/src/chart_types/xy_chart/tooltip/tooltip.ts");
 /* harmony import */ var _utils_default_series_sort_fn__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../utils/default_series_sort_fn */ "../packages/charts/src/chart_types/xy_chart/utils/default_series_sort_fn.ts");
 /* harmony import */ var _utils_series__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../utils/series */ "../packages/charts/src/chart_types/xy_chart/utils/series.ts");
-/* harmony import */ var _utils_spec__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../utils/spec */ "../packages/charts/src/chart_types/xy_chart/state/utils/spec.ts");
+/* harmony import */ var _utils_specs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../utils/specs */ "../packages/charts/src/chart_types/xy_chart/utils/specs.ts");
+/* harmony import */ var _utils_spec__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../utils/spec */ "../packages/charts/src/chart_types/xy_chart/state/utils/spec.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -70974,6 +70998,7 @@ const getTooltipAnchorPositionSelector = (0,_state_create_selector__WEBPACK_IMPO
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
+
 
 
 
@@ -71015,12 +71040,12 @@ const getTooltipInfoAndGeomsSelector = (0,_state_create_selector__WEBPACK_IMPORT
     _state_selectors_get_chart_rotation__WEBPACK_IMPORTED_MODULE_11__.getChartRotationSelector,
     _has_single_series__WEBPACK_IMPORTED_MODULE_6__.hasSingleSeriesSelector,
     _get_computed_scales__WEBPACK_IMPORTED_MODULE_0__.getComputedScalesSelector,
-    _get_elements_at_cursor_pos__WEBPACK_IMPORTED_MODULE_1__.getElementAtCursorPositionSelector,
+    _get_elements_at_cursor_pos__WEBPACK_IMPORTED_MODULE_1__.getCursorGeometriesSelector,
     _get_si_dataseries_map__WEBPACK_IMPORTED_MODULE_4__.getSiDataSeriesMapSelector,
     getExternalPointerEventStateSelector,
     _state_selectors_get_tooltip_spec__WEBPACK_IMPORTED_MODULE_14__.getTooltipSpecSelector,
 ], getTooltipAndHighlightFromValue);
-function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, projectedPointerPosition, orientedProjectedPointerPosition, chartRotation, hasSingleSeries, scales, matchingGeoms, seriesIdentifierDataSeriesMap, externalPointerEvent, tooltip) {
+function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, projectedPointerPosition, orientedProjectedPointerPosition, chartRotation, hasSingleSeries, scales, { elements: matchingGeoms, snappedX }, seriesIdentifierDataSeriesMap, externalPointerEvent, tooltip) {
     if (!scales.xScale || !scales.yScales) {
         return EMPTY_VALUES;
     }
@@ -71054,9 +71079,9 @@ function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, proje
     };
     // build the tooltip value list
     let header = null;
+    let isBubbleHeader = false;
     const highlightedGeometries = [];
     const highlightedPoints = [];
-    const hoveredPointsMap = new Map();
     const xValues = new Set();
     const hideNullValues = !tooltip.showNullValues;
     const values = matchingGeoms
@@ -71074,14 +71099,14 @@ function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, proje
             return acc;
         }
         const { seriesIdentifier: { specId }, } = indexedGeometry;
-        const spec = (0,_utils_spec__WEBPACK_IMPORTED_MODULE_22__.getSpecsById)(seriesSpecs, specId);
+        const spec = (0,_utils_spec__WEBPACK_IMPORTED_MODULE_23__.getSpecsById)(seriesSpecs, specId);
         // safe guard check
         if (!spec) {
             return acc;
         }
-        const { xAxis, yAxis } = (0,_utils_spec__WEBPACK_IMPORTED_MODULE_22__.getAxesSpecForSpecId)(axesSpecs, spec.groupId, chartRotation);
+        const { xAxis, yAxis } = (0,_utils_spec__WEBPACK_IMPORTED_MODULE_23__.getAxesSpecForSpecId)(axesSpecs, spec.groupId, chartRotation);
         // yScales is ensured by the enclosing if
-        const yScale = scales.yScales.get((0,_utils_spec__WEBPACK_IMPORTED_MODULE_22__.getSpecDomainGroupId)(spec));
+        const yScale = scales.yScales.get((0,_utils_spec__WEBPACK_IMPORTED_MODULE_23__.getSpecDomainGroupId)(spec));
         if (!yScale) {
             return acc;
         }
@@ -71093,29 +71118,7 @@ function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, proje
             const isLineAreaPoint = (0,_rendering_utils__WEBPACK_IMPORTED_MODULE_18__.isLineAreaPointWithinPanel)(spec, indexedGeometry);
             if (isGeometryHovered) {
                 isTooltipHighlighted = true;
-                if ((0,_utils_geometry__WEBPACK_IMPORTED_MODULE_17__.isPointGeometry)(indexedGeometry)) {
-                    // If Point Geometries overlap, then highlight the one with the highest sortingOrder
-                    const hoveredPointKey = `${indexedGeometry.x}_${indexedGeometry.y}_${indexedGeometry.radius}`;
-                    const existingGeom = hoveredPointsMap.get(hoveredPointKey);
-                    if (!existingGeom) {
-                        // No existing geometry -> add the current one
-                        hoveredPointsMap.set(hoveredPointKey, { geom: indexedGeometry, index: highlightedGeometries.length });
-                        highlightedGeometries.push(indexedGeometry);
-                    }
-                    else {
-                        // Already an existing geometry -> check if the current one has a higher sortingOrder
-                        const currentDs = seriesIdentifierDataSeriesMap[indexedGeometry.seriesIdentifier.key];
-                        const existingDs = seriesIdentifierDataSeriesMap[existingGeom.geom.seriesIdentifier.key];
-                        const shouldReplaceExistingGeometry = currentDs && existingDs && currentDs.sortOrder > existingDs.sortOrder;
-                        if (shouldReplaceExistingGeometry) {
-                            hoveredPointsMap.set(hoveredPointKey, { geom: indexedGeometry, index: existingGeom.index });
-                            highlightedGeometries[existingGeom.index] = indexedGeometry;
-                        }
-                    }
-                }
-                else {
-                    highlightedGeometries.push(indexedGeometry);
-                }
+                highlightedGeometries.push(indexedGeometry);
             }
             if (isLineAreaPoint) {
                 // Geometry is area/line point -> bucket highlight
@@ -71124,16 +71127,20 @@ function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, proje
         }
         // format the tooltip values
         const formattedTooltip = (0,_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_19__.formatTooltipValue)(indexedGeometry, spec, isTooltipHighlighted, hasSingleSeries, (0,_utils_series__WEBPACK_IMPORTED_MODULE_21__.isBandedSpec)(spec), yAxis);
-        // format only one time the x value
-        if (!header) {
+        // format only one time the x value, which is the x the pointer snapped to: the bubbles next to other series are
+        // found by their position and are at an x of their own
+        const isBubble = (0,_utils_specs__WEBPACK_IMPORTED_MODULE_22__.isBubbleSeriesSpec)(spec);
+        if (!header || (isBubbleHeader && !isBubble)) {
+            isBubbleHeader = isBubble;
             // if we have a tooltipHeaderFormatter, then don't pass in the xAxis as the user will define a formatter
             const formatterAxis = tooltip.headerFormatter ? undefined : xAxis;
-            header = (0,_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_19__.formatTooltipHeader)(indexedGeometry, spec, formatterAxis);
+            header = (0,_tooltip_tooltip__WEBPACK_IMPORTED_MODULE_19__.formatTooltipHeader)(snappedX ?? indexedGeometry.value.x, spec, formatterAxis);
         }
         xValues.add(indexedGeometry.value.x);
-        return [...acc, formattedTooltip];
+        acc.push(formattedTooltip);
+        return acc;
     }, []);
-    if (values.length > 1 && xValues.size === values.length) {
+    if (snappedX === null && isBubbleHeader && values.length > 1 && xValues.size === values.length) {
         // TODO: remove after tooltip redesign
         header = null;
     }
@@ -71146,7 +71153,7 @@ function getTooltipAndHighlightFromValue(seriesSpecs, axesSpecs, settings, proje
             header,
             values: sortedTooltipValues,
         },
-        highlightedGeometries,
+        highlightedGeometries: topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true),
         highlightedPoints,
     };
 }
@@ -71170,6 +71177,35 @@ const getHighlightedTooltipTooltipValuesSelector = (0,_state_create_selector__WE
 const getTooltipInfoSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_10__.createCustomCachedSelector)([getHighlightedTooltipTooltipValuesSelector], ({ tooltip }) => tooltip);
 /** @internal */
 const getHighlightedGeomsSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_10__.createCustomCachedSelector)([getHighlightedTooltipTooltipValuesSelector], ({ highlightedGeometries }) => highlightedGeometries);
+// Overlapping line and area points use the highest series sorting order. Bubble callbacks
+// retain every hit datum, while the highlighter needs only the top marker at each position.
+function topPoints(geometries, series, keepBubbleData) {
+    if (geometries.length < 2)
+        return geometries;
+    const result = [];
+    const pointIndices = new Map();
+    for (const geom of geometries) {
+        if (!(0,_utils_geometry__WEBPACK_IMPORTED_MODULE_17__.isPointGeometry)(geom) || (keepBubbleData && geom.seriesType === _utils_specs__WEBPACK_IMPORTED_MODULE_22__.SeriesType.Bubble)) {
+            result.push(geom);
+            continue;
+        }
+        const key = `${geom.x + geom.transform.x}_${geom.y + geom.transform.y}_${geom.radius}`;
+        const index = pointIndices.get(key);
+        if (index === undefined) {
+            pointIndices.set(key, result.length);
+            result.push(geom);
+        }
+        else {
+            const current = series[geom.seriesIdentifier.key];
+            const previous = series[result[index].seriesIdentifier.key];
+            if (current && previous && current.sortOrder > previous.sortOrder)
+                result[index] = geom;
+        }
+    }
+    return result;
+}
+/** @internal */
+const getHighlightMarkersSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_10__.createCustomCachedSelector)([getHighlightedGeomsSelector, _get_si_dataseries_map__WEBPACK_IMPORTED_MODULE_4__.getSiDataSeriesMapSelector], (geometries, series) => topPoints(geometries, series, false));
 /** @internal */
 const getHighlightedPointsSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_10__.createCustomCachedSelector)([getHighlightedTooltipTooltipValuesSelector], ({ highlightedPoints }) => highlightedPoints);
 
@@ -72538,7 +72574,6 @@ function renderGeometries(dataSeries, xDomain, yScales, smVScale, smHScale, barI
     const lines = [];
     const bubbles = [];
     const geometriesIndex = new _utils_indexed_geometry_map__WEBPACK_IMPORTED_MODULE_15__.IndexedGeometryMap();
-    const isMixedChart = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isUniqueArray)(seriesSpecs, ({ seriesType }) => seriesType) && seriesSpecs.length > 1;
     const geometriesCounts = {
         points: 0,
         bars: 0,
@@ -72618,7 +72653,7 @@ function renderGeometries(dataSeries, xDomain, yScales, smVScale, smHScale, barI
             const renderedBubbles = (0,_rendering_bubble__WEBPACK_IMPORTED_MODULE_9__.renderBubble)((xScale.bandwidth * bubbleShift) / 2, ds, xScale, yScale, color, panel, (0,_utils_series__WEBPACK_IMPORTED_MODULE_18__.isBandedSpec)(spec), xScaleOffset, bubbleSeriesStyle, {
                 enabled: spec.markSizeAccessor !== undefined,
                 ratio: chartTheme.markSizeRatio,
-            }, isMixedChart, spec.pointStyleAccessor);
+            }, spec.pointStyleAccessor);
             geometriesIndex.merge(renderedBubbles.indexedGeometryMap);
             bubbles.push({
                 panel,
@@ -72757,7 +72792,8 @@ function getLegendItemExtraValues(tooltipValues) {
     return seriesTooltipValues;
 }
 /** @internal */
-function formatTooltipValue({ color, value: { y, mark, accessor, datum }, seriesIdentifier }, spec, isHighlighted, hasSingleSeries, isBandedSpec, axisSpec) {
+function formatTooltipValue(geometry, spec, isHighlighted, hasSingleSeries, isBandedSpec, axisSpec) {
+    const { color, value: { y, mark, accessor, datum }, seriesIdentifier, } = geometry;
     let label = (0,_utils_series__WEBPACK_IMPORTED_MODULE_5__.getSeriesName)(seriesIdentifier, hasSingleSeries, true, spec);
     if (isBandedSpec && ((0,_utils_specs__WEBPACK_IMPORTED_MODULE_6__.isAreaSeriesSpec)(spec) || (0,_utils_specs__WEBPACK_IMPORTED_MODULE_6__.isBarSeriesSpec)(spec))) {
         const { y0AccessorFormat = Y0_ACCESSOR_POSTFIX, y1AccessorFormat = Y1_ACCESSOR_POSTFIX } = spec;
@@ -72771,6 +72807,7 @@ function formatTooltipValue({ color, value: { y, mark, accessor, datum }, series
     return {
         seriesIdentifier,
         valueAccessor: accessor,
+        ...((0,_utils_geometry__WEBPACK_IMPORTED_MODULE_3__.isPointGeometry)(geometry) && geometry.dataIndex !== undefined && { dataIndex: geometry.dataIndex }),
         label,
         value: y,
         formattedValue: tickFormatter(y, tickFormatOptions),
@@ -72788,7 +72825,7 @@ function formatTooltipValue({ color, value: { y, mark, accessor, datum }, series
     };
 }
 /** @internal */
-function formatTooltipHeader({ value: { x } }, spec, axisSpec) {
+function formatTooltipHeader(x, spec, axisSpec) {
     const tickFormatOptions = spec.timeZone ? { timeZone: spec.timeZone } : undefined;
     const tickFormatter = axisSpec?.tickFormat ?? _utils_axis_utils__WEBPACK_IMPORTED_MODULE_4__.defaultTickFormatter;
     return {
@@ -73905,8 +73942,16 @@ class IndexedGeometryMap {
     triangulation(bounds) {
         return this.spatialMap.triangulation(bounds);
     }
+    /**
+     * The x values the pointer snaps to: those of the geometries found by their x. The geometries found by their
+     * position need no snapping, so their x values only count when there's nothing else, as in a bubble chart.
+     */
     keys() {
-        return [...this.linearMap.keys(), ...this.spatialMap.keys(), ...this.lookupKeys];
+        return this.hasLinearGeometries() ? [...this.linearMap.keys(), ...this.lookupKeys] : [...this.spatialMap.keys()];
+    }
+    /** whether there are geometries found by their x, eg. bars or the points of a line */
+    hasLinearGeometries() {
+        return this.linearMap.size > 0 || this.lookupKeys.size > 0;
     }
     get size() {
         return this.linearMap.size + this.spatialMap.size + this.lookupKeys.size;
@@ -73928,6 +73973,7 @@ class IndexedGeometryMap {
         if (x === null && !point) {
             return [];
         }
+        // the points under the pointer, which an external pointer event, having an x only, doesn't have
         const spatialValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
         const lookedUp = x === null ? [] : this.lookups.flatMap((lookup) => lookup(x));
         return [...this.linearMap.find(x), ...lookedUp, ...spatialValues].filter(({ seriesIdentifier: { smHorizontalAccessorValue, smVerticalAccessorValue } }) => ((0,_utils_common__WEBPACK_IMPORTED_MODULE_2__.isNil)(smVerticalValue) || smVerticalAccessorValue === smVerticalValue) &&
@@ -73986,46 +74032,57 @@ class IndexedGeometryMap {
  */
 
 
+const drawnPosition = ({ x, y, transform }) => ({ x: x + transform.x, y: y + transform.y });
 /** @internal */
 class IndexedGeometrySpatialMap {
     map = null;
-    points = [];
     pointGeometries = [];
     searchStartIndex = 0;
-    maxRadius = -Infinity;
+    hitRadiusCache;
     constructor(points = []) {
         this.set(points);
     }
     get size() {
-        return this.points.length;
+        return this.pointGeometries.length;
     }
     isSpatial() {
         return this.pointGeometries.length > 0;
     }
     set(points) {
-        this.maxRadius = Math.max(this.maxRadius, ...points.map(({ radius }) => radius));
-        const { pointGeometries } = this;
-        points.forEach((p) => {
-            if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.isFiniteNumber)(p.y))
-                pointGeometries.push(p);
+        points.forEach((geometry) => {
+            // the position the point is drawn at, which is what the pointer is compared to
+            const { x, y } = drawnPosition(geometry);
+            if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.isFiniteNumber)(x) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.isFiniteNumber)(y))
+                return;
+            this.pointGeometries.push(geometry);
         });
-        this.points.push(...points.map(({ x, y }) => {
-            // TODO: handle coincident points better
-            // This nonce is used to slightly offset every point such that each point
-            // has a unique position in the index. This number is only used in the index.
-            // The other option would be to find the point(s) near a Point and add logic
-            // to account for multiple values in the pointGeometries array. This would be
-            // a very computationally expensive approach having to repeat for every point.
-            const nonce = Math.random() * 0.000001;
-            return [x + nonce, y];
-        }));
-        if (this.points.length > 0) {
-            // TODO: handle write/read init
-            this.map = _utils_d3_delaunay__WEBPACK_IMPORTED_MODULE_1__.Delaunay.from(this.points);
+        // the triangulation is built when first needed, not for every point that's added
+        this.map = null;
+        this.hitRadiusCache = undefined;
+    }
+    getMap() {
+        if (this.map === null && this.pointGeometries.length > 0) {
+            // Delaunay indexes distinct centers. Keep all data at each center in insertion order.
+            const byPosition = new Map();
+            for (const geometry of this.pointGeometries) {
+                const { x, y } = drawnPosition(geometry);
+                const key = `${x},${y}`;
+                const site = byPosition.get(key);
+                if (site)
+                    site.geometries.push(geometry);
+                else
+                    byPosition.set(key, { x, y, geometries: [geometry] });
+            }
+            const sites = [...byPosition.values()];
+            this.map = {
+                sites,
+                delaunay: _utils_d3_delaunay__WEBPACK_IMPORTED_MODULE_1__.Delaunay.from(sites, (site) => site.x, (site) => site.y),
+            };
         }
+        return this.map;
     }
     triangulation(bounds) {
-        return this.map?.voronoi(bounds);
+        return this.getMap()?.delaunay.voronoi(bounds);
     }
     getMergeData() {
         return [...this.pointGeometries];
@@ -74033,45 +74090,46 @@ class IndexedGeometrySpatialMap {
     keys() {
         return this.pointGeometries.map(({ value: { x } }) => x);
     }
+    /** The points under the pointer, each with its own radius and buffer, so also large ones centered far away. */
     find(point, pointBuffer) {
-        const elements = [];
-        if (this.map !== null) {
-            const index = this.map.find(point.x, point.y, this.searchStartIndex);
-            const geometry = this.pointGeometries[index];
-            if (geometry) {
-                // Set next starting search index for faster lookup
-                this.searchStartIndex = index;
-                elements.push(geometry);
-                this.getRadialNeighbors(index, point, new Set([index]), pointBuffer).forEach((g) => elements.push(g));
-            }
-        }
-        return elements;
-    }
-    /**
-     * Gets surrounding points whose radius could be within the active cursor position
-     *
-     */
-    getRadialNeighbors(selectedIndex, point, visitedIndices, pointBuffer) {
-        if (this.map === null) {
+        const map = this.getMap();
+        if (!map)
             return [];
+        if (!this.hitRadiusCache || this.hitRadiusCache.buffer !== pointBuffer) {
+            let radius = 0;
+            this.pointGeometries.forEach((geometry) => {
+                const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+                radius = Math.max(radius, geometry.radius + buffer);
+            });
+            this.hitRadiusCache = { buffer: pointBuffer, radius };
         }
-        const neighbors = [...this.map.neighbors(selectedIndex)];
-        return neighbors.reduce((acc, i) => {
-            if (visitedIndices.has(i)) {
-                return acc;
+        const start = map.delaunay.find(point.x, point.y, this.searchStartIndex);
+        this.searchStartIndex = start;
+        const pending = [start];
+        const visited = new Set(pending);
+        const result = [];
+        while (pending.length > 0) {
+            const index = pending.pop();
+            const site = map.sites[index];
+            if (!site)
+                continue;
+            const distance = (0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.getDistance)(site, point);
+            for (const geometry of site.geometries) {
+                const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+                if (distance <= geometry.radius + buffer)
+                    result.push(geometry);
             }
-            visitedIndices.add(i);
-            const geometry = this.pointGeometries[i];
-            if (geometry) {
-                acc.push(geometry);
-                const radiusBuffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-                if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_0__.getDistance)(geometry, point) < Math.min(this.maxRadius, radiusBuffer)) {
-                    // Gets neighbors based on relation to maxRadius
-                    this.getRadialNeighbors(i, point, visitedIndices, pointBuffer).forEach((g) => acc.push(g));
+            // A path through the Delaunay graph to any point in this disk stays within it.
+            if (distance <= this.hitRadiusCache.radius) {
+                for (const neighbor of map.delaunay.neighbors(index)) {
+                    if (!visited.has(neighbor)) {
+                        visited.add(neighbor);
+                        pending.push(neighbor);
+                    }
                 }
             }
-            return acc;
-        }, []);
+        }
+        return result;
     }
 }
 
@@ -82021,12 +82079,17 @@ const TooltipTableBody = ({ className, ...props }) => {
     const classes = classnames__WEBPACK_IMPORTED_MODULE_0___default()('echTooltip__tableBody');
     // TODO: find a better way determine this from the data
     const allHighlighted = items.every((i) => i.isHighlighted);
+    const occurrences = new Map();
     return (react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", { role: "rowgroup", className: classes, ref: tableBodyRef }, items.map((item) => {
         const { isHighlighted, isVisible, displayOnly } = item;
         if (!isVisible)
             return null;
         const itemId = createItemId(item);
-        return (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_tooltip_table_row__WEBPACK_IMPORTED_MODULE_4__.TooltipTableRow, { key: itemId, isHighlighted: !pinned && !allHighlighted && isHighlighted, 
+        // Keep a bubble's key when another equal-valued bubble enters or leaves the tooltip.
+        const rowId = item.dataIndex === undefined ? itemId : `${itemId}-${item.valueAccessor}-${item.dataIndex}`;
+        const occurrence = occurrences.get(rowId) ?? 0;
+        occurrences.set(rowId, occurrence + 1);
+        return (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_tooltip_table_row__WEBPACK_IMPORTED_MODULE_4__.TooltipTableRow, { key: `${rowId}-${occurrence}`, isHighlighted: !pinned && !allHighlighted && isHighlighted, 
             // Because of redux toolkit/immer's immutability, we need to check by
             // a unique identifier instead of the object reference.
             isSelected: pinned && selected.some((selectedItem) => createItemId(selectedItem) === itemId), onSelect: displayOnly || !onSelect ? undefined : () => onSelect(item) }, columns.map((column, j) => {
@@ -86496,6 +86559,9 @@ class ScaleContinuous {
         const leftIndex = (0,d3_array__WEBPACK_IMPORTED_MODULE_0__.bisectLeft)(data, bisectValue);
         if (leftIndex === 0) {
             const [dataValue = NaN] = data;
+            // without a step to count back by, the closest value is the first one
+            if (this.bandwidth === 0 && this.minInterval === 0)
+                return { value: dataValue, withinBandwidth: true };
             const withinBandwidth = invertedValue >= dataValue;
             return {
                 withinBandwidth,
@@ -91326,7 +91392,6 @@ const timeObjToUTCOffset = (obj) => obj.utcOffset();
 /* harmony export */   isNonNullablePrimitiveValue: () => (/* binding */ isNonNullablePrimitiveValue),
 /* harmony export */   isRTLString: () => (/* binding */ isRTLString),
 /* harmony export */   isSorted: () => (/* binding */ isSorted),
-/* harmony export */   isUniqueArray: () => (/* binding */ isUniqueArray),
 /* harmony export */   isWithinRange: () => (/* binding */ isWithinRange),
 /* harmony export */   keepDistinct: () => (/* binding */ keepDistinct),
 /* harmony export */   mergePartial: () => (/* binding */ mergePartial),
@@ -91341,7 +91406,7 @@ const timeObjToUTCOffset = (obj) => obj.utcOffset();
 /* harmony export */   toEntries: () => (/* binding */ toEntries),
 /* harmony export */   uniqueChartId: () => (/* binding */ uniqueChartId)
 /* harmony export */ });
-/* unused harmony exports getPartialValue, getAllKeys, hasPartialObjectToMerge, shallowClone, isDefinedFrom, inRange */
+/* unused harmony exports getPartialValue, getAllKeys, hasPartialObjectToMerge, shallowClone, isUniqueArray, isDefinedFrom, inRange */
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
 /* harmony import */ var utility_types__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! utility-types */ "../node_modules/.pnpm/utility-types@3.10.0/node_modules/utility-types/dist/index.js");
 /* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../common/colors */ "../packages/charts/src/common/colors.tsx");
@@ -113350,4 +113415,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.53fc74db.iframe.bundle.js.map
+//# sourceMappingURL=main.6c3f1e2e.iframe.bundle.js.map
