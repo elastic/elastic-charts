@@ -35,6 +35,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
     getHeatmapSpecSelector,
     getSmallMultiplesSpec,
     getInternalSmallMultiplesDomains,
+    (state: GlobalChartState) => state.fontMetricsRevision,
   ],
   (
     container,

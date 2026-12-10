@@ -15,7 +15,7 @@ import type { Color } from '../../../common/colors';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
-import { onChartRendered } from '../../../state/actions/chart';
+import { onChartFontsLoaded, onChartRendered } from '../../../state/actions/chart';
 import type { DispatchProps, GlobalChartState } from '../../../state/chart_state';
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
@@ -63,6 +63,18 @@ class Component extends React.Component<Props> {
   shouldComponentUpdate(nextProps: ReactiveChartStateProps) {
     return !deepEqual(this.props, nextProps);
   }
+
+  componentDidMount() {
+    document.fonts?.addEventListener('loadingdone', this.onFontsLoaded);
+  }
+
+  componentWillUnmount() {
+    document.fonts?.removeEventListener('loadingdone', this.onFontsLoaded);
+  }
+
+  private onFontsLoaded = () => {
+    this.props.dispatch(onChartFontsLoaded());
+  };
 
   private paint = (painter: Painter) => {
     renderHeatmap(painter, this.props);

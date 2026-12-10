@@ -8,6 +8,7 @@
 
 import type { Store } from '@reduxjs/toolkit';
 
+import { getPerPanelHeatmapGeometries } from './get_per_panel_heatmap_geometries';
 import { isTooltipVisibleSelector } from './is_tooltip_visible';
 import * as tooltipInfo from './tooltip';
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
@@ -15,6 +16,7 @@ import { MockStore } from '../../../../mocks/store/store';
 import * as measure from '../../../../renderers/measure';
 import { createTableMeasureContext } from '../../../../renderers/table_measure';
 import { ScaleType } from '../../../../scales/constants';
+import { onChartFontsLoaded } from '../../../../state/actions/chart';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
 
@@ -167,6 +169,34 @@ describe('isTooltipVisibleSelector', () => {
       expect(tooltipInfo.getTooltipInfoSelector(state).values).toEqual([
         expect.objectContaining({ formattedValue: longLabel }),
       ]);
+    });
+
+    it('hides the tooltip when no label fits in the gutter', () => {
+      const context = createTableMeasureContext();
+      const measureText = context.measureText.bind(context);
+      context.measureText = (text) => ({ ...measureText(text), width: 100 * text.length });
+      jest.mocked(measure.getMeasureContext).mockReturnValue(context);
+
+      store.dispatch(onPointerMove({ position: { x: 25, y: 75 }, time: 0 }));
+
+      expect(isTooltipVisibleSelector(store.getState()).visible).toBe(false);
+    });
+
+    it('refreshes the drawn label and tooltip at the same pointer position after a font loads', () => {
+      const context = createTableMeasureContext();
+      const measureText = context.measureText.bind(context);
+      jest.mocked(measure.getMeasureContext).mockReturnValue(context);
+      store.dispatch(onPointerMove({ position: { x: 25, y: 75 }, time: 0 }));
+
+      expect(getPerPanelHeatmapGeometries(store.getState()).heatmapViewModels[0]?.yValues[0]?.displayText).toBe('JP');
+      expect(isTooltipVisibleSelector(store.getState()).visible).toBe(false);
+
+      context.measureText = (text) => ({ ...measureText(text), width: text === '…' ? 10 : 21 * text.length });
+      store.dispatch(onChartFontsLoaded());
+
+      const state = store.getState();
+      expect(getPerPanelHeatmapGeometries(state).heatmapViewModels[0]?.yValues[0]?.displayText).toBe('J…');
+      expect(isTooltipVisibleSelector(state).visible).toBe(true);
     });
 
     it('still shows the tooltip for a heatmap cell', () => {
