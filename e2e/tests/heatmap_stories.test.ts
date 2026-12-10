@@ -80,7 +80,7 @@ test.describe('Heatmap stories', () => {
     );
   });
 
-  pwEach.test([[0], [45], [90]])(
+  pwEach.test([[0], [90]])(
     (rotation) => `should skip overlapping categorical axis labels with ${rotation} degree rotation`,
     async (page, rotation) => {
       await common.expectChartAtUrlToMatchScreenshot(page)(
@@ -91,6 +91,17 @@ test.describe('Heatmap stories', () => {
       );
     },
   );
+
+  // 40 columns force vertical labels at any requested rotation. With 16 columns the slanted labels clear
+  // each other while their horizontal boxes overlap, so none of them is skipped.
+  test('should keep every slanted axis label with 45 degree rotation', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(
+      'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-Dataset=Ranges&knob-X categories=16&knob-Y categories=80&knob-X-Axis label rotation=45',
+      {
+        action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+      },
+    );
+  });
 
   test('should skip overlapping ranges axis labels with 0 degree rotation', async ({ page }) => {
     await common.expectChartAtUrlToMatchScreenshot(page)(
