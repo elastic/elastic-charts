@@ -24,6 +24,8 @@ const bubbleData = new Array(100).fill(0).map((_, i) => ({
   y: rng(0, 10),
   z: rng(0, 100),
 }));
+// the same bubbles at x values that fall between those of the lines, as eg. events over a bucketed metric do
+const scatteredBubbleData = bubbleData.map((datum) => ({ ...datum, x: rng(0, 99, 2) }));
 
 export const Example: ChartsStory = (_, { title, description }) => {
   const onElementListeners = {
@@ -45,6 +47,15 @@ export const Example: ChartsStory = (_, { title, description }) => {
     step: 1,
   });
 
+  const hasScatteredX = boolean('bubbles at random x values', false);
+  const hasSameRadius = boolean('same radius for all bubbles', false);
+  const radius = number('radius, when the same for all bubbles', 5, {
+    range: true,
+    min: 1,
+    max: 20,
+    step: 1,
+  });
+
   return (
     <Chart title={title} description={description}>
       <Settings
@@ -54,6 +65,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
           bubbleSeriesStyle: {
             point: {
               opacity: 0.6,
+              ...(hasSameRadius && { radius }),
             },
           },
         }}
@@ -71,8 +83,8 @@ export const Example: ChartsStory = (_, { title, description }) => {
         yScaleType={ScaleType.Linear}
         xAccessor="x"
         yAccessors={['y']}
-        markSizeAccessor="z"
-        data={bubbleData}
+        markSizeAccessor={hasSameRadius ? undefined : 'z'}
+        data={hasScatteredX ? scatteredBubbleData : bubbleData}
       />
       <LineSeries
         id="lines"
