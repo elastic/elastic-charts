@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from '@reduxjs/toolkit';
+
 import { computeSeriesGeometriesSelector } from './compute_series_geometries';
 import { getGeometriesIndexKeysSelector } from './get_geometries_index_keys';
 import { getOrientedProjectedPointerPositionSelector } from './get_oriented_projected_pointer_position';
@@ -82,7 +84,7 @@ const hasPointerEventChanged = (prev: PointerEvent, next: PointerEvent | null, c
 /** @internal */
 export function createOnPointerMoveCaller(): (state: GlobalChartState) => void {
   let prevPointerEvent: PointerEvent | null = null;
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.XYAxis) {
       selector = createCustomCachedSelector(

@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from '@reduxjs/toolkit';
+
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getPickedShapes } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -30,7 +32,7 @@ import { isPickedCells } from '../../layout/types/viewmodel_types';
  */
 export function createOnElementClickCaller(): (state: GlobalChartState) => void {
   let prevClick: PointerState | null = null;
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Heatmap) {
       selector = createCustomCachedSelector(

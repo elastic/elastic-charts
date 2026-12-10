@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from 'react-redux';
+
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getPickedShapes } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -41,7 +43,7 @@ function isOverElement(prev: Cell[], next: Cell[]) {
  */
 export function createOnElementOverCaller(): (state: GlobalChartState) => void {
   let prevPickedShapes: Cell[] = [];
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Heatmap) {
       selector = createCustomCachedSelector(

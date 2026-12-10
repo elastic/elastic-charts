@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from 'react-redux';
+
 import { computeChartLayoutSelector } from './compute_chart_layout';
 import { ChartType } from '../../..';
 import type { GlobalChartState } from '../../../../state/chart_state';
@@ -29,7 +31,7 @@ const getParentDimension = (state: GlobalChartState) => state.parentDimensions;
  */
 export function createOnProjectionAreaCaller(): (state: GlobalChartState) => void {
   let prevProps: { projection: Dimensions; parent: Dimensions } | null = null;
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.XYAxis) {
       selector = createCustomCachedSelector(

@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from '@reduxjs/toolkit';
+
 import { getPickedCells } from './get_picked_cells';
 import { isBrushEndProvided } from './is_brush_available';
 import { ChartType } from '../../..';
@@ -25,7 +27,7 @@ import { hasDragged } from '../../../../utils/events';
  */
 export function createOnBrushEndCaller(): (state: GlobalChartState) => void {
   let prevProps: DragCheckProps | null = null;
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
 
   return (state) => {
     if (selector === null && state.chartType === ChartType.Heatmap) {

@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { Selector } from 'react-redux';
+
 import { getGoalSpecSelector } from './get_goal_spec';
 import { getPickedShapesLayerValues } from './picked_shapes';
 import { ChartType } from '../../..';
@@ -22,7 +24,7 @@ import { getSettingsSpecSelector } from '../../../../state/selectors/get_setting
  */
 export function createOnElementOutCaller(): (state: GlobalChartState) => void {
   const prev: { pickedShapes: number | null } = { pickedShapes: null };
-  let selector: ((state: GlobalChartState) => void) | null = null;
+  let selector: Selector<GlobalChartState, void> | null = null;
   return (state: GlobalChartState) => {
     if (selector === null && state.chartType === ChartType.Goal) {
       selector = createCustomCachedSelector(
