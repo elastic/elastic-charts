@@ -131,7 +131,7 @@ describe('renderChart without a DOM', () => {
       const start = markup.search(STAGE);
       const svg = markup.slice(start, markup.indexOf('</svg>', start));
       // the bars are filled paths; grid lines and axis lines have no fill
-      expect(count(svg, /<path[^>]*fill="rgb\([^"]+"/g)).toBe(6);
+      expect(count(svg, /<path[^>]*fill="rgba?\([^"]+"/g)).toBe(6);
       for (const label of ['alpha', 'beta', 'gamma', 'category', 'amount']) {
         expect(svg).toMatch(new RegExp(`<text[^>]*>${label}</text>`));
       }
@@ -144,7 +144,7 @@ describe('renderChart without a DOM', () => {
         </Chart>,
       );
       expect(count(markup, STAGE)).toBe(1);
-      expect(count(markup, /<path[^>]*fill="rgb\([^"]+"/g)).toBe(6);
+      expect(count(markup, /<path[^>]*fill="rgba?\([^"]+"/g)).toBe(6);
     });
 
     it('lays out with measured text, so the left axis has room for its labels', () => {
@@ -306,7 +306,8 @@ describe('renderChart without a DOM', () => {
           <BarSeries id="bars" xScaleType={ScaleType.Ordinal} xAccessor="x" yAccessors={['y']} data={data} />
         </Chart>,
       );
-      expect(markup).toMatch(/<path[^>]*fill-opacity="0.25"/);
+      // the fill goes out as the theme has it, alpha included
+      expect(markup).toMatch(/<path[^>]*fill="rgba\([^")]*, 0\.25\)"/);
       expect(markup).toMatch(/class="echAnnotation__marker"[^>]*style="[^"]*top:[\d.]+px/);
       expect(markup).toContain('<div class="echAnnotation__body">limit</div>');
     });

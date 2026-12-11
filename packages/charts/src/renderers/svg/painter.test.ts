@@ -68,14 +68,14 @@ describe('SvgPainter', () => {
     ).toBe('');
   });
 
-  it('splits the alpha of rgba colors into an opacity and folds in globalAlpha', () => {
+  it('carries the global alpha in the opacity, beside the alpha of the color', () => {
     expect(
       paint((p) => {
         p.fillStyle = 'rgba(255, 0, 0, 0.5)';
         p.globalAlpha = 0.5;
         p.fillRect(0, 0, 1, 1);
       }),
-    ).toBe('<rect x="0" y="0" width="1" height="1" fill="rgb(255,0,0)" fill-opacity="0.25"></rect>');
+    ).toBe('<rect x="0" y="0" width="1" height="1" fill="rgba(255, 0, 0, 0.5)" fill-opacity="0.5"></rect>');
   });
 
   it('emits stroke attributes only when they differ from the SVG defaults', () => {
@@ -195,7 +195,7 @@ describe('SvgPainter', () => {
       }),
     ).toBe(
       '<defs><linearGradient id="c-gradient-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="10">' +
-        '<stop offset="0" stop-color="red"></stop><stop offset="1" stop-color="rgb(0,0,255)" stop-opacity="0.5"></stop></linearGradient></defs>' +
+        '<stop offset="0" stop-color="red"></stop><stop offset="1" stop-color="rgba(0,0,255,0.5)"></stop></linearGradient></defs>' +
         '<path d="M0,0L1,1" fill="url(#c-gradient-1)"></path><path d="M2,2L3,3" fill-rule="evenodd" fill="url(#c-gradient-1)"></path>',
     );
   });
@@ -221,7 +221,7 @@ describe('SvgPainter', () => {
       }),
     ).toBe(
       '<defs><pattern id="c-pattern-1" patternUnits="userSpaceOnUse" width="12" height="8" patternTransform="translate(1 2) rotate(30)">' +
-        '<path d="M -4 0 L 4 0" transform="translate(6 4) rotate(45)" fill="none" stroke="rgb(0,0,255)" stroke-opacity="0.5" stroke-width="2" opacity="0.5"></path>' +
+        '<path d="M -4 0 L 4 0" transform="translate(6 4) rotate(45)" fill="none" stroke="rgba(0,0,255,0.5)" stroke-width="2" opacity="0.5"></path>' +
         '</pattern></defs>' +
         '<rect x="0" y="0" width="10" height="10" fill="url(#c-pattern-1)"></rect>' +
         '<rect x="10" y="10" width="10" height="10" fill="url(#c-pattern-1)"></rect>',
