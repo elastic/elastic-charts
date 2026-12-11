@@ -12,6 +12,26 @@ import type { Texture } from '../../geoms/types';
 import { degToRad } from '../../utils/common';
 import type { GradientHandle, Paint, Painter, PaintTransition, PatternHandle, TextMeasurement } from '../painter';
 
+/** @internal */
+export const WIDE_GAMUT_QUERY = '(color-gamut: p3)';
+
+/**
+ * The color space for a canvas on the display the window is on.
+ *
+ * A browser may blend the translucent content of a page, an `<svg>` included, in the color space of
+ * the display, while a canvas blends in its own. On a wide gamut display an sRGB canvas then shows a
+ * translucent fill in another shade than the same fill in SVG or CSS. A canvas in the display's
+ * color space blends as the page does.
+ * @internal
+ */
+export function displayColorSpace(): PredefinedColorSpace {
+  const isWideGamut =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(WIDE_GAMUT_QUERY).matches;
+  return isWideGamut ? 'display-p3' : 'srgb';
+}
+
 /**
  * The canvas backend: a thin delegate over a real `CanvasRenderingContext2D`.
  * Native speed is unchanged; the only extras are `begin` (device pixel ratio), `clear` and the

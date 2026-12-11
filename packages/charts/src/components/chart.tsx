@@ -15,7 +15,7 @@ import type { OptionalKeys } from 'utility-types';
 
 import { ChartBackground } from './chart_background';
 import { ChartContainer } from './chart_container';
-import { ChartDPRObserver } from './chart_dpr_observer';
+import { ChartColorSpaceObserver, ChartDPRObserver } from './chart_display_observer';
 import { ChartResizer } from './chart_resizer';
 import { ChartStatus } from './chart_status';
 import type { HeadlessRender } from './headless_context';
@@ -241,6 +241,7 @@ export class Chart extends React.Component<ChartProps, ChartState> {
             <ChartStatus />
             <ChartResizer />
             <ChartDPRObserver />
+            <ChartColorSpaceObserver />
             <Legend />
             <SpecsParser>{this.props.children}</SpecsParser>
             <div className="echContainer" ref={this.chartContainerRef}>

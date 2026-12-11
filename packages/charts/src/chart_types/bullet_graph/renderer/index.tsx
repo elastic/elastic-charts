@@ -22,6 +22,7 @@ import type { DispatchProps, GlobalChartState } from '../../../state/chart_state
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getCanvasColorSpaceSelector } from '../../../state/selectors/get_canvas_color_space';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
@@ -57,6 +58,7 @@ interface StateProps {
   metricStyle: MetricStyle;
   onElementOver?: ElementOverListener;
   devicePixelRatio: number;
+  canvasColorSpace: PredefinedColorSpace;
 }
 
 interface OwnProps {
@@ -83,6 +85,7 @@ const Component = (props: Props) => {
     hasTitles,
     dispatch,
     devicePixelRatio,
+    canvasColorSpace,
   } = props;
 
   const paint = useCallback(
@@ -106,6 +109,7 @@ const Component = (props: Props) => {
         width={size.width}
         height={size.height}
         devicePixelRatio={devicePixelRatio}
+        colorSpace={canvasColorSpace}
         idPrefix={`${chartId}-bullet`}
         forwardStageRef={forwardStageRef}
         paint={paint}
@@ -155,6 +159,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
     onElementOver,
     metricStyle,
     devicePixelRatio: getDevicePixelRatioSelector(state),
+    canvasColorSpace: getCanvasColorSpaceSelector(state),
   };
 };
 

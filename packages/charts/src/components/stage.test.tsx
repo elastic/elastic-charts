@@ -33,6 +33,34 @@ const partition = (renderer: 'canvas' | 'svg') =>
   );
 
 describe('Stage', () => {
+  describe('the color space of the canvas', () => {
+    const originalMatchMedia = window.matchMedia;
+    const getContext = jest.spyOn(window.HTMLCanvasElement.prototype, 'getContext');
+    const stageContextOptions = () =>
+      getContext.mock.calls.filter(([, options]) => options !== undefined).map(([, options]) => options);
+
+    beforeEach(() => getContext.mockClear());
+
+    afterEach(() => {
+      window.matchMedia = originalMatchMedia;
+    });
+
+    it.each<[string, boolean, PredefinedColorSpace]>([
+      ['a wide gamut display', true, 'display-p3'],
+      ['any other display', false, 'srgb'],
+    ])('is that of %s', (_, isWide, colorSpace) => {
+      window.matchMedia = jest.fn((query: string) => ({
+        matches: query === '(color-gamut: p3)' && isWide,
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })) as never;
+      partition('canvas');
+      const options = stageContextOptions();
+      expect(options.length).toBeGreaterThan(0);
+      expect(options).toEqual(options.map(() => ({ colorSpace })));
+    });
+  });
+
   it('renders a canvas by default', () => {
     const { container } = partition('canvas');
     expect(container.querySelector('canvas.echCanvasRenderer')).not.toBeNull();

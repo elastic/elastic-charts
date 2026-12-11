@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { CanvasPainter } from './painter';
+import { CanvasPainter, displayColorSpace, WIDE_GAMUT_QUERY } from './painter';
 
 class FakePath2D {
   constructor(readonly d: string) {}
@@ -111,5 +111,31 @@ describe('CanvasPainter', () => {
       ['fill', 'evenodd'],
       ['clip', 'nonzero'],
     ]);
+  });
+});
+
+describe('displayColorSpace', () => {
+  const original = window.matchMedia;
+  const withGamut = (isWide: boolean) => {
+    window.matchMedia = jest.fn((query: string) => ({ matches: query === WIDE_GAMUT_QUERY && isWide })) as never;
+  };
+
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
+  it('is display-p3 on a wide gamut display', () => {
+    withGamut(true);
+    expect(displayColorSpace()).toBe('display-p3');
+  });
+
+  it('is srgb on any other display', () => {
+    withGamut(false);
+    expect(displayColorSpace()).toBe('srgb');
+  });
+
+  it('is srgb where media queries are not available', () => {
+    window.matchMedia = undefined as never;
+    expect(displayColorSpace()).toBe('srgb');
   });
 });

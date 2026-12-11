@@ -68,6 +68,8 @@ export interface StageProps {
   height: number;
   /** used by the canvas backend only: SVG is resolution independent */
   devicePixelRatio: number;
+  /** used by the canvas backend only: the color space the canvas draws and blends in */
+  colorSpace: PredefinedColorSpace;
   /** the inherited writing direction of the text drawn on the stage */
   dir?: 'ltr' | 'rtl';
   /** makes the ids of SVG defs unique on the page: the chart id plus a name for the stage */
@@ -122,7 +124,8 @@ export class Stage extends React.Component<StageProps> {
 
   private paintCanvas() {
     const element = this.props.forwardStageRef.current;
-    const ctx = element instanceof HTMLCanvasElement ? element.getContext('2d') : null;
+    const ctx =
+      element instanceof HTMLCanvasElement ? element.getContext('2d', { colorSpace: this.props.colorSpace }) : null;
     if (!ctx) return;
     if (ctx !== this.canvasContext || !this.canvasPainter) {
       this.canvasContext = ctx;
@@ -133,7 +136,7 @@ export class Stage extends React.Component<StageProps> {
   }
 
   render() {
-    const { renderer, width, height, devicePixelRatio, dir, idPrefix } = this.props;
+    const { renderer, width, height, devicePixelRatio, colorSpace, dir, idPrefix } = this.props;
     const { forwardStageRef, className, style, paint } = this.props;
 
     if (renderer === 'svg') {
@@ -160,6 +163,8 @@ export class Stage extends React.Component<StageProps> {
 
     return (
       <canvas
+        // the color space of a context is set when it is created, so another one takes another canvas
+        key={colorSpace}
         dir={dir}
         ref={forwardStageRef as RefObject<HTMLCanvasElement>}
         className={classNames('echCanvasRenderer', className)}
