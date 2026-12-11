@@ -9,6 +9,7 @@
 import type { ChartSliceState } from './chart_slice_state';
 import { getInitialPointerState } from './utils/get_initial_pointer_state';
 import { getInitialTooltipState } from './utils/get_initial_tooltip_state';
+import { displayColorSpace } from '../renderers/canvas/painter';
 import type { RendererType } from '../renderers/painter';
 import { DEFAULT_SETTINGS_SPEC } from '../specs/default_settings_spec';
 
@@ -55,5 +56,6 @@ export const getInitialState = (
     top: 0,
   },
   devicePixelRatio: typeof window === 'undefined' ? 1 : window.devicePixelRatio,
+  canvasColorSpace: displayColorSpace(),
   renderer,
 });

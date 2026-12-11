@@ -24,6 +24,7 @@ import type { PanelGeoms } from '../../../state/selectors/compute_panels';
 import { computePanelsSelectors } from '../../../state/selectors/compute_panels';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getCanvasColorSpaceSelector } from '../../../state/selectors/get_canvas_color_space';
 import { getChartContainerDimensionsSelector } from '../../../state/selectors/get_chart_container_dimensions';
 import { getChartRotationSelector } from '../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
@@ -79,6 +80,7 @@ export interface ReactiveChartStateProps {
   a11ySettings: A11ySettings;
   locale: string;
   devicePixelRatio: number;
+  canvasColorSpace: PredefinedColorSpace;
 }
 
 interface ReactiveChartOwnProps {
@@ -116,6 +118,7 @@ class XYChartComponent extends React.Component<XYChartProps> {
       isRTL,
       renderer,
       devicePixelRatio,
+      canvasColorSpace,
       chartId,
       dispatch,
     } = this.props;
@@ -132,6 +135,7 @@ class XYChartComponent extends React.Component<XYChartProps> {
             width={width}
             height={height}
             devicePixelRatio={devicePixelRatio}
+            colorSpace={canvasColorSpace}
             dir={isRTL ? 'rtl' : 'ltr'}
             idPrefix={`${chartId}-xy`}
             forwardStageRef={forwardCanvasRef}
@@ -179,6 +183,7 @@ const getXYChartRendererProps = (state: GlobalChartState): ReactiveChartStatePro
     panelGeoms: computePanelsSelectors(state),
     a11ySettings: getA11ySettingsSelector(state),
     devicePixelRatio: getDevicePixelRatioSelector(state),
+    canvasColorSpace: getCanvasColorSpaceSelector(state),
   };
 };
 

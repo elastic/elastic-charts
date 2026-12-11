@@ -20,6 +20,7 @@ import type { DispatchProps, GlobalChartState } from '../../../state/chart_state
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getCanvasColorSpaceSelector } from '../../../state/selectors/get_canvas_color_space';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
@@ -50,6 +51,7 @@ export interface ReactiveChartStateProps {
   debug: boolean;
   chartDimensions: Dimensions;
   devicePixelRatio: number;
+  canvasColorSpace: PredefinedColorSpace;
 }
 
 interface ReactiveChartOwnProps {
@@ -76,6 +78,7 @@ class Component extends React.Component<Props> {
       a11ySettings,
       renderer,
       devicePixelRatio,
+      canvasColorSpace,
       chartId,
       dispatch,
     } = this.props;
@@ -89,6 +92,7 @@ class Component extends React.Component<Props> {
           width={width}
           height={height}
           devicePixelRatio={devicePixelRatio}
+          colorSpace={canvasColorSpace}
           idPrefix={`${chartId}-heatmap`}
           forwardStageRef={forwardStageRef}
           paint={this.paint}
@@ -114,6 +118,7 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     debug: getSettingsSpecSelector(state).debug,
     chartDimensions: computeChartDimensionsSelector(state).chartDimensions,
     devicePixelRatio: getDevicePixelRatioSelector(state),
+    canvasColorSpace: getCanvasColorSpaceSelector(state),
   };
 };
 

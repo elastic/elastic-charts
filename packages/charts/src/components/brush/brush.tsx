@@ -21,6 +21,7 @@ import { BrushAxis } from '../../specs/brush_axis';
 import { DEFAULT_SETTINGS_SPEC } from '../../specs/default_settings_spec';
 import type { GlobalChartState } from '../../state/chart_state';
 import type { StageElement } from '../../state/internal_chart_renderer';
+import { getCanvasColorSpaceSelector } from '../../state/selectors/get_canvas_color_space';
 import { getChartRotationSelector } from '../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../state/selectors/get_device_pixel_ratio';
@@ -38,6 +39,7 @@ interface StateProps {
   chartId: string;
   renderer: RendererType;
   devicePixelRatio: number;
+  canvasColorSpace: PredefinedColorSpace;
   initialized: boolean;
   mainProjectionArea: Dimensions;
   projectionContainer: Dimensions;
@@ -107,6 +109,7 @@ class BrushToolComponent extends React.Component<StateProps> {
       zIndex,
       renderer,
       devicePixelRatio,
+      canvasColorSpace,
       chartId,
     } = this.props;
     if (!initialized || !isBrushAvailable || !isBrushing) {
@@ -119,6 +122,7 @@ class BrushToolComponent extends React.Component<StateProps> {
         width={width}
         height={height}
         devicePixelRatio={devicePixelRatio}
+        colorSpace={canvasColorSpace}
         idPrefix={`${chartId}-brush`}
         forwardStageRef={this.stageRef}
         className="echBrushTool"
@@ -136,6 +140,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
       chartId: state.chartId,
       renderer: 'canvas',
       devicePixelRatio: 1,
+      canvasColorSpace: 'srgb',
       initialized: false,
       projectionContainer: {
         width: 0,
@@ -163,6 +168,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
     chartId: state.chartId,
     renderer: getRendererSelector(state),
     devicePixelRatio: getDevicePixelRatioSelector(state),
+    canvasColorSpace: getCanvasColorSpaceSelector(state),
     initialized: state.specsInitialized,
     projectionContainer: internalChartState.getProjectionContainerArea(state),
     mainProjectionArea: internalChartState.getMainProjectionArea(state),

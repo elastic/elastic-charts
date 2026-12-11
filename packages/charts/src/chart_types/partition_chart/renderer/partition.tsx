@@ -25,6 +25,7 @@ import type { DispatchProps, GlobalChartState } from '../../../state/chart_state
 import type { StageElement } from '../../../state/internal_chart_renderer';
 import type { A11ySettings } from '../../../state/selectors/get_accessibility_config';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
+import { getCanvasColorSpaceSelector } from '../../../state/selectors/get_canvas_color_space';
 import { getChartContainerDimensionsSelector } from '../../../state/selectors/get_chart_container_dimensions';
 import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
@@ -64,6 +65,7 @@ interface ReactiveChartStateProps {
   legendStrategy: SettingsSpec['legendStrategy'];
   partitionStyle: PartitionStyle;
   devicePixelRatio: number;
+  canvasColorSpace: PredefinedColorSpace;
 }
 
 interface ReactiveChartOwnProps {
@@ -152,6 +154,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
       isRTL,
       renderer,
       devicePixelRatio,
+      canvasColorSpace,
       chartId,
       dispatch,
     } = this.props;
@@ -162,6 +165,7 @@ class PartitionComponent extends React.Component<PartitionProps, PartitionState>
           width={width}
           height={height}
           devicePixelRatio={devicePixelRatio}
+          colorSpace={canvasColorSpace}
           dir={isRTL ? 'rtl' : 'ltr'}
           idPrefix={`${chartId}-partition`}
           forwardStageRef={forwardStageRef}
@@ -195,6 +199,7 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     legendStrategy: settings.legendStrategy,
     partitionStyle: theme.partition,
     devicePixelRatio: getDevicePixelRatioSelector(state),
+    canvasColorSpace: getCanvasColorSpaceSelector(state),
   };
 };
 

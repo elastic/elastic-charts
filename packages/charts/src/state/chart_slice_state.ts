@@ -73,6 +73,10 @@ export interface ChartSliceState {
    */
   devicePixelRatio: number;
   /**
+   * the color space of the canvas stage: that of the display the window is on
+   */
+  canvasColorSpace: PredefinedColorSpace;
+  /**
    * the drawing backend of the chart stage
    */
   renderer: RendererType;
