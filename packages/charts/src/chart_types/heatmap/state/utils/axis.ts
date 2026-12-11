@@ -39,7 +39,7 @@ export interface Tick {
  */
 export function getTicks(scale: ResolvedHeatmapScale, values: Array<string | number>, reversed = false): Tick[] {
   const orient = (position: number) => (reversed ? 1 - position : position);
-  const [start, end] = reversed ? (['end', 'start'] as const) : (['start', 'end'] as const);
+  const align = reversed ? 'end' : 'start';
 
   if (scale.type === ScaleType.Ordinal) {
     const band = scaleBand<string | number>().domain(values).range([0, 1]);
@@ -50,11 +50,12 @@ export function getTicks(scale: ResolvedHeatmapScale, values: Array<string | num
     }));
   }
 
-  const ticks = values.map<Tick>((value, i) => ({ value, position: orient(i / values.length), align: start }));
+  const ticks = values.map<Tick>((value, i) => ({ value, position: orient(i / values.length), align }));
   const last = values.at(-1);
 
+  // the domain end tick is centered on the grid edge
   if (scale.type === ScaleType.Linear && isFiniteNumber(last)) {
-    ticks.push({ value: addLinearInterval(scale, last), position: orient(1), align: end });
+    ticks.push({ value: addLinearInterval(scale, last), position: orient(1), align: 'center' });
   }
 
   return ticks;
@@ -242,7 +243,12 @@ function computeCompressedScale(
   containerWidth: number,
   surroundingSpace: [number, number],
   rotation: Radian,
-): Size & { left: number; right: number; overlaps: boolean; overflow: { left: boolean; right: boolean } } {
+): Size & {
+  left: number;
+  right: number;
+  overlaps: boolean;
+  overflow: { left: boolean; right: boolean };
+} {
   const { itemsPerSideSize, domainPositions, hMax } = labels.reduce<{
     wMax: number;
     hMax: number;
@@ -289,8 +295,10 @@ function computeCompressedScale(
   );
 
   // check label overlaps using the computed compressed scale
+  // the last pair is skipped, unless the last label is on the right edge, i.e. the domain end of a linear scale
+  const checkedPairs = itemsPerSideSize.length - (domainPositions.at(-1) === 1 ? 1 : 2);
   const overlaps = itemsPerSideSize.some(([, rightSide], i) => {
-    if (i >= itemsPerSideSize.length - 1) {
+    if (i >= checkedPairs) {
       return false;
     }
 
@@ -305,15 +313,18 @@ function computeCompressedScale(
   const leftMargin = isFiniteNumber(bounds[0])
     ? (globalItemWidth[bounds[0]]?.[0] ?? 0) - scaleMultiplier * (globalDomainPositions[bounds[0]] ?? 0)
     : 0;
-  const rightMargin = isFiniteNumber(bounds[1]) ? globalItemWidth[bounds[1]]?.[1] ?? 0 : 0;
-
   const lastIndex = globalDomainPositions.length - 1;
   const rightExtent = (i: number) => (globalDomainPositions[i] ?? 0) * scaleMultiplier + (globalItemWidth[i]?.[1] ?? 0);
+  // the surrounding space and a label placed on the right edge, i.e. the domain end of a linear scale, are expected to protrude
+  const maxRightExtent = Math.max(
+    rightExtent(lastIndex),
+    domainPositions.at(-1) === 1 ? rightExtent(lastIndex - 1) : -Infinity,
+  );
 
   return {
     // the horizontal space
     width: scaleMultiplier,
-    right: rightMargin,
+    right: maxRightExtent - scaleMultiplier,
     left: leftMargin,
     // the height represent the height of the max rotated bbox plus the padding and the vertical position of the rotation origin
     height: hMax + pad(style.padding, 'top') + style.fontSize / 2,
@@ -322,8 +333,8 @@ function computeCompressedScale(
       // true if a label exist protrude to the left making the scale shrink from the left
       // the current check is based on the way we construct globalItemWidth and globalDomainPositions
       left: bounds[0] !== 0,
-      // true if a label protrudes past the last one to the right making the scale shrink from the right
-      right: rightExtent(bounds[1] ?? lastIndex) > rightExtent(lastIndex),
+      // true if a label protrudes past the items placed on the right edge making the scale shrink from the right
+      right: rightExtent(bounds[1] ?? lastIndex) > maxRightExtent,
     },
   };
 }

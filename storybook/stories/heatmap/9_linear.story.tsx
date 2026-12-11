@@ -46,7 +46,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
     <Chart title={title} description={description}>
       <Settings baseTheme={useBaseTheme()} onBrushEnd={action('onBrushEnd')} />
       <Heatmap
-        id="numericBinsHeatmap"
+        id="linearHeatmap"
         colorScale={{
           type: 'bands',
           bands: [

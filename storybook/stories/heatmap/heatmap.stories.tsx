@@ -18,4 +18,4 @@ export { Example as theming } from './5_theming.story';
 export { Example as labelRotation } from './6_label_rotation.story';
 export { Example as sorting } from './7_sorting.story';
 export { Example as testTooltip } from './8_test_tooltip.story';
-export { Example as numericBins } from './9_numeric_bins.story';
+export { Example as linear } from './9_linear.story';

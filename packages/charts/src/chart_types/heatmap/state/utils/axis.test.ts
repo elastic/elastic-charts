@@ -35,13 +35,13 @@ describe('getTicks', () => {
     ]);
   });
 
-  it('places linear ticks at the start of each bin and adds an end aligned tick at the domain end', () => {
+  it('places linear ticks at the start of each bin and adds a centered tick at the domain end', () => {
     expect(getTicks(linear, [0, 10, 20, 30])).toEqual([
       { value: 0, position: 0, align: 'start' },
       { value: 10, position: 0.25, align: 'start' },
       { value: 20, position: 0.5, align: 'start' },
       { value: 30, position: 0.75, align: 'start' },
-      { value: 40, position: 1, align: 'end' },
+      { value: 40, position: 1, align: 'center' },
     ]);
   });
 
@@ -51,7 +51,7 @@ describe('getTicks', () => {
       { value: 10, position: 0.75, align: 'end' },
       { value: 20, position: 0.5, align: 'end' },
       { value: 30, position: 0.25, align: 'end' },
-      { value: 40, position: 0, align: 'start' },
+      { value: 40, position: 0, align: 'center' },
     ]);
   });
 

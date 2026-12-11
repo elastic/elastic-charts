@@ -66,6 +66,8 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
       );
       const yAxis = {
         width: getYAxisHorizontalUsedSpace(yTicks, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        // the domain end label of a linear scale is centered on the top edge
+        top: heatmap.yAxisLabel.visible && yTicks.at(-1)?.position === 0 ? heatmap.yAxisLabel.fontSize / 2 : 0,
       };
 
       const xAxisTitleVerticalSize = getTextSizeDimension(xAxisTitle, axisTitleStyle, textMeasure, 'height');

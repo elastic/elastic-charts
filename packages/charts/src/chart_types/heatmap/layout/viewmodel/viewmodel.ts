@@ -137,6 +137,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     heatmapTable.yTicks,
     panelSize.height,
     chartPaddings,
+    isYRaster,
   );
 
   const cellWidthInner = cellWidth - gridStrokeWidth;
@@ -693,7 +694,10 @@ function getYTickLabels(
   ticks: Tick[],
   height: number,
   chartPaddings: Theme['chartPaddings'],
+  hasEdgeTick: boolean,
 ): Array<TextBox> {
+  const edgeTick = hasEdgeTick ? ticks.at(-1) : undefined;
+  const hideEdgeTick = !!edgeTick && overlapsYTick(edgeTick, ticks.at(-2), style, height);
   return [...ticks]
     .sort((a, b) => a.position - b.position)
     .map<TextBox>((tick) => ({
@@ -705,6 +709,21 @@ function getYTickLabels(
       y: tick.position * height,
       align: 'right',
       baseline: getYLabelBaseline(tick),
-      visible: true,
+      visible: !(hideEdgeTick && tick === edgeTick),
     }));
+}
+
+/** True if the two labels are closer than the label padding. */
+function overlapsYTick(a: Tick, b: Tick | undefined, style: HeatmapStyle['yAxisLabel'], height: number): boolean {
+  if (!b) return false;
+  const extent = (tick: Tick): [number, number] => {
+    const y = tick.position * height;
+    const baseline = getYLabelBaseline(tick);
+    const top = baseline === 'bottom' ? y - style.fontSize : baseline === 'middle' ? y - style.fontSize / 2 : y;
+    return [top, top + style.fontSize];
+  };
+  const [aTop, aBottom] = extent(a);
+  const [bTop, bBottom] = extent(b);
+  const gap = pad(style.padding, 'top');
+  return aBottom + gap > bTop && bBottom + gap > aTop;
 }
