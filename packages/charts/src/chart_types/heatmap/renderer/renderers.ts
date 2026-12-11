@@ -110,24 +110,26 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
             ctx.translate(x, y);
             const font: TextFont = {
               ...theme.yAxisLabel,
-              baseline: 'middle' /* fixed */,
+              baseline: 'middle',
               align: 'right' /* fixed */,
             };
             const { padding } = theme.yAxisLabel;
             const horizontalPadding = horizontalPad(padding);
-            yValues.forEach(({ x, y, text }) => {
-              const textLines = wrapLines(
-                ctx,
-                text,
-                font,
-                theme.yAxisLabel.fontSize,
-                Math.max(elementSizes.yAxis.width - horizontalPadding, 0),
-                theme.yAxisLabel.fontSize,
-                { shouldAddEllipsis: true, wrapAtWord: false },
-              ).lines;
-              // TODO improve the `wrapLines` code to handle results with short width
-              if (textLines[0]) renderText(ctx, { x, y }, textLines[0], font);
-            });
+            yValues
+              .filter(({ visible }) => visible)
+              .forEach(({ x, y, text, baseline = font.baseline }) => {
+                const textLines = wrapLines(
+                  ctx,
+                  text,
+                  font,
+                  theme.yAxisLabel.fontSize,
+                  Math.max(elementSizes.yAxis.width - horizontalPadding, 0),
+                  theme.yAxisLabel.fontSize,
+                  { shouldAddEllipsis: true, wrapAtWord: false },
+                ).lines;
+                // TODO improve the `wrapLines` code to handle results with short width
+                if (textLines[0]) renderText(ctx, { x, y }, textLines[0], { ...font, baseline });
+              });
           });
         });
       },
@@ -140,7 +142,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
           withContext(ctx, () => {
             ctx.translate(x, y + elementSizes.xAxis.top);
             xValues
-              .filter((_, i) => i % elementSizes.xAxisTickCadence === 0)
+              .filter(({ visible }) => visible)
               .forEach(({ x, y, text, align }) => {
                 const textLines = wrapLines(
                   ctx,

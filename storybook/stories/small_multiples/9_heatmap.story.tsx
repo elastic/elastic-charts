@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { boolean, number } from '@storybook/addon-knobs';
+import { boolean, number, select } from '@storybook/addon-knobs';
 import { range } from 'lodash';
 import { DateTime } from 'luxon';
 import React, { useEffect, useMemo } from 'react';
@@ -27,7 +27,6 @@ import { SeededDataGenerator, getRandomNumberGenerator } from '@elastic/charts/s
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
 import { getDebugStateLogger } from '../utils/debug_state_logger';
-import { customKnobs } from '../utils/knobs';
 import { useHeatmapSelection } from '../utils/use_heatmap_selection';
 import { sampleSize } from '../utils/utils';
 
@@ -37,10 +36,14 @@ const numOfDays = 90;
 
 const tickTimeFormatter = timeFormatter(niceTimeFormatByDay(numOfDays));
 
+const dataSets = ['time', 'numerical', 'ordinal'] as const;
+type DataSet = (typeof dataSets)[number];
+
 export const Example: ChartsStory = (_, { title, description }) => {
   const debug = boolean('Debug', false);
   const debugState = boolean('Enable debug state', true);
-  const timeBasedData = boolean('Time data', false);
+  const dataSet = select<DataSet>('Data set', dataSets, 'ordinal', 'Data');
+  const timeBasedData = dataSet === 'time';
   const showLegend = boolean('Show Legend', false);
   const vSplit = boolean('v - split', true, 'Data');
   const hSplit = boolean('h - split', true, 'Data');
@@ -50,10 +53,6 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const hSplitCountAbs = hSplit ? hSplitCount : 1;
   const categories = number('categories', 4, { min: 1, step: 1, range: true }, 'Data');
   const density = number('cell density(%)', 75, { min: 5, max: 100, step: 5, range: true }, 'Data') / 100;
-  const xScaleType = customKnobs.enum.scaleType('xScaleType', ScaleType.Linear, {
-    include: ['Linear', 'Ordinal'],
-    group: 'Data',
-  });
 
   const smStyles: SmallMultiplesStyle = {
     horizontalPanelPadding: {
@@ -135,7 +134,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
 
   useEffect(() => {
     clearSelection();
-  }, [clearSelection, vSplit, hSplit, vSplitCount, hSplitCount, categories, density, xScaleType]);
+  }, [clearSelection, vSplit, hSplit, vSplitCount, hSplitCount, categories, density, dataSet]);
 
   const chartMargins: Margins = {
     left: number('chart margin left', 0, { range: true, min: 0, max: 50 }, 'Chart Margins and Paddings'),
@@ -233,12 +232,13 @@ export const Example: ChartsStory = (_, { title, description }) => {
                   unit: 'week',
                 },
               }
-            : {
-                type: xScaleType,
-              }
+            : dataSet === 'numerical'
+              ? { type: ScaleType.Linear, interval: 1 }
+              : { type: ScaleType.Ordinal }
         }
-        xAxisLabelFormatter={timeBasedData ? tickTimeFormatter : (v) => `C${v}`}
-        yAxisLabelFormatter={(v) => `R${v}`}
+        yScale={dataSet === 'numerical' ? { type: ScaleType.Linear, interval: 1 } : { type: ScaleType.Ordinal }}
+        xAxisLabelFormatter={timeBasedData ? tickTimeFormatter : dataSet === 'numerical' ? String : (v) => `C${v}`}
+        yAxisLabelFormatter={dataSet === 'numerical' ? String : (v) => `R${v}`}
         timeZone="UTC"
         highlightedData={highlightedData}
         xAxisTitle="Bottom axis"

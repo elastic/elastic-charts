@@ -10,7 +10,7 @@ import { ChartType } from '../../..';
 import type { Color } from '../../../../common/colors';
 import type { Pixels } from '../../../../common/geometry';
 import type { PerPanelMap } from '../../../../common/panel_utils';
-import type { Box, Font, TextAlign } from '../../../../common/text_utils';
+import type { Box, Font, TextAlign, TextBaseline } from '../../../../common/text_utils';
 import type { Fill, Line, Rect, Stroke } from '../../../../geoms/types';
 import type { HeatmapBrushEvent } from '../../../../specs/settings';
 import type { Point } from '../../../../utils/point';
@@ -50,6 +50,9 @@ export interface TextBox extends Box {
   x: number;
   y: number;
   align: TextAlign;
+  baseline?: TextBaseline;
+  /** false if the label is hidden to avoid overlapping with the other labels */
+  visible: boolean;
 }
 
 /** @internal */

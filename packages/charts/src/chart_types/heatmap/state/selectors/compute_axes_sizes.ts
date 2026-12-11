@@ -17,9 +17,7 @@ import { getSmallMultiplesSpec } from '../../../../state/selectors/get_small_mul
 import { getSmallMultiplesScale } from '../../../../state/utils/get_small_multiples_scale';
 import { withTextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
 import { isHorizontalLegend } from '../../../../utils/legend';
-import { isRasterTimeScale } from '../../layout/viewmodel/viewmodel';
 import { getTextSizeDimension, getYAxisHorizontalUsedSpace, getXAxisSize } from '../utils/axis';
-
 const getParentDimension = (state: GlobalChartState) => state.parentDimensions;
 
 /**
@@ -39,7 +37,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
   (
     container,
     legendSize,
-    { yValues, xValues },
+    { yTicks, xTicks },
     { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings },
     { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale },
     smSpec,
@@ -67,7 +65,9 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         !smSpec?.splitVertically,
       );
       const yAxis = {
-        width: getYAxisHorizontalUsedSpace(yValues, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        width: getYAxisHorizontalUsedSpace(yTicks, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        // the domain end label of a linear scale is centered on the top edge
+        top: heatmap.yAxisLabel.visible && yTicks.at(-1)?.position === 0 ? heatmap.yAxisLabel.fontSize / 2 : 0,
       };
 
       const xAxisTitleVerticalSize = getTextSizeDimension(xAxisTitle, axisTitleStyle, textMeasure, 'height');
@@ -79,10 +79,10 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         !smSpec?.splitHorizontally,
       );
       const xAxis = getXAxisSize(
-        !isRasterTimeScale(xScale),
+        xScale,
         heatmap.xAxisLabel,
         xAxisLabelFormatter,
-        xValues,
+        xTicks,
         textMeasure,
         panelWidth - legendWidth - heatmap.grid.stroke.width / 2 - chartPaddings.right - chartMargins.right,
         [
