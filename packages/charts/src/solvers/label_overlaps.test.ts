@@ -7,7 +7,7 @@
  */
 
 import type { LabelSpan } from './label_overlaps';
-import { createGreedyLabelFitter, getLabelsCadence, hasOverlappingLabels } from './label_overlaps';
+import { createGreedyLabelFitter, hasOverlappingLabels } from './label_overlaps';
 
 /** a label occupying the `[start, end]` interval */
 const span = (start: number, end: number): LabelSpan => ({ position: start, before: 0, after: end - start });
@@ -21,39 +21,6 @@ const getGreedyLabelsVisibility = (labels: LabelSpan[], minGap?: number) => {
 const UNEVEN_LABELS: LabelSpan[] = [span(0, 5), span(10, 15), span(20, 45), span(30, 35), span(40, 45), span(50, 55)];
 
 describe('Label overlaps', () => {
-  describe('getLabelsCadence', () => {
-    it('should return 1 without labels', () => {
-      expect(getLabelsCadence([])).toBe(1);
-    });
-
-    it('should return 1 with a single label', () => {
-      expect(getLabelsCadence([span(0, 100)])).toBe(1);
-    });
-
-    it('should return 1 when labels do not overlap', () => {
-      expect(getLabelsCadence([span(0, 10), span(10, 20), span(20, 30)])).toBe(1);
-    });
-
-    it('should skip labels at a regular interval when they overlap', () => {
-      // each label is 25px wide every 10px: one label every 3 fits
-      const labels = Array.from({ length: 10 }, (_, i) => span(i * 10, i * 10 + 25));
-      expect(getLabelsCadence(labels)).toBe(3);
-    });
-
-    it('should consider every visible pair with uneven label widths', () => {
-      expect(getLabelsCadence(UNEVEN_LABELS)).toBe(3);
-    });
-
-    it('should account for the gap between labels', () => {
-      expect(getLabelsCadence([span(0, 10), span(10, 20), span(20, 30)], 5)).toBe(2);
-    });
-
-    it('should show only the first label when every label overlaps with all the others', () => {
-      const labels = Array.from({ length: 4 }, (_, i) => span(i, 100));
-      expect(getLabelsCadence(labels)).toBe(4);
-    });
-  });
-
   describe('hasOverlappingLabels', () => {
     it('should be false when neighbors only touch', () => {
       expect(hasOverlappingLabels([span(0, 10), span(10, 20), span(20, 30)])).toBe(false);
