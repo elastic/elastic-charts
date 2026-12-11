@@ -211,14 +211,14 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(moment@2.29.4)
       '@elastic/eui':
-        specifier: ^99.2.0
-        version: 99.2.0(@elastic/datemath@5.0.3(moment@2.29.4))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
+        specifier: 124.0.0
+        version: 124.0.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@elastic/eui-theme-borealis':
-        specifier: ^3.3.0
-        version: 3.3.0
+        specifier: 8.4.0
+        version: 8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@elastic/eui-theme-common':
-        specifier: ^3.1.0
-        version: 3.1.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 10.3.0
+        version: 10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@emotion/css':
         specifier: ^11.10.5
         version: 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
@@ -422,7 +422,7 @@ importers:
         version: 10.5.3(supports-color@8.1.1)
       lodash:
         specifier: ^4.17.15
-        version: 4.17.21
+        version: 4.18.1
       lorem-ipsum:
         specifier: ^2.0.3
         version: 2.0.3
@@ -460,7 +460,7 @@ importers:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
       sass:
-        specifier: ^1.49.9
+        specifier: ^1.107.1
         version: 1.107.1
       sass-graph:
         specifier: ^3.0.5
@@ -486,6 +486,9 @@ importers:
       ts-jest:
         specifier: ^29.4.0
         version: 29.4.0(@babel/core@7.28.6(supports-color@8.1.1))(@jest/transform@30.4.1(supports-color@8.1.1))(@jest/types@30.4.1)(babel-jest@30.4.1(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(jest-util@30.4.1)(jest@30.0.0(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.4)(typescript@6.0.3)))(typescript@6.0.3)
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@types/node@24.19.4)(typescript@6.0.3)
       ts-prune:
         specifier: ^0.10.3
         version: 0.10.3
@@ -717,8 +720,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(moment@2.29.4)
       '@elastic/eui':
-        specifier: ^99.2.0
-        version: 99.2.0(@elastic/datemath@5.0.3(moment@2.29.4))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
+        specifier: 124.0.0
+        version: 124.0.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css':
         specifier: ^11.10.5
         version: 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
@@ -817,7 +820,7 @@ importers:
         specifier: ^4.2.0
         version: 4.3.0(postcss@8.5.32)(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
       sass:
-        specifier: ^1.49.9
+        specifier: ^1.107.1
         version: 1.107.1
       sass-loader:
         specifier: ^10.1.1
@@ -2383,32 +2386,39 @@ packages:
     peerDependencies:
       moment: ^2.24.0
 
-  '@elastic/eui-theme-borealis@3.3.0':
-    resolution: {integrity: sha512-zWOMUtuWRcOYzN6pVgIRAqtQgUi4AJmjNRRvt1lRIwrivjo41hxGFqfZuiZvGMgrSNM6OFqKMqRZBZV88PMxUA==}
+  '@elastic/esql-definitions@4.45.0':
+    resolution: {integrity: sha512-eg/rkcwul0nQQLt9F5bvFs8khxXuopneY/aF4IPtkHhrqXej6BmqKnavOfInVhO6S0I2TLK9jnjemrUsGmGTHg==}
 
-  '@elastic/eui-theme-common@3.1.0':
-    resolution: {integrity: sha512-hobhxba5v+7fJeO5j6u12KVMoPr47WpqzHi+p9JntMegD2MeyEuz2a8Z204VPJvEbzQuat9Glgjst5nCxN6sKw==}
+  '@elastic/eui-theme-borealis@8.4.0':
+    resolution: {integrity: sha512-6PWQxV0dhZBOvrIikomPBRcrJ0+f7m6GnKyAT/77qMij8m84pNofuz3QERgkMVVfGlAKdzTCn4dy6zUl5uSG4Q==}
+
+  '@elastic/eui-theme-common@10.3.0':
+    resolution: {integrity: sha512-jUdvVTmLrT4O4n3gRaECUnP8vi4Hvihc90IuEh3Ytvcxpq9b3HGiNw3WgWaBAw9+tKV0zynGFTQlPdtlOKHuMg==}
     peerDependencies:
       '@emotion/react': 11.x
       react: ^17.0 || ^18.0
       react-dom: ^17.0 || ^18.0
 
-  '@elastic/eui@99.2.0':
-    resolution: {integrity: sha512-zu37kNqZ3nodofNsfl+mXk51vVb7N+6zx3BrMrjk8rXOVKRrEfe6RMAPKcTECYBdx4nH20X4WnyE9HMilpnnsg==}
+  '@elastic/eui@124.0.0':
+    resolution: {integrity: sha512-H4xRlvqQuE/0ot9bEekfRwJw/tVjldiFTb9x43/CBqqSg12qsKj7/L8ylLcyzsopEbU9Xoh6QfM3nxzEaYRENg==}
     engines: {node: 16.x || 18.x || >=20.x}
     peerDependencies:
       '@elastic/datemath': ^5.0.2
+      '@elastic/eui-theme-borealis': 8.4.0
       '@emotion/css': 11.x
       '@emotion/react': 11.x
-      '@types/react': ^16.9 || ^17.0 || ^18.0
-      '@types/react-dom': ^16.9 || ^17.0 || ^18.0
+      '@types/react': ^17.0 || ^18.0
+      '@types/react-dom': ^17.0 || ^18.0
       moment: ^2.13.0
-      react: ^16.12 || ^17.0 || ^18.0
-      react-dom: ^16.12 || ^17.0 || ^18.0
+      react: ^17.0 || ^18.0
+      react-dom: ^17.0 || ^18.0
       typescript: ~4.5.3 || ^5
 
   '@elastic/kibana-d3-color@2.0.1':
     resolution: {integrity: sha512-YZ8hV2bWNyYi833Yj3UWczmTxdHzmo/Xc2IVkNXr/ZqtkrTDlTLysCyJm7SfAt9iBy6EVRGWTn8cPz8QOY6Ixw==}
+
+  '@elastic/prismjs-esql@4.45.0':
+    resolution: {integrity: sha512-vPWGbnjAYb6lKoP5onxKCEhw7RGIrgfGhnTX5E2M3sl5A9eHkpB2OuKXyG59kG1+FdIaGFPV7MRBoMoTpkijqA==}
 
   '@emnapi/core@1.11.2':
     resolution: {integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==}
@@ -6509,6 +6519,9 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
+  diff-match-patch@1.0.5:
+    resolution: {integrity: sha512-IayShXAgj/QMXgB0IWmKx+rOPuGMhqm5w6jvFxmVenXKIzRqTAAsbBPT3kWQeGANj3jGgvcvv4yK6SxqYmikgw==}
+
   diff-sequences@29.0.0:
     resolution: {integrity: sha512-7Qe/zd1wxSDL4D/X/FPjOMB+ZMDt71W94KYaq05I2l0oQqgXgs7s4ftYYmV38gBSrPz2vcygxfs1xn0FT+rKNA==}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
@@ -9214,8 +9227,8 @@ packages:
   lodash.uniqby@4.7.0:
     resolution: {integrity: sha512-e/zcLx6CSbmaEgFHCA7BnoQKyCtKMxnuWrJygbwPs/AIn+IMKl66L8/s+wBUn5LRw2pZx3bUHibiV1b6aTWIww==}
 
-  lodash@4.17.21:
-    resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
+  lodash@4.18.1:
+    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   log-symbols@2.2.0:
     resolution: {integrity: sha512-VeIAFslyIerEJLXHziedo2basKbMKtTw3vfn5IzG0XTjhAVEJyNHnL2p7vc+wBDSdQuUpNw3M2u6xb9QsAY5Eg==}
@@ -9356,6 +9369,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -12983,9 +12997,6 @@ packages:
     resolution: {integrity: sha512-cAGWPIyOHU6zlmg88jwm7VRyXnMN7iV68OGAbYDk/Mh/xC/pzVPlQtY6ngoIH/5/tciuhGfvESU8GrHrcxD56w==}
     engines: {node: '>=8'}
 
-  text-diff@1.0.1:
-    resolution: {integrity: sha512-jAnlP3ggZk7FeLX1awaMR8Y2sMyil9P9FXvNjaIJIQBAom1zvpKGGH31htOVrUFp0vlyygmJJpNrbJ4rfjsxrA==}
-
   text-extensions@1.9.0:
     resolution: {integrity: sha512-wiBrwC1EhBelW12Zy26JeOUkQ5mRu+5o8rpsJk5+2t+Y5vE7e842qtZDQ2g1NpX/29HdyFeJ4nSIhI47ENSxlQ==}
     engines: {node: '>=0.10'}
@@ -13646,6 +13657,10 @@ packages:
   uuid-browser@3.1.0:
     resolution: {integrity: sha512-dsNgbLaTrd6l3MMxTtouOCFw4CBFc/3a+GgYA2YyrJvyQ1u6q4pcu3ktLoUZ/VN/Aw9WsauazbgsgdfVWgAKQg==}
     deprecated: Package no longer supported and required. Use the uuid package or crypto.randomUUID instead
+
+  uuid@14.0.3:
+    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
+    hasBin: true
 
   uuid@3.4.0:
     resolution: {integrity: sha512-HjSDRw6gZE5JMggctHBcjVak08+KEVhSIiDzFnT9S9aegmp85S/bReBVTb4QTFaRNptJ9kuYaNhnbNEOkbKb/A==}
@@ -14321,7 +14336,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       gensync: 1.0.0-beta.2
       json5: 2.2.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve: 1.22.11
       semver: 5.7.2
       source-map: 0.5.7
@@ -15310,7 +15325,7 @@ snapshots:
       '@commitlint/read': 12.1.1
       '@commitlint/types': 12.1.1
       get-stdin: 8.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
       resolve-global: 1.0.0
       yargs: 16.2.0
@@ -15322,7 +15337,7 @@ snapshots:
   '@commitlint/ensure@12.1.1':
     dependencies:
       '@commitlint/types': 12.1.1
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   '@commitlint/execute-rule@12.1.1': {}
 
@@ -15350,7 +15365,7 @@ snapshots:
       '@commitlint/types': 12.1.1
       chalk: 4.1.2
       cosmiconfig: 7.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
 
   '@commitlint/message@12.1.1': {}
@@ -15371,7 +15386,7 @@ snapshots:
   '@commitlint/resolve-extends@12.1.1':
     dependencies:
       import-fresh: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       resolve-from: 5.0.0
       resolve-global: 1.0.0
 
@@ -15837,7 +15852,7 @@ snapshots:
       html-tags: 3.3.1
       html-webpack-plugin: 5.6.8(@rspack/core@2.3.1(@swc/helpers@0.5.23))(webpack@5.105.1(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.32))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.32)(uglify-js@3.13.5))
       leven: 3.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       open: 8.4.0
       p-map: 4.0.0
       prompts: 2.4.2
@@ -15978,7 +15993,7 @@ snapshots:
       combine-promises: 1.2.0
       feed: 4.2.2
       fs-extra: 11.3.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       schema-dts: 1.1.5
@@ -16026,7 +16041,7 @@ snapshots:
       combine-promises: 1.2.0
       fs-extra: 11.3.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       schema-dts: 1.1.5
@@ -16400,7 +16415,7 @@ snapshots:
       clsx: 2.1.1
       copy-text-to-clipboard: 3.2.2
       infima: 0.2.0-alpha.45
-      lodash: 4.17.21
+      lodash: 4.18.1
       nprogress: 0.2.0
       postcss: 8.5.32
       prism-react-renderer: 2.4.1(react@18.3.1)
@@ -16483,7 +16498,7 @@ snapshots:
       clsx: 2.1.1
       eta: 2.2.0
       fs-extra: 11.3.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       tslib: 2.9.1
@@ -16582,7 +16597,7 @@ snapshots:
       fs-extra: 11.3.3
       joi: 17.13.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       tslib: 2.9.1
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -16616,7 +16631,7 @@ snapshots:
       gray-matter: 4.0.3
       jiti: 1.21.7
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       micromatch: 4.0.8
       p-queue: 6.6.2
       prompts: 2.4.2
@@ -16648,20 +16663,32 @@ snapshots:
       moment: 2.29.4
       tslib: 1.14.1
 
-  '@elastic/eui-theme-borealis@3.3.0': {}
+  '@elastic/esql-definitions@4.45.0': {}
 
-  '@elastic/eui-theme-common@3.1.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@elastic/eui-theme-common': 10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      chroma-js: 2.4.2
+    transitivePeerDependencies:
+      - '@emotion/react'
+      - react
+      - react-dom
+
+  '@elastic/eui-theme-common@10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@emotion/react': 11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1)
       '@types/lodash': 4.14.144
       chroma-js: 2.4.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@elastic/eui@99.2.0(@elastic/datemath@5.0.3(moment@2.29.4))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)':
+  '@elastic/eui@124.0.0(@elastic/datemath@5.0.3(moment@2.29.4))(@elastic/eui-theme-borealis@8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(moment@2.29.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)':
     dependencies:
       '@elastic/datemath': 5.0.3(moment@2.29.4)
+      '@elastic/eui-theme-borealis': 8.4.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@elastic/eui-theme-common': 10.3.0(@emotion/react@11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@elastic/prismjs-esql': 4.45.0
       '@emotion/css': 11.10.5(@babel/core@7.28.6(supports-color@8.1.1))(supports-color@8.1.1)
       '@emotion/react': 11.14.0(@types/react@18.3.23)(react@18.3.1)(supports-color@8.1.1)
       '@hello-pangea/dnd': 16.6.0(@types/react-dom@18.3.7(@types/react@18.3.23))(@types/react@18.3.23)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -16673,7 +16700,8 @@ snapshots:
       '@types/refractor': 3.4.1
       chroma-js: 2.4.2
       classnames: 2.5.1
-      lodash: 4.17.21
+      diff-match-patch: 1.0.5
+      lodash: 4.18.1
       mdast-util-to-hast: 10.2.0
       moment: 2.29.4
       numeral: 2.0.6
@@ -16696,17 +16724,21 @@ snapshots:
       remark-parse-no-trim: 8.0.4
       remark-rehype: 8.1.0
       tabbable: 5.3.3
-      text-diff: 1.0.1
       typescript: 6.0.3
       unified: 9.2.2
       unist-util-visit: 2.0.3
       url-parse: 1.5.10
-      uuid: 8.3.2
+      use-sync-external-store: 1.6.0(react@18.3.1)
+      uuid: 14.0.3
       vfile: 4.2.1
     transitivePeerDependencies:
       - react-native
 
   '@elastic/kibana-d3-color@2.0.1': {}
+
+  '@elastic/prismjs-esql@4.45.0':
+    dependencies:
+      '@elastic/esql-definitions': 4.45.0
 
   '@emnapi/core@1.11.2':
     dependencies:
@@ -18159,7 +18191,7 @@ snapshots:
       '@semantic-release/error': 3.0.0
       aggregate-error: 3.1.0
       fs-extra: 9.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       semantic-release: 25.0.3(supports-color@8.1.1)(typescript@6.0.3)
 
   '@semantic-release/commit-analyzer@13.0.1(semantic-release@25.0.3(supports-color@8.1.1)(typescript@6.0.3))(supports-color@8.1.1)':
@@ -18201,7 +18233,7 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
       dir-glob: 3.0.1
       execa: 5.1.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       micromatch: 4.0.8
       p-reduce: 2.1.0
       semantic-release: 25.0.3(supports-color@8.1.1)(typescript@6.0.3)
@@ -18324,7 +18356,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       polished: 4.3.1
       prop-types: 15.8.1
       react-inspector: 5.1.1(react@18.3.1)
@@ -18361,7 +18393,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       regenerator-runtime: 0.13.9
       remark-external-links: 8.0.0
       remark-slug: 6.1.0
@@ -18391,7 +18423,7 @@ snapshots:
       escape-html: 1.0.3
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       qs: 6.14.1
       react-colorful: 5.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -18496,7 +18528,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18669,7 +18701,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       qs: 6.14.1
       react: 18.3.1
@@ -18714,7 +18746,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18742,7 +18774,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -18853,7 +18885,7 @@ snapshots:
       global: 4.4.0
       globby: 11.1.0
       ip: 2.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       node-fetch: 2.6.7
       open: 8.4.0
       pretty-hrtime: 1.0.3
@@ -18930,7 +18962,7 @@ snapshots:
 
   '@storybook/csf@0.0.2--canary.4566f4d.1':
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   '@storybook/docs-tools@6.5.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@8.1.1)':
     dependencies:
@@ -18939,7 +18971,7 @@ snapshots:
       '@storybook/store': 6.5.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       core-js: 3.47.0
       doctrine: 3.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       regenerator-runtime: 0.13.9
     transitivePeerDependencies:
       - react
@@ -19065,7 +19097,7 @@ snapshots:
       '@types/lodash': 4.14.144
       js-string-escape: 1.0.1
       loader-utils: 2.0.4
-      lodash: 4.17.21
+      lodash: 4.18.1
       prettier: 2.3.0
       ts-dedent: 2.1.1
     transitivePeerDependencies:
@@ -19095,7 +19127,7 @@ snapshots:
       ansi-to-html: 0.6.13
       core-js: 3.47.0
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       qs: 6.14.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19147,7 +19179,7 @@ snapshots:
       fs-extra: 9.1.0
       global: 4.4.0
       html-tags: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19224,7 +19256,7 @@ snapshots:
       fs-extra: 9.1.0
       global: 4.4.0
       html-tags: 3.3.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       prop-types: 15.8.1
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19297,7 +19329,7 @@ snapshots:
       estraverse: 5.3.0
       global: 4.4.0
       loader-utils: 2.0.4
-      lodash: 4.17.21
+      lodash: 4.18.1
       prettier: 2.3.0
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -19312,7 +19344,7 @@ snapshots:
       core-js: 3.47.0
       fast-deep-equal: 3.1.3
       global: 4.4.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -20859,7 +20891,7 @@ snapshots:
   babel-plugin-react-docgen@4.2.1(supports-color@8.1.1):
     dependencies:
       ast-types: 0.14.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       react-docgen: 5.3.0(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
@@ -21656,7 +21688,7 @@ snapshots:
       glob: 7.1.4
       inquirer: 6.5.2
       is-utf8: 0.2.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       minimist: 1.2.5
       strip-bom: 4.0.0
       strip-json-comments: 3.0.1
@@ -21750,7 +21782,7 @@ snapshots:
   conventional-changelog-conventionalcommits@4.4.0:
     dependencies:
       compare-func: 2.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       q: 1.5.1
 
   conventional-changelog-conventionalcommits@9.3.1:
@@ -21772,7 +21804,7 @@ snapshots:
     dependencies:
       JSONStream: 1.3.5
       is-text-path: 1.0.1
-      lodash: 4.17.21
+      lodash: 4.18.1
       meow: 8.1.0
       split2: 3.2.2
       through2: 4.0.2
@@ -22432,6 +22464,8 @@ snapshots:
   devlop@1.1.0:
     dependencies:
       dequal: 2.0.3
+
+  diff-match-patch@1.0.5: {}
 
   diff-sequences@29.0.0: {}
 
@@ -23909,7 +23943,7 @@ snapshots:
   git-raw-commits@2.0.10:
     dependencies:
       dargs: 7.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       meow: 8.1.0
       split2: 3.2.2
       through2: 4.0.2
@@ -24467,7 +24501,7 @@ snapshots:
       '@types/webpack': 4.41.30
       html-minifier-terser: 5.1.1
       loader-utils: 1.4.2
-      lodash: 4.17.21
+      lodash: 4.18.1
       pretty-error: 2.1.1
       tapable: 1.1.3
       util.promisify: 1.0.0
@@ -24477,7 +24511,7 @@ snapshots:
     dependencies:
       '@types/html-minifier-terser': 6.1.0
       html-minifier-terser: 6.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       pretty-error: 4.0.0
       tapable: 2.3.3
     optionalDependencies:
@@ -24693,7 +24727,7 @@ snapshots:
       cli-width: 2.2.1
       external-editor: 3.1.0
       figures: 2.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       mute-stream: 0.0.7
       run-async: 2.4.1
       rxjs: 6.6.3
@@ -24709,7 +24743,7 @@ snapshots:
       cli-width: 3.0.0
       external-editor: 3.1.0
       figures: 3.2.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       mute-stream: 0.0.8
       run-async: 2.4.1
       rxjs: 6.6.3
@@ -25644,7 +25678,7 @@ snapshots:
       '@types/lodash': 4.14.144
       is-glob: 4.0.3
       js-yaml: 4.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       minimist: 1.2.8
       prettier: 3.2.5
       tinyglobby: 0.2.17
@@ -25934,7 +25968,7 @@ snapshots:
 
   lodash.uniqby@4.7.0: {}
 
-  lodash@4.17.21: {}
+  lodash@4.18.1: {}
 
   log-symbols@2.2.0:
     dependencies:
@@ -28313,7 +28347,7 @@ snapshots:
 
   pretty-error@4.0.0:
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
       renderkid: 3.0.0
 
   pretty-format@27.5.1:
@@ -29209,7 +29243,7 @@ snapshots:
       css-select: 4.3.0
       dom-converter: 0.2.0
       htmlparser2: 6.1.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       strip-ansi: 6.0.1
 
   repeat-element@1.1.4: {}
@@ -29480,7 +29514,7 @@ snapshots:
   sass-graph@3.0.5:
     dependencies:
       glob: 7.2.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       scss-tokenizer: 0.3.0
       yargs: 13.3.2
 
@@ -30401,7 +30435,7 @@ snapshots:
       is-regex: 1.1.4
       is-symbol: 1.0.3
       isobject: 4.0.0
-      lodash: 4.17.21
+      lodash: 4.18.1
       memoizerific: 1.11.3
 
   temp-dir@3.0.0: {}
@@ -30475,8 +30509,6 @@ snapshots:
       '@istanbuljs/schema': 0.1.3
       glob: 7.2.0
       minimatch: 3.1.5
-
-  text-diff@1.0.1: {}
 
   text-extensions@1.9.0: {}
 
@@ -30718,7 +30750,7 @@ snapshots:
       commander: 6.2.1
       cosmiconfig: 7.0.1
       json5: 2.2.3
-      lodash: 4.17.21
+      lodash: 4.18.1
       true-myth: 4.1.1
       ts-morph: 13.0.3
 
@@ -31163,6 +31195,8 @@ snapshots:
   utils-merge@1.0.1: {}
 
   uuid-browser@3.1.0: {}
+
+  uuid@14.0.3: {}
 
   uuid@3.4.0: {}
 
