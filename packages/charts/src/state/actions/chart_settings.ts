@@ -25,4 +25,6 @@ export const updateChartTitles = createAction<UpdateChartTitles>('UPDATE_CHART_T
 /** @internal */
 export const updateDevicePixelRatio = createAction<number>('UPDATE_DEVICE_PIXEL_RATIO');
 /** @internal */
+export const updateCanvasColorSpace = createAction<PredefinedColorSpace>('UPDATE_CANVAS_COLOR_SPACE');
+/** @internal */
 export const updateRenderer = createAction<RendererType>('UPDATE_RENDERER');

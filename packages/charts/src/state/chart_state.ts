@@ -14,6 +14,7 @@ import {
   updateParentDimensions,
   updateChartTitles,
   updateDevicePixelRatio,
+  updateCanvasColorSpace,
   updateRenderer,
 } from './actions/chart_settings';
 import { clearTemporaryColors, setTemporaryColor, setPersistedColor } from './actions/colors';
@@ -91,6 +92,9 @@ const handleChartSettingsActions = (builder: ActionReducerMapBuilder<ChartSliceS
     })
     .addCase(updateDevicePixelRatio, (state, action) => {
       state.devicePixelRatio = action.payload;
+    })
+    .addCase(updateCanvasColorSpace, (state, action) => {
+      state.canvasColorSpace = action.payload;
     })
     .addCase(updateRenderer, (state, action) => {
       state.renderer = action.payload;
