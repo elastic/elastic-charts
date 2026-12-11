@@ -889,6 +889,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   customDomain: () => (/* reexport safe */ _8_custom_domain_story__WEBPACK_IMPORTED_MODULE_9__.Example),
 /* harmony export */   customMixed: () => (/* reexport safe */ _9_custom_mixed_domain_story__WEBPACK_IMPORTED_MODULE_10__.Example),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   denseLabels: () => (/* reexport safe */ _17_dense_labels_story__WEBPACK_IMPORTED_MODULE_17__.Example),
 /* harmony export */   differentTooltip: () => (/* reexport safe */ _6_different_tooltip_story__WEBPACK_IMPORTED_MODULE_6__.Example),
 /* harmony export */   differentTooltipFormatter: () => (/* reexport safe */ _6a_different_tooltip_formatter_story__WEBPACK_IMPORTED_MODULE_7__.Example),
 /* harmony export */   duplicateTicks: () => (/* reexport safe */ _12_duplicate_ticks_story__WEBPACK_IMPORTED_MODULE_13__.Example),
@@ -920,6 +921,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _13_label_formatting_story__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./13_label_formatting.story */ "./stories/axes/13_label_formatting.story.tsx");
 /* harmony import */ var _14_duplicate_ticks_2_story__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./14_duplicate_ticks_2.story */ "./stories/axes/14_duplicate_ticks_2.story.tsx");
 /* harmony import */ var _16_overflow_tick_labels_story__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./16_overflow_tick_labels.story */ "./stories/axes/16_overflow_tick_labels.story.tsx");
+/* harmony import */ var _17_dense_labels_story__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./17_dense_labels.story */ "./stories/axes/17_dense_labels.story.tsx");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -930,6 +932,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
     title: 'Axes',
 });
+
 
 
 
@@ -1586,6 +1589,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   basic: () => (/* reexport safe */ _1_basic_story__WEBPACK_IMPORTED_MODULE_0__.Example),
 /* harmony export */   categorical: () => (/* reexport safe */ _2_categorical_story__WEBPACK_IMPORTED_MODULE_2__.Example),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   denseLabels: () => (/* reexport safe */ _9_dense_labels_story__WEBPACK_IMPORTED_MODULE_8__.Example),
 /* harmony export */   labelRotation: () => (/* reexport safe */ _6_label_rotation_story__WEBPACK_IMPORTED_MODULE_5__.Example),
 /* harmony export */   sorting: () => (/* reexport safe */ _7_sorting_story__WEBPACK_IMPORTED_MODULE_6__.Example),
 /* harmony export */   testTooltip: () => (/* reexport safe */ _8_test_tooltip_story__WEBPACK_IMPORTED_MODULE_7__.Example),
@@ -1601,6 +1605,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _6_label_rotation_story__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./6_label_rotation.story */ "./stories/heatmap/6_label_rotation.story.tsx");
 /* harmony import */ var _7_sorting_story__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./7_sorting.story */ "./stories/heatmap/7_sorting.story.tsx");
 /* harmony import */ var _8_test_tooltip_story__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./8_test_tooltip.story */ "./stories/heatmap/8_test_tooltip.story.tsx");
+/* harmony import */ var _9_dense_labels_story__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./9_dense_labels.story */ "./stories/heatmap/9_dense_labels.story.tsx");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -1611,6 +1616,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
     title: 'Heatmap (@alpha)',
 });
+
 
 
 
@@ -7035,6 +7041,100 @@ const Example = (_, { title, description }) => {
         react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.BarSeries, { id: "bars", xScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Ordinal, yScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Linear, xAccessor: "category", yAccessors: ['value'], data: data.slice(0, barCount) })));
 };
 Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const chartRotation = getNumberSelectKnob<Rotation>(\n    'Chart rotation',\n    { '0 deg': 0, '90 deg': 90, '-90 deg': -90, '180 deg': 180 },\n    0,\n    CHART_CONFIG_GROUP,\n  );\n  const datasetKey = select('Dataset', Object.keys(datasets) as DatasetKey[], 'Categories', CHART_CONFIG_GROUP);\n  const data = toData(datasets[datasetKey]);\n  const barCount = number('Number of bars', data.length, { min: 1, max: data.length, step: 1 }, CHART_CONFIG_GROUP);\n  const debug = boolean('debug', true, CHART_CONFIG_GROUP);\n\n  const xPosition = select('Position', { Bottom: Position.Bottom, Top: Position.Top }, Position.Bottom, AXIS_X_GROUP);\n  const yPosition = select('Position', { Left: Position.Left, Right: Position.Right }, Position.Left, AXIS_Y_GROUP);\n\n  const axisXKnobs = getWrapAxisKnobs(AXIS_X_GROUP);\n  const axisYKnobs = getWrapAxisKnobs(AXIS_Y_GROUP);\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings debug={debug} baseTheme={useBaseTheme()} rotation={chartRotation} />\n      <Axis\n        id=\"x-axis\"\n        position={xPosition}\n        title=\"X axis\"\n        showOverlappingLabels={axisXKnobs.showOverlapping}\n        style={buildAxisStyle(axisXKnobs)}\n      />\n      <Axis\n        id=\"y-axis\"\n        position={yPosition}\n        title=\"Y axis\"\n        showOverlappingTicks={axisYKnobs.showOverlapping}\n        style={buildAxisStyle(axisYKnobs)}\n      />\n      <BarSeries\n        id=\"bars\"\n        xScaleType={ScaleType.Ordinal}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"category\"\n        yAccessors={['value']}\n        data={data.slice(0, barCount)}\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
+
+
+/***/ },
+
+/***/ "./stories/axes/17_dense_labels.story.tsx"
+/*!************************************************!*\
+  !*** ./stories/axes/17_dense_labels.story.tsx ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Example: () => (/* binding */ Example)
+/* harmony export */ });
+/* harmony import */ var _storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @storybook/addon-knobs */ "../node_modules/.pnpm/@storybook+addon-knobs@6.4.0_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__re_8a8253d7d4cb990bc111edd806381aba/node_modules/@storybook/addon-knobs/dist/index.js");
+/* harmony import */ var _storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/components/chart.tsx");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/chart_types/xy_chart/specs/axis.ts");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/chart_types/xy_chart/specs/bar_series.ts");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/specs/settings.tsx");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/scales/constants.ts");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _use_base_theme__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../use_base_theme */ "./use_base_theme.ts");
+/* harmony import */ var _utils_knobs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../utils/knobs */ "./stories/utils/knobs/index.ts");
+/* eslint-disable */
+// @ts-nocheck
+// @ts-ignore
+var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { boolean, number, select } from '@storybook/addon-knobs';\nimport React from 'react';\n\nimport type { Rotation } from '@elastic/charts';\nimport { Axis, BarSeries, Chart, Position, ScaleType, Settings } from '@elastic/charts';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\nimport { customKnobs } from '../utils/knobs';\n\nconst CHART_CONFIG_GROUP = 'Chart config';\nconst AXIS_X_GROUP = 'Axis X';\nconst AXIS_Y_GROUP = 'Axis Y';\n\nconst MAX_CATEGORIES = 150;\n\nconst COUNTRIES = Array.from(\n  { length: MAX_CATEGORIES },\n  (_, i) => `${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`,\n);\n\nconst RANGE_STEPS = {\n  Categories: 0,\n  Ranges: 5,\n  'Decimal ranges': 0.1,\n};\n\ntype DatasetKey = keyof typeof RANGE_STEPS;\n\n// rounds away floating point errors, e.g. 3 * 0.1 = 0.30000000000000004\nconst formatValue = (value: number) => `${Number(value.toFixed(2))}`;\n\nconst rangeFormatter = (step: number) => (value: string | number) => {\n  const start = Number(value);\n  return `${formatValue(start)} - ${formatValue(start + step)}`;\n};\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const chartRotation = customKnobs.numberSelect<Rotation>(\n    'Chart rotation',\n    { '0 deg': 0, '90 deg': 90, '-90 deg': -90, '180 deg': 180 },\n    0,\n    CHART_CONFIG_GROUP,\n  );\n  const datasetKey = select('Dataset', Object.keys(RANGE_STEPS) as DatasetKey[], 'Categories', CHART_CONFIG_GROUP);\n  const barCount = number(\n    'Number of bars',\n    80,\n    { min: 1, max: MAX_CATEGORIES, step: 1, range: true },\n    CHART_CONFIG_GROUP,\n  );\n  const debug = boolean('debug', true, CHART_CONFIG_GROUP);\n\n  const xRotation = number('rotation', 0, { range: true, min: -90, max: 90, step: 1 }, AXIS_X_GROUP);\n  const xShowOverlappingLabels = boolean('show overlapping labels', false, AXIS_X_GROUP);\n  const xShowOverlappingTicks = boolean('show overlapping ticks', false, AXIS_X_GROUP);\n\n  const yTicks = number('number of ticks', 10, { range: true, min: 2, max: 50, step: 1 }, AXIS_Y_GROUP);\n  const yShowOverlappingLabels = boolean('show overlapping labels', false, AXIS_Y_GROUP);\n  const yShowOverlappingTicks = boolean('show overlapping ticks', false, AXIS_Y_GROUP);\n\n  const isRange = datasetKey !== 'Categories';\n  const step = RANGE_STEPS[datasetKey];\n  // a rotated chart moves the X axis to the left, the Y axis to the bottom\n  const isRotated = chartRotation === 90 || chartRotation === -90;\n\n  const data = Array.from({ length: barCount }, (__, i) => ({\n    x: isRange ? i * step : COUNTRIES[i],\n    y: ((i * 7) % 100) * 10,\n  }));\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings debug={debug} baseTheme={useBaseTheme()} rotation={chartRotation} />\n      <Axis\n        id=\"x-axis\"\n        position={isRotated ? Position.Left : Position.Bottom}\n        title={isRange ? 'Duration (s)' : 'Origin country'}\n        tickFormat={isRange ? rangeFormatter(step) : String}\n        showOverlappingLabels={xShowOverlappingLabels}\n        showOverlappingTicks={xShowOverlappingTicks}\n        style={{ tickLabel: { rotation: xRotation } }}\n      />\n      <Axis\n        id=\"y-axis\"\n        position={isRotated ? Position.Bottom : Position.Left}\n        title=\"Distance (km)\"\n        ticks={yTicks}\n        showOverlappingLabels={yShowOverlappingLabels}\n        showOverlappingTicks={yShowOverlappingTicks}\n      />\n      <BarSeries\n        id=\"bars\"\n        xScaleType={ScaleType.Ordinal}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        data={data}\n      />\n    </Chart>\n  );\n};\n\nExample.parameters = {\n  resize: true,\n  markdown: `The XY counterpart of the Heatmap \\`Dense labels\\` story, with the same datasets.\n\nEach X axis label overlapping the last visible one is hidden, unless \\`showOverlappingLabels\\` is set.\n\\`showOverlappingTicks\\` keeps the ticks of the hidden labels.\nIncrease the Y axis \\`number of ticks\\` to hide overlapping labels on a linear scale.`,\n};\n";
+// @ts-ignore
+var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 46 }, "endLoc": { "col": 1, "line": 110 }, "startBody": { "col": 36, "line": 46 }, "endBody": { "col": 1, "line": 110 } } };
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+
+
+
+
+const CHART_CONFIG_GROUP = 'Chart config';
+const AXIS_X_GROUP = 'Axis X';
+const AXIS_Y_GROUP = 'Axis Y';
+const MAX_CATEGORIES = 150;
+const COUNTRIES = Array.from({ length: MAX_CATEGORIES }, (_, i) => `${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`);
+const RANGE_STEPS = {
+    Categories: 0,
+    Ranges: 5,
+    'Decimal ranges': 0.1,
+};
+// rounds away floating point errors, e.g. 3 * 0.1 = 0.30000000000000004
+const formatValue = (value) => `${Number(value.toFixed(2))}`;
+const rangeFormatter = (step) => (value) => {
+    const start = Number(value);
+    return `${formatValue(start)} - ${formatValue(start + step)}`;
+};
+const Example = (_, { title, description }) => {
+    const chartRotation = _utils_knobs__WEBPACK_IMPORTED_MODULE_9__.customKnobs.numberSelect('Chart rotation', { '0 deg': 0, '90 deg': 90, '-90 deg': -90, '180 deg': 180 }, 0, CHART_CONFIG_GROUP);
+    const datasetKey = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.select)('Dataset', Object.keys(RANGE_STEPS), 'Categories', CHART_CONFIG_GROUP);
+    const barCount = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.number)('Number of bars', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true }, CHART_CONFIG_GROUP);
+    const debug = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.boolean)('debug', true, CHART_CONFIG_GROUP);
+    const xRotation = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.number)('rotation', 0, { range: true, min: -90, max: 90, step: 1 }, AXIS_X_GROUP);
+    const xShowOverlappingLabels = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.boolean)('show overlapping labels', false, AXIS_X_GROUP);
+    const xShowOverlappingTicks = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.boolean)('show overlapping ticks', false, AXIS_X_GROUP);
+    const yTicks = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.number)('number of ticks', 10, { range: true, min: 2, max: 50, step: 1 }, AXIS_Y_GROUP);
+    const yShowOverlappingLabels = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.boolean)('show overlapping labels', false, AXIS_Y_GROUP);
+    const yShowOverlappingTicks = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_0__.boolean)('show overlapping ticks', false, AXIS_Y_GROUP);
+    const isRange = datasetKey !== 'Categories';
+    const step = RANGE_STEPS[datasetKey];
+    // a rotated chart moves the X axis to the left, the Y axis to the bottom
+    const isRotated = chartRotation === 90 || chartRotation === -90;
+    const data = Array.from({ length: barCount }, (__, i) => ({
+        x: isRange ? i * step : COUNTRIES[i],
+        y: ((i * 7) % 100) * 10,
+    }));
+    return (react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_2__.Chart, { title: title, description: description },
+        react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_5__.Settings, { debug: debug, baseTheme: (0,_use_base_theme__WEBPACK_IMPORTED_MODULE_8__.useBaseTheme)(), rotation: chartRotation }),
+        react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Axis, { id: "x-axis", position: isRotated ? _elastic_charts__WEBPACK_IMPORTED_MODULE_7__.Position.Left : _elastic_charts__WEBPACK_IMPORTED_MODULE_7__.Position.Bottom, title: isRange ? 'Duration (s)' : 'Origin country', tickFormat: isRange ? rangeFormatter(step) : String, showOverlappingLabels: xShowOverlappingLabels, showOverlappingTicks: xShowOverlappingTicks, style: { tickLabel: { rotation: xRotation } } }),
+        react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Axis, { id: "y-axis", position: isRotated ? _elastic_charts__WEBPACK_IMPORTED_MODULE_7__.Position.Bottom : _elastic_charts__WEBPACK_IMPORTED_MODULE_7__.Position.Left, title: "Distance (km)", ticks: yTicks, showOverlappingLabels: yShowOverlappingLabels, showOverlappingTicks: yShowOverlappingTicks }),
+        react__WEBPACK_IMPORTED_MODULE_1__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.BarSeries, { id: "bars", xScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Ordinal, yScaleType: _elastic_charts__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Linear, xAccessor: "x", yAccessors: ['y'], data: data })));
+};
+Example.parameters = {
+    resize: true,
+    markdown: `The XY counterpart of the Heatmap \`Dense labels\` story, with the same datasets.
+
+Each X axis label overlapping the last visible one is hidden, unless \`showOverlappingLabels\` is set.
+\`showOverlappingTicks\` keeps the ticks of the hidden labels.
+Increase the Y axis \`number of ticks\` to hide overlapping labels on a linear scale.`,
+};
+Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const chartRotation = customKnobs.numberSelect<Rotation>(\n    'Chart rotation',\n    { '0 deg': 0, '90 deg': 90, '-90 deg': -90, '180 deg': 180 },\n    0,\n    CHART_CONFIG_GROUP,\n  );\n  const datasetKey = select('Dataset', Object.keys(RANGE_STEPS) as DatasetKey[], 'Categories', CHART_CONFIG_GROUP);\n  const barCount = number(\n    'Number of bars',\n    80,\n    { min: 1, max: MAX_CATEGORIES, step: 1, range: true },\n    CHART_CONFIG_GROUP,\n  );\n  const debug = boolean('debug', true, CHART_CONFIG_GROUP);\n\n  const xRotation = number('rotation', 0, { range: true, min: -90, max: 90, step: 1 }, AXIS_X_GROUP);\n  const xShowOverlappingLabels = boolean('show overlapping labels', false, AXIS_X_GROUP);\n  const xShowOverlappingTicks = boolean('show overlapping ticks', false, AXIS_X_GROUP);\n\n  const yTicks = number('number of ticks', 10, { range: true, min: 2, max: 50, step: 1 }, AXIS_Y_GROUP);\n  const yShowOverlappingLabels = boolean('show overlapping labels', false, AXIS_Y_GROUP);\n  const yShowOverlappingTicks = boolean('show overlapping ticks', false, AXIS_Y_GROUP);\n\n  const isRange = datasetKey !== 'Categories';\n  const step = RANGE_STEPS[datasetKey];\n  // a rotated chart moves the X axis to the left, the Y axis to the bottom\n  const isRotated = chartRotation === 90 || chartRotation === -90;\n\n  const data = Array.from({ length: barCount }, (__, i) => ({\n    x: isRange ? i * step : COUNTRIES[i],\n    y: ((i * 7) % 100) * 10,\n  }));\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings debug={debug} baseTheme={useBaseTheme()} rotation={chartRotation} />\n      <Axis\n        id=\"x-axis\"\n        position={isRotated ? Position.Left : Position.Bottom}\n        title={isRange ? 'Duration (s)' : 'Origin country'}\n        tickFormat={isRange ? rangeFormatter(step) : String}\n        showOverlappingLabels={xShowOverlappingLabels}\n        showOverlappingTicks={xShowOverlappingTicks}\n        style={{ tickLabel: { rotation: xRotation } }}\n      />\n      <Axis\n        id=\"y-axis\"\n        position={isRotated ? Position.Bottom : Position.Left}\n        title=\"Distance (km)\"\n        ticks={yTicks}\n        showOverlappingLabels={yShowOverlappingLabels}\n        showOverlappingTicks={yShowOverlappingTicks}\n      />\n      <BarSeries\n        id=\"bars\"\n        xScaleType={ScaleType.Ordinal}\n        yScaleType={ScaleType.Linear}\n        xAccessor=\"x\"\n        yAccessors={['y']}\n        data={data}\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
 
 
 /***/ },
@@ -17998,6 +18098,104 @@ Example.parameters = {
     resize: true,
 };
 Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const data = [\n    {\n      agent: 'Mozilla/5.0 (X11; Linux x86_64; rv:6.0a1) Gecko/20110421 Firefox/6.0a1',\n      unifiedY: '',\n      value: 674,\n    },\n    {\n      agent: 'Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.50 Safari/534.24',\n      unifiedY: '',\n      value: 589,\n    },\n    {\n      agent: 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)',\n      unifiedY: '',\n      value: 488,\n    },\n  ];\n\n  const tooltipOptions: TooltipProps = {\n    stickTo: customKnobs.enum.stickTo('stickTo'),\n    placement: customKnobs.enum.placement('Tooltip placement'),\n  };\n\n  const showXAxisTitle = boolean('Show x axis title', true);\n  const showYAxisTitle = boolean('Show y axis title', true);\n\n  const chartWidth = number('chart width', 700, { step: 1, min: 0 });\n\n  return (\n    <Chart title={title} description={description} size={[chartWidth ? chartWidth : '100%', 320]}>\n      <Settings\n        onElementClick={action('onElementClick')}\n        showLegend\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        baseTheme={useBaseTheme()}\n        theme={{\n          heatmap: {\n            grid: {\n              stroke: {\n                width: 0,\n              },\n            },\n            cell: {\n              maxWidth: 'fill',\n              border: {\n                stroke: 'transparent',\n                strokeWidth: 1,\n              },\n            },\n            yAxisLabel: {\n              visible: false,\n            },\n          },\n        }}\n        onBrushEnd={action('onBrushEnd')}\n      />\n      <Tooltip {...tooltipOptions} />\n      <Heatmap\n        id=\"heatmap8\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 500, color: '#AADC32' },\n            { start: 500, end: 600, color: '#35B779' },\n            { start: 600, end: Infinity, color: '#24868E' },\n          ],\n        }}\n        data={data}\n        xAccessor=\"agent\"\n        yAccessor=\"unifiedY\"\n        valueAccessor=\"value\"\n        valueFormatter={(value) => `${Number(value.toFixed(2))}`}\n        xSortPredicate=\"alphaAsc\"\n        xAxisTitle={showXAxisTitle ? 'Agents' : undefined}\n        yAxisTitle={showYAxisTitle ? 'Bytes' : undefined}\n        ySortPredicate=\"dataIndex\"\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
+
+
+/***/ },
+
+/***/ "./stories/heatmap/9_dense_labels.story.tsx"
+/*!**************************************************!*\
+  !*** ./stories/heatmap/9_dense_labels.story.tsx ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Example: () => (/* binding */ Example)
+/* harmony export */ });
+/* harmony import */ var _storybook_addon_actions__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @storybook/addon-actions */ "../node_modules/.pnpm/@storybook+addon-actions@6.5.16_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@storybook/addon-actions/dist/esm/index.js");
+/* harmony import */ var _storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @storybook/addon-knobs */ "../node_modules/.pnpm/@storybook+addon-knobs@6.4.0_@storybook+addons@6.5.16_react-dom@18.3.1_react@18.3.1__re_8a8253d7d4cb990bc111edd806381aba/node_modules/@storybook/addon-knobs/dist/index.js");
+/* harmony import */ var _storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "../node_modules/.pnpm/react@18.3.1/node_modules/react/index.js");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/components/chart.tsx");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/chart_types/heatmap/specs/heatmap.ts");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/specs/settings.tsx");
+/* harmony import */ var _elastic_charts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @elastic/charts */ "../packages/charts/src/scales/constants.ts");
+/* harmony import */ var _use_base_theme__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../use_base_theme */ "./use_base_theme.ts");
+/* harmony import */ var _utils_debug_state_logger__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/debug_state_logger */ "./stories/utils/debug_state_logger.ts");
+/* eslint-disable */
+// @ts-nocheck
+// @ts-ignore
+var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { action } from '@storybook/addon-actions';\nimport { boolean, number, select } from '@storybook/addon-knobs';\nimport React from 'react';\n\nimport { Chart, Heatmap, ScaleType, Settings } from '@elastic/charts';\n\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\nimport { getDebugStateLogger } from '../utils/debug_state_logger';\n\nconst MAX_CATEGORIES = 150;\n\nconst COUNTRIES = Array.from(\n  { length: MAX_CATEGORIES },\n  (_, i) => `${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`,\n);\n\nconst RANGE_STEPS = {\n  Categories: { x: 0, y: 250 },\n  Ranges: { x: 5, y: 250 },\n  'Decimal ranges': { x: 0.1, y: 0.05 },\n};\n\ntype DatasetKey = keyof typeof RANGE_STEPS;\n\n// rounds away floating point errors, e.g. 3 * 0.1 = 0.30000000000000004\nconst formatValue = (value: number) => `${Number(value.toFixed(2))}`;\n\nconst rangeFormatter = (step: number) => (value: string | number) => {\n  const start = Number(value);\n  return `${formatValue(start)} - ${formatValue(start + step)}`;\n};\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const datasetKey = select('Dataset', Object.keys(RANGE_STEPS) as DatasetKey[], 'Categories');\n  const xCount = number('X categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });\n  const yCount = number('Y categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });\n  const rotation = number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true });\n  const xAxisShowOverlappingLabels = boolean('X-Axis show overlapping labels', false);\n  const yAxisShowOverlappingLabels = boolean('Y-Axis show overlapping labels', false);\n  const debug = boolean('Debug', false);\n  const debugState = boolean('Enable debug state', true);\n  const isRange = datasetKey !== 'Categories';\n  const steps = RANGE_STEPS[datasetKey];\n\n  const data = Array.from({ length: xCount }, (__, xIndex) =>\n    Array.from({ length: yCount }, (___, yIndex) => ({\n      x: isRange ? xIndex * steps.x : COUNTRIES[xIndex],\n      y: yIndex * steps.y,\n      value: ((xIndex * 7 + yIndex * 13) % 100) * 10,\n    })),\n  ).flat();\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        onRenderChange={getDebugStateLogger(debugState)}\n        onElementClick={action('onElementClick')}\n        showLegend\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap: { xAxisLabel: { rotation } } }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n        debug={debug}\n      />\n      <Heatmap\n        id=\"heatmap1\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 250, color: '#AADC32' },\n            { start: 250, end: 500, color: '#35B779' },\n            { start: 500, end: 750, color: '#24868E' },\n            { start: 750, end: Infinity, color: '#3B528B' },\n          ],\n        }}\n        xScale={{ type: ScaleType.Ordinal }}\n        data={data}\n        xAccessor=\"x\"\n        yAccessor=\"y\"\n        valueAccessor=\"value\"\n        valueFormatter={(d) => `${Number(d.toFixed(2))}`}\n        xSortPredicate={isRange ? 'numAsc' : 'alphaAsc'}\n        ySortPredicate=\"numAsc\"\n        xAxisLabelFormatter={isRange ? rangeFormatter(steps.x) : String}\n        yAxisLabelFormatter={isRange ? rangeFormatter(steps.y) : String}\n        xAxisShowOverlappingLabels={xAxisShowOverlappingLabels}\n        yAxisShowOverlappingLabels={yAxisShowOverlappingLabels}\n        xAxisTitle={isRange ? 'Duration (s)' : 'Origin country'}\n        yAxisTitle=\"Distance (km)\"\n      />\n    </Chart>\n  );\n};\n\nExample.parameters = {\n  resize: true,\n  markdown: `By default every axis label is rendered, also the overlapping ones.\nHiding categorical labels is discouraged, because a cell can't be matched to its category without a label:\nprefer enlarging the chart when possible.\n\nSet \\`xAxisShowOverlappingLabels\\` and \\`yAxisShowOverlappingLabels\\` to \\`false\\` to render the labels\nat a regular interval and avoid overlaps when there are more categories than the available space.\n\nWith the \\`Ranges\\` and \\`Decimal ranges\\` datasets, both axes use numeric buckets\nformatted as \\`start - end\\` ranges.`,\n};\n";
+// @ts-ignore
+var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 42 }, "endLoc": { "col": 1, "line": 103 }, "startBody": { "col": 36, "line": 42 }, "endBody": { "col": 1, "line": 103 } } };
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+
+
+
+
+
+const MAX_CATEGORIES = 150;
+const COUNTRIES = Array.from({ length: MAX_CATEGORIES }, (_, i) => `${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`);
+const RANGE_STEPS = {
+    Categories: { x: 0, y: 250 },
+    Ranges: { x: 5, y: 250 },
+    'Decimal ranges': { x: 0.1, y: 0.05 },
+};
+// rounds away floating point errors, e.g. 3 * 0.1 = 0.30000000000000004
+const formatValue = (value) => `${Number(value.toFixed(2))}`;
+const rangeFormatter = (step) => (value) => {
+    const start = Number(value);
+    return `${formatValue(start)} - ${formatValue(start + step)}`;
+};
+const Example = (_, { title, description }) => {
+    const datasetKey = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.select)('Dataset', Object.keys(RANGE_STEPS), 'Categories');
+    const xCount = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('X categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });
+    const yCount = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('Y categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });
+    const rotation = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true });
+    const xAxisShowOverlappingLabels = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('X-Axis show overlapping labels', false);
+    const yAxisShowOverlappingLabels = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Y-Axis show overlapping labels', false);
+    const debug = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Debug', false);
+    const debugState = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Enable debug state', true);
+    const isRange = datasetKey !== 'Categories';
+    const steps = RANGE_STEPS[datasetKey];
+    const data = Array.from({ length: xCount }, (__, xIndex) => Array.from({ length: yCount }, (___, yIndex) => ({
+        x: isRange ? xIndex * steps.x : COUNTRIES[xIndex],
+        y: yIndex * steps.y,
+        value: ((xIndex * 7 + yIndex * 13) % 100) * 10,
+    }))).flat();
+    return (react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Chart, { title: title, description: description },
+        react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_5__.Settings, { onRenderChange: (0,_utils_debug_state_logger__WEBPACK_IMPORTED_MODULE_8__.getDebugStateLogger)(debugState), onElementClick: (0,_storybook_addon_actions__WEBPACK_IMPORTED_MODULE_0__.action)('onElementClick'), showLegend: true, legendPosition: "right", brushAxis: "both", theme: { heatmap: { xAxisLabel: { rotation } } }, baseTheme: (0,_use_base_theme__WEBPACK_IMPORTED_MODULE_7__.useBaseTheme)(), debugState: debugState, debug: debug }),
+        react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.Heatmap, { id: "heatmap1", colorScale: {
+                type: 'bands',
+                bands: [
+                    { start: -Infinity, end: 250, color: '#AADC32' },
+                    { start: 250, end: 500, color: '#35B779' },
+                    { start: 500, end: 750, color: '#24868E' },
+                    { start: 750, end: Infinity, color: '#3B528B' },
+                ],
+            }, xScale: { type: _elastic_charts__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Ordinal }, data: data, xAccessor: "x", yAccessor: "y", valueAccessor: "value", valueFormatter: (d) => `${Number(d.toFixed(2))}`, xSortPredicate: isRange ? 'numAsc' : 'alphaAsc', ySortPredicate: "numAsc", xAxisLabelFormatter: isRange ? rangeFormatter(steps.x) : String, yAxisLabelFormatter: isRange ? rangeFormatter(steps.y) : String, xAxisShowOverlappingLabels: xAxisShowOverlappingLabels, yAxisShowOverlappingLabels: yAxisShowOverlappingLabels, xAxisTitle: isRange ? 'Duration (s)' : 'Origin country', yAxisTitle: "Distance (km)" })));
+};
+Example.parameters = {
+    resize: true,
+    markdown: `By default every axis label is rendered, also the overlapping ones.
+Hiding categorical labels is discouraged, because a cell can't be matched to its category without a label:
+prefer enlarging the chart when possible.
+
+Set \`xAxisShowOverlappingLabels\` and \`yAxisShowOverlappingLabels\` to \`false\` to render the labels
+at a regular interval and avoid overlaps when there are more categories than the available space.
+
+With the \`Ranges\` and \`Decimal ranges\` datasets, both axes use numeric buckets
+formatted as \`start - end\` ranges.`,
+};
+Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const datasetKey = select('Dataset', Object.keys(RANGE_STEPS) as DatasetKey[], 'Categories');\n  const xCount = number('X categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });\n  const yCount = number('Y categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });\n  const rotation = number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true });\n  const xAxisShowOverlappingLabels = boolean('X-Axis show overlapping labels', false);\n  const yAxisShowOverlappingLabels = boolean('Y-Axis show overlapping labels', false);\n  const debug = boolean('Debug', false);\n  const debugState = boolean('Enable debug state', true);\n  const isRange = datasetKey !== 'Categories';\n  const steps = RANGE_STEPS[datasetKey];\n\n  const data = Array.from({ length: xCount }, (__, xIndex) =>\n    Array.from({ length: yCount }, (___, yIndex) => ({\n      x: isRange ? xIndex * steps.x : COUNTRIES[xIndex],\n      y: yIndex * steps.y,\n      value: ((xIndex * 7 + yIndex * 13) % 100) * 10,\n    })),\n  ).flat();\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        onRenderChange={getDebugStateLogger(debugState)}\n        onElementClick={action('onElementClick')}\n        showLegend\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap: { xAxisLabel: { rotation } } }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n        debug={debug}\n      />\n      <Heatmap\n        id=\"heatmap1\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 250, color: '#AADC32' },\n            { start: 250, end: 500, color: '#35B779' },\n            { start: 500, end: 750, color: '#24868E' },\n            { start: 750, end: Infinity, color: '#3B528B' },\n          ],\n        }}\n        xScale={{ type: ScaleType.Ordinal }}\n        data={data}\n        xAccessor=\"x\"\n        yAccessor=\"y\"\n        valueAccessor=\"value\"\n        valueFormatter={(d) => `${Number(d.toFixed(2))}`}\n        xSortPredicate={isRange ? 'numAsc' : 'alphaAsc'}\n        ySortPredicate=\"numAsc\"\n        xAxisLabelFormatter={isRange ? rangeFormatter(steps.x) : String}\n        yAxisLabelFormatter={isRange ? rangeFormatter(steps.y) : String}\n        xAxisShowOverlappingLabels={xAxisShowOverlappingLabels}\n        yAxisShowOverlappingLabels={yAxisShowOverlappingLabels}\n        xAxisTitle={isRange ? 'Duration (s)' : 'Origin country'}\n        yAxisTitle=\"Distance (km)\"\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
 
 
 /***/ },
@@ -42444,16 +42642,17 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
     // compute the cell height, we already computed the max size for that
     const cellHeight = yScale.bandwidth();
     // compute the position of each column label
-    const textXValues = getXTicks(spec, heatmapTheme.xAxisLabel, xScale, heatmapTable.xValues, chartMargins, chartPaddings);
+    const textXValues = getXTicks(spec, heatmapTheme.xAxisLabel, xScale, heatmapTable.xValues, chartMargins, chartPaddings, elementSizes.xAxisTickCadence);
     const { padding } = heatmapTheme.yAxisLabel;
     // compute the position of each row label
-    const textYValues = boxedYValues.map((d) => {
+    const textYValues = boxedYValues.map((d, i) => {
         return {
             ...d,
             // position of the Y labels
             x: -(0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.pad)(padding, 'right') - chartPaddings.left,
             y: cellHeight / 2 + (yScale(d.value) || 0),
             align: 'right',
+            visible: i % elementSizes.yAxisTickCadence === 0,
         };
     });
     const cellWidthInner = cellWidth - gridStrokeWidth;
@@ -42857,10 +43056,10 @@ function isValueInRanges(value, ranges) {
 function isRasterTimeScale(scale) {
     return scale.type === _scales_constants__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Time;
 }
-function getXTicks(spec, style, scale, values, chartMargins, chartPaddings) {
+function getXTicks(spec, style, scale, values, chartMargins, chartPaddings, tickCadence) {
     const isTimeScale = isRasterTimeScale(spec.xScale);
     const isRotated = style.rotation !== 0;
-    return values.map((value) => {
+    return values.map((value, i) => {
         return {
             text: spec.xAxisLabelFormatter(value),
             value,
@@ -42869,6 +43068,7 @@ function getXTicks(spec, style, scale, values, chartMargins, chartPaddings) {
             y: style.fontSize / 2 + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.pad)(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
             x: (scale(value) ?? 0) + (isTimeScale ? 0 : scale.bandwidth() / 2),
             align: isRotated ? 'right' : isTimeScale ? 'left' : 'center',
+            visible: i % tickCadence === 0,
         };
     });
 }
@@ -43355,7 +43555,9 @@ function renderHeatmap(ctx, props) {
                         };
                         const { padding } = theme.yAxisLabel;
                         const horizontalPadding = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_7__.horizontalPad)(padding);
-                        yValues.forEach(({ x, y, text }) => {
+                        yValues
+                            .filter(({ visible }) => visible)
+                            .forEach(({ x, y, text }) => {
                             const textLines = (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.wrapLines)(ctx, text, font, theme.yAxisLabel.fontSize, Math.max(elementSizes.yAxis.width - horizontalPadding, 0), theme.yAxisLabel.fontSize, { shouldAddEllipsis: true, wrapAtWord: false }).lines;
                             // TODO improve the `wrapLines` code to handle results with short width
                             if (textLines[0])
@@ -43372,7 +43574,7 @@ function renderHeatmap(ctx, props) {
                     (0,_renderers_canvas__WEBPACK_IMPORTED_MODULE_2__.withContext)(ctx, () => {
                         ctx.translate(x, y + elementSizes.xAxis.top);
                         xValues
-                            .filter((_, i) => i % elementSizes.xAxisTickCadence === 0)
+                            .filter(({ visible }) => visible)
                             .forEach(({ x, y, text, align }) => {
                             const textLines = (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.wrapLines)(ctx, text, theme.xAxisLabel, theme.xAxisLabel.fontSize, 
                             // TODO wrap into multilines
@@ -43569,8 +43771,10 @@ const heatmapBuildProps = (0,_state_spec_factory__WEBPACK_IMPORTED_MODULE_4__.bu
     yAxisTitle: '',
     xAxisLabelName: 'X Value',
     xAxisLabelFormatter: String,
+    xAxisShowOverlappingLabels: true,
     yAxisLabelName: 'Y Value',
     yAxisLabelFormatter: String,
+    yAxisShowOverlappingLabels: true,
 });
 /**
  * Adds heatmap spec to chart specs
@@ -43800,8 +44004,18 @@ const computeAxesSizesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MOD
     _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_0__.getHeatmapSpecSelector,
     _state_selectors_get_small_multiples_spec__WEBPACK_IMPORTED_MODULE_6__.getSmallMultiplesSpec,
     _state_selectors_get_internal_sm_domains__WEBPACK_IMPORTED_MODULE_4__.getInternalSmallMultiplesDomains,
-], (container, legendSize, { yValues, xValues }, { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings }, { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale }, smSpec, { smHDomain }) => {
-    const panelWidth = (0,_state_utils_get_small_multiples_scale__WEBPACK_IMPORTED_MODULE_7__.getSmallMultiplesScale)(smHDomain, container.width, smSpec?.style?.horizontalPanelPadding).bandwidth;
+], (container, legendSize, { yValues, xValues }, { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings }, { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale, xAxisShowOverlappingLabels }, smSpec, { smHDomain }) => {
+    const isCategoricalScale = !(0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_10__.isRasterTimeScale)(xScale);
+    // Left padding and margin are applied again as a chart translation. Axes that skip
+    // overlapping labels fit against that narrower width, so the skipped labels match the
+    // rendered panel: categorical axes with the flag off, and horizontal time axes.
+    // The other axes keep the full fit width so their labels stay put.
+    const skipsOverlappingLabels = isCategoricalScale ? !xAxisShowOverlappingLabels : heatmap.xAxisLabel.rotation === 0;
+    // the inset is removed once from the chart, before it is split into panels
+    const leftInset = skipsOverlappingLabels ? chartPaddings.left + chartMargins.left : 0;
+    const panelWidth = (0,_state_utils_get_small_multiples_scale__WEBPACK_IMPORTED_MODULE_7__.getSmallMultiplesScale)(smHDomain, 
+    // a negative range would be reversed by the band scale, keeping a positive bandwidth
+    Math.max(container.width - leftInset, 0), smSpec?.style?.horizontalPanelPadding).bandwidth;
     return (0,_utils_bbox_canvas_text_bbox_calculator__WEBPACK_IMPORTED_MODULE_8__.withTextMeasure)((textMeasure) => {
         const isLegendHorizontal = (0,_utils_legend__WEBPACK_IMPORTED_MODULE_9__.isHorizontalLegend)(legendSize.position);
         const legendWidth = !isLegendHorizontal ? legendSize.width + legendSize.margin * 2 : 0;
@@ -43815,10 +44029,20 @@ const computeAxesSizesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MOD
         };
         const xAxisTitleVerticalSize = (0,_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getTextSizeDimension)(xAxisTitle, axisTitleStyle, textMeasure, 'height');
         const xAxisPanelTitleVerticalSize = (0,_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getTextSizeDimension)(xAxisTitle, axisPanelTitleStyle, textMeasure, 'height', !smSpec?.splitHorizontally);
-        const xAxis = (0,_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getXAxisSize)(!(0,_layout_viewmodel_viewmodel__WEBPACK_IMPORTED_MODULE_10__.isRasterTimeScale)(xScale), heatmap.xAxisLabel, xAxisLabelFormatter, xValues, textMeasure, panelWidth - legendWidth - heatmap.grid.stroke.width / 2 - chartPaddings.right - chartMargins.right, [
+        // the axis must stay shorter than this to leave room for the cells
+        const plotHeight = container.height -
+            xAxisTitleVerticalSize -
+            xAxisPanelTitleVerticalSize -
+            legendHeight -
+            heatmap.grid.stroke.width / 2 -
+            chartPaddings.top -
+            chartPaddings.bottom -
+            chartMargins.top -
+            chartMargins.bottom;
+        const xAxis = (0,_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getXAxisSize)(isCategoricalScale, heatmap.xAxisLabel, xAxisLabelFormatter, xValues, textMeasure, panelWidth - legendWidth - heatmap.grid.stroke.width / 2 - chartPaddings.right - chartMargins.right, [
             yAxisTitleHorizontalSize + yAxisPanelTitleHorizontalSize + yAxis.width,
             0, // this can be used if we have a right Y axis
-        ]);
+        ], xAxisShowOverlappingLabels, plotHeight);
         return {
             yAxis,
             xAxis,
@@ -43907,10 +44131,13 @@ const computeChartDimensionsSelector = (0,_state_create_selector__WEBPACK_IMPORT
 /* harmony export */ });
 /* harmony import */ var _compute_axes_sizes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./compute_axes_sizes */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_axes_sizes.ts");
 /* harmony import */ var _compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./compute_chart_dimensions */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_dimensions.ts");
-/* harmony import */ var _common_panel_utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../common/panel_utils */ "../packages/charts/src/common/panel_utils.ts");
-/* harmony import */ var _state_create_selector__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../state/create_selector */ "../packages/charts/src/state/create_selector.ts");
-/* harmony import */ var _state_selectors_compute_small_multiple_scales__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../state/selectors/compute_small_multiple_scales */ "../packages/charts/src/state/selectors/compute_small_multiple_scales.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get_heatmap_spec */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_spec.ts");
+/* harmony import */ var _get_heatmap_table__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./get_heatmap_table */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_table.ts");
+/* harmony import */ var _common_panel_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../common/panel_utils */ "../packages/charts/src/common/panel_utils.ts");
+/* harmony import */ var _state_create_selector__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/create_selector */ "../packages/charts/src/state/create_selector.ts");
+/* harmony import */ var _state_selectors_compute_small_multiple_scales__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/compute_small_multiple_scales */ "../packages/charts/src/state/selectors/compute_small_multiple_scales.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _utils_axis__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../utils/axis */ "../packages/charts/src/chart_types/heatmap/state/utils/axis.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -43924,12 +44151,22 @@ const computeChartDimensionsSelector = (0,_state_create_selector__WEBPACK_IMPORT
 
 
 
+
+
+
 /**
  * Returns grid and axes sizes and positions.
  * @internal
  */
-const computeChartElementSizesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_3__.createCustomCachedSelector)([_compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_1__.computeChartDimensionsSelector, _compute_axes_sizes__WEBPACK_IMPORTED_MODULE_0__.computeAxesSizesSelector, _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_5__.getChartThemeSelector, _state_selectors_compute_small_multiple_scales__WEBPACK_IMPORTED_MODULE_4__.computeSmallMultipleScalesSelector], ({ chartDimensions }, axesSizes, { heatmap }, smScales) => {
-    const panelHeight = (0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_2__.getPanelSize)(smScales).height;
+const computeChartElementSizesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_5__.createCustomCachedSelector)([
+    _compute_chart_dimensions__WEBPACK_IMPORTED_MODULE_1__.computeChartDimensionsSelector,
+    _compute_axes_sizes__WEBPACK_IMPORTED_MODULE_0__.computeAxesSizesSelector,
+    _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__.getChartThemeSelector,
+    _state_selectors_compute_small_multiple_scales__WEBPACK_IMPORTED_MODULE_6__.computeSmallMultipleScalesSelector,
+    _get_heatmap_table__WEBPACK_IMPORTED_MODULE_3__.getHeatmapTableSelector,
+    _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_2__.getHeatmapSpecSelector,
+], ({ chartDimensions }, axesSizes, { heatmap }, smScales, { yValues }, { yAxisShowOverlappingLabels }) => {
+    const panelHeight = (0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.getPanelSize)(smScales).height;
     const grid = {
         width: axesSizes.xAxis.width,
         height: panelHeight,
@@ -43952,6 +44189,9 @@ const computeChartElementSizesSelector = (0,_state_create_selector__WEBPACK_IMPO
         yAxis,
         xAxis,
         xAxisTickCadence: axesSizes.xAxis.tickCadence,
+        yAxisTickCadence: yAxisShowOverlappingLabels
+            ? 1
+            : (0,_utils_axis__WEBPACK_IMPORTED_MODULE_8__.getYAxisTickCadence)(heatmap.yAxisLabel, panelHeight, yValues.length),
         xLabelRotation: axesSizes.xAxis.minRotation,
     };
 });
@@ -44265,15 +44505,14 @@ const getPointerCursorSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MOD
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getDebugStateSelector: () => (/* binding */ getDebugStateSelector)
 /* harmony export */ });
-/* harmony import */ var _compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./compute_chart_element_sizes */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_chart_element_sizes.ts");
-/* harmony import */ var _compute_legend__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./compute_legend */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_legend.ts");
-/* harmony import */ var _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get_heatmap_spec */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_spec.ts");
-/* harmony import */ var _get_highlighted_area__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./get_highlighted_area */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_area.ts");
-/* harmony import */ var _get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./get_per_panel_heatmap_geometries */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_per_panel_heatmap_geometries.ts");
-/* harmony import */ var _common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../common/color_library_wrappers */ "../packages/charts/src/common/color_library_wrappers.ts");
-/* harmony import */ var _state_create_selector__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/create_selector */ "../packages/charts/src/state/create_selector.ts");
-/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _compute_legend__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./compute_legend */ "../packages/charts/src/chart_types/heatmap/state/selectors/compute_legend.ts");
+/* harmony import */ var _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./get_heatmap_spec */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_heatmap_spec.ts");
+/* harmony import */ var _get_highlighted_area__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./get_highlighted_area */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_highlighted_area.ts");
+/* harmony import */ var _get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./get_per_panel_heatmap_geometries */ "../packages/charts/src/chart_types/heatmap/state/selectors/get_per_panel_heatmap_geometries.ts");
+/* harmony import */ var _common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../common/color_library_wrappers */ "../packages/charts/src/common/color_library_wrappers.ts");
+/* harmony import */ var _state_create_selector__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../state/create_selector */ "../packages/charts/src/state/create_selector.ts");
+/* harmony import */ var _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../state/selectors/get_chart_theme */ "../packages/charts/src/state/selectors/get_chart_theme.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -44289,22 +44528,21 @@ const getPointerCursorSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MOD
 
 
 
-
 /**
  * Returns a stringified version of the `debugState`
  * @internal
  */
-const getDebugStateSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_6__.createCustomCachedSelector)([
-    _get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_4__.getPerPanelHeatmapGeometries,
-    _compute_legend__WEBPACK_IMPORTED_MODULE_1__.computeLegendSelector,
-    _get_highlighted_area__WEBPACK_IMPORTED_MODULE_3__.getHighlightedAreaSelector,
-    _get_highlighted_area__WEBPACK_IMPORTED_MODULE_3__.getHighlightedDataSelector,
-    _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_7__.getChartThemeSelector,
-    _compute_chart_element_sizes__WEBPACK_IMPORTED_MODULE_0__.computeChartElementSizesSelector,
-    _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_2__.getHeatmapSpecSelector,
-], (geoms, legend, pickedArea, highlightedData, { heatmap }, { xAxisTickCadence }, { xAxisTitle, yAxisTitle }) => {
+const getDebugStateSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE_5__.createCustomCachedSelector)([
+    _get_per_panel_heatmap_geometries__WEBPACK_IMPORTED_MODULE_3__.getPerPanelHeatmapGeometries,
+    _compute_legend__WEBPACK_IMPORTED_MODULE_0__.computeLegendSelector,
+    _get_highlighted_area__WEBPACK_IMPORTED_MODULE_2__.getHighlightedAreaSelector,
+    _get_highlighted_area__WEBPACK_IMPORTED_MODULE_2__.getHighlightedDataSelector,
+    _state_selectors_get_chart_theme__WEBPACK_IMPORTED_MODULE_6__.getChartThemeSelector,
+    _get_heatmap_spec__WEBPACK_IMPORTED_MODULE_1__.getHeatmapSpecSelector,
+], (geoms, legend, pickedArea, highlightedData, { heatmap }, { xAxisTitle, yAxisTitle }) => {
     const heatmapViewModel = geoms.heatmapViewModels[0];
-    const xAxisValues = heatmapViewModel?.xValues.filter((_, i) => i % xAxisTickCadence === 0) ?? [];
+    const xAxisValues = heatmapViewModel?.xValues.filter(({ visible }) => visible) ?? [];
+    const yAxisValues = heatmapViewModel?.yValues.filter(({ visible }) => visible) ?? [];
     return {
         // Common debug state
         legend: getLegendState(legend),
@@ -44312,7 +44550,7 @@ const getDebugStateSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE
             x: [
                 {
                     id: 'x',
-                    position: _utils_common__WEBPACK_IMPORTED_MODULE_8__.Position.Left,
+                    position: _utils_common__WEBPACK_IMPORTED_MODULE_7__.Position.Left,
                     labels: xAxisValues.map(({ text }) => text),
                     values: xAxisValues.map(({ value }) => value),
                     // vertical lines
@@ -44324,9 +44562,9 @@ const getDebugStateSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE
             y: [
                 {
                     id: 'y',
-                    position: _utils_common__WEBPACK_IMPORTED_MODULE_8__.Position.Bottom,
-                    labels: (heatmapViewModel?.yValues ?? []).map(({ text }) => text),
-                    values: (heatmapViewModel?.yValues ?? []).map(({ value }) => value),
+                    position: _utils_common__WEBPACK_IMPORTED_MODULE_7__.Position.Bottom,
+                    labels: yAxisValues.map(({ text }) => text),
+                    values: yAxisValues.map(({ value }) => value),
                     // horizontal lines
                     gridlines: (heatmapViewModel?.gridLines?.y ?? []).map((line) => ({ x: line.x2, y: line.y1 })),
                     ...(yAxisTitle ? { title: yAxisTitle } : {}),
@@ -44339,7 +44577,7 @@ const getDebugStateSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODULE
                 x: cell.x,
                 y: cell.y,
                 datum: cell.datum,
-                fill: (0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_5__.RGBATupleToString)(cell.fill.color),
+                fill: (0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_4__.RGBATupleToString)(cell.fill.color),
                 formatted: cell.formatted,
                 value: cell.value,
                 valueShown: heatmap.cell.label.visible && Number.isFinite(vm.cellFontSize(cell)),
@@ -45588,14 +45826,16 @@ const getTooltipInfoSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODUL
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getTextSizeDimension: () => (/* binding */ getTextSizeDimension),
 /* harmony export */   getXAxisSize: () => (/* binding */ getXAxisSize),
-/* harmony export */   getYAxisHorizontalUsedSpace: () => (/* binding */ getYAxisHorizontalUsedSpace)
+/* harmony export */   getYAxisHorizontalUsedSpace: () => (/* binding */ getYAxisHorizontalUsedSpace),
+/* harmony export */   getYAxisTickCadence: () => (/* binding */ getYAxisTickCadence)
 /* harmony export */ });
 /* harmony import */ var d3_scale__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! d3-scale */ "../node_modules/.pnpm/d3-scale@3.3.0/node_modules/d3-scale/src/band.js");
 /* harmony import */ var _common_math__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../common/math */ "../packages/charts/src/common/math.ts");
 /* harmony import */ var _common_vectors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../common/vectors */ "../packages/charts/src/common/vectors.ts");
-/* harmony import */ var _solvers_screenspace_marker_scale_compressor__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../solvers/screenspace_marker_scale_compressor */ "../packages/charts/src/solvers/screenspace_marker_scale_compressor.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_dimensions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/dimensions */ "../packages/charts/src/utils/dimensions.ts");
+/* harmony import */ var _solvers_label_overlaps__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../solvers/label_overlaps */ "../packages/charts/src/solvers/label_overlaps.ts");
+/* harmony import */ var _solvers_screenspace_marker_scale_compressor__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../solvers/screenspace_marker_scale_compressor */ "../packages/charts/src/solvers/screenspace_marker_scale_compressor.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_dimensions__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../utils/dimensions */ "../packages/charts/src/utils/dimensions.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -45609,27 +45849,41 @@ const getTooltipInfoSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODUL
 
 
 
+
 /** @internal */
 function getYAxisHorizontalUsedSpace(yValues, style, formatter, textMeasure) {
     if (!style.visible) {
         return 0;
     }
-    if (typeof style.width === 'number' && (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(style.width)) {
+    if (typeof style.width === 'number' && (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(style.width)) {
         return style.width;
     }
     // account for the space required to show the longest Y axis label
     const longestLabelWidth = yValues.reduce((acc, value) => {
         const { width } = textMeasure(formatter(value), style, style.fontSize);
-        return Math.max(width + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.horizontalPad)(style.padding), acc);
+        return Math.max(width + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.horizontalPad)(style.padding), acc);
     }, 0);
     return style.width === 'auto' ? longestLabelWidth : Math.min(longestLabelWidth, style.width.max);
+}
+/**
+ * Returns how many Y rows sit between two visible labels.
+ * The labels are identical and evenly spaced, so the cadence is the label height divided by the row height.
+ * @internal
+ */
+function getYAxisTickCadence(style, panelHeight, valuesCount) {
+    const rowHeight = panelHeight / valuesCount;
+    if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(rowHeight) || rowHeight <= 0) {
+        return 1;
+    }
+    const labelHeight = style.fontSize + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.verticalPad)(style.padding);
+    return Math.min(valuesCount, Math.max(1, Math.ceil(labelHeight / rowHeight)));
 }
 /** @internal */
 function getTextSizeDimension(text, style, textMeasure, param, hidden = false) {
     if (!style.visible || text === '' || hidden) {
         return 0;
     }
-    const textPadding = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.innerPad)(style.padding) + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.outerPad)(style.padding);
+    const textPadding = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.innerPad)(style.padding) + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.outerPad)(style.padding);
     if (param === 'height') {
         return style.fontSize + textPadding;
     }
@@ -45642,7 +45896,7 @@ function getTextSizeDimension(text, style, textMeasure, param, hidden = false) {
     return textBox.width + textPadding;
 }
 /** @internal */
-function getXAxisSize(isCategoricalScale, style, formatter, labels, textMeasure, containerWidth, surroundingSpace) {
+function getXAxisSize(isCategoricalScale, style, formatter, labels, textMeasure, containerWidth, surroundingSpace, showOverlappingLabels, maxHeight = Infinity) {
     if (!style.visible) {
         return {
             height: 0,
@@ -45659,12 +45913,11 @@ function getXAxisSize(isCategoricalScale, style, formatter, labels, textMeasure,
     const alignmentOffset = isCategoricalScale ? normalizedScale.bandwidth() / 2 : 0;
     const scale = (d) => (normalizedScale(d) ?? 0) + alignmentOffset;
     // use positive angle from 0 to 90 only
-    const rotationRad = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.degToRad)(style.rotation);
+    const rotationRad = (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.degToRad)(style.rotation);
     const measuredLabels = labels.map((label) => ({
         ...textMeasure(formatter(label), style, style.fontSize),
         label,
     }));
-    // don't filter ticks if categorical scale or with rotated labels
     if (isCategoricalScale || isRotated) {
         const maxLabelBBox = measuredLabels.reduce((acc, curr) => {
             return {
@@ -45678,35 +45931,171 @@ function getXAxisSize(isCategoricalScale, style, formatter, labels, textMeasure,
         const optimalRotation = scaleStep > maxLabelBBox.width ? 0 : Math.asin(Math.min(maxLabelBBox.height / scaleStep, 1));
         // if the current requested rotation is not at least bigger then the optimal one, recalculate the compression
         // using the optimal one forcing the rotation to be without overlaps
-        const { width, height, left, right, minRotation } = {
-            ...(rotationRad !== 0 && optimalRotation > rotationRad
-                ? computeCompressedScale(style, scale, measuredLabels, containerWidth, surroundingSpace, alignment, optimalRotation)
-                : compressedScale),
-            minRotation: isRotated ? Math.max(optimalRotation, rotationRad) : 0,
+        const minRotation = isRotated ? Math.max(optimalRotation, rotationRad) : 0;
+        const dimension = minRotation === rotationRad
+            ? compressedScale
+            : computeCompressedScale(style, scale, measuredLabels, containerWidth, surroundingSpace, alignment, minRotation);
+        // The flag only applies to categorical scales: rotated time labels are never thinned.
+        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(dimension.width) || !isCategoricalScale || showOverlappingLabels) {
+            return axisSizeFromCompression(dimension, 1, minRotation, containerWidth, surroundingSpace);
+        }
+        // refit with only the labels kept at each cadence, so a hidden label no longer sets the width or insets.
+        // a label that sets the right edge is already inside the fitted bound
+        let thinnedAxis;
+        const getThinnedAxis = () => {
+            if (thinnedAxis)
+                return thinnedAxis;
+            const fitted = fitCompressedScaleByCadence({
+                style,
+                scale,
+                labels: measuredLabels,
+                containerWidth,
+                surroundingSpace,
+                alignment,
+                rotation: minRotation,
+                dimension,
+                hideRightOverflow: false,
+                skipLastPairOverlap: false,
+            });
+            thinnedAxis = axisSizeFromCompression(fitted.dimension, fitted.tickCadence, minRotation, containerWidth, surroundingSpace);
+            return thinnedAxis;
         };
-        const validCompression = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(width);
-        return {
-            height: validCompression ? height : 0,
-            width: validCompression ? width : Math.max(containerWidth - surroundingSpace[0] - surroundingSpace[1], 0),
-            left: validCompression ? left : surroundingSpace[0],
-            right: validCompression ? right : surroundingSpace[1],
-            tickCadence: validCompression ? 1 : NaN,
-            minRotation,
-        };
+        // The thinned labels keep the first one and can be steeper, so they don't always take less height
+        const leavesRoomForCells = (allLabels) => allLabels.height < maxHeight || allLabels.height <= getThinnedAxis().height;
+        // A slanted label's horizontal box overlaps its neighbor before the text does, so rotated labels
+        // stay visible if a higher rotation clears their rotated boxes on the rendered panel.
+        if (isRotated) {
+            const compress = (rotation) => rotation === minRotation
+                ? dimension
+                : computeCompressedScale(style, scale, measuredLabels, containerWidth, surroundingSpace, alignment, rotation);
+            const panelStep = (containerWidth - surroundingSpace[0] - surroundingSpace[1]) / labels.length;
+            const clearingRotation = getClearingRotation(measuredLabels, panelStep, rotationRad);
+            if (clearingRotation !== undefined) {
+                const clearing = compress(clearingRotation);
+                if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(clearing.width)) {
+                    // The panel is shifted right by the axis left offset but keeps its width, so a label protruding past
+                    // the surrounding space pushes the last cells off the container.
+                    if (clearing.left <= surroundingSpace[0] && leavesRoomForCells(clearing)) {
+                        return axisSizeFromCompression(clearing, 1, clearingRotation, containerWidth, surroundingSpace);
+                    }
+                    // A steeper rotation protrudes less: keep every label at the smallest rotation that clears them
+                    // without shifting the panel further than the thinned labels would.
+                    const thinned = getThinnedAxis();
+                    const fittingRotation = getFittingRotation(compress, clearingRotation, thinned.left);
+                    const rotation = fittingRotation === undefined ? undefined : getClearingRotation(measuredLabels, panelStep, fittingRotation);
+                    const fitting = rotation === undefined ? undefined : compress(rotation);
+                    if (rotation !== undefined && fitting && fitsWithin(fitting, thinned.left) && leavesRoomForCells(fitting)) {
+                        return axisSizeFromCompression(fitting, 1, rotation, containerWidth, surroundingSpace);
+                    }
+                    return thinned;
+                }
+            }
+        }
+        return getThinnedAxis();
     }
-    // TODO refactor and move to monotonic hill climber and no mutations
-    // reduce the tick cadence on time scale to avoid overlaps and overflows
+    const compressedScale = computeCompressedScale(style, scale, measuredLabels, containerWidth, surroundingSpace, alignment, rotationRad);
+    // a time label that sets the right edge still draws past the container
+    const fitted = fitCompressedScaleByCadence({
+        style,
+        scale,
+        labels: measuredLabels,
+        containerWidth,
+        surroundingSpace,
+        alignment,
+        rotation: rotationRad,
+        dimension: compressedScale,
+        hideRightOverflow: true,
+        skipLastPairOverlap: true,
+    });
+    return axisSizeFromCompression(fitted.dimension, fitted.tickCadence, rotationRad, containerWidth, surroundingSpace);
+}
+/** absorbs the rounding of `step * sin(asin(height / step))`, which can land just under `height` */
+const ROTATED_LABEL_CLEARANCE_EPSILON = 1e-6;
+/**
+ * True if two right aligned label boxes, rotated by `rotation` and `step` pixels apart horizontally, don't intersect.
+ * The boxes clear each other when the step projected on the label direction exceeds the width of the next label,
+ * that extends backward from its anchor, or the step projected on the label normal exceeds their average height.
+ */
+function rotatedLabelsClear(step, rotation, previous, next) {
+    return (step * Math.sin(rotation) + ROTATED_LABEL_CLEARANCE_EPSILON >= (previous.height + next.height) / 2 ||
+        step * Math.cos(rotation) + ROTATED_LABEL_CLEARANCE_EPSILON >= next.width);
+}
+/**
+ * Returns the smallest rotation, from `rotation` up to 90°, that clears every pair of neighboring labels
+ * placed `step` pixels apart, or `undefined` if they collide even when vertical.
+ * Raising the rotation only helps through the label normal, so the candidates are the requested rotation
+ * and the angles where the step projected on the normal reaches the height of a pair.
+ */
+function getClearingRotation(labels, step, rotation) {
+    if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(step) || step <= 0)
+        return undefined;
+    const candidates = new Set([rotation]);
+    for (let i = 1; i < labels.length; i++) {
+        const previous = labels[i - 1];
+        const next = labels[i];
+        if (!previous || !next)
+            continue;
+        const angle = Math.asin(Math.min((previous.height + next.height) / 2 / step, 1));
+        if (angle > rotation)
+            candidates.add(angle);
+    }
+    return [...candidates]
+        .sort((a, b) => a - b)
+        .find((candidate) => labels.every((label, i) => {
+        const previous = labels[i - 1];
+        return !previous || rotatedLabelsClear(step, candidate, previous, label);
+    }));
+}
+const FITTING_ROTATION_BISECTION_STEPS = 16;
+function fitsWithin(dimension, maxLeft) {
+    return (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(dimension.width) && dimension.left <= maxLeft;
+}
+/**
+ * Returns the smallest rotation, from `rotation` up to 90°, whose compressed scale doesn't start after `maxLeft`,
+ * or `undefined` if not even vertical labels fit. Steeper labels protrude less, so it is found by bisection.
+ */
+function getFittingRotation(compress, rotation, maxLeft) {
+    if (fitsWithin(compress(rotation), maxLeft))
+        return rotation;
+    if (!fitsWithin(compress(Math.PI / 2), maxLeft))
+        return undefined;
+    let low = rotation;
+    let high = Math.PI / 2;
+    for (let i = 0; i < FITTING_ROTATION_BISECTION_STEPS; i++) {
+        const middle = (low + high) / 2;
+        if (fitsWithin(compress(middle), maxLeft))
+            high = middle;
+        else
+            low = middle;
+    }
+    return high;
+}
+/**
+ * Increases the tick cadence until the visible labels fit in the container.
+ * Each attempt compresses the scale with only the labels that stay visible,
+ * so hidden labels stop taking width and insets.
+ */
+function fitCompressedScaleByCadence({ style, scale, labels, containerWidth, surroundingSpace, alignment, rotation, dimension, hideRightOverflow, skipLastPairOverlap, }) {
     let tickCadence = 1;
-    let dimension = computeCompressedScale(style, scale, measuredLabels, containerWidth, surroundingSpace, alignment, rotationRad);
-    for (let i = 1; i < measuredLabels.length; i++) {
-        if ((!dimension.overlaps && !dimension.overflow.right) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(dimension.width)) {
+    let fitted = dimension;
+    // TODO refactor and move to monotonic hill climber and no mutations
+    for (let i = 1; i < labels.length; i++) {
+        // overflow.right names the label that set the compressed right edge. On a time axis that
+        // label still sticks past the container, so the cadence has to rise. On a categorical axis
+        // the edge is already the fitted bound, and a label that sets it without overlapping stays visible.
+        const exceedsRightBound = hideRightOverflow && fitted.overflow.right;
+        const checkedSpans = skipLastPairOverlap ? fitted.labelSpans.slice(0, -1) : fitted.labelSpans;
+        if ((!(0,_solvers_label_overlaps__WEBPACK_IMPORTED_MODULE_3__.hasOverlappingLabels)(checkedSpans) && !exceedsRightBound) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(fitted.width)) {
             break;
         }
-        dimension = computeCompressedScale(style, scale, measuredLabels.filter((_, index) => index % (i + 1) === 0), containerWidth, surroundingSpace, alignment, rotationRad);
+        fitted = computeCompressedScale(style, scale, labels.filter((_, index) => index % (i + 1) === 0), containerWidth, surroundingSpace, alignment, rotation);
         tickCadence++;
     }
+    return { dimension: fitted, tickCadence };
+}
+function axisSizeFromCompression(dimension, tickCadence, minRotation, containerWidth, surroundingSpace) {
     // hide the axis because there is no space for labels
-    if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(dimension.width)) {
+    if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(dimension.width)) {
         return {
             // hide the whole axis
             height: 0,
@@ -45715,13 +46104,16 @@ function getXAxisSize(isCategoricalScale, style, formatter, labels, textMeasure,
             right: surroundingSpace[1],
             // hide all ticks
             tickCadence: NaN,
-            minRotation: rotationRad,
+            minRotation,
         };
     }
     return {
-        ...dimension,
+        height: dimension.height,
+        width: dimension.width,
+        left: dimension.left,
+        right: dimension.right,
         tickCadence,
-        minRotation: rotationRad,
+        minRotation,
     };
 }
 function computeCompressedScale(style, scale, labels, containerWidth, surroundingSpace, alignment, rotation) {
@@ -45738,7 +46130,6 @@ function computeCompressedScale(style, scale, labels, containerWidth, surroundin
         // find the rotated bounding box
         const x = (0,_common_math__WEBPACK_IMPORTED_MODULE_1__.extent)(rotatedVectors.map((v) => v[0]));
         const y = (0,_common_math__WEBPACK_IMPORTED_MODULE_1__.extent)(rotatedVectors.map((v) => v[1]));
-        acc.wMax = Math.max(acc.wMax, Math.abs(x[1] - x[0]));
         acc.hMax = Math.max(acc.hMax, Math.abs(y[1] - y[0]));
         // describe the item width as the left and right vector size from the rotation origin
         acc.itemsPerSideSize.push([Math.abs(x[0]), Math.abs(x[1])]);
@@ -45746,34 +46137,28 @@ function computeCompressedScale(style, scale, labels, containerWidth, surroundin
         const domainPosition = scale(label);
         acc.domainPositions.push(domainPosition);
         return acc;
-    }, { wMax: -Infinity, hMax: -Infinity, itemsPerSideSize: [], domainPositions: [] });
+    }, { hMax: -Infinity, itemsPerSideSize: [], domainPositions: [] });
     // account for the left and right space (Y axes, overflows etc)
     const globalDomainPositions = [0, ...domainPositions, 1];
     const globalItemWidth = [[surroundingSpace[0], 0], ...itemsPerSideSize, [0, surroundingSpace[1]]];
-    const { scaleMultiplier, bounds } = (0,_solvers_screenspace_marker_scale_compressor__WEBPACK_IMPORTED_MODULE_3__.screenspaceMarkerScaleCompressor)(globalDomainPositions, globalItemWidth, containerWidth);
-    // check label overlaps using the computed compressed scale
-    const overlaps = itemsPerSideSize.some(([, rightSide], i) => {
-        if (i >= itemsPerSideSize.length - 2) {
-            return false;
-        }
-        const currentItemRightSide = (domainPositions[i] ?? 0) * scaleMultiplier + rightSide + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.pad)(style.padding, 'right');
-        const nextItemLeftSize = (domainPositions[i + 1] ?? 0) * scaleMultiplier -
-            (itemsPerSideSize[i + 1]?.[0] ?? 0) -
-            (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.pad)(style.padding, 'left');
-        return currentItemRightSide > nextItemLeftSize;
-    });
-    const leftMargin = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(bounds[0])
+    const { scaleMultiplier, bounds } = (0,_solvers_screenspace_marker_scale_compressor__WEBPACK_IMPORTED_MODULE_4__.screenspaceMarkerScaleCompressor)(globalDomainPositions, globalItemWidth, containerWidth);
+    const leftMargin = (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(bounds[0])
         ? (globalItemWidth[bounds[0]]?.[0] ?? 0) - scaleMultiplier * (globalDomainPositions[bounds[0]] ?? 0)
         : 0;
-    const rightMargin = (0,_utils_common__WEBPACK_IMPORTED_MODULE_4__.isFiniteNumber)(bounds[1]) ? globalItemWidth[bounds[1]]?.[1] ?? 0 : 0;
+    const rightMargin = (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(bounds[1]) ? globalItemWidth[bounds[1]]?.[1] ?? 0 : 0;
+    const labelSpans = itemsPerSideSize.map(([leftSide, rightSide], i) => ({
+        position: (domainPositions[i] ?? 0) * scaleMultiplier,
+        before: leftSide + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.pad)(style.padding, 'left'),
+        after: rightSide + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.pad)(style.padding, 'right'),
+    }));
     return {
         // the horizontal space
         width: scaleMultiplier,
         right: rightMargin,
         left: leftMargin,
         // the height represent the height of the max rotated bbox plus the padding and the vertical position of the rotation origin
-        height: hMax + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_5__.pad)(style.padding, 'top') + style.fontSize / 2,
-        overlaps,
+        height: hMax + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_6__.pad)(style.padding, 'top') + style.fontSize / 2,
+        labelSpans,
         overflow: {
             // true if a label exist protrude to the left making the scale shrink from the left
             // the current check is based on the way we construct globalItemWidth and globalDomainPositions
@@ -55640,10 +56025,11 @@ const getMaxLabelDimensions = (ticks) => {
 /* harmony import */ var _scales__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../scales */ "../packages/charts/src/scales/scale_continuous.ts");
 /* harmony import */ var _scales_constants__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../scales/constants */ "../packages/charts/src/scales/constants.ts");
 /* harmony import */ var _scales_types__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../scales/types */ "../packages/charts/src/scales/types.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/axis_type_utils */ "../packages/charts/src/chart_types/xy_chart/utils/axis_type_utils.ts");
-/* harmony import */ var _utils_scales__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/scales */ "../packages/charts/src/chart_types/xy_chart/utils/scales.ts");
-/* harmony import */ var _timeslip_multilayer_ticks__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../timeslip/multilayer_ticks */ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/multilayer_ticks.ts");
+/* harmony import */ var _solvers_label_overlaps__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../solvers/label_overlaps */ "../packages/charts/src/solvers/label_overlaps.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/axis_type_utils */ "../packages/charts/src/chart_types/xy_chart/utils/axis_type_utils.ts");
+/* harmony import */ var _utils_scales__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/scales */ "../packages/charts/src/chart_types/xy_chart/utils/scales.ts");
+/* harmony import */ var _timeslip_multilayer_ticks__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../timeslip/multilayer_ticks */ "../packages/charts/src/chart_types/xy_chart/axes/timeslip/multilayer_ticks.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -55660,9 +56046,10 @@ const getMaxLabelDimensions = (ticks) => {
 
 
 
+
 const USE_ADAPTIVE_TICK_COUNT = true;
 function axisMinMax(axisPosition, chartRotation, { width, height }) {
-    const horizontal = (0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_6__.isHorizontalAxis)(axisPosition);
+    const horizontal = (0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_7__.isHorizontalAxis)(axisPosition);
     const flipped = horizontal
         ? chartRotation === -90 || chartRotation === 180
         : chartRotation === 90 || chartRotation === 180;
@@ -55670,7 +56057,7 @@ function axisMinMax(axisPosition, chartRotation, { width, height }) {
 }
 function getDirectionFn({ type }) {
     return type === _scales_constants__WEBPACK_IMPORTED_MODULE_3__.ScaleType.Ordinal
-        ? (label) => ((0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isRTLString)(label) ? 'rtl' : 'ltr') // depends on label
+        ? (label) => ((0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.isRTLString)(label) ? 'rtl' : 'ltr') // depends on label
         : () => 'ltr'; // always use ltr
 }
 /** @internal */
@@ -55679,14 +56066,14 @@ function generateTicks(scale, ticks, offset, layoutTickLabel, formatTickLabel, l
     const isContinuous = (0,_scales_types__WEBPACK_IMPORTED_MODULE_4__.isContinuousScale)(scale);
     return ticks.reduce((acc, value, i) => {
         const label = formatTickLabel(value);
-        if (typeof value === 'number' && !(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(value))
+        if (typeof value === 'number' && !(0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.isFiniteNumber)(value))
             return acc;
         const domainClampedValue = isContinuous && typeof value === 'number' ? Math.max(value, scale.domain[0]) : value;
-        if (typeof domainClampedValue === 'number' && !(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(domainClampedValue))
+        if (typeof domainClampedValue === 'number' && !(0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.isFiniteNumber)(domainClampedValue))
             return acc;
         const position = scale.scale(value) + offset;
         const domainClampedPosition = scale.scale(domainClampedValue) + offset;
-        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(position) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.isFiniteNumber)(domainClampedPosition))
+        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.isFiniteNumber)(position) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.isFiniteNumber)(domainClampedPosition))
             return acc;
         const layout = layoutTickLabel(label);
         if (layer === 0 && i === 0 && position < domainClampedPosition)
@@ -55761,25 +56148,24 @@ function getVisibleTicks(axisSpec, layoutTickLabel, formatTickLabel, totalBarsIn
     const bypassOverlapCheck = showOverlappingLabels || multilayerTimeAxis || labelsHidden;
     if (bypassOverlapCheck)
         return allTicks;
+    const vertical = (0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_7__.isVerticalAxis)(position);
+    const tickLabelFits = (0,_solvers_label_overlaps__WEBPACK_IMPORTED_MODULE_5__.createGreedyLabelFitter)(_labels__WEBPACK_IMPORTED_MODULE_0__.MIN_LABEL_GAP);
     return allTicks
         .slice()
         .sort((a, b) => a.position - b.position)
-        .reduce((prev, tick) => {
-        const requiredSpace = ((0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_6__.isVerticalAxis)(position) ? tick.layout.bboxHeight : tick.layout.bboxWidth) / 2;
-        const tickLabelFits = tick.position >= prev.occupiedSpace + requiredSpace + _labels__WEBPACK_IMPORTED_MODULE_0__.MIN_LABEL_GAP;
-        if (tickLabelFits || showOverlappingTicks) {
-            prev.visibleTicks.push(tickLabelFits ? tick : (0,_labels__WEBPACK_IMPORTED_MODULE_0__.withoutTickLabel)(tick));
-            if (tickLabelFits)
-                prev.occupiedSpace = tick.position + requiredSpace;
+        .reduce((visibleTicks, tick) => {
+        const requiredSpace = (vertical ? tick.layout.bboxHeight : tick.layout.bboxWidth) / 2;
+        if (tickLabelFits(tick.position, requiredSpace, requiredSpace)) {
+            visibleTicks.push(tick);
         }
-        else if (adaptiveTickCount && !tickLabelFits && !showOverlappingTicks) {
-            prev.visibleTicks.push((0,_labels__WEBPACK_IMPORTED_MODULE_0__.withoutTickLabel)(tick));
+        else if (showOverlappingTicks || adaptiveTickCount) {
+            visibleTicks.push((0,_labels__WEBPACK_IMPORTED_MODULE_0__.withoutTickLabel)(tick));
         }
-        return prev;
-    }, { visibleTicks: [], occupiedSpace: -Infinity }).visibleTicks;
+        return visibleTicks;
+    }, []);
 }
 function getVisibleTickSet(scale, layoutTickLabel, formatTickLabel, { rotation: chartRotation }, axisSpec, groupCount, histogramMode, layer, detailedLayer, ticks, adaptiveTickCount, multilayerTimeAxis = false, showGrid = true, labelsHidden = false) {
-    const vertical = (0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_6__.isVerticalAxis)(axisSpec.position);
+    const vertical = (0,_utils_axis_type_utils__WEBPACK_IMPORTED_MODULE_7__.isVerticalAxis)(axisSpec.position);
     const somehowRotated = (vertical && chartRotation === -90) || (!vertical && chartRotation === 180);
     const rotationOffset = histogramMode && somehowRotated ? scale.step : 0; // todo find the true cause of the this offset issue
     return getVisibleTicks(axisSpec, layoutTickLabel, formatTickLabel, groupCount, rotationOffset, scale, histogramMode, layer, detailedLayer, ticks, adaptiveTickCount, multilayerTimeAxis, showGrid, labelsHidden);
@@ -55811,7 +56197,7 @@ function computeVisibleTickSets(textMeasure, { rotation: chartRotation, locale, 
             };
         };
         const getScale = (desiredTickCount) => isXAxis
-            ? (0,_utils_scales__WEBPACK_IMPORTED_MODULE_7__.computeXScale)({
+            ? (0,_utils_scales__WEBPACK_IMPORTED_MODULE_8__.computeXScale)({
                 xDomain: { ...xDomain, desiredTickCount },
                 totalBarsInCluster: totalGroupsCount,
                 range,
@@ -55880,7 +56266,7 @@ function computeVisibleTickSets(textMeasure, { rotation: chartRotation, locale, 
             const scale = getScale(0); // the scale is only needed for its non-tick props like step, bandwidth, ...
             if (!scale || !(0,_scales_types__WEBPACK_IMPORTED_MODULE_4__.isContinuousScale)(scale))
                 throw new Error('Scale generation for the multilayer axis failed');
-            return acc.set(axisId, (0,_timeslip_multilayer_ticks__WEBPACK_IMPORTED_MODULE_8__.multilayerAxisEntry)(xDomain, isXAxis && xDomain.isBandScale && enableHistogramMode, range, timeAxisLayerCount, scale, getMeasuredTicks, locale, dow));
+            return acc.set(axisId, (0,_timeslip_multilayer_ticks__WEBPACK_IMPORTED_MODULE_9__.multilayerAxisEntry)(xDomain, isXAxis && xDomain.isBandScale && enableHistogramMode, range, timeAxisLayerCount, scale, getMeasuredTicks, locale, dow));
         }
         const { fallbackAskedTickCount, entry } = fillLayer(maxTickCount);
         if (entry)
@@ -80505,6 +80891,66 @@ function isContinuousScale(scale) {
 
 /***/ },
 
+/***/ "../packages/charts/src/solvers/label_overlaps.ts"
+/*!********************************************************!*\
+  !*** ../packages/charts/src/solvers/label_overlaps.ts ***!
+  \********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createGreedyLabelFitter: () => (/* binding */ createGreedyLabelFitter),
+/* harmony export */   hasOverlappingLabels: () => (/* binding */ hasOverlappingLabels)
+/* harmony export */ });
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+/**
+ * A set of labels laid out along an axis (eg. axis tick labels, horizontal or vertical) is represented as
+ * the list of their spans, sorted by position.
+ *
+ * True when two neighboring labels overlap. Two labels must be at least `minGap` pixels apart.
+ * @internal
+ */
+function hasOverlappingLabels(labels, minGap = 0) {
+    for (let i = 0; i + 1 < labels.length; i++) {
+        const current = labels[i];
+        const next = labels[i + 1];
+        if (current && next && !fitsAfter(current.position + current.after, next.position, next.before, minGap)) {
+            return true;
+        }
+    }
+    return false;
+}
+/**
+ * Returns a stateful check to call label by label, sorted by position, while laying out an axis.
+ * Two labels must be at least `minGap` pixels apart.
+ *
+ * Starting from the first one, a label is visible if it doesn't overlap with the last visible one.
+ * It shows as many labels as fit, without a constant rhythm between them.
+ * The label span is passed as separate arguments to avoid allocations on hot paths.
+ * @internal
+ */
+function createGreedyLabelFitter(minGap = 0) {
+    let occupiedUntil = -Infinity;
+    return (position, before, after) => {
+        const visible = fitsAfter(occupiedUntil, position, before, minGap);
+        if (visible)
+            occupiedUntil = position + after;
+        return visible;
+    };
+}
+function fitsAfter(occupiedUntil, position, before, minGap) {
+    return position >= occupiedUntil + before + minGap;
+}
+
+
+/***/ },
+
 /***/ "../packages/charts/src/solvers/monotonic_hill_climb.ts"
 /*!**************************************************************!*\
   !*** ../packages/charts/src/solvers/monotonic_hill_climb.ts ***!
@@ -95853,7 +96299,8 @@ function debounce(func, waitMilliseconds, options) {
 /* harmony export */   horizontalPad: () => (/* binding */ horizontalPad),
 /* harmony export */   innerPad: () => (/* binding */ innerPad),
 /* harmony export */   outerPad: () => (/* binding */ outerPad),
-/* harmony export */   pad: () => (/* binding */ pad)
+/* harmony export */   pad: () => (/* binding */ pad),
+/* harmony export */   verticalPad: () => (/* binding */ verticalPad)
 /* harmony export */ });
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
@@ -95866,6 +96313,8 @@ function debounce(func, waitMilliseconds, options) {
 const innerPad = (padding, minPadding = 0) => Math.max(minPadding, typeof padding === 'number' ? padding : padding?.inner ?? 0);
 /** @internal */
 const outerPad = (padding, minPadding = 0) => Math.max(minPadding, typeof padding === 'number' ? padding : padding?.outer ?? 0);
+/** @internal */
+const verticalPad = (padding, minPadding = 0) => Math.max(minPadding, typeof padding === 'number' ? padding * 2 : padding.top + padding.bottom);
 /** @internal */
 const horizontalPad = (padding, minPadding = 0) => Math.max(minPadding, typeof padding === 'number' ? padding * 2 : padding.left + padding.right);
 /** @internal */
@@ -106662,6 +107111,7 @@ var map = {
 	"./axes/14_duplicate_ticks_2.story.tsx": "./stories/axes/14_duplicate_ticks_2.story.tsx",
 	"./axes/15_maximum_fraction_digits.story.tsx": "./stories/axes/15_maximum_fraction_digits.story.tsx",
 	"./axes/16_overflow_tick_labels.story.tsx": "./stories/axes/16_overflow_tick_labels.story.tsx",
+	"./axes/17_dense_labels.story.tsx": "./stories/axes/17_dense_labels.story.tsx",
 	"./axes/1_basic.story.tsx": "./stories/axes/1_basic.story.tsx",
 	"./axes/2_tick_label_rotation.story.tsx": "./stories/axes/2_tick_label_rotation.story.tsx",
 	"./axes/3_axis_4_axes.story.tsx": "./stories/axes/3_axis_4_axes.story.tsx",
@@ -106815,6 +107265,7 @@ var map = {
 	"./heatmap/6_label_rotation.story.tsx": "./stories/heatmap/6_label_rotation.story.tsx",
 	"./heatmap/7_sorting.story.tsx": "./stories/heatmap/7_sorting.story.tsx",
 	"./heatmap/8_test_tooltip.story.tsx": "./stories/heatmap/8_test_tooltip.story.tsx",
+	"./heatmap/9_dense_labels.story.tsx": "./stories/heatmap/9_dense_labels.story.tsx",
 	"./heatmap/heatmap.stories.tsx": "./stories/heatmap/heatmap.stories.tsx",
 	"./icicle/01_unix_icicle.story.tsx": "./stories/icicle/01_unix_icicle.story.tsx",
 	"./icicle/02_unix_flame.story.tsx": "./stories/icicle/02_unix_flame.story.tsx",
@@ -107218,4 +107669,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.43c3e8c3.iframe.bundle.js.map
+//# sourceMappingURL=main.b1f4d5b5.iframe.bundle.js.map

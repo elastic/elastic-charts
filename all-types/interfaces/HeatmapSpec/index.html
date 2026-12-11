@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">HeatmapSpec | Elastic Charts</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://elastic.github.io/elastic-charts/all-types/interfaces/HeatmapSpec"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="HeatmapSpec | Elastic Charts"><meta data-rh="true" name="description" content="@elastic/charts • Exports"><meta data-rh="true" property="og:description" content="@elastic/charts • Exports"><link data-rh="true" rel="icon" href="/elastic-charts/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://elastic.github.io/elastic-charts/all-types/interfaces/HeatmapSpec"><link data-rh="true" rel="alternate" href="https://elastic.github.io/elastic-charts/all-types/interfaces/HeatmapSpec" hreflang="en"><link data-rh="true" rel="alternate" href="https://elastic.github.io/elastic-charts/all-types/interfaces/HeatmapSpec" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HeatmapSpec","item":"https://elastic.github.io/elastic-charts/all-types/interfaces/HeatmapSpec"}]}</script><link rel="stylesheet" href="/elastic-charts/assets/css/styles.a84b2b8d.css">
-<script src="/elastic-charts/assets/js/runtime~main.321cbb21.js" defer="defer"></script>
-<script src="/elastic-charts/assets/js/main.82adb9dc.js" defer="defer"></script>
+<script src="/elastic-charts/assets/js/runtime~main.c13135e4.js" defer="defer"></script>
+<script src="/elastic-charts/assets/js/main.2dbde601.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -34,12 +34,14 @@
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xaccessor">xAccessor</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xaxislabelformatter">xAxisLabelFormatter</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xaxislabelname">xAxisLabelName</a></li>
+<li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xaxisshowoverlappinglabels">xAxisShowOverlappingLabels</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xaxistitle">xAxisTitle</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xscale">xScale</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#xsortpredicate">xSortPredicate</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#yaccessor">yAccessor</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#yaxislabelformatter">yAxisLabelFormatter</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#yaxislabelname">yAxisLabelName</a></li>
+<li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#yaxisshowoverlappinglabels">yAxisShowOverlappingLabels</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#yaxistitle">yAxisTitle</a></li>
 <li class=""><a class="" href="/elastic-charts/all-types/interfaces/HeatmapSpec#ysortpredicate">ySortPredicate</a></li>
 </ul>
@@ -152,62 +154,87 @@
 <h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-12">Source<a href="#source-12" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:100</p>
 <hr>
+<h3 class="anchor anchorTargetStickyNavbar_CLAG" id="xaxisshowoverlappinglabels">xAxisShowOverlappingLabels<a href="#xaxisshowoverlappinglabels" class="hash-link" aria-label="Direct link to xAxisShowOverlappingLabels" title="Direct link to xAxisShowOverlappingLabels" translate="no">​</a></h3>
+<blockquote>
+<p><strong>xAxisShowOverlappingLabels</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Shows all the X axis labels, also the overlapping ones.
+When <code>false</code>, labels are rendered at a regular interval to avoid overlaps.
+Rotated labels first get a higher rotation, and are thinned only if they still collide.
+Not applied to time scales: horizontal time labels are thinned when they overlap,
+rotated time labels only get a higher rotation.</p>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="default-value">Default Value<a href="#default-value" class="hash-link" aria-label="Direct link to Default Value" title="Direct link to Default Value" translate="no">​</a></h4>
+<div class="language-ts codeBlockContainer_WHBR theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_oELG"><pre tabindex="0" class="prism-code language-ts codeBlock_UwUG thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_ZJeL"><div class="token-line" style="color:#393A34"><span class="token boolean" style="color:#36acaa">true</span><br></div></code></pre></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-13">Source<a href="#source-13" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:110</p>
+<hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="xaxistitle">xAxisTitle<a href="#xaxistitle" class="hash-link" aria-label="Direct link to xAxisTitle" title="Direct link to xAxisTitle" translate="no">​</a></h3>
 <blockquote>
 <p><strong>xAxisTitle</strong>: <code>string</code></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-13">Source<a href="#source-13" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-14">Source<a href="#source-14" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:99</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="xscale">xScale<a href="#xscale" class="hash-link" aria-label="Direct link to xScale" title="Direct link to xScale" translate="no">​</a></h3>
 <blockquote>
 <p><strong>xScale</strong>: <a class="" href="/elastic-charts/all-types/interfaces/RasterTimeScale"><code>RasterTimeScale</code></a> | <a class="" href="/elastic-charts/all-types/interfaces/LinearScale"><code>LinearScale</code></a> | <a class="" href="/elastic-charts/all-types/interfaces/OrdinalScale"><code>OrdinalScale</code></a></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-14">Source<a href="#source-14" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-15">Source<a href="#source-15" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:95</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="xsortpredicate">xSortPredicate<a href="#xsortpredicate" class="hash-link" aria-label="Direct link to xSortPredicate" title="Direct link to xSortPredicate" translate="no">​</a></h3>
 <blockquote>
 <p><strong>xSortPredicate</strong>: <a class="" href="/elastic-charts/all-types/variables/Predicate"><code>Predicate</code></a></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-15">Source<a href="#source-15" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-16">Source<a href="#source-16" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:93</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="yaccessor">yAccessor<a href="#yaccessor" class="hash-link" aria-label="Direct link to yAccessor" title="Direct link to yAccessor" translate="no">​</a></h3>
 <blockquote>
 <p><strong>yAccessor</strong>: <a class="" href="/elastic-charts/all-types/type-aliases/Accessor"><code>Accessor</code></a>&lt;<code>D</code>&gt; | <a class="" href="/elastic-charts/all-types/type-aliases/AccessorFn"><code>AccessorFn</code></a>&lt;<code>D</code>&gt;</p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-16">Source<a href="#source-16" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-17">Source<a href="#source-17" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:90</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="yaxislabelformatter">yAxisLabelFormatter<a href="#yaxislabelformatter" class="hash-link" aria-label="Direct link to yAxisLabelFormatter" title="Direct link to yAxisLabelFormatter" translate="no">​</a></h3>
 <blockquote>
 <p><strong>yAxisLabelFormatter</strong>: <a class="" href="/elastic-charts/all-types/type-aliases/LabelAccessor"><code>LabelAccessor</code></a>&lt;<code>string</code> | <code>number</code>&gt;</p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-17">Source<a href="#source-17" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
-<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:104</p>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-18">Source<a href="#source-18" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:113</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="yaxislabelname">yAxisLabelName<a href="#yaxislabelname" class="hash-link" aria-label="Direct link to yAxisLabelName" title="Direct link to yAxisLabelName" translate="no">​</a></h3>
 <blockquote>
 <p><strong>yAxisLabelName</strong>: <code>string</code></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-18">Source<a href="#source-18" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
-<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:103</p>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-19">Source<a href="#source-19" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:112</p>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_CLAG" id="yaxisshowoverlappinglabels">yAxisShowOverlappingLabels<a href="#yaxisshowoverlappinglabels" class="hash-link" aria-label="Direct link to yAxisShowOverlappingLabels" title="Direct link to yAxisShowOverlappingLabels" translate="no">​</a></h3>
+<blockquote>
+<p><strong>yAxisShowOverlappingLabels</strong>: <code>boolean</code></p>
+</blockquote>
+<p>Shows all the Y axis labels, also the overlapping ones.
+When <code>false</code>, labels are rendered at a regular interval to avoid overlaps.</p>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="default-value-1">Default Value<a href="#default-value-1" class="hash-link" aria-label="Direct link to Default Value" title="Direct link to Default Value" translate="no">​</a></h4>
+<div class="language-ts codeBlockContainer_WHBR theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_oELG"><pre tabindex="0" class="prism-code language-ts codeBlock_UwUG thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_ZJeL"><div class="token-line" style="color:#393A34"><span class="token boolean" style="color:#36acaa">true</span><br></div></code></pre></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-20">Source<a href="#source-20" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:119</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="yaxistitle">yAxisTitle<a href="#yaxistitle" class="hash-link" aria-label="Direct link to yAxisTitle" title="Direct link to yAxisTitle" translate="no">​</a></h3>
 <blockquote>
 <p><strong>yAxisTitle</strong>: <code>string</code></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-19">Source<a href="#source-19" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
-<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:102</p>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-21">Source<a href="#source-21" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:111</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_CLAG" id="ysortpredicate">ySortPredicate<a href="#ysortpredicate" class="hash-link" aria-label="Direct link to ySortPredicate" title="Direct link to ySortPredicate" translate="no">​</a></h3>
 <blockquote>
 <p><strong>ySortPredicate</strong>: <a class="" href="/elastic-charts/all-types/variables/Predicate"><code>Predicate</code></a></p>
 </blockquote>
-<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-20">Source<a href="#source-20" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_CLAG" id="source-22">Source<a href="#source-22" class="hash-link" aria-label="Direct link to Source" title="Direct link to Source" translate="no">​</a></h4>
 <p>packages/charts/src/chart_types/heatmap/specs/heatmap.ts:94</p>
 <hr>
-<p>Generated using <a href="https://www.npmjs.com/package/typedoc-plugin-markdown" target="_blank" rel="noopener noreferrer" class="">typedoc-plugin-markdown</a> and <a href="https://typedoc.org/" target="_blank" rel="noopener noreferrer" class="">TypeDoc</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/elastic-charts/all-types/interfaces/HeatmapHighlightedData"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">HeatmapHighlightedData</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/elastic-charts/all-types/interfaces/HeatmapStyle"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">HeatmapStyle</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_PfB2 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#contents" class="table-of-contents__link toc-highlight">Contents</a></li><li><a href="#extends" class="table-of-contents__link toc-highlight">Extends</a></li><li><a href="#type-parameters" class="table-of-contents__link toc-highlight">Type parameters</a></li><li><a href="#properties" class="table-of-contents__link toc-highlight">Properties</a><ul><li><a href="#charttype" class="table-of-contents__link toc-highlight">chartType</a></li><li><a href="#colorscale" class="table-of-contents__link toc-highlight">colorScale</a></li><li><a href="#data" class="table-of-contents__link toc-highlight">data</a></li><li><a href="#highlighteddata" class="table-of-contents__link toc-highlight">highlightedData?</a></li><li><a href="#id" class="table-of-contents__link toc-highlight">id</a></li><li><a href="#name" class="table-of-contents__link toc-highlight">name?</a></li><li><a href="#spectype" class="table-of-contents__link toc-highlight">specType</a></li><li><a href="#timezone" class="table-of-contents__link toc-highlight">timeZone</a></li><li><a href="#valueaccessor" class="table-of-contents__link toc-highlight">valueAccessor</a></li><li><a href="#valueformatter" class="table-of-contents__link toc-highlight">valueFormatter</a></li><li><a href="#xaccessor" class="table-of-contents__link toc-highlight">xAccessor</a></li><li><a href="#xaxislabelformatter" class="table-of-contents__link toc-highlight">xAxisLabelFormatter</a></li><li><a href="#xaxislabelname" class="table-of-contents__link toc-highlight">xAxisLabelName</a></li><li><a href="#xaxistitle" class="table-of-contents__link toc-highlight">xAxisTitle</a></li><li><a href="#xscale" class="table-of-contents__link toc-highlight">xScale</a></li><li><a href="#xsortpredicate" class="table-of-contents__link toc-highlight">xSortPredicate</a></li><li><a href="#yaccessor" class="table-of-contents__link toc-highlight">yAccessor</a></li><li><a href="#yaxislabelformatter" class="table-of-contents__link toc-highlight">yAxisLabelFormatter</a></li><li><a href="#yaxislabelname" class="table-of-contents__link toc-highlight">yAxisLabelName</a></li><li><a href="#yaxistitle" class="table-of-contents__link toc-highlight">yAxisTitle</a></li><li><a href="#ysortpredicate" class="table-of-contents__link toc-highlight">ySortPredicate</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Elasticsearch B.V.</div></div></div></footer></div>
+<p>Generated using <a href="https://www.npmjs.com/package/typedoc-plugin-markdown" target="_blank" rel="noopener noreferrer" class="">typedoc-plugin-markdown</a> and <a href="https://typedoc.org/" target="_blank" rel="noopener noreferrer" class="">TypeDoc</a></p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/elastic-charts/all-types/interfaces/HeatmapHighlightedData"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">HeatmapHighlightedData</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/elastic-charts/all-types/interfaces/HeatmapStyle"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">HeatmapStyle</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_PfB2 thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#contents" class="table-of-contents__link toc-highlight">Contents</a></li><li><a href="#extends" class="table-of-contents__link toc-highlight">Extends</a></li><li><a href="#type-parameters" class="table-of-contents__link toc-highlight">Type parameters</a></li><li><a href="#properties" class="table-of-contents__link toc-highlight">Properties</a><ul><li><a href="#charttype" class="table-of-contents__link toc-highlight">chartType</a></li><li><a href="#colorscale" class="table-of-contents__link toc-highlight">colorScale</a></li><li><a href="#data" class="table-of-contents__link toc-highlight">data</a></li><li><a href="#highlighteddata" class="table-of-contents__link toc-highlight">highlightedData?</a></li><li><a href="#id" class="table-of-contents__link toc-highlight">id</a></li><li><a href="#name" class="table-of-contents__link toc-highlight">name?</a></li><li><a href="#spectype" class="table-of-contents__link toc-highlight">specType</a></li><li><a href="#timezone" class="table-of-contents__link toc-highlight">timeZone</a></li><li><a href="#valueaccessor" class="table-of-contents__link toc-highlight">valueAccessor</a></li><li><a href="#valueformatter" class="table-of-contents__link toc-highlight">valueFormatter</a></li><li><a href="#xaccessor" class="table-of-contents__link toc-highlight">xAccessor</a></li><li><a href="#xaxislabelformatter" class="table-of-contents__link toc-highlight">xAxisLabelFormatter</a></li><li><a href="#xaxislabelname" class="table-of-contents__link toc-highlight">xAxisLabelName</a></li><li><a href="#xaxisshowoverlappinglabels" class="table-of-contents__link toc-highlight">xAxisShowOverlappingLabels</a></li><li><a href="#xaxistitle" class="table-of-contents__link toc-highlight">xAxisTitle</a></li><li><a href="#xscale" class="table-of-contents__link toc-highlight">xScale</a></li><li><a href="#xsortpredicate" class="table-of-contents__link toc-highlight">xSortPredicate</a></li><li><a href="#yaccessor" class="table-of-contents__link toc-highlight">yAccessor</a></li><li><a href="#yaxislabelformatter" class="table-of-contents__link toc-highlight">yAxisLabelFormatter</a></li><li><a href="#yaxislabelname" class="table-of-contents__link toc-highlight">yAxisLabelName</a></li><li><a href="#yaxisshowoverlappinglabels" class="table-of-contents__link toc-highlight">yAxisShowOverlappingLabels</a></li><li><a href="#yaxistitle" class="table-of-contents__link toc-highlight">yAxisTitle</a></li><li><a href="#ysortpredicate" class="table-of-contents__link toc-highlight">ySortPredicate</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Elasticsearch B.V.</div></div></div></footer></div>
 </body>
 </html>
