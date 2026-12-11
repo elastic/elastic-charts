@@ -80,6 +80,47 @@ test.describe('Heatmap stories', () => {
     );
   });
 
+  pwEach.test([[0], [90]])(
+    (rotation) => `should skip overlapping categorical axis labels with ${rotation} degree rotation`,
+    async (page, rotation) => {
+      await common.expectChartAtUrlToMatchScreenshot(page)(
+        `http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-X categories=40&knob-Y categories=80&knob-X-Axis label rotation=${rotation}`,
+        {
+          action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+        },
+      );
+    },
+  );
+
+  // 40 columns force vertical labels at any requested rotation. With 16 columns the slanted labels clear
+  // each other while their horizontal boxes overlap, so none of them is skipped.
+  test('should keep every slanted axis label with 45 degree rotation', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(
+      'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-Dataset=Ranges&knob-X categories=16&knob-Y categories=80&knob-X-Axis label rotation=45',
+      {
+        action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+      },
+    );
+  });
+
+  test('should skip overlapping ranges axis labels with 0 degree rotation', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(
+      'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-Dataset=Ranges&knob-X categories=40&knob-Y categories=80&knob-X-Axis label rotation=0',
+      {
+        action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+      },
+    );
+  });
+
+  test('should show overlapping axis labels', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(
+      'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-X categories=40&knob-Y categories=80&knob-X-Axis show overlapping labels=true&knob-Y-Axis show overlapping labels=true',
+      {
+        action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+      },
+    );
+  });
+
   test('render table with all nulls', async ({ page }) => {
     await common.expectChartAtUrlToMatchScreenshot(page)(
       'http://localhost:9001/?path=/story/heatmap-alpha--sorting&globals=theme:light&knob-Fill gaps with nulls=true&knob-Fill everything with nulls=true&knob-X sorting predicate=dataIndex&knob-Y sorting predicate=dataIndex',
