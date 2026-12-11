@@ -23,7 +23,7 @@ import {
 import type { Font } from '../../../../common/text_utils';
 import { maximiseFontSize } from '../../../../common/text_utils';
 import { ScaleType } from '../../../../scales/constants';
-import type { RasterTimeScale, BaseDatum } from '../../../../specs';
+import type { BaseDatum } from '../../../../specs';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
 import { roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
 import type { Datum } from '../../../../utils/common';
@@ -36,6 +36,7 @@ import type { HeatmapStyle, Theme, Visible } from '../../../../utils/themes/them
 import type { PrimitiveValue } from '../../../partition_chart/layout/utils/group_by_rollup';
 import type { HeatmapSpec } from '../../specs';
 import type { ChartElementSizes } from '../../state/selectors/compute_chart_element_sizes';
+import type { HeatmapScales } from '../../state/selectors/get_heatmap_scales';
 import type { HeatmapTable } from '../../state/selectors/get_heatmap_table';
 import type { Tick } from '../../state/utils/axis';
 import { getXLabelAlign, getYLabelBaseline } from '../../state/utils/axis';
@@ -85,13 +86,14 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   { chartDimensions }: ChartDimensions,
   elementSizes: ChartElementSizes,
   heatmapTable: HeatmapTable,
+  scales: HeatmapScales,
   colorScale: ColorScale,
   smScales: SmallMultipleScales,
   groupBySpec: SmallMultiplesGroupBy,
   bandsToHide: Array<[number, number]>,
 ): ShapeViewModel {
   const { table, xValues, xTicks } = heatmapTable;
-  const isYRaster = !!spec.yScale && isRasterScale(spec.yScale);
+  const isYRaster = isRasterScale(scales.y);
   const gridStrokeWidth = heatmapTheme.grid.stroke.width;
   const isPointerOverPanel = isPointerOverPanelFn(smScales, chartDimensions, gridStrokeWidth);
 
@@ -352,12 +354,12 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     const allXValuesInRange: Array<NonNullable<PrimitiveValue>> = getValuesInRange(xValues, startX, endX);
     const allYValuesInRange: Array<NonNullable<PrimitiveValue>> = getValuesInRange(yValues, startY, endY);
     const invertedXValues: Array<NonNullable<PrimitiveValue>> =
-      isRasterScale(spec.xScale) && typeof endX === 'number'
-        ? [startX, addRasterInterval(spec.xScale, endX, spec.timeZone)]
+      isRasterScale(scales.x) && typeof endX === 'number'
+        ? [startX, addRasterInterval(scales.x, endX, spec.timeZone)]
         : [...allXValuesInRange];
     const invertedYValues: Array<NonNullable<PrimitiveValue>> =
-      spec.yScale && isRasterScale(spec.yScale) && typeof startY === 'number'
-        ? [endY, addRasterInterval(spec.yScale, startY, spec.timeZone)]
+      isRasterScale(scales.y) && typeof startY === 'number'
+        ? [endY, addRasterInterval(scales.y, startY, spec.timeZone)]
         : [...allYValuesInRange];
 
     return {
@@ -409,7 +411,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     const startValue = x[0];
     const endValue = x.at(-1);
     const leftIndex = xValues.indexOf(startValue ?? NaN);
-    const rightIndex = xValues.indexOf(endValue ?? NaN) + (isRasterScale(spec.xScale) && x.length > 1 ? 0 : 1);
+    const rightIndex = xValues.indexOf(endValue ?? NaN) + (isRasterScale(scales.x) && x.length > 1 ? 0 : 1);
 
     const isRightOutOfRange = rightIndex > xValues.length - 1 || rightIndex < 0;
     const isLeftOutOfRange = leftIndex > xValues.length - 1 || leftIndex < 0;
@@ -464,10 +466,10 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
 
   const getXValueIndex = (x: NonNullable<PrimitiveValue>) => {
     if (!isFiniteNumber(x)) return xValues.indexOf(x);
-    if (isRasterTimeScale(spec.xScale)) {
-      return xValues.indexOf(roundDateToESInterval(x, spec.xScale.interval, 'start', spec.timeZone));
+    if (scales.x.type === ScaleType.Time) {
+      return xValues.indexOf(roundDateToESInterval(x, scales.x.interval, 'start', spec.timeZone));
     }
-    if (isRasterScale(spec.xScale)) return findLinearBinIndex(spec.xScale, xValues as number[], x);
+    if (scales.x.type === ScaleType.Linear) return findLinearBinIndex(scales.x, xValues as number[], x);
     return xValues.indexOf(x);
   };
 
@@ -659,11 +661,6 @@ function getPanelKey(h: NonNullable<PrimitiveValue> = '', v: NonNullable<Primiti
 /** @internal */
 export function isValueInRanges(value: number, ranges: Array<[number, number]>) {
   return ranges.some(([min, max]) => min <= value && value < max);
-}
-
-/** @internal */
-export function isRasterTimeScale(scale: HeatmapSpec['xScale']): scale is RasterTimeScale {
-  return scale.type === ScaleType.Time;
 }
 
 function getXTickLabels(

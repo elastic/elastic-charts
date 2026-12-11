@@ -9,6 +9,7 @@
 import { computeChartDimensionsSelector } from './compute_chart_dimensions';
 import { computeChartElementSizesSelector } from './compute_chart_element_sizes';
 import { getColorScale } from './get_color_scale';
+import { getHeatmapScalesSelector } from './get_heatmap_scales';
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getHeatmapTableSelector } from './get_heatmap_table';
 import { isEmptySelector } from './is_empty';
@@ -30,6 +31,7 @@ export const getPerPanelHeatmapGeometries = createCustomCachedSelector(
     computeChartDimensionsSelector,
     computeChartElementSizesSelector,
     getHeatmapTableSelector,
+    getHeatmapScalesSelector,
     getColorScale,
     getDeselectedSeriesSelector,
     getChartThemeSelector,
@@ -42,6 +44,7 @@ export const getPerPanelHeatmapGeometries = createCustomCachedSelector(
     chartDimensions,
     elementSizes,
     heatmapTable,
+    scales,
     { bands, scale: colorScale },
     deselectedSeries,
     theme,
@@ -63,6 +66,7 @@ export const getPerPanelHeatmapGeometries = createCustomCachedSelector(
           smScales,
           groupBySpec,
           heatmapTable,
+          scales,
           colorScale,
           bandsToHide,
           theme,

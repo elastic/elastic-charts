@@ -125,7 +125,7 @@ export function getTextSizeDimension(
 
 /** @internal */
 export function getXAxisSize(
-  xScale: HeatmapSpec['xScale'],
+  xScale: ResolvedHeatmapScale,
   style: HeatmapStyle['xAxisLabel'],
   formatter: HeatmapSpec['xAxisLabelFormatter'],
   ticks: Tick[],

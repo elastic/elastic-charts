@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { getHeatmapScalesSelector } from './get_heatmap_scales';
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getHeatmapTableSelector } from './get_heatmap_table';
 import type { GlobalChartState } from '../../../../state/chart_state';
@@ -33,15 +34,17 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
     getHeatmapSpecSelector,
     getSmallMultiplesSpec,
     getInternalSmallMultiplesDomains,
+    getHeatmapScalesSelector,
   ],
   (
     container,
     legendSize,
     { yTicks, xTicks },
     { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings },
-    { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale },
+    { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter },
     smSpec,
     { smHDomain },
+    scales,
   ) => {
     const panelWidth = getSmallMultiplesScale(
       smHDomain,
@@ -79,7 +82,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         !smSpec?.splitHorizontally,
       );
       const xAxis = getXAxisSize(
-        xScale,
+        scales.x,
         heatmap.xAxisLabel,
         xAxisLabelFormatter,
         xTicks,

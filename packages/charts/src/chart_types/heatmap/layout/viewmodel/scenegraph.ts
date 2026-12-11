@@ -14,6 +14,7 @@ import type { ChartDimensions } from '../../../../utils/dimensions';
 import type { Theme } from '../../../../utils/themes/theme';
 import type { HeatmapSpec } from '../../specs';
 import type { ChartElementSizes } from '../../state/selectors/compute_chart_element_sizes';
+import type { HeatmapScales } from '../../state/selectors/get_heatmap_scales';
 import type { HeatmapTable } from '../../state/selectors/get_heatmap_table';
 import type { ShapeViewModel } from '../types/viewmodel_types';
 
@@ -25,6 +26,7 @@ export function computeScenegraph(
   smScales: SmallMultipleScales,
   groupBySpec: SmallMultiplesGroupBy,
   heatmapTable: HeatmapTable,
+  scales: HeatmapScales,
   colorScale: ColorScale,
   bandsToHide: Array<[number, number]>,
   theme: Theme,
@@ -37,6 +39,7 @@ export function computeScenegraph(
       chartDimensions,
       elementSizes,
       heatmapTable,
+      scales,
       colorScale,
       smScales,
       groupBySpec,

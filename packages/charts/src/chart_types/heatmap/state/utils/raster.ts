@@ -8,21 +8,18 @@
 
 import { bisectRight } from 'd3-array';
 
+import type { ResolvedHeatmapScale } from './scales';
 import { ScaleType } from '../../../../scales/constants';
 import { addIntervalToTime, roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
 import { isFiniteNumber } from '../../../../utils/common';
-import type { HeatmapSpec, RasterLinearScale, RasterTimeScale } from '../../specs/heatmap';
-
-type HeatmapScale = HeatmapSpec['xScale'] | NonNullable<HeatmapSpec['yScale']>;
+import type { RasterLinearScale, RasterTimeScale } from '../../specs/heatmap';
 
 /** @internal */
 export type RasterScale = RasterTimeScale | RasterLinearScale;
 
 /** @internal */
-export function isRasterScale(scale: HeatmapScale): scale is RasterScale {
-  if (scale.type === ScaleType.Time) return true;
-  if (scale.type !== ScaleType.Linear || !('interval' in scale)) return false;
-  return isFiniteNumber(scale.interval) && scale.interval > 0;
+export function isRasterScale(scale: ResolvedHeatmapScale): scale is RasterScale {
+  return scale.type !== ScaleType.Ordinal;
 }
 
 /** @internal */
@@ -54,7 +51,7 @@ export function findLinearBinIndex(scale: RasterLinearScale, bins: number[], val
  * @internal
  */
 export function getRasterDomainFilter(
-  scale: HeatmapScale,
+  scale: ResolvedHeatmapScale,
   timeZone: string,
 ): ((value: string | number) => boolean) | undefined {
   if (!isRasterScale(scale) || !scale.domain) return undefined;

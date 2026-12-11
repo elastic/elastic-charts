@@ -12,7 +12,9 @@ import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
 import type { SettingsSpec } from '../../../../specs/settings';
+import { Logger } from '../../../../utils/logger';
 import type { HeatmapSpec } from '../../specs/heatmap';
+import { MAX_LINEAR_BINS } from '../utils/scales';
 
 const data = [
   { x: 'b', y: 20, value: 1 },
@@ -160,6 +162,33 @@ describe('getHeatmapTableSelector', () => {
         yScale: { type: ScaleType.Linear, interval: 10 },
       });
       expect(yValues).toEqual([0, 10, 20]);
+    });
+
+    describe('too many bins', () => {
+      const warn = jest.spyOn(Logger, 'warn').mockImplementation(() => {});
+      afterEach(() => warn.mockClear());
+      afterAll(() => warn.mockRestore());
+
+      it('should render as ordinal collapsing the bins without data', () => {
+        const { xValues } = getTable({
+          data: [...linearData].reverse(),
+          xScale: { type: ScaleType.Linear, interval: 50 / MAX_LINEAR_BINS },
+        });
+        expect(xValues).toEqual([0, 20, 50]);
+        expect(warn).toHaveBeenCalledTimes(1);
+      });
+
+      it('should keep the y values ascending upwards', () => {
+        const { yValues } = getTable({
+          data: [
+            { x: 'a', y: 0, value: 1 },
+            { x: 'a', y: 20, value: 2 },
+          ],
+          yScale: { type: ScaleType.Linear, interval: 20 / MAX_LINEAR_BINS },
+        });
+        expect(yValues).toEqual([20, 0]);
+        expect(warn).toHaveBeenCalledTimes(1);
+      });
     });
   });
 
