@@ -68,6 +68,30 @@ describe('SvgPainter', () => {
     ).toBe('');
   });
 
+  it.each([
+    'rgba(255, 0, 0, 0.5)',
+    'rgba(54.5, 162.2, 235.9, 0.5)',
+    'rgba(255, 0, 0, 50%)',
+    'rgb(255 0 0 / 0.5)',
+    'RGBA(255, 0, 0, 0.5)',
+    'hsl(204deg 82% 57% / 0.5)',
+    '#ff000080',
+    'red',
+    'not a color',
+  ])('emits the color %s as it is, as a canvas context takes it', (color) => {
+    const draw = (p: SvgPainter) => {
+      p.fillStyle = color;
+      p.strokeStyle = color;
+      p.beginPath();
+      p.rect(0, 0, 1, 1);
+      p.fill();
+      p.stroke();
+    };
+    expect(paint(draw)).toBe(
+      `<path d="M0,0h1v1h-1Z" fill="${color}"></path><path d="M0,0h1v1h-1Z" fill="none" stroke="${color}"></path>`,
+    );
+  });
+
   it('carries the global alpha in the opacity, beside the alpha of the color', () => {
     expect(
       paint((p) => {
