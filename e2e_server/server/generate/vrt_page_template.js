@@ -23,14 +23,14 @@ import { resetRandomNumberGenerators } from '@elastic/charts/src/mocks/utils';
 import { appendIconComponentCache } from '@elastic/eui/es/components/icon/icon';
 
 appendIconComponentCache({
-  arrowUp: require('@elastic/eui/es/components/icon/assets/arrow_up').icon,
-  arrowLeft: require('@elastic/eui/es/components/icon/assets/arrow_left').icon,
-  arrowDown: require('@elastic/eui/es/components/icon/assets/arrow_down').icon,
-  arrowRight: require('@elastic/eui/es/components/icon/assets/arrow_right').icon,
-  iInCircle: require('@elastic/eui/es/components/icon/assets/iInCircle').icon,
-  tokenKey: require('@elastic/eui/es/components/icon/assets/tokenKey').icon,
+  chevronSingleUp: require('@elastic/eui/es/components/icon/assets/chevron_single_up').icon,
+  chevronSingleLeft: require('@elastic/eui/es/components/icon/assets/chevron_single_left').icon,
+  chevronSingleDown: require('@elastic/eui/es/components/icon/assets/chevron_single_down').icon,
+  chevronSingleRight: require('@elastic/eui/es/components/icon/assets/chevron_single_right').icon,
+  info: require('@elastic/eui/es/components/icon/assets/info').icon,
+  tokenKey: require('@elastic/eui/es/components/icon/assets/token_key').icon,
   filter: require('@elastic/eui/es/components/icon/assets/filter').icon,
-  starFilled: require('@elastic/eui/es/components/icon/assets/star_filled').icon,
+  starFill: require('@elastic/eui/es/components/icon/assets/star_fill').icon,
   pencil: require('@elastic/eui/es/components/icon/assets/pencil').icon,
   visualizeApp: require('@elastic/eui/es/components/icon/assets/app_visualize').icon,
 });
@@ -95,6 +95,7 @@ import classNames from 'classnames';
 import { checkpointRandomNumberGenerators } from '@elastic/charts/src/mocks/utils';
 import { ThemeIdProvider, BackgroundIdProvider } from '../../storybook/use_base_theme';
 import { getGlobalParams, useGlobalsParameters } from '../server/mocks/use_global_parameters';
+import { renderChartsHeadlessly } from '../server/mocks/headless_chart';
 import { StoryContext } from '../../storybook/types';
 
 /**
@@ -132,8 +133,10 @@ export function VRTPage() {
   // Test infra only: \`globals=renderer:svg\` (set by e2e with \`--renderer=svg\`) selects the chart
   // renderer. Read synchronously from the url, not from the \`toggles\` state which is set only after the lazy
   // story import, and on every render since \`__vrtNavigate\` remounts this page with a new url.
-  const svgRenderer = getGlobalParams(urlParams).renderer === 'svg';
-  Chart.defaultProps = { ...Chart.defaultProps, renderer: svgRenderer ? 'svg' : 'canvas' };
+  const renderer: string | undefined = getGlobalParams(urlParams).renderer;
+  Chart.defaultProps = { ...Chart.defaultProps, renderer: renderer === 'svg' ? 'svg' : 'canvas' };
+  // \`globals=renderer:headless\` (e2e with \`--renderer=headless\`): every chart shows the markup of \`renderChart\`
+  renderChartsHeadlessly(renderer === 'headless');
   const colorMode = (themeId ?? '').includes('light') ? 'light' : 'dark';
   const getStoryContext = (title, name): StoryContext => ({
     globals: {

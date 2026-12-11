@@ -54,6 +54,8 @@ export type ClippedRanges = [number, number][];
 
 /** @internal */
 export interface PointGeometry {
+  /** Row within the bubble data series. */
+  dataIndex?: number;
   seriesIdentifier: XYChartSeriesIdentifier;
   seriesType: SeriesType;
   x: number;
@@ -179,9 +181,4 @@ export type GeometryHighlightState = 'dimmed' | 'focused' | 'default';
 export function getGeometryHighlightState(key: SeriesKey, highlightedItems: SeriesKey[] = []): GeometryHighlightState {
   if (highlightedItems.length === 0) return 'default';
   return highlightedItems.includes(key) ? 'focused' : 'dimmed';
-}
-
-/** @internal */
-export function isDimmed(state: GeometryHighlightState): state is 'dimmed' {
-  return state === 'dimmed';
 }

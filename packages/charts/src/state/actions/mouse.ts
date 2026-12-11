@@ -23,14 +23,6 @@ interface MouseAction {
  * @param time the timestamp of the event (native event timeStamp)
  * @internal
  */
-export const onMouseRightClick = createAction<MouseAction>('ON_MOUSE_RIGHT_CLICK');
-
-/**
- * Action called on mouse button down event
- * @param position the x and y position (native event offsetX, offsetY)
- * @param time the timestamp of the event (native event timeStamp)
- * @internal
- */
 export const onMouseDown = createAction<MouseAction>('ON_MOUSE_DOWN');
 
 /**

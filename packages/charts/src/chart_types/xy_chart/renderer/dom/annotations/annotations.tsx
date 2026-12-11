@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
 import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
@@ -23,14 +21,9 @@ import { onPointerMove as onPointerMoveAction } from '../../../../../state/actio
 import type { GlobalChartState } from '../../../../../state/chart_state';
 import type { BackwardRef, StageElement } from '../../../../../state/internal_chart_renderer';
 import { getChartThemeSelector } from '../../../../../state/selectors/get_chart_theme';
-import {
-  getInternalIsInitializedSelector,
-  InitStatus,
-} from '../../../../../state/selectors/get_internal_is_intialized';
 import { getSettingsSpecSelector } from '../../../../../state/selectors/get_settings_spec';
 import type { Dimensions } from '../../../../../utils/dimensions';
 import type { AnnotationId } from '../../../../../utils/ids';
-import { LIGHT_THEME } from '../../../../../utils/themes/light_theme';
 import type { SharedGeometryStateStyle } from '../../../../../utils/themes/theme';
 import type { AnnotationLineProps } from '../../../annotations/line/types';
 import type { AnnotationDimensions, AnnotationTooltipState } from '../../../annotations/types';
@@ -46,9 +39,9 @@ import { isLineAnnotation } from '../../../utils/specs';
 import { getAnnotationHoverParamsFn } from '../../common/utils';
 
 interface AnnotationsDispatchProps {
-  onPointerMove: typeof onPointerMoveAction;
-  onDOMElementEnter: typeof onDOMElementEnterAction;
-  onDOMElementLeave: typeof onDOMElementLeaveAction;
+  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
+  onDOMElementEnter: (...args: Parameters<typeof onDOMElementEnterAction>) => void;
+  onDOMElementLeave: () => void;
 }
 
 interface AnnotationsStateProps {
@@ -77,8 +70,8 @@ function renderAnnotationLineMarkers(
   chartDimensions: Dimensions,
   chartId: string,
   annotationLines: AnnotationLineProps[],
-  onDOMElementEnter: typeof onDOMElementEnterAction,
-  onDOMElementLeave: typeof onDOMElementLeaveAction,
+  onDOMElementEnter: AnnotationsDispatchProps['onDOMElementEnter'],
+  onDOMElementLeave: AnnotationsDispatchProps['onDOMElementLeave'],
   hoveredIds: string[],
   sharedStyle: SharedGeometryStateStyle,
   clickable: boolean,
@@ -192,33 +185,14 @@ const AnnotationsComponent = ({
 
 AnnotationsComponent.displayName = 'Annotations';
 
-const mapDispatchToProps = (dispatch: Dispatch): AnnotationsDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      onDOMElementLeave: onDOMElementLeaveAction,
-      onDOMElementEnter: onDOMElementEnterAction,
-    },
-    dispatch,
-  );
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  onDOMElementLeave: onDOMElementLeaveAction,
+  onDOMElementEnter: onDOMElementEnterAction,
+};
 
 const mapStateToProps = (state: GlobalChartState): AnnotationsStateProps => {
   const { zIndex, chartId } = state;
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      isChartEmpty: true,
-      chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-      sharedStyle: LIGHT_THEME.sharedStyle,
-      annotationDimensions: new Map(),
-      annotationSpecs: [],
-      tooltipState: null,
-      chartId,
-      zIndex,
-      hoveredAnnotationIds: [],
-      clickable: false,
-      onAnnotationClick: undefined,
-    };
-  }
   return {
     isChartEmpty: isChartEmptySelector(state),
     chartDimensions: computeChartLayoutSelector(state).dimensions.chartDimensions,

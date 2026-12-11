@@ -17,12 +17,6 @@ import type { LegendLabelOptions } from '../../../utils/themes/theme';
 import { NonInteractiveLabel } from '../label';
 
 /** @internal */
-export interface LegendHeaderProps {
-  legendValues: Array<LegendValue>;
-  hasAction?: boolean;
-}
-
-/** @internal */
 export const LegendTableHeader = ({
   hasAction,
   legendValues,

@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import d3TagCloud from 'd3-cloud';
 import React from 'react';
 import { connect } from 'react-redux';
@@ -15,14 +13,12 @@ import { connect } from 'react-redux';
 import { ScreenReaderSummary } from '../../../../components/accessibility';
 import type { SettingsSpec, WordCloudElementEvent } from '../../../../specs/settings';
 import { onChartRendered } from '../../../../state/actions/chart';
-import type { GlobalChartState } from '../../../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
+import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import type { Size } from '../../../../utils/dimensions';
 import type { ShapeViewModel, Word, WordcloudViewModel } from '../../layout/types/viewmodel_types';
-import { nullShapeViewModel } from '../../layout/types/viewmodel_types';
 import { geometries } from '../../state/selectors/geometries';
 
 function getFont(d: Word) {
@@ -166,7 +162,6 @@ const View = ({
 };
 
 interface ReactiveChartStateProps {
-  initialized: boolean;
   geometries: ShapeViewModel;
   chartSize: Size;
   a11ySettings: A11ySettings;
@@ -175,30 +170,21 @@ interface ReactiveChartStateProps {
   onElementOut?: SettingsSpec['onElementOut'];
 }
 
-interface ReactiveChartDispatchProps {
-  onChartRendered: typeof onChartRendered;
-}
-
-type Props = ReactiveChartStateProps & ReactiveChartDispatchProps;
+type Props = ReactiveChartStateProps & DispatchProps;
 
 class Component extends React.Component<Props> {
   static displayName = 'Wordcloud';
 
   componentDidMount() {
-    if (this.props.initialized) {
-      this.props.onChartRendered();
-    }
+    this.props.dispatch(onChartRendered());
   }
 
   componentDidUpdate() {
-    if (this.props.initialized) {
-      this.props.onChartRendered();
-    }
+    this.props.dispatch(onChartRendered());
   }
 
   render() {
     const {
-      initialized,
       chartSize,
       geometries: { wordcloudViewModel, specId },
       a11ySettings,
@@ -207,7 +193,7 @@ class Component extends React.Component<Props> {
       onElementOut,
     } = this.props;
 
-    if (!initialized || chartSize.width === 0 || chartSize.height === 0) {
+    if (chartSize.width === 0 || chartSize.height === 0) {
       return null;
     }
 
@@ -241,30 +227,8 @@ class Component extends React.Component<Props> {
   }
 }
 
-const mapDispatchToProps = (dispatch: Dispatch): ReactiveChartDispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
-
-const DEFAULT_PROPS: ReactiveChartStateProps = {
-  initialized: false,
-  geometries: nullShapeViewModel(),
-  chartSize: {
-    width: 0,
-    height: 0,
-  },
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-};
-
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_PROPS;
-  }
   return {
-    initialized: true,
     geometries: geometries(state),
     chartSize: state.parentDimensions,
     a11ySettings: getA11ySettingsSelector(state),
@@ -275,4 +239,4 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
 };
 
 /** @internal */
-export const Wordcloud = connect(mapStateToProps, mapDispatchToProps)(Component);
+export const Wordcloud = connect(mapStateToProps)(Component);

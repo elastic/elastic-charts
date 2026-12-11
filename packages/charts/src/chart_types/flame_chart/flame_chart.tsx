@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { CSSProperties, RefObject, WheelEventHandler } from 'react';
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
@@ -33,7 +31,7 @@ import { TooltipType } from '../../specs';
 import { SpecType } from '../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import { onChartRendered } from '../../state/actions/chart';
 import { onPointerMove } from '../../state/actions/mouse';
-import type { GlobalChartState } from '../../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../../state/chart_state';
 import type { BackwardRef, StageElement } from '../../state/internal_chart_renderer';
 import { isPinnableTooltip } from '../../state/selectors/can_pin_tooltip';
 import { getA11ySettingsSelector } from '../../state/selectors/get_accessibility_config';
@@ -89,8 +87,7 @@ const columnToRowPositions = ({ position1, size1 }: FlameSpec['columnarData'], i
   y1: (position1[i * 2 + 1] ?? 0) + unitRowPitch(position1),
 });
 
-/** @internal */
-export interface FocusRect {
+interface FocusRect {
   x0: number;
   x1: number;
   y0: number;
@@ -167,10 +164,6 @@ interface StateProps {
   onElementClick: NonNullable<SettingsSpec['onElementClick']>;
   onElementOut: NonNullable<SettingsSpec['onElementOut']>;
   onRenderChange: NonNullable<SettingsSpec['onRenderChange']>;
-}
-
-interface DispatchProps {
-  onChartRendered: typeof onChartRendered;
 }
 
 interface OwnProps {
@@ -416,7 +409,7 @@ class FlameComponent extends React.Component<FlameProps> {
     }
 
     this.drawCanvas();
-    this.props.onChartRendered();
+    this.props.dispatch(onChartRendered());
     this.setupDevicePixelRatioChangeListener();
     this.props.containerRef().current?.addEventListener('wheel', this.preventScroll, { passive: false });
   };
@@ -776,7 +769,7 @@ class FlameComponent extends React.Component<FlameProps> {
   private uploadSearchColors = () => {
     const colorSetter = this.glResources.attributes.get('color');
     if (this.glContext && colorSetter && this.currentColor.length === this.props.columnarViewModel.color.length) {
-      uploadToWebgl(this.glContext, new Map([['color', colorSetter]]), { color: this.currentColor });
+      uploadToWebgl(new Map([['color', colorSetter]]), { color: this.currentColor });
     }
   };
 
@@ -1337,7 +1330,7 @@ class FlameComponent extends React.Component<FlameProps> {
 
   private initializeGL = (gl: WebGL2RenderingContext) => {
     this.glResources = ensureWebgl(gl, Object.keys(this.props.columnarViewModel).filter(isAttributeKey));
-    uploadToWebgl(gl, this.glResources.attributes, this.props.columnarViewModel);
+    uploadToWebgl(this.glResources.attributes, this.props.columnarViewModel);
   };
 
   private restoreGL = (gl: WebGL2RenderingContext) => {
@@ -1361,7 +1354,6 @@ class FlameComponent extends React.Component<FlameProps> {
       glCanvas.addEventListener('webglcontextrestored', this.contextRestoreHandler, false);
 
       this.initializeGL(this.glContext);
-      // testContextLoss(this.glContext);
     }
   };
 
@@ -1411,15 +1403,7 @@ const mapStateToProps = (state: GlobalChartState): StateProps => {
   };
 };
 
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps =>
-  bindActionCreators(
-    {
-      onChartRendered,
-    },
-    dispatch,
-  );
-
-const FlameChartLayers = connect(mapStateToProps, mapDispatchToProps)(FlameComponent);
+const FlameChartLayers = connect(mapStateToProps)(FlameComponent);
 
 /** @internal */
 export const FlameWithTooltip = (containerRef: BackwardRef, forwardStageRef: RefObject<StageElement>) => (

@@ -7,10 +7,8 @@
  */
 
 import type { Placement as PopperPlacement } from '@popperjs/core';
-import type { Dispatch } from '@reduxjs/toolkit';
-import { bindActionCreators } from '@reduxjs/toolkit';
 import type { RefObject } from 'react';
-import React, { useEffect, useMemo, memo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { connect } from 'react-redux';
 
 import {
@@ -30,10 +28,8 @@ import type {
   ToggleSelectedTooltipItemCallback,
   TooltipInfo,
 } from './types';
-import { Colors } from '../../common/colors';
 import type { SeriesIdentifier } from '../../common/series_id';
 import type { BaseDatum, TooltipProps, TooltipSpec, TooltipValue } from '../../specs';
-import { DEFAULT_TOOLTIP_SPEC } from '../../specs';
 import { onPointerMove as onPointerMoveAction } from '../../state/actions/mouse';
 import {
   toggleSelectedTooltipItem as toggleSelectedTooltipItemAction,
@@ -45,7 +41,6 @@ import type { BackwardRef } from '../../state/internal_chart_renderer';
 import { isPinnableTooltip } from '../../state/selectors/can_pin_tooltip';
 import { getChartRotationSelector } from '../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../state/selectors/get_chart_theme';
-import { getInternalIsInitializedSelector, InitStatus } from '../../state/selectors/get_internal_is_intialized';
 import { getInternalIsTooltipVisibleSelector } from '../../state/selectors/get_internal_is_tooltip_visible';
 import { getInternalTooltipAnchorPositionSelector } from '../../state/selectors/get_internal_tooltip_anchor_position';
 import { getInternalTooltipInfoSelector } from '../../state/selectors/get_internal_tooltip_info';
@@ -55,7 +50,6 @@ import { getTooltipSpecSelector } from '../../state/selectors/get_tooltip_spec';
 import { isBrushingSelector } from '../../state/selectors/is_brushing';
 import type { Datum, Rotation } from '../../utils/common';
 import { hasMostlyRTLItems, isDefined } from '../../utils/common';
-import { LIGHT_THEME } from '../../utils/themes/light_theme';
 import type { TooltipStyle } from '../../utils/themes/theme';
 import type { AnchorPosition, TooltipPortalSettings } from '../portal';
 import { Placement, TooltipPortal } from '../portal';
@@ -334,34 +328,12 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
 
 TooltipComponent.displayName = 'Tooltip';
 
-const HIDDEN_TOOLTIP_PROPS: TooltipStateProps = {
-  tooltip: DEFAULT_TOOLTIP_SPEC,
-  zIndex: 0,
-  visible: false,
-  isExternal: false,
-  info: undefined,
-  position: null,
-  settings: {},
-  rotation: 0 as Rotation,
-  chartId: '',
-  canPinTooltip: false,
-  backgroundColor: Colors.Transparent.keyword,
-  pinned: false,
-  selected: [],
-  tooltipTheme: LIGHT_THEME.tooltip,
-  isBrushing: false,
+const mapDispatchToProps = {
+  onPointerMove: onPointerMoveAction,
+  toggleSelectedTooltipItem: toggleSelectedTooltipItemAction,
+  setSelectedTooltipItems: setSelectedTooltipItemsAction,
+  pinTooltip: (pinned: boolean, resetPointer?: boolean) => pinTooltipAction({ pinned, resetPointer }),
 };
-
-const mapDispatchToProps = (dispatch: Dispatch): TooltipDispatchProps =>
-  bindActionCreators(
-    {
-      onPointerMove: onPointerMoveAction,
-      toggleSelectedTooltipItem: toggleSelectedTooltipItemAction,
-      setSelectedTooltipItems: setSelectedTooltipItemsAction,
-      pinTooltip: (pinned: boolean, resetPointer?: boolean) => pinTooltipAction({ pinned, resetPointer }),
-    },
-    dispatch,
-  );
 
 type BasicTooltipProps = Omit<
   TooltipStateProps,
@@ -374,23 +346,20 @@ const mapStateToPropsBasic = (state: GlobalChartState): BasicTooltipProps => {
     tooltip: tooltipTheme,
   } = getChartThemeSelector(state);
   const { isExternal } = getInternalIsTooltipVisibleSelector(state);
-  return getInternalIsInitializedSelector(state) !== InitStatus.Initialized
-    ? HIDDEN_TOOLTIP_PROPS
-    : {
-        tooltip,
-        isExternal,
-        isBrushing: false,
-        zIndex: state.zIndex,
-        settings: getTooltipSettings(state),
-        tooltipTheme,
-        rotation: getChartRotationSelector(state),
-        chartId: state.chartId,
-        backgroundColor,
-      };
+  return {
+    tooltip,
+    isExternal,
+    isBrushing: false,
+    zIndex: state.zIndex,
+    settings: getTooltipSettings(state),
+    tooltipTheme,
+    rotation: getChartRotationSelector(state),
+    chartId: state.chartId,
+    backgroundColor,
+  };
 };
 
 const mapStateToProps = (state: GlobalChartState): TooltipStateProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) return HIDDEN_TOOLTIP_PROPS;
   const { visible } = getInternalIsTooltipVisibleSelector(state);
   return {
     ...mapStateToPropsBasic(state),
@@ -405,7 +374,7 @@ const mapStateToProps = (state: GlobalChartState): TooltipStateProps => {
 };
 
 /** @internal */
-export const Tooltip = memo(connect(mapStateToProps, mapDispatchToProps)(TooltipComponent));
+export const Tooltip = connect(mapStateToProps, mapDispatchToProps)(TooltipComponent);
 
 /** @internal */
-export const BasicTooltip = memo(connect(mapStateToPropsBasic)(TooltipComponent));
+export const BasicTooltip = connect(mapStateToPropsBasic)(TooltipComponent);

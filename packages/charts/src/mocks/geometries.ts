@@ -12,11 +12,11 @@ import { Colors } from '../common/colors';
 import { SeriesType } from '../specs';
 import type { RecursivePartial } from '../utils/common';
 import { mergePartial } from '../utils/common';
-import type { AreaGeometry, BarGeometry, BubbleGeometry, LineGeometry, PointGeometry } from '../utils/geometry';
+import type { BarGeometry, PointGeometry } from '../utils/geometry';
 import { LIGHT_THEME } from '../utils/themes/light_theme';
 import { PointShape } from '../utils/themes/theme';
 
-const { barSeriesStyle, lineSeriesStyle, areaSeriesStyle, bubbleSeriesStyle } = LIGHT_THEME;
+const { barSeriesStyle, lineSeriesStyle } = LIGHT_THEME;
 
 /** @internal */
 export class MockPointGeometry {
@@ -63,63 +63,6 @@ export class MockBarGeometry {
 
   static default(partial?: RecursivePartial<BarGeometry>) {
     return mergePartial<BarGeometry>(MockBarGeometry.base, partial);
-  }
-}
-
-/** @internal */
-export class MockLineGeometry {
-  private static readonly base: LineGeometry = {
-    line: '',
-    points: [],
-    color: Colors.Red.keyword,
-    transform: { x: 0, y: 0 },
-    seriesIdentifier: MockSeriesIdentifier.default(),
-    style: lineSeriesStyle,
-    clippedRanges: [],
-    shouldClip: false,
-    hasFit: false,
-    minPointDistance: 40,
-  };
-
-  static default(partial?: RecursivePartial<LineGeometry>) {
-    return mergePartial<LineGeometry>(MockLineGeometry.base, partial);
-  }
-}
-
-/** @internal */
-export class MockAreaGeometry {
-  private static readonly base: AreaGeometry = {
-    area: '',
-    lines: [],
-    points: [],
-    color: Colors.Red.keyword,
-    transform: { x: 0, y: 0 },
-    bbox: { x0: 0, y0: 0, x1: 0, y1: 0 },
-    seriesIdentifier: MockSeriesIdentifier.default(),
-    style: areaSeriesStyle,
-    isStacked: false,
-    clippedRanges: [],
-    shouldClip: false,
-    hasFit: false,
-    minPointDistance: 40,
-  };
-
-  static default(partial?: RecursivePartial<AreaGeometry>) {
-    return mergePartial<AreaGeometry>(MockAreaGeometry.base, partial);
-  }
-}
-
-/** @internal */
-export class MockBubbleGeometry {
-  private static readonly base: BubbleGeometry = {
-    points: [],
-    color: Colors.Red.keyword,
-    seriesIdentifier: MockSeriesIdentifier.default(),
-    seriesPointStyle: bubbleSeriesStyle.point,
-  };
-
-  static default(partial?: RecursivePartial<BubbleGeometry>) {
-    return mergePartial<BubbleGeometry>(MockBubbleGeometry.base, partial);
   }
 }
 

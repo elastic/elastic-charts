@@ -25,14 +25,11 @@ import { computeHorizontalLegendRowCount } from '../utils/legend_row_count';
 
 const getParentDimensionSelector = (state: GlobalChartState) => state.parentDimensions;
 
-/** @internal */
-export const SCROLL_BAR_WIDTH = 16; // ~1em
-/** @internal */
-export const MARKER_WIDTH = 16;
+const SCROLL_BAR_WIDTH = 16; // ~1em
+const MARKER_WIDTH = 16;
 const SHARED_MARGIN = 4;
 const VERTICAL_PADDING = 4;
-/** @internal */
-export const TOP_MARGIN = 2;
+const TOP_MARGIN = 2;
 const WITHIN_ROW_GAP = 8;
 const ACTION_WIDTH = 16;
 

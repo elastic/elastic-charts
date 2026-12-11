@@ -25,6 +25,7 @@ export const getBuildConfig = (): BuildConfig => {
     jobs: [
       { name: 'Types', id: 'types' },
       { name: 'API', id: 'api' },
+      { name: 'EUI colors', id: 'eui_colors' },
       { name: 'Build - Docs', id: 'build_docs' },
       { name: 'Build - e2e server', id: 'build_e2e' },
       { name: 'Build - Storybook', id: 'build_storybook' },
@@ -46,7 +47,9 @@ export const getJobCheckName = (checkId: string) => {
   const job = jobs.find(({ id }) => id === checkId);
 
   if (!job) {
-    throw new Error(`Failed to find check name from step id ${checkId}. Job ids are:\n\n\t${jobs.join('\n\t')}`);
+    throw new Error(
+      `Failed to find check name from step id ${checkId}. Job ids are:\n\n\t${jobs.map(({ id }) => id).join('\n\t')}`,
+    );
   }
   return job.name;
 };

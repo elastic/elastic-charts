@@ -8,7 +8,7 @@
 
 module.exports = {
   testMatch: ['**/?(*.)+(test).[jt]s?(x)'],
-  roots: ['<rootDir>/packages/charts/src'],
+  roots: ['<rootDir>/packages/charts/src', '<rootDir>/packages/eslint-plugin-elastic-charts'],
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: [
@@ -23,28 +23,11 @@ module.exports = {
     '/node_modules/',
   ],
   clearMocks: true,
-  // uuid v10+ ships ESM-only; Jest does not transform node_modules by default.
-  transformIgnorePatterns: ['/node_modules/(?!uuid/)'],
   transform: {
     '^.+\\.tsx?$': [
       'ts-jest',
       {
         tsconfig: 'tsconfig.jest.json',
-      },
-    ],
-    // Compile uuid's .js under node_modules to CJS for Jest's runtime.
-    '[/\\\\]node_modules[/\\\\]uuid[/\\\\].+\\.js$': [
-      'babel-jest',
-      {
-        presets: [
-          [
-            '@babel/preset-env',
-            {
-              targets: { node: 'current' },
-              modules: 'commonjs',
-            },
-          ],
-        ],
       },
     ],
   },

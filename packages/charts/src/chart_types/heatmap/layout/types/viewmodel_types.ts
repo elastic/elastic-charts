@@ -37,7 +37,12 @@ export interface Cell {
 }
 
 /** @internal */
-export type GridCell = { x: NonNullable<PrimitiveValue>; y: NonNullable<PrimitiveValue> };
+export type GridCell = {
+  x: NonNullable<PrimitiveValue>;
+  y: NonNullable<PrimitiveValue>;
+  smHorizontalAccessorValue?: string | number;
+  smVerticalAccessorValue?: string | number;
+};
 
 /** @internal */
 export interface TextBox extends Box {
@@ -45,6 +50,8 @@ export interface TextBox extends Box {
   x: number;
   y: number;
   align: TextAlign;
+  /** false if the label is hidden to avoid overlapping with the other labels */
+  visible: boolean;
 }
 
 /** @internal */
@@ -56,8 +63,7 @@ export type HeatmapTitleConfig = Font &
     rotation: 0 | -90;
   };
 
-/** @internal */
-export interface HeatmapViewModel extends PerPanelMap {
+interface HeatmapViewModel extends PerPanelMap {
   gridOrigin: {
     x: number;
     y: number;
@@ -79,8 +85,7 @@ export function isPickedCells(v: unknown): v is Cell[] {
   return Array.isArray(v);
 }
 
-/** @internal */
-export type PickFunction = (x: Pixels, y: Pixels) => Cell[] | TextBox;
+type PickFunction = (x: Pixels, y: Pixels) => Cell[] | TextBox;
 
 /** @internal */
 export type PickDragFunction = (points: [start: Point, end: Point]) => HeatmapBrushEvent;
@@ -103,10 +108,12 @@ export type PickHighlightedArea = (
 ) => Rect | null;
 
 /** @internal */
-export type PickCursorBand = (x: NonNullable<PrimitiveValue>) => Rect | undefined;
+export type CursorBandTarget = Pick<GridCell, 'x' | 'smHorizontalAccessorValue' | 'smVerticalAccessorValue'>;
 
 /** @internal */
-export type PickGridCell = (x: Pixels, y: Pixels) => GridCell | undefined;
+export type PickCursorBand = (cell: CursorBandTarget) => Rect | undefined;
+
+type PickGridCell = (x: Pixels, y: Pixels) => GridCell | undefined;
 
 /** @internal */
 export type DragShape = ReturnType<PickDragShapeFunction>;

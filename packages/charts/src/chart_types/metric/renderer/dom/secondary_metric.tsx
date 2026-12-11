@@ -8,13 +8,12 @@
 
 import classNames from 'classnames';
 import React, { useCallback, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Badge } from './badge';
 import type { Color } from '../../../../common/colors';
 import { Placement, TooltipPortal } from '../../../../components/portal';
 import { TooltipContainer, TooltipHeader } from '../../../../components/tooltip';
-import type { GlobalChartState } from '../../../../state/chart_state';
+import { useAppSelector } from '../../../../state/hooks';
 import type { MetricStyle } from '../../../../utils/themes/theme';
 import type { SecondaryMetricLabelTooltipProps, SecondaryMetricProps } from '../../specs';
 
@@ -23,8 +22,7 @@ type SecondaryMetricInternalProps = Omit<SecondaryMetricProps, 'badgeBorderColor
   textAlign?: MetricStyle['extraTextAlign'];
 };
 
-/** @internal */
-export const getTooltipPlacement = (
+const getTooltipPlacement = (
   textAlign: MetricStyle['extraTextAlign'] = 'center',
 ): SecondaryMetricLabelTooltipProps['placement'] => {
   if (textAlign === 'left') return Placement.Right;
@@ -32,8 +30,7 @@ export const getTooltipPlacement = (
   return Placement.Top;
 };
 
-/** @internal */
-export const LabelTooltip = ({
+const LabelTooltip = ({
   label,
   anchorRef,
   placement,
@@ -44,8 +41,8 @@ export const LabelTooltip = ({
   placement: Placement;
   visible: boolean;
 }) => {
-  const chartId = useSelector((state: GlobalChartState) => state.chartId);
-  const zIndex = useSelector((state: GlobalChartState) => state.zIndex);
+  const chartId = useAppSelector((state) => state.chartId);
+  const zIndex = useAppSelector((state) => state.zIndex);
 
   if (!visible) {
     return null;

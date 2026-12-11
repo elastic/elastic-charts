@@ -1,3 +1,93 @@
+## [74.1.0](https://github.com/elastic/elastic-charts/compare/v74.0.0...v74.1.0) (2026-12-10)
+
+### Features
+
+* **xy:** pick bubbles by pointer position in mixed charts ([#2983](https://github.com/elastic/elastic-charts/issues/2983)) ([019e950](https://github.com/elastic/elastic-charts/commit/019e95063234bbfe909952b3ba761d1702575572))
+
+## [74.0.0](https://github.com/elastic/elastic-charts/compare/v73.6.0...v74.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* target ES2025 and align supported browsers with Kibana (#2944)
+
+### Build System
+
+* target ES2025 and align supported browsers with Kibana ([#2944](https://github.com/elastic/elastic-charts/issues/2944)) ([6cfb8bf](https://github.com/elastic/elastic-charts/commit/6cfb8bf934d6e2b724201837adbfae5fa313cc49))
+
+# [73.6.0](https://github.com/elastic/elastic-charts/compare/v73.5.3...v73.6.0) (2026-12-02)
+
+
+### Features
+
+* **theme:** update Borealis teal to match EUI ([#2969](https://github.com/elastic/elastic-charts/issues/2969)) ([745062b](https://github.com/elastic/elastic-charts/commit/745062bec7784fe0a14d4fa2d22a4f0c658f07a0)), closes [elastic/eui#10331](https://github.com/elastic/eui/issues/10331) [#16C5C0](https://github.com/elastic/elastic-charts/issues/16C5C0) [#00BDA0](https://github.com/elastic/elastic-charts/issues/00BDA0) [#A6EDEA](https://github.com/elastic/elastic-charts/issues/A6EDEA) [#93F0D9](https://github.com/elastic/elastic-charts/issues/93F0D9)
+
+
+### Performance Improvements
+
+* in Node, load Charts as one file instead of 657 ([#2976](https://github.com/elastic/elastic-charts/issues/2976)) ([5da33b0](https://github.com/elastic/elastic-charts/commit/5da33b082fb9993c79b68ef7877174523df6d521))
+* **xy:** the time axis uses Intl directly, without Luxon mediation ([#2974](https://github.com/elastic/elastic-charts/issues/2974)) ([6aa5faf](https://github.com/elastic/elastic-charts/commit/6aa5faf5d53e922bd2ca2c5388f57ab1f2234b2f))
+
+## [73.5.3](https://github.com/elastic/elastic-charts/compare/v73.5.2...v73.5.3) (2026-12-01)
+
+
+### Performance Improvements
+
+* a chart without an ID gets a counted one, without uuid ([#2973](https://github.com/elastic/elastic-charts/issues/2973)) ([506ed78](https://github.com/elastic/elastic-charts/commit/506ed782a9a6fa9812cc3690f10b84d0ea8aacfb))
+
+## [73.5.2](https://github.com/elastic/elastic-charts/compare/v73.5.1...v73.5.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **heatmap:** highlight the hovered column on the matching panel ([#2943](https://github.com/elastic/elastic-charts/issues/2943)) ([ac540e6](https://github.com/elastic/elastic-charts/commit/ac540e6a2575b45d27a469c4afa50a51e72b4044))
+
+## [73.5.1](https://github.com/elastic/elastic-charts/compare/v73.5.0...v73.5.1) (2026-11-24)
+
+
+### Performance Improvements
+
+* **state:** stop building a set of memoized selectors for every chart ([#2966](https://github.com/elastic/elastic-charts/issues/2966)) ([3ff4c40](https://github.com/elastic/elastic-charts/commit/3ff4c40d3552731385c3e6aacaa83cf58f3361a4))
+
+# [73.5.0](https://github.com/elastic/elastic-charts/compare/v73.4.1...v73.5.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* **heatmap:** render cursor band and tooltip over the hovered cell ([#2955](https://github.com/elastic/elastic-charts/issues/2955)) ([0873500](https://github.com/elastic/elastic-charts/commit/0873500afa9a0bb77a0fb44df78887c02315e3dc))
+* **heatmap:** stop keeping tens of MB of text measurement memory ([#2960](https://github.com/elastic/elastic-charts/issues/2960)) ([f1e900d](https://github.com/elastic/elastic-charts/commit/f1e900d8790fa13c1cc955c5a1f38bce81a8896d))
+* **storybook:** allow clearing multi-select knobs ([#2914](https://github.com/elastic/elastic-charts/issues/2914)) ([7d59295](https://github.com/elastic/elastic-charts/commit/7d592959e17e324091ab3647414d72b1d8380fee))
+
+
+### Features
+
+* headless chart rendering to an HTML string in Node ([#2958](https://github.com/elastic/elastic-charts/issues/2958)) ([5288e1e](https://github.com/elastic/elastic-charts/commit/5288e1e67e951948c48a254d5a082e24dad140e9))
+
+## [73.4.1](https://github.com/elastic/elastic-charts/compare/v73.4.0...v73.4.1) (2026-11-17)
+
+
+### Bug Fixes
+
+* **legend:** match table row height to rendered line-height ([#2922](https://github.com/elastic/elastic-charts/issues/2922)) ([d7498c2](https://github.com/elastic/elastic-charts/commit/d7498c2f4a1852e1fa46b07bf22069f4b42c04d9))
+* omit an absent fill rule in painter fill, fillPath and clip ([#2954](https://github.com/elastic/elastic-charts/issues/2954)) ([41527b2](https://github.com/elastic/elastic-charts/commit/41527b28eeb13068342a84a16462d81b4cff8551))
+
+# [73.4.0](https://github.com/elastic/elastic-charts/compare/v73.3.2...v73.4.0) (2026-11-16)
+
+
+### Bug Fixes
+
+* **tooltip:** match width to the current hover ([#2935](https://github.com/elastic/elastic-charts/issues/2935)) ([e065ce2](https://github.com/elastic/elastic-charts/commit/e065ce25832aed72295f138c278953dd712fdd75))
+* **xy:** match dimmed point and line stroke colors ([#2917](https://github.com/elastic/elastic-charts/issues/2917)) ([b000bc9](https://github.com/elastic/elastic-charts/commit/b000bc93e214124f4d4f1a8eb30079f600dba81d))
+
+
+### Features
+
+* SVG renderer behind a shared Canvas2D-like painter ([#2941](https://github.com/elastic/elastic-charts/issues/2941)) ([c830c3b](https://github.com/elastic/elastic-charts/commit/c830c3bce1b03c807c7faa1204b0a734551ecdbf))
+
+
+### Performance Improvements
+
+* **xy:** M4 downsampling of fitted series with nothing to fill in ([#2948](https://github.com/elastic/elastic-charts/issues/2948)) ([a8342a9](https://github.com/elastic/elastic-charts/commit/a8342a91a4d4f67093dd180ba802ccf7bd2d115d))
+
 ## [73.3.2](https://github.com/elastic/elastic-charts/compare/v73.3.1...v73.3.2) (2026-10-23)
 
 

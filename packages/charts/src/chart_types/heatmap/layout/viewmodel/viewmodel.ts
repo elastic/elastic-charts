@@ -70,8 +70,7 @@ function getValuesInRange(
   return values.slice(startIndex, endIndex);
 }
 
-/** @internal */
-export function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
+function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
   return clamp(value, lowerBound + offset, upperBound + offset) - offset;
 }
 
@@ -116,6 +115,8 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     heatmapTheme.cell.maxWidth !== 'fill' && xScale.bandwidth() > heatmapTheme.cell.maxWidth
       ? heatmapTheme.cell.maxWidth
       : xScale.bandwidth();
+  // center the drawn cell in its scale bucket; a maxWidth wider than the bucket contributes no offset
+  const cellCenteringOffset = (xScale.bandwidth() - cellWidth) / 2;
 
   // compute the cell height, we already computed the max size for that
   const cellHeight = yScale.bandwidth();
@@ -128,18 +129,20 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     heatmapTable.xValues,
     chartMargins,
     chartPaddings,
+    elementSizes.xAxisTickCadence,
   );
 
   const { padding } = heatmapTheme.yAxisLabel;
 
   // compute the position of each row label
-  const textYValues = boxedYValues.map<TextBox>((d) => {
+  const textYValues = boxedYValues.map<TextBox>((d, i) => {
     return {
       ...d,
       // position of the Y labels
       x: -pad(padding, 'right') - chartPaddings.left,
       y: cellHeight / 2 + (yScale(d.value) || 0),
       align: 'right',
+      visible: i % elementSizes.yAxisTickCadence === 0,
     };
   });
 
@@ -189,9 +192,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     if (!acc.has(panelKey)) acc.set(panelKey, cellMap);
 
     cellMap.set(cellKey, {
-      x:
-        (heatmapTheme.cell.maxWidth !== 'fill' ? x + xScale.bandwidth() / 2 - heatmapTheme.cell.maxWidth / 2 : x) +
-        gridStrokeWidth / 2,
+      x: x + cellCenteringOffset + gridStrokeWidth / 2,
       y: y + gridStrokeWidth / 2,
       yIndex,
       width: cellWidthInner,
@@ -215,6 +216,17 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
 
   const getScaledSMValue = (value: number | string, scale: 'horizontal' | 'vertical') => {
     return hasSMDomain(smScales[scale]) ? smScales[scale].scale(value) : 0;
+  };
+
+  const getPanelOffset = (value: string | number | null | undefined, scale: 'horizontal' | 'vertical') =>
+    isNil(value) ? 0 : getScaledSMValue(value, scale);
+
+  // A panel value that is missing or not on this chart cannot be placed. Callers fall back to the full grid.
+  const panelOffsetInDomain = (value: string | number | undefined, axis: 'horizontal' | 'vertical') => {
+    const scale = smScales[axis];
+    if (isNil(value) || !hasSMDomain(scale)) return;
+    const offset = scale.scale(value);
+    return isFiniteNumber(offset) ? offset : undefined;
   };
 
   const getPanelPointCoordinate = (value: Pixels, scale: 'horizontal' | 'vertical') => {
@@ -260,21 +272,23 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     y < chartDimensions.top + chartDimensions.height;
 
   /**
-   * Returns the corresponding x & y values of grid cell from the x & y positions
+   * Returns the corresponding x & y values of grid cell from the x & y positions,
+   * resolved inside the small-multiple panel under the pointer.
    * @param x
    * @param y
    */
   const pickGridCell = (x: Pixels, y: Pixels): GridCell | undefined => {
-    if (x < chartDimensions.left || y < chartDimensions.top) return undefined;
-    if (x > chartDimensions.width + chartDimensions.left || y > chartDimensions.top + chartDimensions.height)
-      return undefined;
+    if (!isPointerOverPanel({ x, y })) return undefined;
 
-    const xValue = xInvertedScale(x - chartDimensions.left);
-    const yValue = yInvertedScale(y);
+    const { x: panelX, y: panelY, h, v } = getPanelPointCoordinates(x, y);
+    if (panelX === undefined || panelY === undefined) return undefined;
 
-    if (xValue === undefined || yValue === undefined) return undefined;
-
-    return { x: xValue, y: yValue };
+    return {
+      x: panelX,
+      y: panelY,
+      ...(hasSMDomain(smScales.horizontal) ? { smHorizontalAccessorValue: h } : {}),
+      ...(hasSMDomain(smScales.vertical) ? { smVerticalAccessorValue: v } : {}),
+    };
   };
 
   /**
@@ -393,10 +407,8 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
       return null;
     }
 
-    const panelXOffset = isNil(smHorizontalAccessorValue)
-      ? 0
-      : getScaledSMValue(smHorizontalAccessorValue, 'horizontal');
-    const panelYOffset = isNil(smVerticalAccessorValue) ? 0 : getScaledSMValue(smVerticalAccessorValue, 'vertical');
+    const panelXOffset = getPanelOffset(smHorizontalAccessorValue, 'horizontal');
+    const panelYOffset = getPanelOffset(smVerticalAccessorValue, 'vertical');
 
     const xStart = chartDimensions.left + startFromScale + panelXOffset;
 
@@ -432,7 +444,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     return pickHighlightedArea(x, y, smHorizontalAccessorValue, smVerticalAccessorValue);
   };
 
-  const pickCursorBand: PickCursorBand = (x) => {
+  const pickCursorBand: PickCursorBand = ({ x, smHorizontalAccessorValue, smVerticalAccessorValue }) => {
     // TODO for Linear scale we need to round the numerical interval. see also https://github.com/elastic/elastic-charts/issues/1701
     const roundedValue =
       isRasterTimeScale(spec.xScale) && isFiniteNumber(x)
@@ -440,14 +452,24 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
         : x;
 
     const index = xValues.indexOf(roundedValue);
-    return index < 0
-      ? undefined
-      : {
-          width: cellWidth,
-          x: chartDimensions.left + (xScale(xValues[index] ?? NaN) ?? NaN),
-          y: chartDimensions.top,
-          height: chartDimensions.height,
-        };
+    if (index < 0) return undefined;
+
+    const bucketX = xScale(xValues[index] ?? NaN) ?? NaN;
+    const horizontalOffset = panelOffsetInDomain(smHorizontalAccessorValue, 'horizontal') ?? 0;
+    const verticalOffset = panelOffsetInDomain(smVerticalAccessorValue, 'vertical');
+    // a resolved vertical panel is one row of panels; a missing or unknown one spans the full chart height.
+    // a missing or unknown horizontal panel falls back to the first panel column.
+    const vertical =
+      verticalOffset === undefined
+        ? { offset: 0, height: chartDimensions.height }
+        : { offset: verticalOffset, height: panelSize.height };
+
+    return {
+      width: cellWidth,
+      x: chartDimensions.left + bucketX + cellCenteringOffset + horizontalOffset,
+      y: chartDimensions.top + vertical.offset,
+      height: vertical.height,
+    };
   };
 
   // ordered left-right vertical lines
@@ -630,10 +652,11 @@ function getXTicks(
   values: NonNullable<PrimitiveValue>[],
   chartMargins: Theme['chartMargins'],
   chartPaddings: Theme['chartPaddings'],
+  tickCadence: number,
 ): Array<TextBox> {
   const isTimeScale = isRasterTimeScale(spec.xScale);
   const isRotated = style.rotation !== 0;
-  return values.map<TextBox>((value) => {
+  return values.map<TextBox>((value, i) => {
     return {
       text: spec.xAxisLabelFormatter(value),
       value,
@@ -642,6 +665,7 @@ function getXTicks(
       y: style.fontSize / 2 + pad(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
       x: (scale(value) ?? 0) + (isTimeScale ? 0 : scale.bandwidth() / 2),
       align: isRotated ? 'right' : isTimeScale ? 'left' : 'center',
+      visible: i % tickCadence === 0,
     };
   });
 }

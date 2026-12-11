@@ -7,16 +7,15 @@
  */
 
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { updateDevicePixelRatio } from '../state/actions/chart_settings';
-import type { GlobalChartState } from '../state/chart_state';
+import { useAppDispatch, useAppSelector } from '../state/hooks';
 import { getRendererSelector } from '../state/selectors/get_renderer';
 
 /** @internal */
 export function ChartDPRObserver() {
-  const dispatch = useDispatch();
-  const renderer = useSelector((state: GlobalChartState) => getRendererSelector(state));
+  const dispatch = useAppDispatch();
+  const renderer = useAppSelector(getRendererSelector);
 
   useEffect(() => {
     // an svg stage is resolution independent

@@ -79,16 +79,6 @@ export type Accessor<D extends BaseDatum = never> = DatumKey<D> | AccessorObject
 export type AccessorFormat = string | ((value: string) => string);
 
 /**
- * Return an accessor function using the accessor passed as argument
- * @param accessor the spec accessor
- * @internal
- */
-export function getAccessorFn<D extends BaseDatum>(accessor: Accessor<D>): AccessorFn<D> {
-  return (datum: D) =>
-    typeof datum === 'object' && datum !== null ? datum[accessor as keyof typeof datum] : undefined;
-}
-
-/**
  * Return the accessor label given as `AccessorFormat`
  * @internal
  */

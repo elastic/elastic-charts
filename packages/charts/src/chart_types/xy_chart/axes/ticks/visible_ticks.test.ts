@@ -103,7 +103,7 @@ describe('generateTicks', () => {
       minInterval: moment.duration(30, 'minutes').asMilliseconds(),
     });
     const scale = computeXScale({ xDomain, totalBarsInCluster: 0, range: [0, 603.5] });
-    const formatTickLabel = (value: unknown) => formatter(value as number, { timeZone: 'utc' });
+    const formatTickLabel = (value: unknown) => formatter(value, { timeZone: 'utc' });
     const ticks = [offDomainTick, ...scale.ticks()];
 
     const dropped = generateTicks(scale, ticks, 0, layoutTickLabel, formatTickLabel, 0, 0, true, false);
@@ -143,7 +143,6 @@ describe('getVisibleTicks', () => {
       0,
       ticks,
       false,
-      0,
     );
 
     expect(result.map((tick) => tick.label)).toEqual(['0', '25', '50', '75', '100']);
@@ -164,7 +163,6 @@ describe('getVisibleTicks', () => {
       0,
       ticks,
       false,
-      0,
     );
 
     expect(result.map((tick) => tick.label)).toEqual(['0', '25', '50', '75', '100']);
@@ -185,10 +183,31 @@ describe('getVisibleTicks', () => {
       0,
       ticks,
       false,
-      0,
     );
 
     expect(result.map((tick) => tick.label)).toEqual(['0', '50', '100']);
+  });
+
+  test.each([
+    ['showOverlappingTicks', true, false],
+    ['adaptiveTickCount', false, true],
+  ])('keeps overlapping ticks without labels when %s is set', (_, showOverlappingTicks, adaptiveTickCount) => {
+    const axisSpec = MockGlobalSpec.yAxis({ id: 'y', position: Position.Left, showOverlappingTicks });
+    const result = getVisibleTicks(
+      axisSpec,
+      layoutFor({ height: 80 }),
+      String,
+      0,
+      0,
+      linearScale(),
+      false,
+      0,
+      0,
+      ticks,
+      adaptiveTickCount,
+    );
+
+    expect(result.map((tick) => tick.label)).toEqual(['0', '', '50', '', '100']);
   });
 
   test('preserves every overlapping tick and label when showOverlappingLabels is set', () => {
@@ -209,7 +228,6 @@ describe('getVisibleTicks', () => {
       0,
       ticks,
       false,
-      0,
     );
 
     expect(result.map((tick) => tick.label)).toEqual(['0', '25', '50', '75', '100']);

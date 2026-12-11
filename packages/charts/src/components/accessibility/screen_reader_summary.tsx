@@ -6,12 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React, { memo } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
 
 import { ScreenReaderDescription } from './screen_reader_description';
 import { ScreenReaderItems } from './screen_reader_items';
-import type { GlobalChartState } from '../../state/chart_state';
 import type { ScreenReaderSummaryData } from '../../state/selectors/get_screen_reader_summary';
 import { getScreenReaderSummarySelector } from '../../state/selectors/get_screen_reader_summary';
 
@@ -29,9 +28,4 @@ const ScreenReaderSummaryComponent = ({ a11ySettings, screenReaderItems }: Scree
 };
 
 /** @internal */
-export const mapStateToProps = (state: GlobalChartState): ScreenReaderSummaryData => {
-  return getScreenReaderSummarySelector(state);
-};
-
-/** @internal */
-export const ScreenReaderSummary = memo(connect(mapStateToProps)(ScreenReaderSummaryComponent));
+export const ScreenReaderSummary = connect(getScreenReaderSummarySelector)(ScreenReaderSummaryComponent);

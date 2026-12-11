@@ -28,6 +28,7 @@ import {
 import type { ChartsStory } from '../../types';
 import { useBaseTheme, useThemeId } from '../../use_base_theme';
 import { customKnobs } from '../utils/knobs';
+import { getEuiVisTextPalette } from '../utils/utils';
 
 const getTextAlignKnob = (
   name: string,
@@ -99,21 +100,11 @@ export const Example: ChartsStory = (_, { title: storyTitle, description }) => {
   const numberTextSwitch = boolean('Is numeric metric', true, metricGroup);
   const metricColor = color('Metric color', 'rgb(246,	217,	143)', metricGroup);
   const useValueColor = boolean('Use value color', false, metricGroup);
+  const visTextPalette = getEuiVisTextPalette(isDarkTheme);
   const valueColor = select(
     'Value color',
-    {
-      euiColorVisText0: '#065B58',
-      euiColorVisText1: '#047471',
-      euiColorVisText2: '#154399',
-      euiColorVisText3: '#0B64DD',
-      euiColorVisText4: '#A11262',
-      euiColorVisText5: '#D13680',
-      euiColorVisText6: '#A71627',
-      euiColorVisText7: '#DA3737',
-      euiColorVisText8: '#6A4906',
-      euiColorVisText9: '#966B03',
-    },
-    '#065B58',
+    Object.fromEntries(visTextPalette.map((visColor, i) => [`euiColorVisText${i}`, visColor])),
+    visTextPalette[0],
     metricGroup,
   );
   const useBlendingBackground = boolean('Use blending background', false, metricGroup);

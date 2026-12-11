@@ -31,7 +31,6 @@ export function renderWrappedPartition(
   }: ShapeViewModel,
   highlightedPaths: LegendPath[],
   legendStrategy: LegendStrategy | undefined,
-  flatLegend: boolean | undefined,
   partitionStyle: PartitionStyle,
 ) {
   const width = containerWidth * panelWidth;
@@ -41,7 +40,7 @@ export function renderWrappedPartition(
   // Calculate which quads are highlighted for dimming
   const highlightedQuadSet = new Set<QuadViewModel>();
   if (highlightedPaths.length > 0) {
-    const highlighted = highlightedGeoms(legendStrategy, flatLegend, quadViewModel, highlightedPaths);
+    const highlighted = highlightedGeoms(legendStrategy, quadViewModel, highlightedPaths);
     highlighted.forEach((quad) => highlightedQuadSet.add(quad));
   }
 

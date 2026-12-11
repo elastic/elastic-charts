@@ -37,8 +37,8 @@ export type TimeFunction = $Values<typeof TimeFunction>;
 
 /**
  * Unit normalized time. Value ranges between 0 and 1.
- * @internal */
-export type UnitTime = number;
+ */
+type UnitTime = number;
 
 /** @internal */
 export interface TimingFunction {
@@ -48,14 +48,6 @@ export interface TimingFunction {
    * Inverts timing function, takes a value from 0 to 1 and returns unit time
    */
   inverse: (value: number) => UnitTime;
-}
-
-/** @internal */
-export interface TimingFunctionValues {
-  y0?: number;
-  y1?: number;
-  t0?: number;
-  t1?: number;
 }
 
 const getBezierFn = (x1: number, y1: number, x2: number, y2: number): TimingFunction => {

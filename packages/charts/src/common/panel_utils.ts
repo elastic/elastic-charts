@@ -125,9 +125,8 @@ function isPointerInBandwidth(
 
 /**
  * Returns true if the pointer is within the chart dimensions, false otherwise
- * @internal
  */
-export const isPointerInsideChart =
+const isPointerInsideChart =
   ({ left, top, height, width }: Dimensions) =>
   ({ x, y }: Point): boolean =>
     x > left && x < left + width && y > top && y < top + height;

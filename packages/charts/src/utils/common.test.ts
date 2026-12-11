@@ -25,9 +25,52 @@ import {
   sortNumbers,
   isSorted,
   inRange,
+  uniqueChartId,
 } from './common';
 
 describe('common utilities', () => {
+  test('the IDs made for charts that were given none differ, also from those of another copy of Charts', () => {
+    let ofAnotherCopy: () => string = uniqueChartId;
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
+      ofAnotherCopy = (require('./common') as { uniqueChartId: () => string }).uniqueChartId;
+    });
+    expect(ofAnotherCopy).not.toBe(uniqueChartId);
+    const ids = Array.from({ length: 1000 }, (_, i) => (i % 2 ? ofAnotherCopy() : uniqueChartId()));
+    expect(new Set(ids).size).toBe(1000);
+    // usable in an element ID and in a CSS selector
+    expect(ids.every((id) => /^[a-z][\da-z-]*$/.test(id))).toBe(true);
+  });
+
+  test('the IDs of two copies of Charts differ also where Math.random gives both the same number', () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    const copies: Array<() => string> = [];
+    for (let copy = 0; copy < 2; copy++) {
+      jest.isolateModules(() => {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
+        copies.push((require('./common') as { uniqueChartId: () => string }).uniqueChartId);
+      });
+    }
+    random.mockRestore();
+    const ids = Array.from({ length: 100 }, (_, i) => copies[i % 2]!());
+    expect(new Set(ids).size).toBe(100);
+  });
+
+  test('IDs are made also where the global object takes no new property: then a copy of Charts counts alone', () => {
+    const isExtensible = jest.spyOn(Object, 'isExtensible').mockReturnValue(false);
+    let ofThisCopy: () => string = uniqueChartId;
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports, global-require
+      ofThisCopy = (require('./common') as { uniqueChartId: () => string }).uniqueChartId;
+    });
+    isExtensible.mockRestore();
+    const shared = uniqueChartId();
+    const alone = [ofThisCopy(), ofThisCopy(), ofThisCopy()];
+    expect(new Set(alone).size).toBe(3);
+    // the shared count went on by the one ID alone: the copy that counts alone left it as it was
+    expect(Number.parseInt(uniqueChartId().split('-')[2]!, 36)).toBe(Number.parseInt(shared.split('-')[2]!, 36) + 1);
+  });
+
   test('return value bounded above', () => {
     expect(clamp(0, 0, 1)).toBe(0);
     expect(clamp(1, 0, 1)).toBe(1);
@@ -391,7 +434,7 @@ describe('common utilities', () => {
     });
 
     test('should override base value with partial', () => {
-      expect(mergePartial(1 as number, 2)).toBe(2);
+      expect(mergePartial<number>(1, 2)).toBe(2);
     });
 
     test('should NOT return original base structure', () => {

@@ -36,8 +36,7 @@ export type ESCalendarIntervalUnit =
  */
 export type ESFixedIntervalUnit = 'ms' | 's' | 'm' | 'h' | 'd';
 
-/** @internal */
-export const ES_FIXED_INTERVAL_UNIT_TO_BASE: Record<ESFixedIntervalUnit, TimeMs> = {
+const ES_FIXED_INTERVAL_UNIT_TO_BASE: Record<ESFixedIntervalUnit, TimeMs> = {
   ms: 1,
   s: 1000,
   m: 1000 * 60,

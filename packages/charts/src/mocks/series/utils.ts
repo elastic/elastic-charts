@@ -24,12 +24,6 @@ export const getFilledNonNullData = (data: DataSeriesDatum[]): (number | undefin
   data.filter(({ y1, filled }) => y1 !== null && filled?.y1 === undefined).map(({ filled }) => filled?.y1);
 
 /**
- * Helper function to return array of rendered x values
- * @internal
- */
-export const getXValueData = (data: DataSeriesDatum[]): (number | string)[] => data.map(({ x }) => x);
-
-/**
  * Returns value of `y1` or `filled.y1` or null
  * @internal
  */

@@ -10,7 +10,8 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 
 import { Chart } from './chart';
-import { Settings, BarSeries } from '../specs';
+import { Axis, Settings, BarSeries } from '../specs';
+import { selectorMemos } from '../state/create_selector';
 
 interface Datum {
   x: number;
@@ -50,5 +51,43 @@ describe('Chart', () => {
       </Chart>,
     );
     expect(screen.getByText('tests the series name in legend')).toBeInTheDocument();
+  });
+
+  it('draws the chart only while it is initialized', () => {
+    const axis = <Axis id="axis" position="left" />;
+    const series = <BarSeries id="test" data={[{ x: 0, y: 2 }]} xAccessor="x" yAccessors={['y']} />;
+    const initialized = (
+      <Chart size={[100, 100]}>
+        {axis}
+        {series}
+      </Chart>
+    );
+    const { rerender, container } = render(initialized);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    // an axis alone keeps the chart type without a series to draw, no spec leaves the chart without a type
+    for (const specs of [axis, null]) {
+      rerender(<Chart size={[100, 100]}>{specs}</Chart>);
+      expect(container.querySelector('canvas')).toBeNull();
+      expect(screen.getByText('No data to display')).toBeInTheDocument();
+    }
+    rerender(initialized);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    expect(screen.queryByText('No data to display')).toBeNull();
+  });
+
+  it('lets go of the memos of its selectors when it unmounts', () => {
+    const chartMemos = jest.spyOn(selectorMemos, 'chartMemos');
+    const release = jest.spyOn(selectorMemos, 'release');
+    const { unmount } = render(
+      <Chart size={[100, 100]}>
+        <BarSeries id="test" data={[{ x: 0, y: 2 }]} xAccessor="x" yAccessors={['y']} />
+      </Chart>,
+    );
+    expect(release).not.toHaveBeenCalled();
+    unmount();
+    expect(release).toHaveBeenCalledTimes(1);
+    // the key of the states that the selectors of this chart were asked about
+    expect(release.mock.calls[0]?.[0]).toBe(chartMemos.mock.calls[0]?.[0].uniqueChartKey);
+    jest.restoreAllMocks();
   });
 });
