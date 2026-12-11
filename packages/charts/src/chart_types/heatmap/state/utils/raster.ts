@@ -32,7 +32,8 @@ export function addRasterInterval(scale: RasterScale, value: number, timeZone: s
     : addLinearInterval(scale, value);
 }
 
-function addLinearInterval(scale: RasterLinearScale, value: number): number {
+/** @internal */
+export function addLinearInterval(scale: RasterLinearScale, value: number): number {
   return roundFloatError(value + scale.interval);
 }
 

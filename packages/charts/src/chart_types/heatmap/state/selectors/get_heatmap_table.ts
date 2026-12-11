@@ -21,7 +21,9 @@ import { getAccessorValue } from '../../../../utils/accessor';
 import { timeRange } from '../../../../utils/chrono/elasticsearch';
 import { isFiniteNumber, isNil, isNonNullablePrimitiveValue } from '../../../../utils/common';
 import type { HeatmapCellDatum } from '../../layout/viewmodel/viewmodel';
-import { addRasterInterval, getRasterDomainFilter, linearRange } from '../utils/raster';
+import type { Tick } from '../utils/axis';
+import { getTicks } from '../utils/axis';
+import { addRasterInterval, getRasterDomainFilter, isRasterScale, linearRange } from '../utils/raster';
 import type { ResolvedHeatmapScale } from '../utils/scales';
 
 /**
@@ -31,6 +33,8 @@ export interface HeatmapTable extends SmallMultiplesSeriesDomains {
   table: Array<HeatmapCellDatum>;
   yValues: Array<string | number>;
   xValues: Array<string | number>;
+  xTicks: Tick[];
+  yTicks: Tick[];
   xNumericExtent: [number, number];
   yNumericExtent: [number, number];
   extent: [number, number];
@@ -94,6 +98,8 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
         table: [],
         xValues: [],
         yValues: [],
+        xTicks: [],
+        yTicks: [],
         smHDomain: [],
         smVDomain: [],
         extent: [+Infinity, -Infinity],
@@ -114,8 +120,10 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
     return {
       ...resultData,
       xValues: xAxisDomain.values,
+      xTicks: getTicks(scales.x, xAxisDomain.values),
       xNumericExtent: xAxisDomain.numericExtent,
       yValues: yAxisDomain.values,
+      yTicks: getTicks(scales.y, yAxisDomain.values, isRasterScale(scales.y)),
       yNumericExtent: yAxisDomain.numericExtent,
       smHDomain,
       smVDomain,

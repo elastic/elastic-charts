@@ -37,7 +37,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
   (
     container,
     legendSize,
-    { yValues, xValues },
+    { yTicks, xTicks },
     { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings },
     { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale },
     smSpec,
@@ -65,7 +65,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         !smSpec?.splitVertically,
       );
       const yAxis = {
-        width: getYAxisHorizontalUsedSpace(yValues, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        width: getYAxisHorizontalUsedSpace(yTicks, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
       };
 
       const xAxisTitleVerticalSize = getTextSizeDimension(xAxisTitle, axisTitleStyle, textMeasure, 'height');
@@ -80,7 +80,7 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         xScale,
         heatmap.xAxisLabel,
         xAxisLabelFormatter,
-        xValues,
+        xTicks,
         textMeasure,
         panelWidth - legendWidth - heatmap.grid.stroke.width / 2 - chartPaddings.right - chartMargins.right,
         [

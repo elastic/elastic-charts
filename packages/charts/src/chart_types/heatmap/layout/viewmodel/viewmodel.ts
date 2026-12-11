@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { ScaleBand } from 'd3-scale';
 import { scaleBand, scaleQuantize } from 'd3-scale';
 
 import { colorToRgba } from '../../../../common/color_library_wrappers';
@@ -21,7 +20,7 @@ import {
   hasSMDomain,
   isPointerOverPanelFn,
 } from '../../../../common/panel_utils';
-import type { Box, Font } from '../../../../common/text_utils';
+import type { Font } from '../../../../common/text_utils';
 import { maximiseFontSize } from '../../../../common/text_utils';
 import { ScaleType } from '../../../../scales/constants';
 import type { RasterTimeScale, BaseDatum } from '../../../../specs';
@@ -38,6 +37,8 @@ import type { PrimitiveValue } from '../../../partition_chart/layout/utils/group
 import type { HeatmapSpec } from '../../specs';
 import type { ChartElementSizes } from '../../state/selectors/compute_chart_element_sizes';
 import type { HeatmapTable } from '../../state/selectors/get_heatmap_table';
+import type { Tick } from '../../state/utils/axis';
+import { getXLabelAlign, getYLabelBaseline } from '../../state/utils/axis';
 import { addRasterInterval, findLinearBinIndex, isRasterScale } from '../../state/utils/raster';
 import type {
   Cell,
@@ -89,22 +90,15 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   groupBySpec: SmallMultiplesGroupBy,
   bandsToHide: Array<[number, number]>,
 ): ShapeViewModel {
-  const { table, xValues } = heatmapTable;
+  const { table, xValues, xTicks } = heatmapTable;
   const isYRaster = !!spec.yScale && isRasterScale(spec.yScale);
-  // rows are laid out from top to bottom, raster bins ascend upwards
-  const yValues = isYRaster ? [...heatmapTable.yValues].reverse() : heatmapTable.yValues;
   const gridStrokeWidth = heatmapTheme.grid.stroke.width;
   const isPointerOverPanel = isPointerOverPanelFn(smScales, chartDimensions, gridStrokeWidth);
 
-  // measure the text width of all rows values to get the grid area width
-  const boxedYValues = yValues.map<Box & { value: NonNullable<PrimitiveValue> }>((value) => ({
-    text: spec.yAxisLabelFormatter(value),
-    value,
-    isValue: false,
-    ...heatmapTheme.yAxisLabel,
-  }));
-
   const panelSize = getPanelSize(smScales);
+
+  // raster bins ascend upwards
+  const yValues = isYRaster ? [...heatmapTable.yValues].reverse() : heatmapTable.yValues;
 
   // compute the scale for the rows positions
   const yScale = scaleBand<NonNullable<PrimitiveValue>>().domain(yValues).range([0, panelSize.height]);
@@ -127,28 +121,23 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   const cellHeight = yScale.bandwidth();
 
   // compute the position of each column label
-  const textXValues = getXTicks(
+  const textXValues = getXTickLabels(
     spec,
     heatmapTheme.xAxisLabel,
-    xScale,
-    heatmapTable.xValues,
+    xTicks,
+    panelSize.width,
+    elementSizes.xAxisTickCadence,
     chartMargins,
     chartPaddings,
   );
 
-  const { padding } = heatmapTheme.yAxisLabel;
-
-  // compute the position of each row label
-  const textYValues = boxedYValues.map<TextBox>((d) => {
-    return {
-      ...d,
-      // position of the Y labels
-      x: -pad(padding, 'right') - chartPaddings.left,
-      // a raster bin starts at the bottom edge of its row
-      y: (isYRaster ? cellHeight : cellHeight / 2) + (yScale(d.value) || 0),
-      align: 'right',
-    };
-  });
+  const textYValues = getYTickLabels(
+    spec,
+    heatmapTheme.yAxisLabel,
+    heatmapTable.yTicks,
+    panelSize.height,
+    chartPaddings,
+  );
 
   const cellWidthInner = cellWidth - gridStrokeWidth;
   const cellHeightInner = cellHeight - gridStrokeWidth;
@@ -676,25 +665,46 @@ export function isRasterTimeScale(scale: HeatmapSpec['xScale']): scale is Raster
   return scale.type === ScaleType.Time;
 }
 
-function getXTicks(
+function getXTickLabels(
   spec: HeatmapSpec,
   style: HeatmapStyle['xAxisLabel'],
-  scale: ScaleBand<NonNullable<PrimitiveValue>>,
-  values: NonNullable<PrimitiveValue>[],
+  ticks: Tick[],
+  width: number,
+  cadence: number,
   chartMargins: Theme['chartMargins'],
   chartPaddings: Theme['chartPaddings'],
 ): Array<TextBox> {
-  const isRaster = isRasterScale(spec.xScale);
-  const isRotated = style.rotation !== 0;
-  return values.map<TextBox>((value) => {
-    return {
-      text: spec.xAxisLabelFormatter(value),
-      value,
+  return ticks.map<TextBox>((tick, i) => ({
+    text: spec.xAxisLabelFormatter(tick.value),
+    value: tick.value,
+    isValue: false,
+    ...style,
+    y: style.fontSize / 2 + pad(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
+    x: tick.position * width,
+    align: getXLabelAlign(tick, style.rotation),
+    visible: i % cadence === 0,
+  }));
+}
+
+/** Returns the row labels ordered from top to bottom. */
+function getYTickLabels(
+  spec: HeatmapSpec,
+  style: HeatmapStyle['yAxisLabel'],
+  ticks: Tick[],
+  height: number,
+  chartPaddings: Theme['chartPaddings'],
+): Array<TextBox> {
+  return [...ticks]
+    .sort((a, b) => a.position - b.position)
+    .map<TextBox>((tick) => ({
+      text: spec.yAxisLabelFormatter(tick.value),
+      value: tick.value,
       isValue: false,
       ...style,
-      y: style.fontSize / 2 + pad(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
-      x: (scale(value) ?? 0) + (isRaster ? 0 : scale.bandwidth() / 2),
-      align: isRotated ? 'right' : spec.xScale.type === ScaleType.Time ? 'left' : 'center',
-    };
-  });
+      x: -pad(style.padding, 'right') - chartPaddings.left,
+      y: tick.position * height,
+      align: 'right',
+      baseline: getYLabelBaseline(tick),
+      visible: true,
+    }));
 }

@@ -8,9 +8,11 @@
 
 import { scaleBand } from 'd3-scale';
 
-import { isRasterScale } from './raster';
+import { addLinearInterval, isRasterScale } from './raster';
+import type { ResolvedHeatmapScale } from './scales';
 import type { Radian } from '../../../../common/geometry';
 import { extent } from '../../../../common/math';
+import type { TextAlign, TextBaseline } from '../../../../common/text_utils';
 import type { Vec2 } from '../../../../common/vectors';
 import { rotate2, sub2 } from '../../../../common/vectors';
 import { ScaleType } from '../../../../scales/constants';
@@ -20,13 +22,58 @@ import { isFiniteNumber, degToRad } from '../../../../utils/common';
 import type { Size } from '../../../../utils/dimensions';
 import { horizontalPad, innerPad, outerPad, pad } from '../../../../utils/dimensions';
 import type { HeatmapStyle, AxisStyle } from '../../../../utils/themes/theme';
-import type { PrimitiveValue } from '../../../partition_chart/layout/utils/group_by_rollup';
 import type { HeatmapSpec } from '../../specs';
-import type { HeatmapTable } from '../selectors/get_heatmap_table';
+
+/**
+ * @internal
+ */
+export interface Tick {
+  value: string | number;
+  /** normalized position along the axis, from 0 at the top (y) or left (x) edge to 1 */
+  position: number;
+  align: 'start' | 'center' | 'end';
+}
+
+/**
+ * @internal
+ */
+export function getTicks(scale: ResolvedHeatmapScale, values: Array<string | number>, reversed = false): Tick[] {
+  const orient = (position: number) => (reversed ? 1 - position : position);
+  const [start, end] = reversed ? (['end', 'start'] as const) : (['start', 'end'] as const);
+
+  if (scale.type === ScaleType.Ordinal) {
+    const band = scaleBand<string | number>().domain(values).range([0, 1]);
+    return values.map((value) => ({
+      value,
+      position: orient((band(value) ?? 0) + band.bandwidth() / 2),
+      align: 'center',
+    }));
+  }
+
+  const ticks = values.map<Tick>((value, i) => ({ value, position: orient(i / values.length), align: start }));
+  const last = values.at(-1);
+
+  if (scale.type === ScaleType.Linear && isFiniteNumber(last)) {
+    ticks.push({ value: addLinearInterval(scale, last), position: orient(1), align: end });
+  }
+
+  return ticks;
+}
+
+/** @internal */
+export function getXLabelAlign({ align }: Tick, rotation: number): TextAlign {
+  if (rotation !== 0) return 'right';
+  return align === 'start' ? 'left' : align === 'end' ? 'right' : 'center';
+}
+
+/** @internal */
+export function getYLabelBaseline({ align }: Tick): TextBaseline {
+  return align === 'start' ? 'top' : align === 'end' ? 'bottom' : 'middle';
+}
 
 /** @internal */
 export function getYAxisHorizontalUsedSpace(
-  yValues: HeatmapTable['yValues'],
+  yTicks: Tick[],
   style: HeatmapStyle['yAxisLabel'],
   formatter: HeatmapSpec['yAxisLabelFormatter'],
   textMeasure: TextMeasure,
@@ -38,7 +85,7 @@ export function getYAxisHorizontalUsedSpace(
     return style.width;
   }
   // account for the space required to show the longest Y axis label
-  const longestLabelWidth = yValues.reduce<number>((acc, value) => {
+  const longestLabelWidth = yTicks.reduce<number>((acc, { value }) => {
     const { width } = textMeasure(formatter(value), style, style.fontSize);
     return Math.max(width + horizontalPad(style.padding), acc);
   }, 0);
@@ -80,7 +127,7 @@ export function getXAxisSize(
   xScale: HeatmapSpec['xScale'],
   style: HeatmapStyle['xAxisLabel'],
   formatter: HeatmapSpec['xAxisLabelFormatter'],
-  labels: (string | number)[],
+  ticks: Tick[],
   textMeasure: TextMeasure,
   containerWidth: number,
   surroundingSpace: [left: number, right: number],
@@ -97,18 +144,14 @@ export function getXAxisSize(
   }
   const isCategoricalScale = !isRasterScale(xScale);
   const isRotated = style.rotation !== 0;
-  const normalizedScale = scaleBand<NonNullable<PrimitiveValue>>().domain(labels).range([0, 1]);
-
-  const alignment = isRotated ? 'right' : xScale.type === ScaleType.Time ? 'left' : 'center';
-  const alignmentOffset = isCategoricalScale ? normalizedScale.bandwidth() / 2 : 0;
-  const scale = (d: NonNullable<PrimitiveValue>) => (normalizedScale(d) ?? 0) + alignmentOffset;
 
   // use positive angle from 0 to 90 only
   const rotationRad = degToRad(style.rotation);
 
-  const measuredLabels = labels.map((label) => ({
-    ...textMeasure(formatter(label), style, style.fontSize),
-    label,
+  const measuredLabels = ticks.map((tick) => ({
+    ...textMeasure(formatter(tick.value), style, style.fontSize),
+    position: tick.position,
+    align: getXLabelAlign(tick, style.rotation),
   }));
 
   // don't filter ticks if categorical scale or with rotated labels
@@ -124,14 +167,12 @@ export function getXAxisSize(
     );
     const compressedScale = computeCompressedScale(
       style,
-      scale,
       measuredLabels,
       containerWidth,
       surroundingSpace,
-      alignment,
       rotationRad,
     );
-    const scaleStep = compressedScale.width / labels.length;
+    const scaleStep = compressedScale.width / ticks.length;
     // this optimal rotation is computed on a suboptimal compressed scale, it can be further enhanced with a monotonic hill climber
     const optimalRotation =
       scaleStep > maxLabelBBox.width ? 0 : Math.asin(Math.min(maxLabelBBox.height / scaleStep, 1));
@@ -139,15 +180,7 @@ export function getXAxisSize(
     // using the optimal one forcing the rotation to be without overlaps
     const { width, height, left, right, minRotation } = {
       ...(rotationRad !== 0 && optimalRotation > rotationRad
-        ? computeCompressedScale(
-            style,
-            scale,
-            measuredLabels,
-            containerWidth,
-            surroundingSpace,
-            alignment,
-            optimalRotation,
-          )
+        ? computeCompressedScale(style, measuredLabels, containerWidth, surroundingSpace, optimalRotation)
         : compressedScale),
       minRotation: isRotated ? Math.max(optimalRotation, rotationRad) : 0,
     };
@@ -166,15 +199,7 @@ export function getXAxisSize(
   // TODO refactor and move to monotonic hill climber and no mutations
   // reduce the tick cadence on time scale to avoid overlaps and overflows
   let tickCadence = 1;
-  let dimension = computeCompressedScale(
-    style,
-    scale,
-    measuredLabels,
-    containerWidth,
-    surroundingSpace,
-    alignment,
-    rotationRad,
-  );
+  let dimension = computeCompressedScale(style, measuredLabels, containerWidth, surroundingSpace, rotationRad);
 
   for (let i = 1; i < measuredLabels.length; i++) {
     if ((!dimension.overlaps && !dimension.overflow.right) || !isFiniteNumber(dimension.width)) {
@@ -182,11 +207,9 @@ export function getXAxisSize(
     }
     dimension = computeCompressedScale(
       style,
-      scale,
       measuredLabels.filter((_, index) => index % (i + 1) === 0),
       containerWidth,
       surroundingSpace,
-      alignment,
       rotationRad,
     );
     tickCadence++;
@@ -215,11 +238,9 @@ export function getXAxisSize(
 
 function computeCompressedScale(
   style: HeatmapStyle['xAxisLabel'],
-  scale: (d: NonNullable<PrimitiveValue>) => number,
-  labels: Array<Size & { label: number | NonNullable<PrimitiveValue> }>,
+  labels: Array<Size & { position: number; align: TextAlign }>,
   containerWidth: number,
   surroundingSpace: [number, number],
-  alignment: 'left' | 'right' | 'center',
   rotation: Radian,
 ): Size & { left: number; right: number; overlaps: boolean; overflow: { left: boolean; right: boolean } } {
   const { itemsPerSideSize, domainPositions, hMax } = labels.reduce<{
@@ -228,7 +249,7 @@ function computeCompressedScale(
     itemsPerSideSize: [number, number][];
     domainPositions: number[];
   }>(
-    (acc, { width, height, label }) => {
+    (acc, { width, height, position, align }) => {
       // rotate the label box coordinates
       const labelRect: Vec2[] = [
         [0, 0],
@@ -238,7 +259,7 @@ function computeCompressedScale(
       ];
 
       const rotationOrigin: Vec2 =
-        alignment === 'right' ? [width, height / 2] : alignment === 'left' ? [0, height / 2] : [width / 2, height / 2];
+        align === 'right' ? [width, height / 2] : align === 'left' ? [0, height / 2] : [width / 2, height / 2];
 
       const rotatedVectors = labelRect.map((vector) => rotate2(rotation, sub2(vector, rotationOrigin)));
 
@@ -251,9 +272,7 @@ function computeCompressedScale(
       // describe the item width as the left and right vector size from the rotation origin
       acc.itemsPerSideSize.push([Math.abs(x[0]), Math.abs(x[1])]);
 
-      // use a categorical scale with labels aligned to the center to compute the domain position
-      const domainPosition = scale(label);
-      acc.domainPositions.push(domainPosition);
+      acc.domainPositions.push(position);
       return acc;
     },
     { wMax: -Infinity, hMax: -Infinity, itemsPerSideSize: [], domainPositions: [] },
@@ -271,7 +290,7 @@ function computeCompressedScale(
 
   // check label overlaps using the computed compressed scale
   const overlaps = itemsPerSideSize.some(([, rightSide], i) => {
-    if (i >= itemsPerSideSize.length - 2) {
+    if (i >= itemsPerSideSize.length - 1) {
       return false;
     }
 
@@ -288,6 +307,9 @@ function computeCompressedScale(
     : 0;
   const rightMargin = isFiniteNumber(bounds[1]) ? globalItemWidth[bounds[1]]?.[1] ?? 0 : 0;
 
+  const lastIndex = globalDomainPositions.length - 1;
+  const rightExtent = (i: number) => (globalDomainPositions[i] ?? 0) * scaleMultiplier + (globalItemWidth[i]?.[1] ?? 0);
+
   return {
     // the horizontal space
     width: scaleMultiplier,
@@ -300,9 +322,8 @@ function computeCompressedScale(
       // true if a label exist protrude to the left making the scale shrink from the left
       // the current check is based on the way we construct globalItemWidth and globalDomainPositions
       left: bounds[0] !== 0,
-      // true if a label exist protrude to the right making the scale shrink from the right
-      // the current check is based on the way we construct globalItemWidth and globalDomainPositions
-      right: bounds[1] !== globalDomainPositions.length - 1,
+      // true if a label protrudes past the last one to the right making the scale shrink from the right
+      right: rightExtent(bounds[1] ?? lastIndex) > rightExtent(lastIndex),
     },
   };
 }
