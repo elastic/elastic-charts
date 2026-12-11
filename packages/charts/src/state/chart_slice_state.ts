@@ -56,6 +56,7 @@ export interface ChartSliceState {
    * incremental count of the chart rendering
    */
   chartRenderedCount: number;
+  fontMetricsRevision: number;
   /**
    * the map of parsed specs
    */

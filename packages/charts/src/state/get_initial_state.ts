@@ -28,6 +28,7 @@ export const getInitialState = (
   specParsing: false,
   chartRendered: false,
   chartRenderedCount: 0,
+  fontMetricsRevision: 0,
   specs: {
     [DEFAULT_SETTINGS_SPEC.id]: DEFAULT_SETTINGS_SPEC,
   },
