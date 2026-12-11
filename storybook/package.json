@@ -47,7 +47,7 @@
     "d3-array": "^1.2.4",
     "postcss": "^8.3.0",
     "postcss-loader": "^4.2.0",
-    "sass": "~1.77.8",
+    "sass": "^1.107.1",
     "sass-loader": "^10.1.1",
     "storybook-addon-background-toggle": "^0.0.3",
     "storybook-addon-theme-toggle": "^0.0.1",

@@ -156,7 +156,7 @@
     "react-docgen-typescript-loader": "^3.7.2",
     "react-docgen-typescript-webpack-plugin": "^1.1.0",
     "react-dom": "^18.3.1",
-    "sass": "~1.77.8",
+    "sass": "^1.107.1",
     "sass-graph": "^3.0.5",
     "seedrandom": "^3.0.5",
     "semantic-release": "^25.0.3",
