@@ -22,7 +22,7 @@ export interface HeatmapScales {
 export const getHeatmapScalesSelector = createCustomCachedSelector(
   [getHeatmapSpecSelector],
   ({ xScale, yScale, xSortPredicate, ySortPredicate }): HeatmapScales => ({
-    x: resolveHeatmapScale(xScale, xSortPredicate),
-    y: resolveHeatmapScale(yScale ?? Y_SCALE_DEFAULT, ySortPredicate),
+    x: resolveHeatmapScale(xScale, xSortPredicate, 'x'),
+    y: resolveHeatmapScale(yScale ?? Y_SCALE_DEFAULT, ySortPredicate, 'y'),
   }),
 );

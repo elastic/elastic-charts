@@ -7,9 +7,10 @@
  */
 
 import type { RasterScale } from './raster';
-import { isRasterScale } from './raster';
 import { Predicate } from '../../../../common/predicate';
 import { ScaleType } from '../../../../scales/constants';
+import { isFiniteNumber } from '../../../../utils/common';
+import { Logger } from '../../../../utils/logger';
 import type { HeatmapSpec, OrdinalScale } from '../../specs/heatmap';
 
 /** @internal */
@@ -25,12 +26,18 @@ export type ResolvedHeatmapScale = RasterScale | ResolvedOrdinalScale;
 export function resolveHeatmapScale(
   scale: HeatmapSpec['xScale'] | NonNullable<HeatmapSpec['yScale']>,
   fallbackSort: Predicate,
+  axis: 'x' | 'y',
 ): ResolvedHeatmapScale {
   switch (scale.type) {
     case ScaleType.Time:
       return scale;
     case ScaleType.Linear:
-      if (isRasterScale(scale)) return scale;
+      if (!('interval' in scale)) return { type: ScaleType.Ordinal, sort: Predicate.DataIndex };
+      if (isFiniteNumber(scale.interval) && scale.interval > 0) return scale;
+      Logger.warn(
+        `Heatmap linear ${axis} scale interval must be a finite number greater than 0. ` +
+          `Received ${String(scale.interval)}. Falling back to an ordinal scale.`,
+      );
       return { type: ScaleType.Ordinal, sort: Predicate.DataIndex };
     case ScaleType.Ordinal:
     default:
