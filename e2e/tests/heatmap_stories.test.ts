@@ -35,9 +35,9 @@ test.describe('Heatmap stories', () => {
     });
   });
 
-  test('should render correct brush area with numeric bins', async ({ page }) => {
+  test('should render correct brush area with linear scale', async ({ page }) => {
     await common.expectChartWithDragAtUrlToMatchScreenshot(page)(
-      'http://localhost:9001/?path=/story/heatmap-alpha--numeric-bins&globals=theme:light',
+      'http://localhost:9001/?path=/story/heatmap-alpha--linear&globals=theme:light',
       { left: 200, top: 100 },
       { left: 400, top: 250 },
     );

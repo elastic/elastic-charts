@@ -140,7 +140,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
 
         heatmapViewModels.forEach(({ xValues, gridOrigin: { x, y } }) => {
           withContext(ctx, () => {
-            ctx.translate(x, y + elementSizes.xAxis.top);
+            ctx.translate(x, y);
             xValues
               .filter(({ visible }) => visible)
               .forEach(({ x, y, text, align }) => {

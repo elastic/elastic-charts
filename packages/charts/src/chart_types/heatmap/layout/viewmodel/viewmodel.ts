@@ -128,9 +128,8 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     heatmapTheme.xAxisLabel,
     xTicks,
     panelSize.width,
+    panelSize.height + gridStrokeWidth / 2 + chartPaddings.bottom,
     elementSizes.xAxisTickCadence,
-    chartMargins,
-    chartPaddings,
   );
 
   const textYValues = getYTickLabels(
@@ -450,7 +449,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     );
     return {
       x: xStart,
-      y: yStart + chartMargins.top + chartPaddings.top + gridStrokeWidth / 2,
+      y: yStart + chartDimensions.top,
       width,
       height: totalHeight,
     };
@@ -557,15 +556,12 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
             origin: {
               x: chartDimensions.width / 2,
               y:
-                chartDimensions.top +
                 chartDimensions.height +
                 elementSizes.xAxis.height +
                 axisPanelTitleHeight +
                 innerPad(axisTitle.padding) / 2 +
-                axisTitle.fontSize / 2 -
-                chartPaddings.top +
-                chartPaddings.bottom -
-                chartMargins.top,
+                axisTitle.fontSize / 2 +
+                chartPaddings.bottom,
             },
             ...axisTitleFont,
             text: spec.xAxisTitle,
@@ -577,7 +573,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
           titles.push({
             origin: {
               x: -chartDimensions.left + axisTitle.fontSize / 2 + chartMargins.left,
-              y: chartDimensions.top + chartDimensions.height / 2 - chartMargins.top - chartPaddings.top,
+              y: chartDimensions.height / 2,
             },
             ...axisTitleFont,
             text: spec.yAxisTitle,
@@ -591,14 +587,11 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
           origin: {
             x: panelSize.width / 2,
             y:
-              chartDimensions.top +
               chartDimensions.height +
               elementSizes.xAxis.height +
               innerPad(axisPanelTitle.padding) +
-              axisPanelTitle.fontSize / 2 -
-              chartPaddings.top +
-              chartPaddings.bottom -
-              chartMargins.top,
+              axisPanelTitle.fontSize / 2 +
+              chartPaddings.bottom,
           },
           ...axisPanelTitleFont,
           text: getPanelTitle(false, v, h, groupBySpec),
@@ -611,7 +604,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
         titles.push({
           origin: {
             x: -chartDimensions.left + axisTitleWidth + axisPanelTitle.fontSize / 2 + chartMargins.left,
-            y: chartDimensions.top + panelSize.height / 2 - chartMargins.top - chartPaddings.top,
+            y: panelSize.height / 2,
           },
           ...axisPanelTitleFont,
           text: getPanelTitle(true, v, h, groupBySpec),
@@ -668,16 +661,15 @@ function getXTickLabels(
   style: HeatmapStyle['xAxisLabel'],
   ticks: Tick[],
   width: number,
+  top: number,
   cadence: number,
-  chartMargins: Theme['chartMargins'],
-  chartPaddings: Theme['chartPaddings'],
 ): Array<TextBox> {
   return ticks.map<TextBox>((tick, i) => ({
     text: spec.xAxisLabelFormatter(tick.value),
     value: tick.value,
     isValue: false,
     ...style,
-    y: style.fontSize / 2 + pad(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
+    y: top + style.fontSize / 2 + pad(style.padding, 'top'),
     x: tick.position * width,
     align: getXLabelAlign(tick, style.rotation),
     visible: i % cadence === 0,
