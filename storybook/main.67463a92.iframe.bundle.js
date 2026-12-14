@@ -79425,10 +79425,9 @@ function getMeasureContext() {
 /* harmony export */ });
 /* harmony import */ var _path__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./path */ "../packages/charts/src/renderers/svg/path.ts");
 /* harmony import */ var _text__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./text */ "../packages/charts/src/renderers/svg/text.ts");
-/* harmony import */ var _common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../common/color_library_wrappers */ "../packages/charts/src/common/color_library_wrappers.ts");
-/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../common/colors */ "../packages/charts/src/common/colors.tsx");
-/* harmony import */ var _utils_logger__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/logger */ "../packages/charts/src/utils/logger.ts");
-/* harmony import */ var _measure__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../measure */ "../packages/charts/src/renderers/measure.ts");
+/* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../common/colors */ "../packages/charts/src/common/colors.tsx");
+/* harmony import */ var _utils_logger__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/logger */ "../packages/charts/src/utils/logger.ts");
+/* harmony import */ var _measure__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../measure */ "../packages/charts/src/renderers/measure.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -79436,7 +79435,6 @@ function getMeasureContext() {
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
-
 
 
 
@@ -79488,23 +79486,6 @@ class SvgPattern {
     setTransform() {
         // the tile transform is part of the texture
     }
-}
-const HAS_ALPHA_RE = /^(rgba|hsla)\(|^#[\da-f]{4}$|^#[\da-f]{8}$/i;
-const splitAlphaCache = new Map();
-/**
- * Splits the alpha channel out of a CSS color into a separate opacity, so the emitted markup
- * uses `rgb()` plus `*-opacity`, which every SVG consumer understands.
- */
-function splitAlpha(color) {
-    if (!HAS_ALPHA_RE.test(color))
-        return { color, opacity: 1 };
-    let split = splitAlphaCache.get(color);
-    if (!split) {
-        const [r, g, b, a] = (0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.colorToRgba)(color);
-        split = { color: `rgb(${r},${g},${b})`, opacity: a };
-        splitAlphaCache.set(color, split);
-    }
-    return split;
 }
 // the library's easing curves are the CSS keywords' curves
 const CSS_TIMING = {
@@ -79562,7 +79543,7 @@ class SvgPainter {
         return this.defs.length > 0 ? [{ tag: 'defs', attrs: {}, children: this.defs }, ...children] : children;
     }
     clear(background) {
-        if (background === _common_colors__WEBPACK_IMPORTED_MODULE_3__.Colors.Transparent.keyword)
+        if (background === _common_colors__WEBPACK_IMPORTED_MODULE_2__.Colors.Transparent.keyword)
             return;
         const { width, height } = this.options;
         // the background goes under everything, in stage coordinates, whatever the current transform
@@ -79688,7 +79669,7 @@ class SvgPainter {
         this.append('text', { ...this.textAttrs(x, y, text), fill: 'none', ...this.strokeAttrs() }, text);
     }
     measureText(text) {
-        const ctx = (0,_measure__WEBPACK_IMPORTED_MODULE_5__.getMeasureContext)();
+        const ctx = (0,_measure__WEBPACK_IMPORTED_MODULE_4__.getMeasureContext)();
         if (!ctx)
             return { width: 0 };
         ctx.save();
@@ -79718,7 +79699,7 @@ class SvgPainter {
     }
     createPattern(texture) {
         if (typeof texture.path !== 'string') {
-            _utils_logger__WEBPACK_IMPORTED_MODULE_4__.Logger.warn('A Path2D texture cannot be rendered as SVG, provide the path as a string instead');
+            _utils_logger__WEBPACK_IMPORTED_MODULE_3__.Logger.warn('A Path2D texture cannot be rendered as SVG, provide the path as a string instead');
             return null;
         }
         const key = JSON.stringify(texture);
@@ -79741,8 +79722,6 @@ class SvgPainter {
         ]
             .filter(Boolean)
             .join(' ');
-        const strokeSplit = splitAlpha(stroke);
-        const fillSplit = fill ? splitAlpha(fill) : undefined;
         this.defs.push({
             tag: 'pattern',
             attrs: {
@@ -79758,12 +79737,10 @@ class SvgPainter {
                     attrs: {
                         d: path,
                         transform: `translate(${(0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(width / 2)} ${(0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(height / 2)})${shapeRotation ? ` rotate(${(0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(shapeRotation)})` : ''}`,
-                        fill: fillSplit ? fillSplit.color : 'none',
-                        ...(fillSplit && fillSplit.opacity !== 1 && { fillOpacity: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(fillSplit.opacity) }),
+                        fill: fill ?? 'none',
                         // the canvas tile strokes first and fills over the inner half of the stroke
-                        ...(fillSplit && { paintOrder: 'stroke' }),
-                        stroke: strokeSplit.color,
-                        ...(strokeSplit.opacity !== 1 && { strokeOpacity: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(strokeSplit.opacity) }),
+                        ...(fill && { paintOrder: 'stroke' }),
+                        stroke,
                         ...(strokeWidth !== 1 && { strokeWidth: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(strokeWidth) }),
                         ...(dash && dash.length > 0 && { strokeDasharray: dash.map(_path__WEBPACK_IMPORTED_MODULE_0__.round).join(' ') }),
                         ...(opacity !== 1 && { opacity: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(opacity) }),
@@ -79776,9 +79753,9 @@ class SvgPainter {
         const { globalAlpha } = this.style;
         const opacityKey = `${kind}Opacity`;
         if (typeof paint === 'string') {
-            const { color, opacity } = splitAlpha(paint);
-            const combined = opacity * globalAlpha;
-            return { [kind]: color, ...(combined !== 1 && { [opacityKey]: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(combined) }) };
+            // the color goes out as it came in, alpha included, so the browser reads it as a canvas context
+            // does; the opacity attribute carries the global alpha only, and multiplies with the color's own
+            return { [kind]: paint, ...(globalAlpha !== 1 && { [opacityKey]: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(globalAlpha) }) };
         }
         if (paint instanceof SvgGradient) {
             if (!paint.registered) {
@@ -79793,13 +79770,7 @@ class SvgPainter {
                         x2: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(paint.x1),
                         y2: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(paint.y1),
                     },
-                    children: paint.stops.map(({ offset, color }) => {
-                        const split = splitAlpha(color);
-                        return {
-                            tag: 'stop',
-                            attrs: { offset, stopColor: split.color, ...(split.opacity !== 1 && { stopOpacity: split.opacity }) },
-                        };
-                    }),
+                    children: paint.stops.map(({ offset, color }) => ({ tag: 'stop', attrs: { offset, stopColor: color } })),
                 });
             }
             return { [kind]: `url(#${paint.id})`, ...(globalAlpha !== 1 && { [opacityKey]: (0,_path__WEBPACK_IMPORTED_MODULE_0__.round)(globalAlpha) }) };
@@ -107669,4 +107640,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.b1f4d5b5.iframe.bundle.js.map
+//# sourceMappingURL=main.67463a92.iframe.bundle.js.map
