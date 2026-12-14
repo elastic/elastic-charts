@@ -171,6 +171,47 @@ describe('isTooltipVisibleSelector', () => {
       ]);
     });
 
+    it('shows a tooltip only for drawn labels when overlapping labels are hidden', () => {
+      const denseStore = MockStore.default({ width: 700, height: 300, top: 0, left: 0 }, 'chartId');
+      const data = Array.from({ length: 30 }, (_, index) => ({
+        x: 'column',
+        y: `${longLabel} ${index}`,
+        value: index,
+      }));
+
+      MockStore.addSpecs(
+        [
+          MockGlobalSpec.settingsNoMargins({
+            theme: {
+              heatmap: {
+                xAxisLabel: { visible: false },
+                yAxisLabel: { visible: true, width: 50, fontSize: 14 },
+              },
+            },
+          }),
+          MockSeriesSpec.heatmap({
+            data,
+            xAccessor: 'x',
+            yAccessor: 'y',
+            valueAccessor: 'value',
+            ySortPredicate: 'dataIndex',
+            yAxisShowOverlappingLabels: false,
+          }),
+        ],
+        denseStore,
+      );
+
+      const labels = getPerPanelHeatmapGeometries(denseStore.getState()).heatmapViewModels[0]?.yValues;
+      expect(labels?.[0]?.visible).toBe(true);
+      expect(labels?.[1]?.visible).toBe(false);
+
+      denseStore.dispatch(onPointerMove({ position: { x: 25, y: 5 }, time: 0 }));
+      expect(isTooltipVisibleSelector(denseStore.getState()).visible).toBe(true);
+
+      denseStore.dispatch(onPointerMove({ position: { x: 25, y: 15 }, time: 0 }));
+      expect(isTooltipVisibleSelector(denseStore.getState()).visible).toBe(false);
+    });
+
     it('hides the tooltip when no label fits in the gutter', () => {
       const context = createTableMeasureContext();
       const measureText = context.measureText.bind(context);

@@ -128,7 +128,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
           withContext(ctx, () => {
             ctx.translate(x, y + elementSizes.xAxis.top);
             xValues
-              .filter((_, i) => i % elementSizes.xAxisTickCadence === 0)
+              .filter(({ visible }) => visible)
               .forEach(({ x, y, text, align }) => {
                 const textLines = wrapLines(
                   measureText(ctx),
