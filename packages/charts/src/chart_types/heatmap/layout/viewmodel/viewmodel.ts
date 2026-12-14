@@ -40,6 +40,7 @@ import type { HeatmapScales } from '../../state/selectors/get_heatmap_scales';
 import type { HeatmapTable } from '../../state/selectors/get_heatmap_table';
 import type { Tick } from '../../state/utils/axis';
 import { getXLabelAlign, getYLabelBaseline } from '../../state/utils/axis';
+import type { RasterScale } from '../../state/utils/raster';
 import { addRasterInterval, findLinearBinIndex, isRasterScale } from '../../state/utils/raster';
 import type {
   Cell,
@@ -72,6 +73,24 @@ function getValuesInRange(
   const startIndex = values.indexOf(startValue);
   const endIndex = Math.min(values.indexOf(endValue) + 1, values.length);
   return values.slice(startIndex, endIndex);
+}
+
+/** Returns the raster bins overlapping the `[start, end)` range */
+function getRasterValuesInRange(
+  scale: RasterScale,
+  values: NonNullable<PrimitiveValue>[],
+  range: Array<NonNullable<PrimitiveValue>>,
+  timeZone: string,
+) {
+  const [min, max] = [range[0], range.at(-1)];
+  // a single value or non numeric bounds are matched as bins
+  if (range.length < 2 || typeof min !== 'number' || typeof max !== 'number') {
+    return values.filter((value) => range.includes(value));
+  }
+
+  return values.filter(
+    (bin) => isFiniteNumber(bin) && bin < max && (bin >= min || addRasterInterval(scale, bin, timeZone) > min),
+  );
 }
 
 function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
@@ -407,10 +426,16 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     smHorizontalAccessorValue?: string | number,
     smVerticalAccessorValue?: string | number,
   ) => {
-    const startValue = x[0];
-    const endValue = x.at(-1);
+    const highlightedXValues = isRasterScale(scales.x)
+      ? getRasterValuesInRange(scales.x, xValues, x, spec.timeZone)
+      : x;
+    if (highlightedXValues.length === 0) return null;
+
+    const startValue = highlightedXValues[0];
+    const endValue = highlightedXValues.at(-1);
+
     const leftIndex = xValues.indexOf(startValue ?? NaN);
-    const rightIndex = xValues.indexOf(endValue ?? NaN) + (isRasterScale(scales.x) && x.length > 1 ? 0 : 1);
+    const rightIndex = xValues.indexOf(endValue ?? NaN) + 1;
 
     const isRightOutOfRange = rightIndex > xValues.length - 1 || rightIndex < 0;
     const isLeftOutOfRange = leftIndex > xValues.length - 1 || leftIndex < 0;
@@ -430,11 +455,9 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     // extend the range in case the right boundary has been selected
     const width = endFromScale - startFromScale + (isRightOutOfRange || isLeftOutOfRange ? cellWidth : 0);
 
-    const [yRangeStart, yRangeEnd] = [y[0], y.at(-1)];
-    const highlightedYValues =
-      isYRaster && y.length > 1 && isFiniteNumber(yRangeStart) && isFiniteNumber(yRangeEnd)
-        ? yValues.filter((v) => isFiniteNumber(v) && v >= yRangeStart && v < yRangeEnd)
-        : y.filter((v) => yValues.includes(v));
+    const highlightedYValues = isRasterScale(scales.y)
+      ? getRasterValuesInRange(scales.y, yValues, y, spec.timeZone)
+      : y.filter((v) => yValues.includes(v));
 
     // resolve Y coordinated making sure the order is correct
     const { y: yStart, totalHeight } = highlightedYValues.reduce(

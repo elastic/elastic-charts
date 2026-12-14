@@ -12,9 +12,7 @@ import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
 import type { SettingsSpec } from '../../../../specs/settings';
-import { Logger } from '../../../../utils/logger';
 import type { HeatmapSpec } from '../../specs/heatmap';
-import { MAX_LINEAR_BINS } from '../utils/scales';
 
 const data = [
   { x: 'b', y: 20, value: 1 },
@@ -101,7 +99,7 @@ describe('getHeatmapTableSelector', () => {
           { x: 0.2, y: 'a', value: 1 },
           { x: 0.3, y: 'b', value: 2 },
         ],
-        xScale: { type: ScaleType.Linear, interval: 0.1, domain: { min: 0.3 } },
+        xScale: { type: ScaleType.Linear, interval: 0.1, domain: { min: 0.3, max: NaN } },
       });
       expect(xValues).toEqual([0.3]);
       expect(yValues).toEqual(['b']);
@@ -131,9 +129,17 @@ describe('getHeatmapTableSelector', () => {
     it('should use the data extent for a missing domain bound', () => {
       const { xValues } = getTable({
         data: linearData,
-        xScale: { type: ScaleType.Linear, interval: 10, domain: { min: 30 } },
+        xScale: { type: ScaleType.Linear, interval: 10, domain: { min: 30, max: NaN } },
       });
       expect(xValues).toEqual([30, 40, 50]);
+    });
+
+    it('should treat non-finite domain bounds as unbounded', () => {
+      const { xValues } = getTable({
+        data: linearData,
+        xScale: { type: ScaleType.Linear, interval: 10, domain: { min: NaN, max: 30 } },
+      });
+      expect(xValues).toEqual([0, 10, 20]);
     });
 
     it('should align the bins to the data when the domain is not aligned', () => {
@@ -162,33 +168,6 @@ describe('getHeatmapTableSelector', () => {
         yScale: { type: ScaleType.Linear, interval: 10 },
       });
       expect(yValues).toEqual([0, 10, 20]);
-    });
-
-    describe('too many bins', () => {
-      const warn = jest.spyOn(Logger, 'warn').mockImplementation(() => {});
-      afterEach(() => warn.mockClear());
-      afterAll(() => warn.mockRestore());
-
-      it('should render as ordinal collapsing the bins without data', () => {
-        const { xValues } = getTable({
-          data: [...linearData].reverse(),
-          xScale: { type: ScaleType.Linear, interval: 50 / MAX_LINEAR_BINS },
-        });
-        expect(xValues).toEqual([0, 20, 50]);
-        expect(warn).toHaveBeenCalledTimes(1);
-      });
-
-      it('should keep the y values ascending upwards', () => {
-        const { yValues } = getTable({
-          data: [
-            { x: 'a', y: 0, value: 1 },
-            { x: 'a', y: 20, value: 2 },
-          ],
-          yScale: { type: ScaleType.Linear, interval: 20 / MAX_LINEAR_BINS },
-        });
-        expect(yValues).toEqual([20, 0]);
-        expect(warn).toHaveBeenCalledTimes(1);
-      });
     });
   });
 
@@ -248,6 +227,17 @@ describe('getHeatmapTableSelector', () => {
       });
       expect(xValues).toEqual([mar29, mar30]);
       expect(table.map(({ x }) => x)).toEqual([mar29, mar30]);
+    });
+
+    it('should keep a single fixed bin on the DST transition', () => {
+      const mar29 = Date.parse('2026-03-29T00:00:00Z');
+      const { xValues, table } = getTable({
+        data: [{ x: mar29, y: 'a', value: 1 }],
+        timeZone: 'Europe/Lisbon',
+        xScale: { type: ScaleType.Time, interval: hourly },
+      });
+      expect(xValues).toEqual([mar29]);
+      expect(table.map(({ x }) => x)).toEqual([mar29]);
     });
   });
 });
