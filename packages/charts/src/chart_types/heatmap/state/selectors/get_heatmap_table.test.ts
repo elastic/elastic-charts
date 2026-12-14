@@ -93,6 +93,14 @@ describe('getHeatmapTableSelector', () => {
       expect(xValues).toEqual([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]);
     });
 
+    it('should snap the data values with floating point errors to their bin', () => {
+      const { table } = getTable({
+        data: [0, 1, 2, 3].map((k) => ({ x: k * 0.1, y: k * 0.1, value: k })),
+        xScale: { type: ScaleType.Linear, interval: 0.1 },
+        yScale: { type: ScaleType.Linear, interval: 0.1 },
+      });
+      expect(table.map(({ x, y }) => [x, y])).toEqual([0, 0.1, 0.2, 0.3].map((v) => [v, v]));
+    });
     it('should exclude the decimal bin ending on the domain min', () => {
       const { xValues, yValues, table } = getTable({
         data: [

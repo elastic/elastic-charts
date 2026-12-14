@@ -38,8 +38,32 @@ export function addLinearInterval(scale: RasterLinearScale, value: number): numb
 export function findLinearBinIndex(scale: RasterLinearScale, bins: number[], value: number): number {
   const [first] = bins;
   if (first === undefined) return -1;
-  const index = Math.floor(roundFloatError((value - first) / scale.interval));
+  const index = roundToLinearInterval(value, first, scale.interval, 'start');
   return index >= 0 && index < bins.length ? index : -1;
+}
+
+/**
+ * Replaces each linear value with its bin to drop floating point errors, e.g. 0.30000000000000004 with 0.3,
+ * since the viewmodel matches cells to bins by exact value.
+ * @internal
+ */
+export function snapLinearRasterBins<T extends { x: string | number; y: string | number }>(
+  table: T[],
+  scales: { x: ResolvedHeatmapScale; y: ResolvedHeatmapScale },
+  xBins: Array<string | number>,
+  yBins: Array<string | number>,
+): T[] {
+  const snap = (scale: ResolvedHeatmapScale, bins: Array<string | number>, value: string | number) => {
+    if (scale.type !== ScaleType.Linear) return value;
+    const [first] = bins;
+    if (!isFiniteNumber(first) || !isFiniteNumber(value)) return undefined;
+    return bins[roundToLinearInterval(value, first, scale.interval, 'nearest')];
+  };
+  return table.flatMap((cell) => {
+    const x = snap(scales.x, xBins, cell.x);
+    const y = snap(scales.y, yBins, cell.y);
+    return x === undefined || y === undefined ? [] : [{ ...cell, x, y }];
+  });
 }
 
 /** @internal */
@@ -72,12 +96,26 @@ export function getRasterDomainFilter(
  * @internal
  */
 export function linearRange(min: number, max: number, interval: number, anchor: number): number[] {
-  const first = Math.floor(roundFloatError((min - anchor) / interval));
-  const end = Math.ceil(roundFloatError((max - anchor) / interval));
+  const first = roundToLinearInterval(min, anchor, interval, 'start');
+  const end = roundToLinearInterval(max, anchor, interval, 'end');
   return Array.from({ length: Math.max(end - first, 0) }, (_, i) => roundFloatError(anchor + (first + i) * interval));
 }
 
-/** generated bins must match the data values, e.g. 0.1 + 2 * 0.1 = 0.30000000000000004 */
+const BIN_EDGE_TOLERANCE = 1e-9;
+
+/** Returns the number of intervals from origin to the snapped edge of the value's interval */
+function roundToLinearInterval(
+  value: number,
+  origin: number,
+  interval: number,
+  snapTo: 'start' | 'end' | 'nearest',
+): number {
+  const offset = (value - origin) / interval;
+  if (snapTo === 'nearest') return Math.round(offset);
+  return snapTo === 'start' ? Math.floor(offset + BIN_EDGE_TOLERANCE) : Math.ceil(offset - BIN_EDGE_TOLERANCE);
+}
+
+/** keeps the bin values readable, avoiding floating point errors, e.g. 0.1 + 2 * 0.1 = 0.30000000000000004 */
 function roundFloatError(value: number): number {
   return Number(value.toPrecision(15));
 }

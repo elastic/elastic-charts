@@ -23,7 +23,14 @@ import { isFiniteNumber, isNil, isNonNullablePrimitiveValue } from '../../../../
 import type { HeatmapCellDatum } from '../../layout/viewmodel/viewmodel';
 import type { Tick } from '../utils/axis';
 import { getTicks } from '../utils/axis';
-import { addRasterInterval, getRasterDomainFilter, hasRasterDomain, isRasterScale, linearRange } from '../utils/raster';
+import {
+  addRasterInterval,
+  getRasterDomainFilter,
+  hasRasterDomain,
+  isRasterScale,
+  linearRange,
+  snapLinearRasterBins,
+} from '../utils/raster';
 import type { ResolvedHeatmapScale } from '../utils/scales';
 
 /**
@@ -100,6 +107,11 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
     const xValues = getAxisDomain(resultData.xValues, scales.x, timeZone, locale, xDomain);
     const yValues = getAxisDomain(resultData.yValues, scales.y, timeZone, locale);
 
+    const table =
+      scales.x.type === ScaleType.Linear || scales.y.type === ScaleType.Linear
+        ? snapLinearRasterBins(resultData.table, scales, xValues, yValues)
+        : resultData.table;
+
     // sort small multiples values
     const horizontalPredicate = smallMultiples?.horizontal?.sort ?? Predicate.DataIndex;
     const smHDomain = [...smHValues].sort(getPredicateFn(horizontalPredicate, locale));
@@ -109,6 +121,7 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
 
     return {
       ...resultData,
+      table,
       xValues,
       xTicks: getTicks(scales.x, xValues),
       yValues,
@@ -124,31 +137,29 @@ function getAxisDomain(
   scale: ResolvedHeatmapScale,
   timeZone: string,
   locale: string,
-  customDomain?: CustomXDomain,
+  fallbackDomain?: CustomXDomain,
 ): Array<string | number> {
   if (!isRasterScale(scale)) return [...dataValues].sort(getPredicateFn(scale.sort, locale));
 
   const [dataMin = NaN, dataMax = NaN] = extent(dataValues.filter(isFiniteNumber));
   const { min: customMin = NaN, max: customMax = NaN } = scale.domain ?? {};
 
-  if (scale.type === ScaleType.Time) {
-    // the last data value is the start of the last bin
-    const dataEnd = isFiniteNumber(dataMax) ? addRasterInterval(scale, dataMax, timeZone) : NaN;
-    const [fallbackMin, fallbackMax] = Array.isArray(customDomain)
-      ? [NaN, NaN]
-      : [customDomain?.min ?? NaN, customDomain?.max ?? NaN];
-    const [min = NaN, max = NaN] = scale.domain
-      ? [isFiniteNumber(customMin) ? customMin : dataMin, isFiniteNumber(customMax) ? customMax : dataEnd]
-      : extent([dataMin, fallbackMin, fallbackMax, dataEnd]);
+  const [fallbackMin, fallbackMax] = Array.isArray(fallbackDomain)
+    ? [NaN, NaN]
+    : [fallbackDomain?.min ?? NaN, fallbackDomain?.max ?? NaN];
 
+  // the last data value is the start of the last bin
+  const dataEnd = isFiniteNumber(dataMax) ? addRasterInterval(scale, dataMax, timeZone) : NaN;
+  const [min = NaN, max = NaN] = scale.domain
+    ? [isFiniteNumber(customMin) ? customMin : dataMin, isFiniteNumber(customMax) ? customMax : dataEnd]
+    : extent([dataMin, fallbackMin, fallbackMax, dataEnd]);
+
+  if (scale.type === ScaleType.Time) {
     return isFiniteNumber(min) && isFiniteNumber(max) && min <= max
       ? timeRange(min, max, scale.interval, timeZone)
       : [];
   }
 
-  // the last data value is the start of the last bin
-  const min = isFiniteNumber(customMin) ? customMin : dataMin;
-  const max = isFiniteNumber(customMax) ? customMax : dataMax + scale.interval;
   const anchor = isFiniteNumber(dataMin) ? dataMin : min;
   return isFiniteNumber(min) && isFiniteNumber(max) && min < max ? linearRange(min, max, scale.interval, anchor) : [];
 }
