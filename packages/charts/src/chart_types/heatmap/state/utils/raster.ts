@@ -6,8 +6,6 @@
  * Side Public License, v 1.
  */
 
-import { bisectRight } from 'd3-array';
-
 import type { ResolvedHeatmapScale } from './scales';
 import { ScaleType } from '../../../../scales/constants';
 import { addIntervalToTime, roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
@@ -38,12 +36,10 @@ export function addLinearInterval(scale: RasterLinearScale, value: number): numb
  * @internal
  */
 export function findLinearBinIndex(scale: RasterLinearScale, bins: number[], value: number): number {
-  const roundedValue = roundFloatError(value);
-  const index = bisectRight(bins, roundedValue) - 1;
-  const bin = bins[index];
-  if (bin === undefined) return -1;
-  const binEnd = bins[index + 1] ?? addLinearInterval(scale, bin);
-  return roundedValue < binEnd ? index : -1;
+  const [first] = bins;
+  if (first === undefined) return -1;
+  const index = Math.floor(roundFloatError((value - first) / scale.interval));
+  return index >= 0 && index < bins.length ? index : -1;
 }
 
 /** @internal */
