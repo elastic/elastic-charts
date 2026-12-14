@@ -2800,7 +2800,7 @@ type Range_2 = [min: number, max: number];
 export { Range_2 as Range }
 
 // @public
-export type RasterDomain = Partial<Pick<DomainRange, 'min' | 'max'>>;
+export type RasterDomain = Pick<DomainRange, 'min' | 'max'>;
 
 // @public
 export interface RasterLinearScale extends LinearScale {

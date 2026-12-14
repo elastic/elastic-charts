@@ -8,7 +8,6 @@
 
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
-import { getAccessorValue } from '../../../../utils/accessor';
 import { Y_SCALE_DEFAULT } from '../../specs/scale_defaults';
 import type { ResolvedHeatmapScale } from '../utils/scales';
 import { resolveHeatmapScale } from '../utils/scales';
@@ -22,18 +21,8 @@ export interface HeatmapScales {
 /** @internal */
 export const getHeatmapScalesSelector = createCustomCachedSelector(
   [getHeatmapSpecSelector],
-  ({ xScale, yScale, xSortPredicate, ySortPredicate, data, xAccessor, yAccessor }): HeatmapScales => ({
-    x: resolveHeatmapScale(
-      xScale,
-      xSortPredicate,
-      'x',
-      data.map((d) => getAccessorValue(d, xAccessor)),
-    ),
-    y: resolveHeatmapScale(
-      yScale ?? Y_SCALE_DEFAULT,
-      ySortPredicate,
-      'y',
-      data.map((d) => getAccessorValue(d, yAccessor)),
-    ),
+  ({ xScale, yScale, xSortPredicate, ySortPredicate }): HeatmapScales => ({
+    x: resolveHeatmapScale(xScale, xSortPredicate, 'x'),
+    y: resolveHeatmapScale(yScale ?? Y_SCALE_DEFAULT, ySortPredicate, 'y'),
   }),
 );

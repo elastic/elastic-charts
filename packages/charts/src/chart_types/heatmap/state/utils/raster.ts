@@ -12,7 +12,7 @@ import type { ResolvedHeatmapScale } from './scales';
 import { ScaleType } from '../../../../scales/constants';
 import { addIntervalToTime, roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
 import { isFiniteNumber } from '../../../../utils/common';
-import type { RasterLinearScale, RasterTimeScale } from '../../specs/heatmap';
+import type { RasterDomain, RasterLinearScale, RasterTimeScale } from '../../specs/heatmap';
 
 /** @internal */
 export type RasterScale = RasterTimeScale | RasterLinearScale;
@@ -46,22 +46,26 @@ export function findLinearBinIndex(scale: RasterLinearScale, bins: number[], val
   return roundedValue < binEnd ? index : -1;
 }
 
+/** @internal */
+export function hasRasterDomain(scale: ResolvedHeatmapScale): scale is RasterScale & { domain: RasterDomain } {
+  return isRasterScale(scale) && !!scale.domain;
+}
+
 /**
- * Matches the bins overlapping the custom domain.
+ * Matches the bins overlapping the custom domain, the unbounded (`NaN`) sides are open.
  * @internal
  */
 export function getRasterDomainFilter(
-  scale: ResolvedHeatmapScale,
+  scale: RasterScale & { domain: RasterDomain },
   timeZone: string,
-): ((value: string | number) => boolean) | undefined {
-  if (!isRasterScale(scale) || !scale.domain) return undefined;
+): (value: string | number) => boolean {
   const { min, max } = scale.domain;
-  const lower = min === undefined ? -Infinity : min;
-  const upper = max === undefined ? Infinity : max;
+  const lower = isFiniteNumber(min) ? min : -Infinity;
+  const upper = isFiniteNumber(max) ? max : Infinity;
   if (upper <= lower) return () => false;
   if (scale.type === ScaleType.Time) {
     // snapping the bound once avoids adding a calendar interval to every datum
-    const timeLower = min === undefined ? -Infinity : roundDateToESInterval(min, scale.interval, 'start', timeZone);
+    const timeLower = isFiniteNumber(min) ? roundDateToESInterval(min, scale.interval, 'start', timeZone) : -Infinity;
     return (value) => isFiniteNumber(value) && value >= timeLower && value < upper;
   }
   return (value) => isFiniteNumber(value) && addRasterInterval(scale, value, timeZone) > lower && value < upper;
