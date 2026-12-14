@@ -120,6 +120,15 @@ test.describe('Heatmap stories', () => {
     );
   });
 
+  test('should skip overlapping numeric Y axis labels', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(
+      'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-Y scale=Numeric&knob-X categories=40&knob-Y categories=80&knob-X-Axis label rotation=0',
+      {
+        action: async () => await common.setResizeDimensions(page)({ width: 500, height: 400 }),
+      },
+    );
+  });
+
   test('should show overlapping axis labels', async ({ page }) => {
     await common.expectChartAtUrlToMatchScreenshot(page)(
       'http://localhost:9001/?path=/story/heatmap-alpha--dense-labels&globals=theme:light&knob-X categories=40&knob-Y categories=80&knob-X-Axis show overlapping labels=true&knob-Y-Axis show overlapping labels=true',
