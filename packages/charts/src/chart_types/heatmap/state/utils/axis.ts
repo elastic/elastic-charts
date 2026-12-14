@@ -218,7 +218,7 @@ export function getXAxisSize(
         ? compressedScale
         : computeCompressedScale(style, measuredLabels, containerWidth, surroundingSpace, minRotation);
 
-    // The flag only applies to categorical scales: rotated time labels are never thinned.
+    // The flag only applies to categorical scales: rotated raster labels are never thinned.
     if (!isFiniteNumber(dimension.width) || !isCategoricalScale || showOverlappingLabels) {
       return axisSizeFromCompression(dimension, 1, minRotation, containerWidth, surroundingSpace);
     }

@@ -207,8 +207,8 @@ describe('getHeatmapTableSelector', () => {
       expect(table).toEqual([]);
     });
 
-    it('should snap the domain to calendar days in the chart time zone', () => {
-      // DST starts on 2026-03-29 in Lisbon, moving from UTC to UTC+1
+    it('should match the calendar days overlapping the domain in the chart time zone', () => {
+      // DST starts on 2026-03-29 in Lisbon, moving from UTC to UTC+1, so that day is 23 hours long
       const mar29 = Date.parse('2026-03-29T00:00:00+00:00');
       const mar30 = Date.parse('2026-03-30T00:00:00+01:00');
       const mar31 = Date.parse('2026-03-31T00:00:00+01:00');
@@ -222,6 +222,7 @@ describe('getHeatmapTableSelector', () => {
         xScale: {
           type: ScaleType.Time,
           interval: { type: 'calendar', unit: 'd', value: 1 },
+          // min snaps to the start of its day, and the partial day holding max is kept
           domain: { min: Date.parse('2026-03-29T12:00:00+01:00'), max: Date.parse('2026-03-30T12:00:00+01:00') },
         },
       });
@@ -229,7 +230,8 @@ describe('getHeatmapTableSelector', () => {
       expect(table.map(({ x }) => x)).toEqual([mar29, mar30]);
     });
 
-    it('should keep a single fixed bin on the DST transition', () => {
+    it('should keep a fixed bin whose end lands on its start at the DST gap', () => {
+      // Lisbon clocks jump from 01:00 to 02:00 at 01:00Z, so the end of the 00:00Z hourly bin resolves back to its start
       const mar29 = Date.parse('2026-03-29T00:00:00Z');
       const { xValues, table } = getTable({
         data: [{ x: mar29, y: 'a', value: 1 }],

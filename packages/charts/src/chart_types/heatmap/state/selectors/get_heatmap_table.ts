@@ -140,7 +140,7 @@ function getAxisDomain(
     const [min = NaN, max = NaN] = scale.domain
       ? [isFiniteNumber(customMin) ? customMin : dataMin, isFiniteNumber(customMax) ? customMax : dataEnd]
       : extent([dataMin, fallbackMin, fallbackMax, dataEnd]);
-    // addIntervalToTime can return the same instant at a DST gap, so min === max must keep one bin
+
     return isFiniteNumber(min) && isFiniteNumber(max) && min <= max
       ? timeRange(min, max, scale.interval, timeZone)
       : [];

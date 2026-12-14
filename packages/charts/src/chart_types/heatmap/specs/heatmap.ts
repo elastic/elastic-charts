@@ -60,7 +60,7 @@ export interface TimeScale {
 
 /**
  * Raster domain to be rendered, will match the bins overlapping `[min, max)`, this means a bound
- * inside a bin keeps the whole bin, data outside is excluded. Missing bins are inferred from the data.
+ * inside a bin keeps the whole bin, data outside is excluded.
  * `min: NaN` or `max: NaN` can be used for either or both extrema, when unbounded.
  * @public
  */
@@ -103,7 +103,7 @@ export interface OrdinalScale {
 
 /**
  * The selected values of each axis. On raster axes, `[start, end]` selects the bins in `[start, end)`
- * and a single value selects its bin. On ordinal axes, the array lists the selected values.
+ * On ordinal axes, the array lists the selected values.
  * @public
  */
 export interface HeatmapHighlightedData extends SmallMultiplesDatum {

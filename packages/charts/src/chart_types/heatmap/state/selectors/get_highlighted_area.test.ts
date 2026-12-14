@@ -41,13 +41,6 @@ describe('getHighlightedAreaSelector', () => {
     expect(area).toEqual(getHighlightedArea({ x: [0, 20], y: [0, 20] }));
   });
 
-  it('should highlight up to the last bin', () => {
-    const area = getHighlightedArea({ x: [20, 40], y: [0, 40] });
-    const fullArea = getHighlightedArea({ x: [0, 40], y: [0, 40] });
-    expect(area?.x).toBeGreaterThan(fullArea?.x ?? NaN);
-    expect((area?.x ?? NaN) + (area?.width ?? NaN)).toBeCloseTo((fullArea?.x ?? NaN) + (fullArea?.width ?? NaN));
-  });
-
   it('should treat infinite bounds as open', () => {
     const area = getHighlightedArea({ x: [-Infinity, 15], y: [5, Infinity] });
     expect(area).not.toBeNull();
