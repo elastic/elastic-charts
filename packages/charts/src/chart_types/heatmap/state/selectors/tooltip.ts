@@ -83,7 +83,8 @@ export const getTooltipInfoSelector = createCustomCachedSelector(
         label: '',
         color: Colors.Transparent.keyword,
         isHighlighted: false,
-        isVisible: pickedShapes.displayText.length > 0 && pickedShapes.displayText !== pickedShapes.text,
+        isVisible:
+          pickedShapes.visible && pickedShapes.displayText.length > 0 && pickedShapes.displayText !== pickedShapes.text,
         seriesIdentifier: {
           specId: spec.id,
           key: spec.id,

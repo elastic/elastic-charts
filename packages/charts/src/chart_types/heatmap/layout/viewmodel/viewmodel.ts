@@ -141,12 +141,13 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   // compute the position of each row label
   const textYValues = boxedYValues.map<YAxisLabel>((d, i) => {
     const visible = i % elementSizes.yAxisTickCadence === 0;
-    const displayText = yAxisLabel.visible && visible
-      ? wrapLines(textMeasure, d.text, yAxisLabel, fontSize, labelWidth, fontSize, {
-          shouldAddEllipsis: true,
-          wrapAtWord: false,
-        }).lines[0] ?? ''
-      : '';
+    const displayText =
+      yAxisLabel.visible && visible
+        ? wrapLines(textMeasure, d.text, yAxisLabel, fontSize, labelWidth, fontSize, {
+            shouldAddEllipsis: true,
+            wrapAtWord: false,
+          }).lines[0] ?? ''
+        : '';
     return {
       ...d,
       displayText,
