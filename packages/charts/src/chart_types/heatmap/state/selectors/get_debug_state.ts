@@ -32,8 +32,8 @@ export const getDebugStateSelector = createCustomCachedSelector(
   ],
   (geoms, legend, pickedArea, highlightedData, { heatmap }, { xAxisTitle, yAxisTitle }): DebugState => {
     const heatmapViewModel = geoms.heatmapViewModels[0];
-    const xAxisValues = (heatmapViewModel?.xValues ?? []).filter(({ visible }) => visible);
-    const yAxisValues = (heatmapViewModel?.yValues ?? []).filter(({ visible }) => visible);
+    const xAxisValues = heatmapViewModel?.xValues.filter(({ visible }) => visible) ?? [];
+    const yAxisValues = heatmapViewModel?.yValues.filter(({ visible }) => visible) ?? [];
 
     return {
       // Common debug state

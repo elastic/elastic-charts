@@ -21,14 +21,9 @@ import { onPointerMove as onPointerMoveAction } from '../../../../../state/actio
 import type { GlobalChartState } from '../../../../../state/chart_state';
 import type { BackwardRef, StageElement } from '../../../../../state/internal_chart_renderer';
 import { getChartThemeSelector } from '../../../../../state/selectors/get_chart_theme';
-import {
-  getInternalIsInitializedSelector,
-  InitStatus,
-} from '../../../../../state/selectors/get_internal_is_intialized';
 import { getSettingsSpecSelector } from '../../../../../state/selectors/get_settings_spec';
 import type { Dimensions } from '../../../../../utils/dimensions';
 import type { AnnotationId } from '../../../../../utils/ids';
-import { LIGHT_THEME } from '../../../../../utils/themes/light_theme';
 import type { SharedGeometryStateStyle } from '../../../../../utils/themes/theme';
 import type { AnnotationLineProps } from '../../../annotations/line/types';
 import type { AnnotationDimensions, AnnotationTooltipState } from '../../../annotations/types';
@@ -198,21 +193,6 @@ const mapDispatchToProps = {
 
 const mapStateToProps = (state: GlobalChartState): AnnotationsStateProps => {
   const { zIndex, chartId } = state;
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      isChartEmpty: true,
-      chartDimensions: { top: 0, left: 0, width: 0, height: 0 },
-      sharedStyle: LIGHT_THEME.sharedStyle,
-      annotationDimensions: new Map(),
-      annotationSpecs: [],
-      tooltipState: null,
-      chartId,
-      zIndex,
-      hoveredAnnotationIds: [],
-      clickable: false,
-      onAnnotationClick: undefined,
-    };
-  }
   return {
     isChartEmpty: isChartEmptySelector(state),
     chartDimensions: computeChartLayoutSelector(state).dimensions.chartDimensions,

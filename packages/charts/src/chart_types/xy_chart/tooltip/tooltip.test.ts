@@ -269,7 +269,7 @@ describe('Tooltip formatting', () => {
         accessor: 'y0',
       },
     };
-    const tooltipHeader = formatTooltipHeader(geometry, SPEC_1, YAXIS_SPEC);
+    const tooltipHeader = formatTooltipHeader(geometry.value.x, SPEC_1, YAXIS_SPEC);
     expect(tooltipHeader).toBeDefined();
     expect(tooltipHeader.valueAccessor).toBeUndefined();
     expect(tooltipHeader.value).toBe(1);
@@ -320,7 +320,7 @@ describe('Tooltip formatting', () => {
       ...SPEC_1,
       tickFormat: tickFormatter,
     };
-    const tooltipHeader = formatTooltipHeader(indexedGeometry, spec, axisSpec);
+    const tooltipHeader = formatTooltipHeader(indexedGeometry.value.x, spec, axisSpec);
     expect(tooltipHeader.value).toBe(1);
     expect(tooltipHeader.formattedValue).toBe('1 axis');
   });
@@ -331,7 +331,7 @@ describe('Tooltip formatting', () => {
       ...SPEC_1,
       tickFormat: tickFormatter,
     };
-    const tooltipHeader = formatTooltipHeader(indexedGeometry, spec, YAXIS_SPEC);
+    const tooltipHeader = formatTooltipHeader(indexedGeometry.value.x, spec, YAXIS_SPEC);
     expect(tooltipHeader.value).toBe(1);
     expect(tooltipHeader.formattedValue).toBe('1');
   });

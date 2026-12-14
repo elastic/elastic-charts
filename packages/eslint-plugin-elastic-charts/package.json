@@ -3,5 +3,8 @@
   "description": "Custom elastic-charts lint plugin",
   "license": "Apache-2.0",
   "version": "1.0.0",
-  "main": "index.js"
+  "main": "index.js",
+  "scripts": {
+    "test": "node rules/no_rtk_draft_reassignment.test.js"
+  }
 }

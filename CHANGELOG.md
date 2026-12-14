@@ -1,3 +1,9 @@
+## [74.1.0](https://github.com/elastic/elastic-charts/compare/v74.0.0...v74.1.0) (2026-12-10)
+
+### Features
+
+* **xy:** pick bubbles by pointer position in mixed charts ([#2983](https://github.com/elastic/elastic-charts/issues/2983)) ([019e950](https://github.com/elastic/elastic-charts/commit/019e95063234bbfe909952b3ba761d1702575572))
+
 ## [74.0.0](https://github.com/elastic/elastic-charts/compare/v73.6.0...v74.0.0) (2026-12-02)
 
 ### ⚠ BREAKING CHANGES

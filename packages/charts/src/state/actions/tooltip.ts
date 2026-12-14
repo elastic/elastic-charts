@@ -17,12 +17,7 @@ export interface PinTooltipAction {
 }
 
 /** @internal */
-export const pinTooltip = createAction('PIN_TOOLTIP', ({ pinned, resetPointer = false }: PinTooltipAction) => ({
-  payload: {
-    pinned,
-    resetPointer,
-  },
-}));
+export const pinTooltip = createAction<PinTooltipAction>('PIN_TOOLTIP');
 
 /** @internal */
 export const toggleSelectedTooltipItem = createAction<TooltipValue>('TOGGLE_SELECTED_TOOLTIP_ITEM');

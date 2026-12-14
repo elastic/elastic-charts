@@ -27,7 +27,6 @@ export interface PointerStates {
   current: PointerState;
   down: PointerState | null;
   pinned: PointerState | null;
-  up: PointerState | null;
   lastDrag: DragState | null;
   lastClick: PointerState | null;
   keyPressed: KeyPressed;

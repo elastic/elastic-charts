@@ -103,7 +103,6 @@ export const handleMouseActions = (builder: ActionReducerMapBuilder<ChartSliceSt
       state.prevDrilldown = state.drilldown;
       state.drilldown = getDrilldownData(globalState);
       state.pointer.dragging = false;
-      state.pointer.up = null;
       state.pointer.down = {
         position: action.payload.position,
         time: action.payload.time,
@@ -141,10 +140,6 @@ export const handleMouseActions = (builder: ActionReducerMapBuilder<ChartSliceSt
 
       state.pointer.dragging = false;
       state.pointer.down = null;
-      state.pointer.up = {
-        position: action.payload.position,
-        time: action.payload.time,
-      };
       // Do not update state.pointer.keyPressed here, only the mouseDown event should store the pressed keys
     });
 };

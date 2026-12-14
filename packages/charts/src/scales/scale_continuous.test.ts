@@ -61,6 +61,23 @@ describe('Scale Continuous', () => {
     expect(isLogarithmicScale(scaleTime)).toBe(false);
     expect(isLogarithmicScale(scaleSqrt)).toBe(false);
   });
+  describe('the x value left of the first data value, on a scale with no bands', () => {
+    // 10px per unit, with the first data value at 40px
+    const scaleWith = (minInterval: number) =>
+      new ScaleContinuous({ type: ScaleType.Linear, domain: [0, 10], range: [0, 100] }, { minInterval });
+    const data = [4, 6];
+
+    test('is the first data value when there is no minimum interval', () => {
+      expect(scaleWith(0).invertWithStep(10, data)).toEqual({ value: 4, withinBandwidth: true });
+    });
+
+    test('is a step before the data when there is a minimum interval', () => {
+      expect(scaleWith(1).invertWithStep(10, data)).toEqual({ value: 1, withinBandwidth: false });
+      // within half a step of the first data value, it is that value
+      expect(scaleWith(1).invertWithStep(36, data)).toEqual({ value: 4, withinBandwidth: true });
+    });
+  });
+
   test('can get the right x value on linear scale', () => {
     const domain: ContinuousDomain = [0, 2];
     const data = [0, 0.5, 0.8, 2];

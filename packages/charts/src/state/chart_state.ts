@@ -7,7 +7,7 @@
  */
 
 import type { ActionReducerMapBuilder } from '@reduxjs/toolkit';
-import { configureStore, createSlice } from '@reduxjs/toolkit';
+import { configureStore, createReducer } from '@reduxjs/toolkit';
 
 import { onChartRendered } from './actions/chart';
 import {
@@ -37,6 +37,14 @@ import type { RendererType } from '../renderers/painter';
 import { DEFAULT_SETTINGS_SPEC } from '../specs/default_settings_spec';
 import type { Spec } from '../specs/spec_type';
 import { deepEqual } from '../utils/fast_deep_equal';
+
+/**
+ * What a connected component gets when it is given no action creators: the dispatch of the store of its chart
+ * @internal
+ */
+export interface DispatchProps {
+  dispatch: ChartDispatch;
+}
 
 export type { TooltipInteractionState } from './interactions_state';
 export type { TooltipVisibility } from './tooltip_visibility';
@@ -184,34 +192,27 @@ const handleEventsActions = (builder: ActionReducerMapBuilder<ChartSliceState>) 
   });
 };
 
-const createChartSlice = (initialState: ChartSliceState) =>
-  createSlice({
-    name: 'chart',
-    initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-      handleChartActions(builder);
-      handleChartSettingsActions(builder);
-      handleColorsActions(builder);
-      handleEventsActions(builder);
-      handleSpecsActions(builder);
-      handleZIndexActions(builder);
+const createChartReducer = (initialState: ChartSliceState) =>
+  createReducer(initialState, (builder) => {
+    handleChartActions(builder);
+    handleChartSettingsActions(builder);
+    handleColorsActions(builder);
+    handleEventsActions(builder);
+    handleSpecsActions(builder);
+    handleZIndexActions(builder);
 
-      // interactions
-      handleKeyActions(builder);
-      handleMouseActions(builder);
-      handleLegendActions(builder);
-      handleDOMElementActions(builder);
-      handleTooltipActions(builder);
-    },
+    // interactions
+    handleKeyActions(builder);
+    handleMouseActions(builder);
+    handleLegendActions(builder);
+    handleDOMElementActions(builder);
+    handleTooltipActions(builder);
   });
 
 /** @internal */
 export const createChartStore = (chartId: string, title?: string, description?: string, renderer?: RendererType) => {
-  const initialState = getInitialState(chartId, title, description, renderer);
-  const chartSlice = createChartSlice(initialState);
   return configureStore({
-    reducer: chartSlice.reducer,
+    reducer: createChartReducer(getInitialState(chartId, title, description, renderer)),
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
         // TODO https://github.com/elastic/elastic-charts/issues/2078
@@ -233,3 +234,6 @@ export const createChartStore = (chartId: string, title?: string, description?: 
  * @internal
  */
 export type GlobalChartState = ReturnType<ReturnType<typeof createChartStore>['getState']>;
+
+/** @internal */
+export type ChartDispatch = ReturnType<typeof createChartStore>['dispatch'];

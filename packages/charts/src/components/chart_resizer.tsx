@@ -12,18 +12,14 @@ import { connect } from 'react-redux';
 
 import type { ResizeListener } from '../specs/settings';
 import { updateParentDimensions } from '../state/actions/chart_settings';
-import type { GlobalChartState } from '../state/chart_state';
+import type { DispatchProps, GlobalChartState } from '../state/chart_state';
 import { getSettingsSpecSelector } from '../state/selectors/get_settings_spec';
 
 interface ResizerStateProps {
   onResize?: ResizeListener;
 }
 
-interface ResizerDispatchProps {
-  updateParentDimensions: (...args: Parameters<typeof updateParentDimensions>) => void;
-}
-
-type ResizerProps = ResizerStateProps & ResizerDispatchProps;
+type ResizerProps = ResizerStateProps & DispatchProps;
 type ResizeFn = (entries: ResizeObserverEntry[]) => void;
 
 class Resizer extends React.Component<ResizerProps> {
@@ -56,7 +52,7 @@ class Resizer extends React.Component<ResizerProps> {
       return;
     }
     const { width, height } = entries[0].contentRect;
-    this.props.updateParentDimensions({ width, height, top: 0, left: 0 });
+    this.props.dispatch(updateParentDimensions({ width, height, top: 0, left: 0 }));
     this.props.onResize?.();
   };
 
@@ -65,12 +61,10 @@ class Resizer extends React.Component<ResizerProps> {
   }
 }
 
-const mapDispatchToProps = { updateParentDimensions };
-
 const mapStateToProps = (state: GlobalChartState): ResizerStateProps => {
   const { onResize } = getSettingsSpecSelector(state);
   return { onResize };
 };
 
 /** @internal */
-export const ChartResizer = connect(mapStateToProps, mapDispatchToProps)(Resizer);
+export const ChartResizer = connect(mapStateToProps)(Resizer);

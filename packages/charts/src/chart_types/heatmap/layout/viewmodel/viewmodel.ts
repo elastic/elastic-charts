@@ -158,6 +158,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     panelSize.height,
     chartPaddings,
     isYRaster,
+    elementSizes.yAxisTickCadence,
   );
 
   const cellWidthInner = cellWidth - gridStrokeWidth;
@@ -707,12 +708,12 @@ function getYTickLabels(
   height: number,
   chartPaddings: Theme['chartPaddings'],
   hasEdgeTick: boolean,
+  cadence: number,
 ): Array<TextBox> {
   const edgeTick = hasEdgeTick ? ticks.at(-1) : undefined;
   const hideEdgeTick = !!edgeTick && overlapsYTick(edgeTick, ticks.at(-2), style, height);
-  return [...ticks]
-    .sort((a, b) => a.position - b.position)
-    .map<TextBox>((tick) => ({
+  return ticks
+    .map<TextBox>((tick, i) => ({
       text: spec.yAxisLabelFormatter(tick.value),
       value: tick.value,
       isValue: false,
@@ -721,8 +722,9 @@ function getYTickLabels(
       y: tick.position * height,
       align: 'right',
       baseline: getYLabelBaseline(tick),
-      visible: !(hideEdgeTick && tick === edgeTick),
-    }));
+      visible: i % cadence === 0 && !(hideEdgeTick && tick === edgeTick),
+    }))
+    .sort((a, b) => a.y - b.y);
 }
 
 /** True if the two labels are closer than the label padding. */

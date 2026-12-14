@@ -14,7 +14,6 @@ import type { PointObject } from '../../../../common/geometry';
 import type { Dimensions } from '../../../../utils/dimensions';
 import type { PartitionLayout } from '../../layout/types/config_types';
 import type { PartitionSmallMultiplesModel, QuadViewModel, ShapeViewModel } from '../../layout/types/viewmodel_types';
-import { nullPartitionSmallMultiplesModel } from '../../layout/types/viewmodel_types';
 import { isSunburst, isTreemap, isMosaic } from '../../layout/viewmodel/viewmodel';
 import type { ContinuousDomainFocus, IndexedContinuousDomainFocus } from '../partition';
 
@@ -29,7 +28,6 @@ interface HighlightSet extends PartitionSmallMultiplesModel {
 /** @internal */
 export interface HighlighterProps {
   chartId: string;
-  initialized: boolean;
   canvasDimension: Dimensions;
   renderAsOverlay: boolean;
   highlightSets: HighlightSet[];
@@ -251,31 +249,6 @@ export class HighlighterComponent extends React.Component<HighlighterProps> {
     );
   }
 }
-
-/** @internal */
-export const DEFAULT_PROPS: HighlighterProps = {
-  chartId: 'empty',
-  initialized: false,
-  renderAsOverlay: false,
-  canvasDimension: {
-    width: 0,
-    height: 0,
-    left: 0,
-    top: 0,
-  },
-  highlightSets: [
-    {
-      ...nullPartitionSmallMultiplesModel(),
-      geometries: [],
-      geometriesFoci: [],
-      diskCenter: {
-        x: 0,
-        y: 0,
-      },
-      outerRadius: 10,
-    },
-  ],
-};
 
 /** @internal */
 export function highlightSetMapper(geometries: QuadViewModel[], foci: IndexedContinuousDomainFocus[]) {

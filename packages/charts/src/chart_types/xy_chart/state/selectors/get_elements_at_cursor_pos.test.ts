@@ -70,18 +70,24 @@ describe('getElementAtCursorPositionSelector', () => {
       );
     });
 
+    // the bubbles at x = 0 are drawn at 50, 100 and 50, 80, with a radius of 2 and a buffer of 10
     it('should correctly sort matched points near y = 2', () => {
-      store.dispatch(onPointerMove({ position: { x: 0, y: 100 }, time: 0 }));
+      store.dispatch(onPointerMove({ position: { x: 50, y: 91 }, time: 0 }));
       const elements = getElementAtCursorPositionSelector(store.getState());
-      expect(elements).toHaveLength(3);
-      expect(elements.map(({ value }) => value.datum.y)).toEqual([2, 2.2, 2]);
+      expect(elements.map(({ value }) => value.datum.y)).toEqual([2, 2.2]);
     });
 
     it('should correctly sort matched points near y = 2.2', () => {
-      store.dispatch(onPointerMove({ position: { x: 0, y: 80 }, time: 0 }));
+      store.dispatch(onPointerMove({ position: { x: 50, y: 89 }, time: 0 }));
       const elements = getElementAtCursorPositionSelector(store.getState());
-      expect(elements).toHaveLength(4);
-      expect(elements.map(({ value }) => value.datum.y)).toEqual([2.2, 2, 2, 3]);
+      expect(elements.map(({ value }) => value.datum.y)).toEqual([2.2, 2]);
+    });
+
+    it('should match only the points under the pointer', () => {
+      store.dispatch(onPointerMove({ position: { x: 50, y: 100 }, time: 0 }));
+      expect(getElementAtCursorPositionSelector(store.getState()).map(({ value }) => value.datum.y)).toEqual([2]);
+      store.dispatch(onPointerMove({ position: { x: 0, y: 100 }, time: 0 }));
+      expect(getElementAtCursorPositionSelector(store.getState())).toEqual([]);
     });
   });
 });

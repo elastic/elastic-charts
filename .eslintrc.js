@@ -381,6 +381,7 @@ module.exports = {
         'elastic-charts/require-release-tag': 2,
         'elastic-charts/require-tsdocs': 2,
         'elastic-charts/require-documentation': 1,
+        'elastic-charts/no-rtk-draft-reassignment': 1,
 
         'import/no-useless-path-segments': [
           'error',

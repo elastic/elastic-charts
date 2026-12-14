@@ -25,6 +25,7 @@ export const getBuildConfig = (): BuildConfig => {
     jobs: [
       { name: 'Types', id: 'types' },
       { name: 'API', id: 'api' },
+      { name: 'EUI colors', id: 'eui_colors' },
       { name: 'Build - Docs', id: 'build_docs' },
       { name: 'Build - e2e server', id: 'build_e2e' },
       { name: 'Build - Storybook', id: 'build_storybook' },

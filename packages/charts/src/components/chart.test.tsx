@@ -10,7 +10,7 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 
 import { Chart } from './chart';
-import { Settings, BarSeries } from '../specs';
+import { Axis, Settings, BarSeries } from '../specs';
 import { selectorMemos } from '../state/create_selector';
 
 interface Datum {
@@ -51,6 +51,28 @@ describe('Chart', () => {
       </Chart>,
     );
     expect(screen.getByText('tests the series name in legend')).toBeInTheDocument();
+  });
+
+  it('draws the chart only while it is initialized', () => {
+    const axis = <Axis id="axis" position="left" />;
+    const series = <BarSeries id="test" data={[{ x: 0, y: 2 }]} xAccessor="x" yAccessors={['y']} />;
+    const initialized = (
+      <Chart size={[100, 100]}>
+        {axis}
+        {series}
+      </Chart>
+    );
+    const { rerender, container } = render(initialized);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    // an axis alone keeps the chart type without a series to draw, no spec leaves the chart without a type
+    for (const specs of [axis, null]) {
+      rerender(<Chart size={[100, 100]}>{specs}</Chart>);
+      expect(container.querySelector('canvas')).toBeNull();
+      expect(screen.getByText('No data to display')).toBeInTheDocument();
+    }
+    rerender(initialized);
+    expect(container.querySelector('canvas')).not.toBeNull();
+    expect(screen.queryByText('No data to display')).toBeNull();
   });
 
   it('lets go of the memos of its selectors when it unmounts', () => {

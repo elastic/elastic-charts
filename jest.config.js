@@ -8,7 +8,7 @@
 
 module.exports = {
   testMatch: ['**/?(*.)+(test).[jt]s?(x)'],
-  roots: ['<rootDir>/packages/charts/src'],
+  roots: ['<rootDir>/packages/charts/src', '<rootDir>/packages/eslint-plugin-elastic-charts'],
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: [

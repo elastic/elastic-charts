@@ -10,30 +10,31 @@ import type { MarkBuffer } from '../../../specs';
 import { getDistance, isFiniteNumber } from '../../../utils/common';
 import type { Bounds } from '../../../utils/d3-delaunay';
 import { Delaunay } from '../../../utils/d3-delaunay';
-import type { IndexedGeometry, PointGeometry } from '../../../utils/geometry';
+import type { PointGeometry } from '../../../utils/geometry';
 import type { Point } from '../../../utils/point';
 
-/** @internal */
-export type IndexedGeometrySpatialMapPoint = [number, number];
+interface SpatialSite extends Point {
+  geometries: PointGeometry[];
+}
+
+const drawnPosition = ({ x, y, transform }: PointGeometry): Point => ({ x: x + transform.x, y: y + transform.y });
 
 /** @internal */
 export class IndexedGeometrySpatialMap {
-  private map: Delaunay<IndexedGeometrySpatialMapPoint> | null = null;
-
-  private points: IndexedGeometrySpatialMapPoint[] = [];
+  private map: { delaunay: Delaunay<SpatialSite>; sites: SpatialSite[] } | null = null;
 
   private pointGeometries: PointGeometry[] = [];
 
   private searchStartIndex: number = 0;
 
-  private maxRadius = -Infinity;
+  private hitRadiusCache?: { buffer: MarkBuffer; radius: number };
 
   constructor(points: PointGeometry[] = []) {
     this.set(points);
   }
 
   get size() {
-    return this.points.length;
+    return this.pointGeometries.length;
   }
 
   isSpatial() {
@@ -41,32 +42,44 @@ export class IndexedGeometrySpatialMap {
   }
 
   set(points: PointGeometry[]) {
-    this.maxRadius = Math.max(this.maxRadius, ...points.map(({ radius }) => radius));
-    const { pointGeometries } = this;
-    points.forEach((p) => {
-      if (isFiniteNumber(p.y)) pointGeometries.push(p);
+    points.forEach((geometry) => {
+      // the position the point is drawn at, which is what the pointer is compared to
+      const { x, y } = drawnPosition(geometry);
+      if (!isFiniteNumber(x) || !isFiniteNumber(y)) return;
+      this.pointGeometries.push(geometry);
     });
-    this.points.push(
-      ...points.map<IndexedGeometrySpatialMapPoint>(({ x, y }) => {
-        // TODO: handle coincident points better
-        // This nonce is used to slightly offset every point such that each point
-        // has a unique position in the index. This number is only used in the index.
-        // The other option would be to find the point(s) near a Point and add logic
-        // to account for multiple values in the pointGeometries array. This would be
-        // a very computationally expensive approach having to repeat for every point.
-        const nonce = Math.random() * 0.000001;
-        return [x + nonce, y];
-      }),
-    );
 
-    if (this.points.length > 0) {
-      // TODO: handle write/read init
-      this.map = Delaunay.from(this.points);
+    // the triangulation is built when first needed, not for every point that's added
+    this.map = null;
+    this.hitRadiusCache = undefined;
+  }
+
+  private getMap() {
+    if (this.map === null && this.pointGeometries.length > 0) {
+      // Delaunay indexes distinct centers. Keep all data at each center in insertion order.
+      const byPosition = new Map<string, SpatialSite>();
+      for (const geometry of this.pointGeometries) {
+        const { x, y } = drawnPosition(geometry);
+        const key = `${x},${y}`;
+        const site = byPosition.get(key);
+        if (site) site.geometries.push(geometry);
+        else byPosition.set(key, { x, y, geometries: [geometry] });
+      }
+      const sites = [...byPosition.values()];
+      this.map = {
+        sites,
+        delaunay: Delaunay.from(
+          sites,
+          (site) => site.x,
+          (site) => site.y,
+        ),
+      };
     }
+    return this.map;
   }
 
   triangulation(bounds?: Bounds) {
-    return this.map?.voronoi(bounds);
+    return this.getMap()?.delaunay.voronoi(bounds);
   }
 
   getMergeData() {
@@ -77,56 +90,44 @@ export class IndexedGeometrySpatialMap {
     return this.pointGeometries.map(({ value: { x } }) => x);
   }
 
-  find(point: Point, pointBuffer: MarkBuffer): IndexedGeometry[] {
-    const elements = [];
-    if (this.map !== null) {
-      const index = this.map.find(point.x, point.y, this.searchStartIndex);
-      const geometry = this.pointGeometries[index];
+  /** The points under the pointer, each with its own radius and buffer, so also large ones centered far away. */
+  find(point: Point, pointBuffer: MarkBuffer): PointGeometry[] {
+    const map = this.getMap();
+    if (!map) return [];
 
-      if (geometry) {
-        // Set next starting search index for faster lookup
-        this.searchStartIndex = index;
-        elements.push(geometry);
-        this.getRadialNeighbors(index, point, new Set([index]), pointBuffer).forEach((g) => elements.push(g));
-      }
+    if (!this.hitRadiusCache || this.hitRadiusCache.buffer !== pointBuffer) {
+      let radius = 0;
+      this.pointGeometries.forEach((geometry) => {
+        const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+        radius = Math.max(radius, geometry.radius + buffer);
+      });
+      this.hitRadiusCache = { buffer: pointBuffer, radius };
     }
 
-    return elements;
-  }
-
-  /**
-   * Gets surrounding points whose radius could be within the active cursor position
-   *
-   */
-  private getRadialNeighbors(
-    selectedIndex: number,
-    point: Point,
-    visitedIndices: Set<number>,
-    pointBuffer: MarkBuffer,
-  ): IndexedGeometry[] {
-    if (this.map === null) {
-      return [];
-    }
-
-    const neighbors = [...this.map.neighbors(selectedIndex)];
-    return neighbors.reduce<IndexedGeometry[]>((acc, i) => {
-      if (visitedIndices.has(i)) {
-        return acc;
+    const start = map.delaunay.find(point.x, point.y, this.searchStartIndex);
+    this.searchStartIndex = start;
+    const pending = [start];
+    const visited = new Set(pending);
+    const result: PointGeometry[] = [];
+    while (pending.length > 0) {
+      const index = pending.pop()!;
+      const site = map.sites[index];
+      if (!site) continue;
+      const distance = getDistance(site, point);
+      for (const geometry of site.geometries) {
+        const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
+        if (distance <= geometry.radius + buffer) result.push(geometry);
       }
-
-      visitedIndices.add(i);
-      const geometry = this.pointGeometries[i];
-
-      if (geometry) {
-        acc.push(geometry);
-        const radiusBuffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-        if (getDistance(geometry, point) < Math.min(this.maxRadius, radiusBuffer)) {
-          // Gets neighbors based on relation to maxRadius
-          this.getRadialNeighbors(i, point, visitedIndices, pointBuffer).forEach((g) => acc.push(g));
+      // A path through the Delaunay graph to any point in this disk stays within it.
+      if (distance <= this.hitRadiusCache.radius) {
+        for (const neighbor of map.delaunay.neighbors(index)) {
+          if (!visited.has(neighbor)) {
+            visited.add(neighbor);
+            pending.push(neighbor);
+          }
         }
       }
-
-      return acc;
-    }, []);
+    }
+    return result;
   }
 }

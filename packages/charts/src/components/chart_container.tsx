@@ -15,14 +15,10 @@ import { ChartType } from '../chart_types';
 import { chartTypeRenderer } from '../chart_types/chart_type_renderers';
 import { DEFAULT_CSS_CURSOR, SECONDARY_BUTTON } from '../common/constants';
 import type { SettingsSpec, TooltipSpec } from '../specs';
-import { onKeyPress as onKeyPressAction } from '../state/actions/key';
-import {
-  onMouseUp as onMouseUpAction,
-  onMouseDown as onMouseDownAction,
-  onPointerMove as onPointerMoveAction,
-} from '../state/actions/mouse';
-import { pinTooltip as pinTooltipAction } from '../state/actions/tooltip';
-import type { GlobalChartState } from '../state/chart_state';
+import { onKeyPress } from '../state/actions/key';
+import { onMouseUp, onMouseDown, onPointerMove } from '../state/actions/mouse';
+import { pinTooltip } from '../state/actions/tooltip';
+import type { DispatchProps, GlobalChartState } from '../state/chart_state';
 import type { TooltipInteractionState } from '../state/interactions_state';
 import type { BackwardRef, ChartRenderer, StageElement } from '../state/internal_chart_renderer';
 import { isPinnableTooltip } from '../state/selectors/can_pin_tooltip';
@@ -48,22 +44,12 @@ interface ChartContainerComponentStateProps {
   disableInteractions: boolean;
   internalChartRenderer: ChartRenderer;
 }
-interface ChartContainerComponentDispatchProps {
-  onPointerMove: (...args: Parameters<typeof onPointerMoveAction>) => void;
-  onMouseUp: (...args: Parameters<typeof onMouseUpAction>) => void;
-  onMouseDown: (...args: Parameters<typeof onMouseDownAction>) => void;
-  onKeyPress: (...args: Parameters<typeof onKeyPressAction>) => void;
-  pinTooltip: (...args: Parameters<typeof pinTooltipAction>) => void;
-}
-
 interface ChartContainerComponentOwnProps {
   getChartContainerRef: BackwardRef;
   forwardStageRef: React.RefObject<StageElement>;
 }
 
-type ReactiveChartProps = ChartContainerComponentStateProps &
-  ChartContainerComponentDispatchProps &
-  ChartContainerComponentOwnProps;
+type ReactiveChartProps = ChartContainerComponentStateProps & DispatchProps & ChartContainerComponentOwnProps;
 
 class ChartContainerComponent extends React.Component<ReactiveChartProps> {
   static displayName = 'ChartContainer';
@@ -76,7 +62,7 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
   handleMouseMove = ({
     nativeEvent: { offsetX, offsetY, timeStamp },
   }: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const { isChartEmpty, disableInteractions, onPointerMove, internalChartRenderer } = this.props;
+    const { isChartEmpty, disableInteractions, dispatch, internalChartRenderer } = this.props;
     if (isChartEmpty || disableInteractions || internalChartRenderer.name === 'FlameWithTooltip') {
       // Flame chart does its own event handling, and panning temporarily attaches
       // an event handler onto `window`. So this `chart_container.handleMouseMove`
@@ -84,27 +70,31 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
       return;
     }
 
-    onPointerMove({
-      position: { x: offsetX, y: offsetY },
-      time: timeStamp,
-    });
+    dispatch(
+      onPointerMove({
+        position: { x: offsetX, y: offsetY },
+        time: timeStamp,
+      }),
+    );
   };
 
   handleMouseLeave = ({ nativeEvent: { timeStamp } }: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const { isChartEmpty, disableInteractions, onPointerMove, isBrushing } = this.props;
+    const { isChartEmpty, disableInteractions, dispatch, isBrushing } = this.props;
     if (isChartEmpty || disableInteractions || isBrushing) {
       return;
     }
-    onPointerMove({
-      position: { x: -1, y: -1 },
-      time: timeStamp,
-    });
+    dispatch(
+      onPointerMove({
+        position: { x: -1, y: -1 },
+        time: timeStamp,
+      }),
+    );
   };
 
   handleMouseDown = ({
     nativeEvent: { offsetX, offsetY, timeStamp, button, shiftKey, ctrlKey, altKey, metaKey },
   }: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const { isChartEmpty, disableInteractions, onMouseDown, isBrushingAvailable, tooltipState } = this.props;
+    const { isChartEmpty, disableInteractions, dispatch, isBrushingAvailable, tooltipState } = this.props;
 
     // button 2 to block brushing on right click
     if (tooltipState.pinned || button === SECONDARY_BUTTON || ctrlKey || isChartEmpty || disableInteractions) return;
@@ -115,11 +105,13 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
 
     window.addEventListener('keyup', this.handleKeyUp);
 
-    onMouseDown({
-      position: { x: offsetX, y: offsetY },
-      time: timeStamp,
-      keyPressed: { shiftKey, ctrlKey, altKey, metaKey },
-    });
+    dispatch(
+      onMouseDown({
+        position: { x: offsetX, y: offsetY },
+        time: timeStamp,
+        keyPressed: { shiftKey, ctrlKey, altKey, metaKey },
+      }),
+    );
   };
 
   handleUnpinningTooltip = () => {
@@ -127,7 +119,7 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
     window.removeEventListener('click', this.handleUnpinningTooltip);
     window.removeEventListener('scroll', this.handleUnpinningTooltip);
     window.removeEventListener('visibilitychange', this.handleUnpinningTooltip);
-    this.props.pinTooltip({ pinned: false, resetPointer: true });
+    this.props.dispatch(pinTooltip({ pinned: false, resetPointer: true }));
   };
 
   handleContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
@@ -148,20 +140,22 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
     window.addEventListener('scroll', this.handleUnpinningTooltip);
     window.addEventListener('visibilitychange', this.handleUnpinningTooltip);
 
-    this.props.pinTooltip({ pinned: true });
+    this.props.dispatch(pinTooltip({ pinned: true }));
   };
 
   handleMouseUp = ({ nativeEvent: { offsetX, offsetY, timeStamp } }: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const { isChartEmpty, disableInteractions, onMouseUp, tooltipState } = this.props;
+    const { isChartEmpty, disableInteractions, dispatch, tooltipState } = this.props;
     if (tooltipState.pinned || isChartEmpty || disableInteractions) {
       return;
     }
 
     window.removeEventListener('keyup', this.handleKeyUp);
-    onMouseUp({
-      position: { x: offsetX, y: offsetY },
-      time: timeStamp,
-    });
+    dispatch(
+      onMouseUp({
+        position: { x: offsetX, y: offsetY },
+        time: timeStamp,
+      }),
+    );
   };
 
   handleKeyUp = ({ key }: KeyboardEvent) => {
@@ -169,22 +163,24 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
 
     window.removeEventListener('keyup', this.handleKeyUp);
 
-    const { isChartEmpty, disableInteractions, onKeyPress } = this.props;
+    const { isChartEmpty, disableInteractions, dispatch } = this.props;
     if (isChartEmpty || disableInteractions) {
       return;
     }
 
-    onKeyPress(key);
+    dispatch(onKeyPress(key));
   };
 
   handleBrushEnd = () => {
-    const { onMouseUp } = this.props;
+    const { dispatch } = this.props;
 
     window.removeEventListener('mouseup', this.handleBrushEnd);
-    onMouseUp({
-      position: { x: -1, y: -1 },
-      time: Date.now(),
-    });
+    dispatch(
+      onMouseUp({
+        position: { x: -1, y: -1 },
+        time: Date.now(),
+      }),
+    );
   };
 
   render() {
@@ -224,13 +220,6 @@ class ChartContainerComponent extends React.Component<ReactiveChartProps> {
   }
 }
 
-const mapDispatchToProps = {
-  onPointerMove: onPointerMoveAction,
-  onMouseUp: onMouseUpAction,
-  onMouseDown: onMouseDownAction,
-  onKeyPress: onKeyPressAction,
-  pinTooltip: pinTooltipAction,
-};
 const mapStateToProps = (state: GlobalChartState): ChartContainerComponentStateProps => {
   const internalChartRenderer = state.chartType !== null ? chartTypeRenderer[state.chartType]() : null;
 
@@ -274,4 +263,4 @@ const mapStateToProps = (state: GlobalChartState): ChartContainerComponentStateP
 };
 
 /** @internal */
-export const ChartContainer = connect(mapStateToProps, mapDispatchToProps)(ChartContainerComponent);
+export const ChartContainer = connect(mapStateToProps)(ChartContainerComponent);

@@ -61,15 +61,20 @@ export const TooltipTableBody = <D extends BaseDatum = Datum, SI extends SeriesI
   // TODO: find a better way determine this from the data
   const allHighlighted = items.every((i) => i.isHighlighted);
 
+  const occurrences = new Map<string, number>();
   return (
     <div role="rowgroup" className={classes} ref={tableBodyRef}>
       {items.map((item) => {
         const { isHighlighted, isVisible, displayOnly } = item;
         if (!isVisible) return null;
         const itemId = createItemId(item);
+        // Keep a bubble's key when another equal-valued bubble enters or leaves the tooltip.
+        const rowId = item.dataIndex === undefined ? itemId : `${itemId}-${item.valueAccessor}-${item.dataIndex}`;
+        const occurrence = occurrences.get(rowId) ?? 0;
+        occurrences.set(rowId, occurrence + 1);
         return (
           <TooltipTableRow
-            key={itemId}
+            key={`${rowId}-${occurrence}`}
             isHighlighted={!pinned && !allHighlighted && isHighlighted}
             // Because of redux toolkit/immer's immutability, we need to check by
             // a unique identifier instead of the object reference.

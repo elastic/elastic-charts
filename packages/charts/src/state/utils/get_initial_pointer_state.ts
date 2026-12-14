@@ -15,7 +15,6 @@ export const getInitialPointerState = (): PointerStates => ({
   current: { position: { x: -1, y: -1 }, time: 0 },
   pinned: null,
   down: null,
-  up: null,
   lastDrag: null,
   lastClick: null,
   keyPressed: noModifierKeysPressed,

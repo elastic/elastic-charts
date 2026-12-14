@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig",
+  "compilerOptions": {
+    // these scripts run directly in Node through ts-node, not through a bundler
+    "module": "node16",
+    "moduleResolution": "node16"
+  },
+  "include": ["./**/*"]
+}

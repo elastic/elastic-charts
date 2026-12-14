@@ -14,10 +14,8 @@ import { getTooltipType } from '../../../../specs';
 import { TooltipType } from '../../../../specs/constants';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
-import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { Theme } from '../../../../utils/themes/theme';
 import { getCursorBandPositionSelector } from '../../state/selectors/get_cursor_band';
 
@@ -52,12 +50,6 @@ class CursorBandComponent extends React.Component<CursorBandProps> {
 }
 
 const mapStateToProps = (state: GlobalChartState): CursorBandProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return {
-      bandStyle: LIGHT_THEME.crosshair.band,
-      tooltipType: TooltipType.None,
-    };
-  }
   const settings = getSettingsSpecSelector(state);
   const tooltip = getTooltipSpecSelector(state);
   const cursorBandPosition = getCursorBandPositionSelector(state);

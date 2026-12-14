@@ -14,7 +14,7 @@ import type { PointerValue } from '../../../state/types';
 import { getAccessorFormatLabel } from '../../../utils/accessor';
 import { isDefined } from '../../../utils/common';
 import type { IndexedGeometry } from '../../../utils/geometry';
-import { BandedAccessorType } from '../../../utils/geometry';
+import { BandedAccessorType, isPointGeometry } from '../../../utils/geometry';
 import { defaultTickFormatter } from '../utils/axis_utils';
 import { getSeriesName } from '../utils/series';
 import type { AxisSpec, BasicSeriesSpec, TickFormatterOptions } from '../utils/specs';
@@ -41,13 +41,18 @@ export function getLegendItemExtraValues(tooltipValues: TooltipValue[]): Map<Ser
 
 /** @internal */
 export function formatTooltipValue(
-  { color, value: { y, mark, accessor, datum }, seriesIdentifier }: IndexedGeometry,
+  geometry: IndexedGeometry,
   spec: BasicSeriesSpec,
   isHighlighted: boolean,
   hasSingleSeries: boolean,
   isBandedSpec: boolean,
   axisSpec?: AxisSpec,
 ): TooltipValue {
+  const {
+    color,
+    value: { y, mark, accessor, datum },
+    seriesIdentifier,
+  } = geometry;
   let label = getSeriesName(seriesIdentifier, hasSingleSeries, true, spec);
 
   if (isBandedSpec && (isAreaSeriesSpec(spec) || isBarSeriesSpec(spec))) {
@@ -63,6 +68,7 @@ export function formatTooltipValue(
   return {
     seriesIdentifier,
     valueAccessor: accessor,
+    ...(isPointGeometry(geometry) && geometry.dataIndex !== undefined && { dataIndex: geometry.dataIndex }),
     label,
     value: y,
     formattedValue: tickFormatter(y, tickFormatOptions),
@@ -81,11 +87,7 @@ export function formatTooltipValue(
 }
 
 /** @internal */
-export function formatTooltipHeader(
-  { value: { x } }: IndexedGeometry,
-  spec: BasicSeriesSpec,
-  axisSpec?: AxisSpec,
-): PointerValue {
+export function formatTooltipHeader(x: string | number, spec: BasicSeriesSpec, axisSpec?: AxisSpec): PointerValue {
   const tickFormatOptions: TickFormatterOptions | undefined = spec.timeZone ? { timeZone: spec.timeZone } : undefined;
   const tickFormatter = axisSpec?.tickFormat ?? defaultTickFormatter;
 

@@ -6,14 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React, { useRef, memo, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
 import type { SettingsSpec } from '../../../../specs/settings';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import type { A11ySettings } from '../../../../state/selectors/get_accessibility_config';
-import { DEFAULT_A11Y_SETTINGS, getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
-import { getInternalIsInitializedSelector, InitStatus } from '../../../../state/selectors/get_internal_is_intialized';
+import { getA11ySettingsSelector } from '../../../../state/selectors/get_accessibility_config';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { isNil } from '../../../../utils/common';
 import { getPartitionScreenReaderDataSelector } from '../../state/selectors/get_screen_reader_data';
@@ -115,20 +114,7 @@ const ScreenReaderPartitionTableComponent = ({
   );
 };
 
-const DEFAULT_SCREEN_READER_SUMMARY = {
-  a11ySettings: DEFAULT_A11Y_SETTINGS,
-  partitionData: {
-    isSmallMultiple: false,
-    hasMultipleLayers: false,
-    data: [],
-  },
-  debug: false,
-};
-
 const mapStateToProps = (state: GlobalChartState): ScreenReaderPartitionTableProps => {
-  if (getInternalIsInitializedSelector(state) !== InitStatus.Initialized) {
-    return DEFAULT_SCREEN_READER_SUMMARY;
-  }
   return {
     a11ySettings: getA11ySettingsSelector(state),
     partitionData: getPartitionScreenReaderDataSelector(state),
@@ -136,4 +122,4 @@ const mapStateToProps = (state: GlobalChartState): ScreenReaderPartitionTablePro
   };
 };
 /** @internal */
-export const ScreenReaderPartitionTable = memo(connect(mapStateToProps)(ScreenReaderPartitionTableComponent));
+export const ScreenReaderPartitionTable = connect(mapStateToProps)(ScreenReaderPartitionTableComponent);

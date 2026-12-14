@@ -47,8 +47,17 @@ export class IndexedGeometryMap {
     return this.spatialMap.triangulation(bounds);
   }
 
+  /**
+   * The x values the pointer snaps to: those of the geometries found by their x. The geometries found by their
+   * position need no snapping, so their x values only count when there's nothing else, as in a bubble chart.
+   */
   keys(): Array<number | string> {
-    return [...this.linearMap.keys(), ...this.spatialMap.keys(), ...this.lookupKeys];
+    return this.hasLinearGeometries() ? [...this.linearMap.keys(), ...this.lookupKeys] : [...this.spatialMap.keys()];
+  }
+
+  /** whether there are geometries found by their x, eg. bars or the points of a line */
+  hasLinearGeometries() {
+    return this.linearMap.size > 0 || this.lookupKeys.size > 0;
   }
 
   get size(): number {
@@ -80,6 +89,7 @@ export class IndexedGeometryMap {
       return [];
     }
 
+    // the points under the pointer, which an external pointer event, having an x only, doesn't have
     const spatialValues = point === undefined ? [] : this.spatialMap.find(point, pointBuffer);
     const lookedUp = x === null ? [] : this.lookups.flatMap((lookup) => lookup(x));
     return [...this.linearMap.find(x), ...lookedUp, ...spatialValues].filter(

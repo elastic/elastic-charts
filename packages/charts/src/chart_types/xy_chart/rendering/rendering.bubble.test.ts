@@ -373,8 +373,7 @@ describe('Rendering points - bubble', () => {
       } = bubbles[0]!;
       // will not render the 4th point that is out of x domain, the 3rd point is not rendered due to the y Domain max of 1
       expect(points).toHaveLength(2);
-      // will keep the 3rd point as an indexedGeometry
-      expect(geometriesIndex.size).toEqual(3);
+      expect(geometriesIndex.size).toBe(points.length);
       expect(sortedByPosition(points)).toMatchSnapshot();
     });
   });
