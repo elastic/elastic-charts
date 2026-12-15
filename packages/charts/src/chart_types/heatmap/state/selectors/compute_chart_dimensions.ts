@@ -27,6 +27,7 @@ export const computeChartDimensionsSelector = createCustomCachedSelector(
       axesSizes.xAxisPanelTitleVerticalSize -
       axesSizes.xAxis.height -
       axesSizes.legendHeight -
+      axesSizes.yAxis.top -
       heatmap.grid.stroke.width / 2;
 
     const chartWidth =
@@ -34,11 +35,12 @@ export const computeChartDimensionsSelector = createCustomCachedSelector(
       axesSizes.yAxisTitleHorizontalSize -
       axesSizes.yAxisPanelTitleHorizontalSize -
       axesSizes.yAxis.width -
+      axesSizes.xAxis.right -
       axesSizes.legendWidth -
       heatmap.grid.stroke.width / 2;
 
     // Calculate dimensions after applying paddings
-    const paddedTop = parentDimensions.top + heatmap.grid.stroke.width / 2 + chartPaddings.top;
+    const paddedTop = parentDimensions.top + axesSizes.yAxis.top + heatmap.grid.stroke.width / 2 + chartPaddings.top;
     const paddedLeft = parentDimensions.left + axesSizes.xAxis.left + chartPaddings.left;
     const paddedWidth = chartWidth - chartPaddings.left - chartPaddings.right;
     const paddedHeight = chartHeight - chartPaddings.top - chartPaddings.bottom;

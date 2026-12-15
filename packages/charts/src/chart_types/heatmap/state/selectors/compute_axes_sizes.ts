@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { getHeatmapScalesSelector } from './get_heatmap_scales';
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import { getHeatmapTableSelector } from './get_heatmap_table';
 import type { GlobalChartState } from '../../../../state/chart_state';
@@ -17,8 +18,8 @@ import { getSmallMultiplesSpec } from '../../../../state/selectors/get_small_mul
 import { getSmallMultiplesScale } from '../../../../state/utils/get_small_multiples_scale';
 import { withTextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
 import { isHorizontalLegend } from '../../../../utils/legend';
-import { isRasterTimeScale } from '../../layout/viewmodel/viewmodel';
 import { getTextSizeDimension, getYAxisHorizontalUsedSpace, getXAxisSize } from '../utils/axis';
+import { isRasterScale } from '../utils/raster';
 
 const getParentDimension = (state: GlobalChartState) => state.parentDimensions;
 
@@ -35,21 +36,23 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
     getHeatmapSpecSelector,
     getSmallMultiplesSpec,
     getInternalSmallMultiplesDomains,
+    getHeatmapScalesSelector,
     (state: GlobalChartState) => state.fontMetricsRevision,
   ],
   (
     container,
     legendSize,
-    { yValues, xValues },
+    { yTicks, xTicks },
     { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings },
-    { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xScale, xAxisShowOverlappingLabels },
+    { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xAxisShowOverlappingLabels },
     smSpec,
     { smHDomain },
+    scales,
   ) => {
-    const isCategoricalScale = !isRasterTimeScale(xScale);
+    const isCategoricalScale = !isRasterScale(scales.x);
     // Left padding and margin are applied again as a chart translation. Axes that skip
     // overlapping labels fit against that narrower width, so the skipped labels match the
-    // rendered panel: categorical axes with the flag off, and horizontal time axes.
+    // rendered panel: categorical axes with the flag off, and horizontal raster axes.
     // The other axes keep the full fit width so their labels stay put.
     const skipsOverlappingLabels = isCategoricalScale ? !xAxisShowOverlappingLabels : heatmap.xAxisLabel.rotation === 0;
     // the inset is removed once from the chart, before it is split into panels
@@ -77,7 +80,9 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         !smSpec?.splitVertically,
       );
       const yAxis = {
-        width: getYAxisHorizontalUsedSpace(yValues, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        width: getYAxisHorizontalUsedSpace(yTicks, heatmap.yAxisLabel, yAxisLabelFormatter, textMeasure),
+        // the domain end label of a linear scale is centered on the top edge
+        top: heatmap.yAxisLabel.visible && yTicks.at(-1)?.position === 0 ? heatmap.yAxisLabel.fontSize / 2 : 0,
       };
 
       const xAxisTitleVerticalSize = getTextSizeDimension(xAxisTitle, axisTitleStyle, textMeasure, 'height');
@@ -100,10 +105,10 @@ export const computeAxesSizesSelector = createCustomCachedSelector(
         chartMargins.top -
         chartMargins.bottom;
       const xAxis = getXAxisSize(
-        isCategoricalScale,
+        scales.x,
         heatmap.xAxisLabel,
         xAxisLabelFormatter,
-        xValues,
+        xTicks,
         textMeasure,
         panelWidth - legendWidth - heatmap.grid.stroke.width / 2 - chartPaddings.right - chartMargins.right,
         [

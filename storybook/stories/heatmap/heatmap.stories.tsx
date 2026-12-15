@@ -19,3 +19,4 @@ export { Example as labelRotation } from './6_label_rotation.story';
 export { Example as sorting } from './7_sorting.story';
 export { Example as testTooltip } from './8_test_tooltip.story';
 export { Example as denseLabels } from './9_dense_labels.story';
+export { Example as linear } from './10_linear.story';

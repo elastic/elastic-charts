@@ -110,11 +110,11 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
             ctx.translate(x, y);
             const font: TextFont = {
               ...theme.yAxisLabel,
-              baseline: 'middle' /* fixed */,
+              baseline: 'middle',
               align: 'right' /* fixed */,
             };
-            yValues.forEach(({ x, y, displayText }) => {
-              if (displayText) renderText(ctx, { x, y }, displayText, font);
+            yValues.forEach(({ x, y, displayText, baseline = font.baseline }) => {
+              if (displayText) renderText(ctx, { x, y }, displayText, { ...font, baseline });
             });
           });
         });
@@ -126,7 +126,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
 
         heatmapViewModels.forEach(({ xValues, gridOrigin: { x, y } }) => {
           withContext(ctx, () => {
-            ctx.translate(x, y + elementSizes.xAxis.top);
+            ctx.translate(x, y);
             xValues
               .filter(({ visible }) => visible)
               .forEach(({ x, y, text, align }) => {
