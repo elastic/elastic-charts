@@ -32,13 +32,13 @@ export function resolveHeatmapScale(
     case ScaleType.Time:
       return scale;
     case ScaleType.Linear:
-      if (!('interval' in scale)) return { type: ScaleType.Ordinal, sort: Predicate.DataIndex };
+      if (!('interval' in scale)) return { type: ScaleType.Ordinal, sort: Predicate.NumAsc };
       if (isFiniteNumber(scale.interval) && scale.interval > 0) return scale;
       Logger.warn(
         `Heatmap linear ${axis} scale interval must be a finite number greater than 0. ` +
           `Received ${String(scale.interval)}. Falling back to an ordinal scale.`,
       );
-      return { type: ScaleType.Ordinal, sort: Predicate.DataIndex };
+      return { type: ScaleType.Ordinal, sort: Predicate.NumAsc };
     case ScaleType.Ordinal:
     default:
       return { type: ScaleType.Ordinal, sort: scale.sort ?? fallbackSort };

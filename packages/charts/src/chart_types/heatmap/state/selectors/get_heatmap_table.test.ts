@@ -62,17 +62,14 @@ describe('getHeatmapTableSelector', () => {
     expect(yValues).toEqual([20, 3, 100]);
   });
 
-  it('should render a linear scale without an interval as ordinal preserving the data order', () => {
-    const { xValues } = getTable({
-      xScale: { type: ScaleType.Linear },
-      xSortPredicate: Predicate.AlphaAsc,
-    });
-    expect(xValues).toEqual(['b', 'c', 'a']);
+  it('should render a linear scale without an interval as ordinal in ascending numeric order', () => {
+    const { xValues } = getTable({ xAccessor: 'y', xScale: { type: ScaleType.Linear } });
+    expect(xValues).toEqual([3, 20, 100]);
   });
 
-  it('should render a linear scale with an invalid interval as ordinal preserving the data order', () => {
-    const { xValues } = getTable({ data: linearData, xScale: { type: ScaleType.Linear, interval: 0 } });
-    expect(xValues).toEqual([0, 20, 50]);
+  it('should render a linear scale with an invalid interval as ordinal in ascending numeric order', () => {
+    const { yValues } = getTable({ yScale: { type: ScaleType.Linear, interval: 0 } });
+    expect(yValues).toEqual([3, 20, 100]);
   });
 
   describe('raster linear scale', () => {

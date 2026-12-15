@@ -73,7 +73,7 @@ export interface RasterTimeScale extends TimeScale {
 }
 
 /**
- * Without an `interval`, values are rendered as ordinal bands preserving the data order.
+ * Without an `interval`, values are rendered as ordinal bands in ascending numeric order.
  * Use {@link RasterLinearScale} for numeric bins.
  * @public
  */
