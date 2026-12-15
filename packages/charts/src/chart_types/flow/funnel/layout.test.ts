@@ -32,7 +32,7 @@ const rect = ({ nodes }: FlowLayout, id: string) => {
 };
 
 // With this padding, two depths split the depth axis in three equal parts: a node, a link, a node.
-const style = { depthPadding: { inner: 0.5, outer: 0 } };
+const style = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0 };
 
 const area = { left: 0, top: 0, width: 300, height: 100 };
 
@@ -131,6 +131,70 @@ describe('layoutFunnel', () => {
 
       expect(rect(layout, 'retained:1')).toMatchObject({ x0: 60, x1: 100 });
       expect(rect(layout, 'dropped:1')).toMatchObject({ x0: 0, x1: 60 });
+    });
+  });
+
+  describe('nodeGap', () => {
+    const gapped = { ...style, nodeGap: 10 };
+
+    it('should open the gap on the edge two nodes share, half from each, and leave the outer edges alone', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 65, y1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 55 });
+    });
+
+    it('should attach a link to the side of a node as the gap leaves it', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
+
+      expect(layout.links[0]?.target).toEqual([
+        { x: 200, y: 100 },
+        { x: 200, y: 65 },
+      ]);
+    });
+
+    it('should open the gap on both sides of a node in the middle of a stack', () => {
+      const graph: FlowGraph = {
+        nodes: [
+          { id: 'first', value: 20, depth: 0, label: '', category: '' },
+          { id: 'second', value: 20, depth: 0, label: '', category: '' },
+          { id: 'third', value: 60, depth: 0, label: '', category: '' },
+        ],
+        links: [],
+      };
+      const layout = layoutFunnel(graph, area, horizontal, gapped);
+
+      expect(rect(layout, 'first')).toMatchObject({ y0: 85, y1: 100 });
+      expect(rect(layout, 'second')).toMatchObject({ y0: 65, y1: 75 });
+      expect(rect(layout, 'third')).toMatchObject({ y0: 0, y1: 55 });
+    });
+
+    it('should collapse a node thinner than its share of the gap, within its own extent', () => {
+      const layout = layoutFunnel(funnel(100, 98), area, horizontal, gapped);
+
+      // the dropped node is 2px tall and would lose 5px: it ends up empty, at its far edge
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 0 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 7, y1: 100 });
+    });
+
+    it('should follow the alignment, in a vertical funnel aligned to the end', () => {
+      const layout = layoutFunnel(
+        funnel(100, 40),
+        { left: 0, top: 0, width: 100, height: 300 },
+        { orientation: Vertical, align: End },
+        gapped,
+      );
+
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 65, x1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ x0: 0, x1: 55 });
+    });
+
+    it('should not touch a depth with a single node', () => {
+      const layout = layoutFunnel(funnel(50, 100), area, horizontal, gapped);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 50, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 100 });
     });
   });
 

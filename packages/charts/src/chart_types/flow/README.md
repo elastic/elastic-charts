@@ -108,8 +108,8 @@ There is no `center` yet.
   - `outer` is the space before the first depth and after the last.
   - The nodes of a depth take the rest of its step, `1 - inner`.
 - One value scale is shared by all depths: the depth with the largest total fills the value axis.
-- The nodes of a depth stack in the order the graph lists them.
-- A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes a link taper.
+- The nodes of a depth stack in the order the graph lists them. `style.nodeGap` keeps them apart, in pixels: it is centered on the edge two nodes share and each gives up half of it, so the outer edges of a stack stay where the values put them. A node thinner than its share of the gap collapses to nothing.
+- A link joins the facing sides of its two nodes and spans the full extent of each, gap included, which is what makes a link taper.
 - The layout reads only the fields of `FlowNode`. It does not look at `category` or `share`.
 
 ## The spec and the theme
@@ -129,19 +129,28 @@ There is no `center` yet.
 | Setting | Meaning |
 | --- | --- |
 | `depthPadding` | `{ inner, outer }`, read by the layout |
-| `nodeColors` | The color of a node, by its category |
-| `linkOpacity` | The opacity of a link |
+| `nodeGap` | The gap between the nodes of a depth, in pixels, read by the layout |
+| `nodeColors` | The default color of a node, by its category |
+| `node` | How a node is painted: `fill`, `stroke` and `strokeWidth`. The same for every node. `strokeWidth` is 0 by default |
+| `link.opacity` | The opacity of a link, stroke included |
+| `link.fill` | The fill of a link. `ColorVariant.Series` (default) is the gradient between its two nodes |
+| `link.stroke`, `link.strokeWidth` | The outline of a link. `strokeWidth` is 0 by default |
 
-The color of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.nodeColors[node.category]`.
+The color of a node and the way it is painted are two separate things, as they are for a series of the XY chart.
+
+- The **color** of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.nodeColors[node.category]`. This is where a palette goes: `color` sees `node.depth`, `node.share` and the row.
+- The **paint** of a node is `theme.flow.node`, and it does not know about categories or data. Its `fill` and `stroke` are a `Color` or a `ColorVariant`: `ColorVariant.Series` stands for the color of the node, and `ColorVariant.None` for no paint. The default is a `Series` fill and no stroke: the nodes of a depth are kept apart by `nodeGap`, not by an outline.
+
+The same holds for `link.fill` and `link.stroke`, where `ColorVariant.Series` is a gradient along the flow, from the color of the source node of the link to the color of its target node. A `Color` gives every link the same flat paint.
 
 ## Drawing
 
 `renderFlow` (`renderer/render_flow.ts`) draws a `FlowLayout` through the `Painter`, so it works on canvas and on SVG. The area it draws in is the chart without `theme.chartMargins`.
 
 - Links are drawn first, and nodes on top of them.
-- A node is a rectangle filled with its color.
+- A node is a rectangle filled with its color. There is no stroke by default. When there is one, it is drawn inside the rectangle, so the size of the node still matches its value, and a node thinner than two strokes gets none, so the stroke never covers the fill. An inner stroke is not a good separator: the links attach to the edge of the node, not to the edge of what is left of its fill.
 - A link is drawn with a brush (`brush`): two straight ends, the segments on its two nodes, and two long edges that are curves that leave and arrive along the direction of the flow. The edges are offset across the flow axis, which lets the width change (funnel). A Sankey should use a brush perpendicular to the curve, so the width stays constant.
-- A link is filled with a gradient along the flow, from the color of its source node to the color of its target node, at `theme.flow.linkOpacity`.
+- A link is filled with `theme.flow.link.fill`, by default the gradient along the flow from the color of its source node to the color of its target node, at `theme.flow.link.opacity`.
 
 ## Decisions
 

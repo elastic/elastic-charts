@@ -45,7 +45,7 @@ export interface FlowGraph<N extends FlowNode = FlowNode> {
  * The part of the flow theme a layout reads.
  * @internal
  */
-export type FlowLayoutStyle = Pick<FlowStyle, 'depthPadding'>;
+export type FlowLayoutStyle = Pick<FlowStyle, 'depthPadding' | 'nodeGap'>;
 
 /**
  * A node and the rectangle it covers, in screen coordinates.

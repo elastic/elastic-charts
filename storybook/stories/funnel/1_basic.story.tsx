@@ -6,7 +6,8 @@
  * Side Public License, v 1.
  */
 
-import { boolean, number } from '@storybook/addon-knobs';
+import { euiPaletteCool } from '@elastic/eui';
+import { number, select } from '@storybook/addon-knobs';
 import React from 'react';
 
 import { Chart, Funnel, FunnelAlign, FunnelCategory, LayoutDirection, Settings } from '@elastic/charts';
@@ -24,17 +25,24 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const orientation = customKnobs.fromEnum('orientation', LayoutDirection, LayoutDirection.Horizontal);
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const values = customKnobs.numbersArray('values', [2500, 1600, 630, 351, 290]);
-  const colorByStep = boolean('color by step', false);
+  const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
-  const inner = number('depthPadding inner', 0.5, { range: true, min: 0, max: 1, step: 0.05 }, 'Theme');
-  const outer = number('depthPadding outer', 0.25, { range: true, min: 0, max: 1, step: 0.05 }, 'Theme');
-  const linkOpacity = number('linkOpacity', 0.3, { range: true, min: 0, max: 1, step: 0.05 }, 'Theme');
+  const { depthPadding, nodeGap: themeNodeGap, link } = baseTheme.flow;
+  const ratio = { range: true, min: 0, max: 1, step: 0.05 } as const;
+  const inner = number('depthPadding inner', depthPadding.inner, ratio, 'Theme');
+  const outer = number('depthPadding outer', depthPadding.outer, ratio, 'Theme');
+  const nodeGap = number('nodeGap', themeNodeGap, { range: true, min: 0, max: 10, step: 1 }, 'Theme');
+  const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
 
   const data = values.map((count, i) => ({ step: STEPS[i] ?? `Step ${i + 1}`, count }));
+  const sequential = euiPaletteCool(data.length).reverse();
 
   return (
     <Chart title={title} description={description}>
-      <Settings baseTheme={baseTheme} theme={{ flow: { depthPadding: { inner, outer }, linkOpacity } }} />
+      <Settings
+        baseTheme={baseTheme}
+        theme={{ flow: { depthPadding: { inner, outer }, nodeGap, link: { opacity: linkOpacity } } }}
+      />
       <Funnel
         id="funnel"
         data={data}
@@ -43,10 +51,12 @@ export const Example: ChartsStory = (_, { title, description }) => {
         orientation={orientation}
         align={align}
         color={
-          colorByStep
-            ? (node) =>
-                node.category === FunnelCategory.Retained ? vizColors[node.depth % vizColors.length] : undefined
-            : undefined
+          colorBy === 'theme'
+            ? undefined
+            : (node) => {
+                if (node.category !== FunnelCategory.Retained) return undefined;
+                return colorBy === 'categorical' ? vizColors[node.depth % vizColors.length] : sequential[node.depth];
+              }
         }
       />
     </Chart>
@@ -57,5 +67,5 @@ Example.parameters = {
   markdown: `Nodes and links only: labels, the tooltip and click events are not there yet.
 
 - **values**: one per step. A value larger than the one before it is an increase, which has no dropped node.
-- **color by step**: gives each retained node its own color, so the links show their gradient.`,
+- **color**: the color of the retained nodes, from the theme or from a palette through the \`color\` accessor.`,
 };

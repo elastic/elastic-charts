@@ -10,10 +10,13 @@ import { brush } from './brush';
 import type { Color } from '../../../common/colors';
 import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
-import type { Painter } from '../../../renderers/painter';
-import { LayoutDirection } from '../../../utils/common';
+import type { Paint, Painter } from '../../../renderers/painter';
+import { ColorVariant, LayoutDirection, getColorFromVariant } from '../../../utils/common';
 import type { FlowStyle } from '../theme';
 import type { FlowLayout } from '../types';
+
+const linkPaint = (paint: Color | ColorVariant, gradient: Paint): Paint =>
+  paint === ColorVariant.Series ? gradient : getColorFromVariant(Colors.Transparent.keyword, paint);
 
 /** @internal */
 export interface FlowRenderProps {
@@ -29,7 +32,10 @@ export interface FlowRenderProps {
  * Draws the links, then the nodes on top of them.
  * @internal
  */
-export function renderFlow(painter: Painter, { layout, nodeColors, orientation, style, background }: FlowRenderProps) {
+export function renderFlow(
+  painter: Painter,
+  { layout, nodeColors, orientation, style: { node: nodeStyle, link: linkStyle }, background }: FlowRenderProps,
+) {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const colorOf = (id: string) => nodeColors.get(id) ?? Colors.Transparent.keyword;
 
@@ -37,23 +43,44 @@ export function renderFlow(painter: Painter, { layout, nodeColors, orientation, 
     painter.clear(background);
 
     withContext(painter, () => {
-      painter.globalAlpha = style.linkOpacity;
+      painter.globalAlpha = linkStyle.opacity;
+      painter.lineWidth = linkStyle.strokeWidth;
       for (const geometry of layout.links) {
         const { link, source, target } = geometry;
-        // the color changes along the flow, from the color of the source node to the one of the target node
+        // `Series` is a gradient along the flow, from the color of the source node to the one of the target node
         const gradient = horizontal
           ? painter.createLinearGradient(source[0].x, 0, target[0].x, 0)
           : painter.createLinearGradient(0, source[0].y, 0, target[0].y);
         gradient.addColorStop(0, colorOf(link.source));
         gradient.addColorStop(1, colorOf(link.target));
-        painter.fillStyle = gradient;
-        painter.fillPath(brush(geometry, horizontal));
+
+        const path = brush(geometry, horizontal);
+        painter.fillStyle = linkPaint(linkStyle.fill, gradient);
+        painter.fillPath(path);
+        // a canvas ignores a line width of 0 and keeps the previous one
+        if (linkStyle.strokeWidth > 0) {
+          painter.strokeStyle = linkPaint(linkStyle.stroke, gradient);
+          painter.strokePath(path);
+        }
       }
     });
 
     for (const { node, x0, y0, x1, y1 } of layout.nodes) {
-      painter.fillStyle = colorOf(node.id);
-      painter.fillRect(x0, y0, x1 - x0, y1 - y0);
+      const color = colorOf(node.id);
+      const width = x1 - x0;
+      const height = y1 - y0;
+      painter.fillStyle = getColorFromVariant(color, nodeStyle.fill);
+      painter.fillRect(x0, y0, width, height);
+      // the stroke is inside the node, so that its size still matches its value. A node thinner than two
+      // strokes is left without one, otherwise the stroke would cover its fill.
+      const { strokeWidth } = nodeStyle;
+      if (strokeWidth > 0 && width > 2 * strokeWidth && height > 2 * strokeWidth) {
+        painter.strokeStyle = getColorFromVariant(color, nodeStyle.stroke);
+        painter.lineWidth = strokeWidth;
+        painter.beginPath();
+        painter.rect(x0 + strokeWidth / 2, y0 + strokeWidth / 2, width - strokeWidth, height - strokeWidth);
+        painter.stroke();
+      }
     }
   });
 }

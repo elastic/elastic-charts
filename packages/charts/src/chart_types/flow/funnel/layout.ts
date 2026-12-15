@@ -39,14 +39,17 @@ export interface FunnelLayoutOptions {
  * - One value scale is shared by all depths: the depth with the largest total fills the value axis.
  * - `align` places the nodes of each depth at the start or the end of the value axis. They stack in the order
  *   the graph lists them, away from the edge they are aligned to.
- * - A link joins the facing sides of its two nodes and spans the full extent of each.
+ * - `style.nodeGap` keeps the nodes of a depth apart: it is centered on the edge two nodes share, and each gives up
+ *   half of it. The outer edges of a stack stay where the values put them. A node thinner than its share of the
+ *   gap collapses to nothing, within its own extent.
+ * - A link joins the facing sides of its two nodes and spans the full extent of each, gap included.
  * @internal
  */
 export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
   { orientation, align }: FunnelLayoutOptions,
-  { depthPadding }: FlowLayoutStyle,
+  { depthPadding, nodeGap }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const depthExtent = horizontal ? area.width : area.height;
@@ -57,24 +60,35 @@ export function layoutFunnel<N extends FlowNode>(
   const fromEdge = (v: number) => (align === FunnelAlign.End ? valueExtent - v : v);
 
   const totals = new Map<number, number>();
-  for (const { depth, value } of nodes) totals.set(depth, (totals.get(depth) ?? 0) + value);
+  const counts = new Map<number, number>();
+  for (const { depth, value } of nodes) {
+    totals.set(depth, (totals.get(depth) ?? 0) + value);
+    counts.set(depth, (counts.get(depth) ?? 0) + 1);
+  }
   const depthCount = Math.max(-1, ...totals.keys()) + 1;
   const maxTotal = Math.max(0, ...totals.values());
 
   const depths = Array.from({ length: depthCount }, (_, depth) => depth);
   const depthScale = new ScaleBand(depths, [0, depthExtent], undefined, depthPadding);
   const valueScale = maxTotal > 0 ? valueExtent / maxTotal : 0;
+  const halfGap = Math.max(0, nodeGap) / 2;
 
   const boxes = new Map<string, Box>();
   const stacked = new Map<number, number>();
+  const placed = new Map<number, number>();
   const nodeGeometries = nodes.map((node): FlowNodeGeometry<N> => {
     const d0 = depthScale.scale(node.depth);
     const d1 = d0 + depthScale.bandwidth;
     const s0 = stacked.get(node.depth) ?? 0;
     const s1 = s0 + node.value * valueScale;
     stacked.set(node.depth, s1);
-    const v0 = fromEdge(s0);
-    const v1 = fromEdge(s1);
+    // half the gap on each side the node shares with another node of its depth
+    const index = placed.get(node.depth) ?? 0;
+    placed.set(node.depth, index + 1);
+    const g0 = Math.min(s0 + (index > 0 ? halfGap : 0), s1);
+    const g1 = Math.max(s1 - (index < (counts.get(node.depth) ?? 1) - 1 ? halfGap : 0), g0);
+    const v0 = fromEdge(g0);
+    const v1 = fromEdge(g1);
     boxes.set(node.id, { d0, d1, v0, v1 });
 
     const start = toScreen(d0, v0);
