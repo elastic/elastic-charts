@@ -1,0 +1,202 @@
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+import { funnelTransform } from './transform';
+
+type Row = { step: string; count: unknown };
+
+const rows = (...counts: unknown[]): Row[] => counts.map((count, i) => ({ step: `step ${i}`, count }));
+const transform = (...counts: unknown[]) => funnelTransform(rows(...counts), 'step', 'count');
+
+describe('funnelTransform', () => {
+  it('should create a retained node per row and a dropped node where the value decreases', () => {
+    const { nodes } = transform(2500, 630, 351, 351);
+
+    expect(nodes).toEqual([
+      { id: 'retained:0', depth: 0, label: 'step 0', value: 2500, category: 'retained', share: { prev: 1, first: 1 } },
+      {
+        id: 'retained:1',
+        depth: 1,
+        label: 'step 1',
+        value: 630,
+        category: 'retained',
+        share: { prev: 630 / 2500, first: 630 / 2500 },
+      },
+      {
+        id: 'dropped:1',
+        depth: 1,
+        label: 'step 1',
+        value: 1870,
+        category: 'dropped',
+        share: { prev: 1870 / 2500, first: 1870 / 2500 },
+      },
+      {
+        id: 'retained:2',
+        depth: 2,
+        label: 'step 2',
+        value: 351,
+        category: 'retained',
+        share: { prev: 351 / 630, first: 351 / 2500 },
+      },
+      {
+        id: 'dropped:2',
+        depth: 2,
+        label: 'step 2',
+        value: 279,
+        category: 'dropped',
+        share: { prev: 279 / 630, first: 279 / 2500 },
+      },
+      {
+        id: 'retained:3',
+        depth: 3,
+        label: 'step 3',
+        value: 351,
+        category: 'retained',
+        share: { prev: 1, first: 351 / 2500 },
+      },
+    ]);
+  });
+
+  it('should link each pair of adjacent retained nodes with the value that passed', () => {
+    const { links } = transform(2500, 630, 351, 351);
+
+    expect(links).toEqual([
+      { source: 'retained:0', target: 'retained:1', value: 630 },
+      { source: 'retained:1', target: 'retained:2', value: 351 },
+      { source: 'retained:2', target: 'retained:3', value: 351 },
+    ]);
+  });
+
+  it('should split the previous retained value between the retained and the dropped node', () => {
+    const { nodes } = transform(2500, 630);
+    const [, retained, dropped] = nodes;
+
+    expect(retained!.value + dropped!.value).toBe(2500);
+    expect(retained!.share.prev + dropped!.share.prev).toBeCloseTo(1);
+  });
+
+  describe('an increase', () => {
+    const { nodes, links } = transform(5, 8, 4);
+
+    it('should not create a dropped node', () => {
+      expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2']);
+    });
+
+    it('should keep the value of the row and give a share above 1', () => {
+      expect(nodes[1]).toMatchObject({ value: 8, share: { prev: 1.6, first: 1.6 } });
+    });
+
+    it('should link only what the previous depth had', () => {
+      expect(links[0]).toEqual({ source: 'retained:0', target: 'retained:1', value: 5 });
+    });
+
+    it('should measure the next depth against the increased value', () => {
+      expect(nodes[2]).toMatchObject({ value: 4, share: { prev: 0.5, first: 0.8 } });
+      expect(nodes[3]).toMatchObject({ value: 4, share: { prev: 0.5, first: 0.8 } });
+    });
+  });
+
+  describe('values that are not positive finite numbers', () => {
+    it.each<[string, unknown]>([
+      ['negative', -3],
+      ['NaN', NaN],
+      ['Infinity', Infinity],
+      ['null', null],
+      ['undefined', undefined],
+      ['a string', '12'],
+    ])('should count %s as 0', (_, count) => {
+      const { nodes, links } = transform(10, count);
+
+      expect(nodes[1]).toMatchObject({ id: 'retained:1', value: 0, share: { prev: 0, first: 0 } });
+      expect(nodes[2]).toMatchObject({ id: 'dropped:1', value: 10, share: { prev: 1, first: 1 } });
+      expect(links).toEqual([{ source: 'retained:0', target: 'retained:1', value: 0 }]);
+    });
+
+    it('should give a NaN share when the reference value is 0', () => {
+      const { nodes } = transform(0, 5, 0, 2);
+
+      expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2', 'retained:3']);
+      expect(nodes.map(({ share }) => share)).toEqual([
+        { prev: NaN, first: NaN },
+        { prev: NaN, first: NaN },
+        { prev: 0, first: NaN },
+        { prev: 1, first: NaN },
+        { prev: NaN, first: NaN },
+      ]);
+    });
+  });
+
+  it('should return an empty graph for no rows', () => {
+    expect(funnelTransform([], 'step', 'count')).toEqual({ nodes: [], links: [] });
+  });
+
+  it('should return a single node and no links for one row', () => {
+    const { nodes, links } = transform(42);
+
+    expect(nodes).toEqual([
+      { id: 'retained:0', depth: 0, label: 'step 0', value: 42, category: 'retained', share: { prev: 1, first: 1 } },
+    ]);
+    expect(links).toEqual([]);
+  });
+
+  it('should use the row index as depth, so a node leads back to its row', () => {
+    const data = rows(10, 0, 0, 3);
+    const { nodes } = funnelTransform(data, 'step', 'count');
+
+    expect(nodes.map(({ depth }) => depth)).toEqual([0, 1, 1, 2, 3]);
+    nodes.forEach(({ depth, label }) => expect(data[depth]!.step).toBe(label));
+  });
+
+  it('should accept accessor functions and array rows', () => {
+    const byFunction = funnelTransform(
+      rows(10, 4),
+      ({ step }) => step.toUpperCase(),
+      ({ count }) => Number(count) * 2,
+    );
+    expect(byFunction.nodes.map(({ label, value }) => [label, value])).toEqual([
+      ['STEP 0', 20],
+      ['STEP 1', 8],
+      ['STEP 1', 12],
+    ]);
+
+    const byIndex = funnelTransform<[string, number]>(
+      [
+        ['visits', 10],
+        ['orders', 4],
+      ],
+      0,
+      1,
+    );
+    expect(byIndex.nodes.map(({ label, value }) => [label, value])).toEqual([
+      ['visits', 10],
+      ['orders', 4],
+      ['orders', 6],
+    ]);
+  });
+
+  it('should give unique ids to rows that share a label and turn any label into a string', () => {
+    const { nodes } = funnelTransform(
+      [
+        { step: 'Any event', count: 9 },
+        { step: 'Any event', count: 6 },
+        { step: 404, count: 3 },
+        { step: null, count: 1 },
+      ],
+      'step',
+      'count',
+    );
+
+    expect(new Set(nodes.map(({ id }) => id)).size).toBe(nodes.length);
+    expect(nodes.filter(({ category }) => category === 'retained').map(({ label }) => label)).toEqual([
+      'Any event',
+      'Any event',
+      '404',
+      '',
+    ]);
+  });
+});
