@@ -18,7 +18,7 @@ import { SpecType } from '../../../specs/spec_type'; // kept as long-winded impo
 import type { SFProps } from '../../../state/spec_factory';
 import { buildSFProps, useSpecFactory } from '../../../state/spec_factory';
 import type { Accessor, AccessorFn } from '../../../utils/accessor';
-import type { Datum } from '../../../utils/common';
+import type { Datum, ValueFormatter } from '../../../utils/common';
 import { LayoutDirection, stripUndefined } from '../../../utils/common';
 
 /**
@@ -35,19 +35,22 @@ export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode
 export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
   specType: typeof SpecType.Series;
   chartType: typeof ChartType.Flow;
-  /**
-   * The steps of the funnel, in order
-   */
   data: D[];
   labelAccessor: Accessor<D> | AccessorFn<D>;
   valueAccessor: Accessor<D> | AccessorFn<D>;
+  depthAccessor?: Accessor<D> | AccessorFn<D>;
+  /**
+   * Formats a value where the chart shows it, as in the label of a depth
+   * @defaultValue `String`
+   */
+  valueFormatter?: ValueFormatter;
   /**
    * The direction of the flow: `horizontal` runs left to right, `vertical` runs top to bottom
    * @defaultValue `horizontal`
    */
   orientation: LayoutDirection;
   /**
-   * Where the nodes of each depth sit along the value axis: `start` is the bottom of a horizontal funnel and
+   * The screen edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel and
    * the left of a vertical one, and `end` is the opposite edge
    * @defaultValue `start`
    */

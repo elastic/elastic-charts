@@ -7,7 +7,7 @@
  */
 
 import { euiPaletteCool } from '@elastic/eui';
-import { number, select } from '@storybook/addon-knobs';
+import { boolean, number, select } from '@storybook/addon-knobs';
 import React from 'react';
 
 import { Chart, Funnel, FunnelAlign, FunnelCategory, LayoutDirection, Settings } from '@elastic/charts';
@@ -27,12 +27,21 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const values = customKnobs.numbersArray('values', [2500, 1600, 630, 351, 290]);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
-  const { depthPadding, nodeGap: themeNodeGap, link } = baseTheme.flow;
+  const { depthPadding, nodeGap: themeNodeGap, link, label, funnel } = baseTheme.flow;
   const ratio = { range: true, min: 0, max: 1, step: 0.05 } as const;
   const inner = number('depthPadding inner', depthPadding.inner, ratio, 'Theme');
   const outer = number('depthPadding outer', depthPadding.outer, ratio, 'Theme');
   const nodeGap = number('nodeGap', themeNodeGap, { range: true, min: 0, max: 10, step: 1 }, 'Theme');
   const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
+  const labelVisible = boolean('label visible', label.visible, 'Theme');
+  const labelFontSize = number('label fontSize', label.fontSize, { range: true, min: 8, max: 20, step: 1 }, 'Theme');
+  const shareVisible = boolean('share visible', funnel.share.visible, 'Theme');
+  const shareReference = select(
+    'share reference',
+    { First: 'first', Previous: 'prev' },
+    funnel.share.reference,
+    'Theme',
+  );
 
   const data = values.map((count, i) => ({ step: STEPS[i] ?? `Step ${i + 1}`, count }));
   const sequential = euiPaletteCool(data.length).reverse();
@@ -41,13 +50,22 @@ export const Example: ChartsStory = (_, { title, description }) => {
     <Chart title={title} description={description}>
       <Settings
         baseTheme={baseTheme}
-        theme={{ flow: { depthPadding: { inner, outer }, nodeGap, link: { opacity: linkOpacity } } }}
+        theme={{
+          flow: {
+            depthPadding: { inner, outer },
+            nodeGap,
+            link: { opacity: linkOpacity },
+            label: { visible: labelVisible, fontSize: labelFontSize },
+            funnel: { share: { visible: shareVisible, reference: shareReference } },
+          },
+        }}
       />
       <Funnel
         id="funnel"
         data={data}
         labelAccessor="step"
         valueAccessor="count"
+        valueFormatter={(value) => value.toLocaleString('en-US')}
         orientation={orientation}
         align={align}
         color={
@@ -64,8 +82,9 @@ export const Example: ChartsStory = (_, { title, description }) => {
 };
 
 Example.parameters = {
-  markdown: `Nodes and links only: labels, the tooltip and click events are not there yet.
+  markdown: `Nodes, links and labels: the tooltip and click events are not there yet.
 
 - **values**: one per step. A value larger than the one before it is an increase, which has no dropped node.
-- **color**: the color of the retained nodes, from the theme or from a palette through the \`color\` accessor.`,
+- **color**: the color of the retained nodes, from the theme or from a palette through the \`color\` accessor.
+- **labels**: each step is labeled in a gap.`,
 };

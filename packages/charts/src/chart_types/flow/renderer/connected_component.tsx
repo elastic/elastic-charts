@@ -24,6 +24,7 @@ import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme'
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import type { Dimensions } from '../../../utils/dimensions';
+import { getLabels } from '../state/selectors/get_labels';
 import { getLayout, getOrientation } from '../state/selectors/get_layout';
 import { getNodeColors } from '../state/selectors/get_node_colors';
 
@@ -89,6 +90,7 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     devicePixelRatio: getDevicePixelRatioSelector(state),
     layout: getLayout(state),
     nodeColors: getNodeColors(state),
+    labels: getLabels(state),
     orientation: getOrientation(state),
     style: theme.flow,
     background: theme.background.color,

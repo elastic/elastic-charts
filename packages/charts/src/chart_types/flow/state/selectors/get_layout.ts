@@ -26,8 +26,8 @@ export const getOrientation = createCustomCachedSelector(
   (spec): LayoutDirection => spec?.orientation ?? LayoutDirection.Horizontal,
 );
 
-/** The part of the chart the nodes and links are drawn in: the chart without its margins */
-const getFlowArea = createCustomCachedSelector(
+/** The part of the chart the nodes and links are drawn in: the chart without its margins @internal */
+export const getFlowArea = createCustomCachedSelector(
   [getParentDimensions, getChartThemeSelector],
   ({ width, height }, { chartMargins: { left, right, top, bottom } }): Dimensions => ({
     left,
@@ -40,6 +40,11 @@ const getFlowArea = createCustomCachedSelector(
 /** @internal */
 export const getLayout = createCustomCachedSelector(
   [getGraph, getFlowArea, getOrientation, getFunnelSpec, getChartThemeSelector],
-  (graph, area, orientation, spec, { flow }): FlowLayout<FunnelNode> =>
-    layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start }, flow),
+  (graph, area, orientation, spec, { flow }): FlowLayout<FunnelNode> => {
+    // the labels need one more gap, on the side where `funnelLabels` writes them: a horizontal label
+    // follows its depth, a vertical one heads it
+    const labelGapSide = orientation === LayoutDirection.Horizontal ? 'trailing' : 'leading';
+    const extraGap = flow.label.visible ? labelGapSide : undefined;
+    return layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start, extraGap }, flow);
+  },
 );

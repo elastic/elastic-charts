@@ -10,10 +10,11 @@ import { brush } from './brush';
 import type { Color } from '../../../common/colors';
 import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
+import { renderText } from '../../../renderers/canvas/primitives/text';
 import type { Paint, Painter } from '../../../renderers/painter';
 import { ColorVariant, LayoutDirection, getColorFromVariant } from '../../../utils/common';
 import type { FlowStyle } from '../theme';
-import type { FlowLayout } from '../types';
+import type { FlowLabels, FlowLayout } from '../types';
 
 const linkPaint = (paint: Color | ColorVariant, gradient: Paint): Paint =>
   paint === ColorVariant.Series ? gradient : getColorFromVariant(Colors.Transparent.keyword, paint);
@@ -23,18 +24,20 @@ export interface FlowRenderProps {
   layout: FlowLayout;
   /** The color of each node, by node id */
   nodeColors: Map<string, Color>;
+  /** Everything the chart writes, already positioned and fit */
+  labels: FlowLabels;
   orientation: LayoutDirection;
   style: FlowStyle;
   background: Color;
 }
 
 /**
- * Draws the links, then the nodes on top of them.
+ * Draws the links, then the nodes on top of them, then the labels.
  * @internal
  */
 export function renderFlow(
   painter: Painter,
-  { layout, nodeColors, orientation, style: { node: nodeStyle, link: linkStyle }, background }: FlowRenderProps,
+  { layout, nodeColors, labels, orientation, style: { node: nodeStyle, link: linkStyle }, background }: FlowRenderProps,
 ) {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const colorOf = (id: string) => nodeColors.get(id) ?? Colors.Transparent.keyword;
@@ -81,6 +84,11 @@ export function renderFlow(
         painter.rect(x0 + strokeWidth / 2, y0 + strokeWidth / 2, width - strokeWidth, height - strokeWidth);
         painter.stroke();
       }
+    }
+
+    // labels go on top
+    for (const { text, x, y, align, font, fontSize } of labels.texts) {
+      renderText(painter, { x, y }, text, { ...font, fontSize, align, baseline: 'top' });
     }
   });
 }

@@ -8,10 +8,17 @@
 
 import type { FunnelCategory } from './funnel/types';
 import type { Color } from '../../common/colors';
+import { DEFAULT_FONT_FAMILY } from '../../common/default_theme_attributes';
 import type { Pixels, Ratio } from '../../common/geometry';
+import type { Font, PartialFont } from '../../common/text_utils';
 import type { RelativeBandsPadding } from '../../specs';
 import { ColorVariant } from '../../utils/common';
-import { DARK_BACKGROUND_COLORS, LIGHT_BACKGROUND_COLORS } from '../../utils/themes/base_colors';
+import {
+  DARK_BACKGROUND_COLORS,
+  DARK_TEXT_COLORS,
+  LIGHT_BACKGROUND_COLORS,
+  LIGHT_TEXT_COLORS,
+} from '../../utils/themes/base_colors';
 import { BOREALIS_DARK_DEFAULT_VIS_COLOR, BOREALIS_LIGHT_DEFAULT_VIS_COLOR } from '../../utils/themes/borealis_colors';
 
 /**
@@ -37,6 +44,48 @@ export interface FlowLinkStyle {
 }
 
 /**
+ * The shares a funnel depth wears on its nodes: what it kept on the `retained` node, what it lost on
+ * the `dropped` one.
+ * @alpha
+ */
+export interface FunnelShareStyle {
+  /** Whether the shares are drawn. Hiding the labels (`label.visible`) hides the shares too */
+  visible: boolean;
+  /** What a share is relative to: the first depth, so the shares add up along the funnel, or the previous one */
+  reference: 'first' | 'prev';
+  /** `ColorVariant.Adaptive` picks a readable color against whatever the text sits on */
+  textColor: Color | ColorVariant;
+}
+
+/**
+ * The parts of the flow style only a funnel reads.
+ * @alpha
+ */
+export interface FunnelStyle {
+  /**
+   * The default color of a node, by its category. The `color` of the spec takes precedence.
+   */
+  nodeColors: Record<FunnelCategory, Color>;
+  /**
+   * The shares on the nodes, from the second depth on
+   */
+  share: FunnelShareStyle;
+}
+
+/**
+ * How the labels of a flow chart are drawn. The base font is the one of the name, bold by default;
+ * the value merges `valueFont` over it. Where a label sits is for each chart kind to say.
+ * @alpha
+ */
+export interface FlowLabelStyle extends Font {
+  visible: boolean;
+  fontSize: Pixels;
+  padding: Pixels;
+  /** What the value line changes about the base font */
+  valueFont: PartialFont;
+}
+
+/**
  * Theme styles for flow chart types
  * @alpha
  */
@@ -52,10 +101,6 @@ export interface FlowStyle {
    */
   nodeGap: Pixels;
   /**
-   * The default color of a node, by its category. The `color` of the spec takes precedence.
-   */
-  nodeColors: Record<FunnelCategory, Color>;
-  /**
    * How a node is painted
    */
   node: FlowNodeStyle;
@@ -63,16 +108,20 @@ export interface FlowStyle {
    * How a link is painted
    */
   link: FlowLinkStyle;
+  /**
+   * How the label of a depth is drawn
+   */
+  label: FlowLabelStyle;
+  /**
+   * The parts of the style only a funnel reads
+   */
+  funnel: FunnelStyle;
 }
 
 /** @internal */
 export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
   depthPadding: { inner: 0.8, outer: 0.25 },
   nodeGap: 2,
-  nodeColors: {
-    retained: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
-    dropped: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
-  },
   node: {
     fill: ColorVariant.Series,
     stroke: LIGHT_BACKGROUND_COLORS.backgroundBasePlain,
@@ -84,16 +133,34 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
     stroke: ColorVariant.Series,
     strokeWidth: 0,
   },
+  label: {
+    visible: true,
+    fontSize: 11,
+    fontFamily: DEFAULT_FONT_FAMILY,
+    fontStyle: 'normal',
+    fontVariant: 'normal',
+    fontWeight: 700,
+    textColor: LIGHT_TEXT_COLORS.textParagraph,
+    padding: 8,
+    valueFont: { fontWeight: 400 },
+  },
+  funnel: {
+    nodeColors: {
+      retained: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
+      dropped: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
+    },
+    share: {
+      visible: true,
+      reference: 'first',
+      textColor: ColorVariant.Adaptive,
+    },
+  },
 };
 
 /** @internal */
 export const DARK_THEME_FLOW_STYLE: FlowStyle = {
   depthPadding: { inner: 0.8, outer: 0.25 },
   nodeGap: 2,
-  nodeColors: {
-    retained: BOREALIS_DARK_DEFAULT_VIS_COLOR,
-    dropped: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
-  },
   node: {
     fill: ColorVariant.Series,
     stroke: DARK_BACKGROUND_COLORS.backgroundBasePlain,
@@ -104,5 +171,27 @@ export const DARK_THEME_FLOW_STYLE: FlowStyle = {
     fill: ColorVariant.Series,
     stroke: ColorVariant.Series,
     strokeWidth: 0,
+  },
+  label: {
+    visible: true,
+    fontSize: 11,
+    fontFamily: DEFAULT_FONT_FAMILY,
+    fontStyle: 'normal',
+    fontVariant: 'normal',
+    fontWeight: 700,
+    textColor: DARK_TEXT_COLORS.textParagraph,
+    padding: 8,
+    valueFont: { fontWeight: 400 },
+  },
+  funnel: {
+    nodeColors: {
+      retained: BOREALIS_DARK_DEFAULT_VIS_COLOR,
+      dropped: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
+    },
+    share: {
+      visible: true,
+      reference: 'first',
+      textColor: ColorVariant.Adaptive,
+    },
   },
 };

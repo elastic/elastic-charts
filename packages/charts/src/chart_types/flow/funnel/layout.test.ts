@@ -40,30 +40,30 @@ describe('layoutFunnel', () => {
   describe('horizontal', () => {
     //     0        100      200      300
     //   0 ┌────────┐        ┌────────┐
-    //     │        │        │dropped │
-    //  60 │retained│  link  ├────────┤
     //     │        │        │retained│
+    //  40 │retained│  link  ├────────┤
+    //     │        │        │dropped │
     // 100 └────────┘        └────────┘
     const graph = funnel(100, 40);
     const layout = layoutFunnel(graph, area, horizontal, style);
 
-    it('should place the depths from left to right and stack their nodes from the bottom', () => {
+    it('should place the depths from left to right and stack their nodes from the top', () => {
       expect(rect(layout, 'retained:0')).toEqual({ x0: 0, x1: 100, y0: 0, y1: 100 });
-      expect(rect(layout, 'retained:1')).toEqual({ x0: 200, x1: 300, y0: 60, y1: 100 });
-      expect(rect(layout, 'dropped:1')).toEqual({ x0: 200, x1: 300, y0: 0, y1: 60 });
+      expect(rect(layout, 'retained:1')).toEqual({ x0: 200, x1: 300, y0: 0, y1: 40 });
+      expect(rect(layout, 'dropped:1')).toEqual({ x0: 200, x1: 300, y0: 40, y1: 100 });
     });
 
-    it('should join the right side of a node to the left side of the next, from the bottom up', () => {
+    it('should join the right side of a node to the left side of the next, from the top down', () => {
       expect(layout.links).toEqual([
         {
           link: graph.links[0],
           source: [
-            { x: 100, y: 100 },
             { x: 100, y: 0 },
+            { x: 100, y: 100 },
           ],
           target: [
-            { x: 200, y: 100 },
-            { x: 200, y: 60 },
+            { x: 200, y: 0 },
+            { x: 200, y: 40 },
           ],
         },
       ]);
@@ -99,23 +99,23 @@ describe('layoutFunnel', () => {
   });
 
   describe('align', () => {
-    it('should stack the nodes down from the top with end, in a horizontal funnel', () => {
+    it('should stack the nodes up from the bottom with end, in a horizontal funnel', () => {
       const graph = funnel(100, 40);
       const layout = layoutFunnel(graph, area, { orientation: Horizontal, align: End }, style);
 
       expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 40 });
-      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 40, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 60, y1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 60 });
       expect(layout.links).toEqual([
         {
           link: graph.links[0],
           source: [
-            { x: 100, y: 0 },
             { x: 100, y: 100 },
+            { x: 100, y: 0 },
           ],
           target: [
-            { x: 200, y: 0 },
-            { x: 200, y: 40 },
+            { x: 200, y: 100 },
+            { x: 200, y: 60 },
           ],
         },
       ]);
@@ -141,16 +141,16 @@ describe('layoutFunnel', () => {
       const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
 
       expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 65, y1: 100 });
-      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 55 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 35 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 45, y1: 100 });
     });
 
     it('should attach a link to the side of a node as the gap leaves it', () => {
       const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
 
       expect(layout.links[0]?.target).toEqual([
-        { x: 200, y: 100 },
-        { x: 200, y: 65 },
+        { x: 200, y: 0 },
+        { x: 200, y: 35 },
       ]);
     });
 
@@ -165,17 +165,17 @@ describe('layoutFunnel', () => {
       };
       const layout = layoutFunnel(graph, area, horizontal, gapped);
 
-      expect(rect(layout, 'first')).toMatchObject({ y0: 85, y1: 100 });
-      expect(rect(layout, 'second')).toMatchObject({ y0: 65, y1: 75 });
-      expect(rect(layout, 'third')).toMatchObject({ y0: 0, y1: 55 });
+      expect(rect(layout, 'first')).toMatchObject({ y0: 0, y1: 15 });
+      expect(rect(layout, 'second')).toMatchObject({ y0: 25, y1: 35 });
+      expect(rect(layout, 'third')).toMatchObject({ y0: 45, y1: 100 });
     });
 
     it('should collapse a node thinner than its share of the gap, within its own extent', () => {
       const layout = layoutFunnel(funnel(100, 98), area, horizontal, gapped);
 
       // the dropped node is 2px tall and would lose 5px: it ends up empty, at its far edge
-      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 0 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 7, y1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 100, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 93 });
     });
 
     it('should follow the alignment, in a vertical funnel aligned to the end', () => {
@@ -193,15 +193,32 @@ describe('layoutFunnel', () => {
     it('should not touch a depth with a single node', () => {
       const layout = layoutFunnel(funnel(50, 100), area, horizontal, gapped);
 
-      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 50, y1: 100 });
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 50 });
       expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 100 });
+    });
+  });
+
+  describe('extraGap', () => {
+    // with inner 0.5 and an extra gap, the 300px depth axis holds two 75px bands and two 75px gaps
+    it('should end the depth axis with one more inner gap with trailing, sized like the others', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'trailing' }, style);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: 75 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 150, x1: 225 });
+    });
+
+    it('should start the depth axis with one more inner gap with leading, pushing the bands past it', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, style);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 75, x1: 150 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 225, x1: 300 });
     });
   });
 
   it('should move every position by the left and top of the area', () => {
     const layout = layoutFunnel(funnel(100, 40), { ...area, left: 10, top: 20 }, horizontal, style);
 
-    expect(rect(layout, 'retained:1')).toEqual({ x0: 210, x1: 310, y0: 80, y1: 120 });
+    expect(rect(layout, 'retained:1')).toEqual({ x0: 210, x1: 310, y0: 20, y1: 60 });
   });
 
   it('should reference the nodes and links of the graph', () => {
@@ -215,7 +232,7 @@ describe('layoutFunnel', () => {
   it('should size every depth on the same scale, so the largest one fills the value axis', () => {
     const layout = layoutFunnel(funnel(50, 100), area, horizontal, style);
 
-    expect(rect(layout, 'retained:0')).toMatchObject({ y0: 50, y1: 100 });
+    expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 50 });
     expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 100 });
   });
 
@@ -230,9 +247,9 @@ describe('layoutFunnel', () => {
     };
     const layout = layoutFunnel(graph, area, horizontal, style);
 
-    expect(rect(layout, 'first')).toMatchObject({ y0: 90, y1: 100 });
-    expect(rect(layout, 'second')).toMatchObject({ y0: 60, y1: 90 });
-    expect(rect(layout, 'third')).toMatchObject({ y0: 0, y1: 60 });
+    expect(rect(layout, 'first')).toMatchObject({ y0: 0, y1: 10 });
+    expect(rect(layout, 'second')).toMatchObject({ y0: 10, y1: 40 });
+    expect(rect(layout, 'third')).toMatchObject({ y0: 40, y1: 100 });
   });
 
   it('should give a single node the whole value axis and no links', () => {
@@ -242,11 +259,11 @@ describe('layoutFunnel', () => {
     expect(layout.links).toEqual([]);
   });
 
-  it('should flatten every node on the baseline when all values are 0', () => {
+  it('should flatten every node on the straight edge when all values are 0', () => {
     const layout = layoutFunnel(funnel(0, 0), area, horizontal, style);
 
-    expect(rect(layout, 'retained:0')).toMatchObject({ y0: 100, y1: 100 });
-    expect(rect(layout, 'retained:1')).toMatchObject({ y0: 100, y1: 100 });
+    expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 0 });
+    expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 0 });
   });
 
   it('should return an empty layout for an empty graph', () => {

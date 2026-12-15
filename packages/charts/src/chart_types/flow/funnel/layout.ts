@@ -21,10 +21,12 @@ interface Box {
   v1: number;
 }
 
-/** The settings of a funnel layout that come from its spec @internal */
+/** The settings of a funnel layout that come from its spec and theme @internal */
 export interface FunnelLayoutOptions {
   orientation: LayoutDirection;
   align: FunnelAlign;
+  /** Reserves one more inner gap, before the first depth (`leading`) or after the last (`trailing`) */
+  extraGap?: 'leading' | 'trailing';
 }
 
 /**
@@ -37,8 +39,9 @@ export interface FunnelLayoutOptions {
  * - A band scale divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty
  *   part of the axis, and the nodes of a depth take the rest of its step.
  * - One value scale is shared by all depths: the depth with the largest total fills the value axis.
- * - `align` places the nodes of each depth at the start or the end of the value axis. They stack in the order
- *   the graph lists them, away from the edge they are aligned to.
+ * - `align` names the screen edge the straight side sits on: `start` is the top of a horizontal funnel
+ *   and the left of a vertical one. The nodes of a depth stack away from it, in the order the graph lists them.
+ * - `extraGap` reserves one more inner gap, before the first depth or after the last, sized like the others.
  * - `style.nodeGap` keeps the nodes of a depth apart: it is centered on the edge two nodes share, and each gives up
  *   half of it. The outer edges of a stack stay where the values put them. A node thinner than its share of the
  *   gap collapses to nothing, within its own extent.
@@ -48,7 +51,7 @@ export interface FunnelLayoutOptions {
 export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
-  { orientation, align }: FunnelLayoutOptions,
+  { orientation, align, extraGap }: FunnelLayoutOptions,
   { depthPadding, nodeGap }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
@@ -56,8 +59,11 @@ export function layoutFunnel<N extends FlowNode>(
   const valueExtent = horizontal ? area.height : area.width;
   const toScreen = (d: number, v: number): Point =>
     horizontal ? { x: area.left + d, y: area.top + area.height - v } : { x: area.left + v, y: area.top + d };
+  // `start` is the top of a horizontal funnel — the end of its bottom-to-top value axis — and the left
+  // of a vertical one, the start of its left-to-right one
+  const alignedToAxisStart = horizontal ? align === FunnelAlign.End : align === FunnelAlign.Start;
   /** a position measured from the aligned edge, as a position on the value axis */
-  const fromEdge = (v: number) => (align === FunnelAlign.End ? valueExtent - v : v);
+  const fromEdge = (v: number) => (alignedToAxisStart ? v : valueExtent - v);
 
   const totals = new Map<number, number>();
   const counts = new Map<number, number>();
@@ -69,7 +75,13 @@ export function layoutFunnel<N extends FlowNode>(
   const maxTotal = Math.max(0, ...totals.values());
 
   const depths = Array.from({ length: depthCount }, (_, depth) => depth);
-  const depthScale = new ScaleBand(depths, [0, depthExtent], undefined, depthPadding);
+  // a band scale fills its range with `depthCount - inner + 2 * outer` steps: shrinking the range by
+  // that over `depthCount + 2 * outer` leaves exactly one more inner gap in the area
+  const { inner, outer } = depthPadding;
+  const bandSteps = Math.max(1, depthCount - inner + 2 * outer);
+  const bandsExtent = extraGap ? (depthExtent * bandSteps) / Math.max(1, depthCount + 2 * outer) : depthExtent;
+  const bandsOffset = extraGap === 'leading' ? depthExtent - bandsExtent : 0;
+  const depthScale = new ScaleBand(depths, [0, bandsExtent], undefined, depthPadding);
   const valueScale = maxTotal > 0 ? valueExtent / maxTotal : 0;
   const halfGap = Math.max(0, nodeGap) / 2;
 
@@ -77,7 +89,7 @@ export function layoutFunnel<N extends FlowNode>(
   const stacked = new Map<number, number>();
   const placed = new Map<number, number>();
   const nodeGeometries = nodes.map((node): FlowNodeGeometry<N> => {
-    const d0 = depthScale.scale(node.depth);
+    const d0 = depthScale.scale(node.depth) + bandsOffset;
     const d1 = d0 + depthScale.bandwidth;
     const s0 = stacked.get(node.depth) ?? 0;
     const s1 = s0 + node.value * valueScale;

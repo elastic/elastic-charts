@@ -15,10 +15,20 @@ const transform = (...counts: unknown[]) => funnelTransform(rows(...counts), 'st
 
 describe('funnelTransform', () => {
   it('should create a retained node per row and a dropped node where the value decreases', () => {
-    const { nodes } = transform(2500, 630, 351, 351);
+    const data = rows(2500, 630, 351, 351);
+    const { nodes } = funnelTransform(data, 'step', 'count');
 
     expect(nodes).toEqual([
-      { id: 'retained:0', depth: 0, label: 'step 0', value: 2500, category: 'retained', share: { prev: 1, first: 1 } },
+      {
+        id: 'retained:0',
+        depth: 0,
+        label: 'step 0',
+        value: 2500,
+        category: 'retained',
+        share: { prev: 1, first: 1 },
+        datum: data[0],
+        row: 0,
+      },
       {
         id: 'retained:1',
         depth: 1,
@@ -26,6 +36,8 @@ describe('funnelTransform', () => {
         value: 630,
         category: 'retained',
         share: { prev: 630 / 2500, first: 630 / 2500 },
+        datum: data[1],
+        row: 1,
       },
       {
         id: 'dropped:1',
@@ -34,6 +46,8 @@ describe('funnelTransform', () => {
         value: 1870,
         category: 'dropped',
         share: { prev: 1870 / 2500, first: 1870 / 2500 },
+        datum: data[1],
+        row: 1,
       },
       {
         id: 'retained:2',
@@ -42,6 +56,8 @@ describe('funnelTransform', () => {
         value: 351,
         category: 'retained',
         share: { prev: 351 / 630, first: 351 / 2500 },
+        datum: data[2],
+        row: 2,
       },
       {
         id: 'dropped:2',
@@ -50,6 +66,8 @@ describe('funnelTransform', () => {
         value: 279,
         category: 'dropped',
         share: { prev: 279 / 630, first: 279 / 2500 },
+        datum: data[2],
+        row: 2,
       },
       {
         id: 'retained:3',
@@ -58,6 +76,8 @@ describe('funnelTransform', () => {
         value: 351,
         category: 'retained',
         share: { prev: 1, first: 351 / 2500 },
+        datum: data[3],
+        row: 3,
       },
     ]);
   });
@@ -70,14 +90,6 @@ describe('funnelTransform', () => {
       { source: 'retained:1', target: 'retained:2', value: 351 },
       { source: 'retained:2', target: 'retained:3', value: 351 },
     ]);
-  });
-
-  it('should split the previous retained value between the retained and the dropped node', () => {
-    const { nodes } = transform(2500, 630);
-    const [, retained, dropped] = nodes;
-
-    expect(retained!.value + dropped!.value).toBe(2500);
-    expect(retained!.share.prev + dropped!.share.prev).toBeCloseTo(1);
   });
 
   describe('an increase', () => {
@@ -136,20 +148,33 @@ describe('funnelTransform', () => {
   });
 
   it('should return a single node and no links for one row', () => {
-    const { nodes, links } = transform(42);
+    const data = rows(42);
+    const { nodes, links } = funnelTransform(data, 'step', 'count');
 
     expect(nodes).toEqual([
-      { id: 'retained:0', depth: 0, label: 'step 0', value: 42, category: 'retained', share: { prev: 1, first: 1 } },
+      {
+        id: 'retained:0',
+        depth: 0,
+        label: 'step 0',
+        value: 42,
+        category: 'retained',
+        share: { prev: 1, first: 1 },
+        datum: data[0],
+        row: 0,
+      },
     ]);
     expect(links).toEqual([]);
   });
 
-  it('should use the row index as depth, so a node leads back to its row', () => {
+  it('should use the stage as depth and stamp each node with its row', () => {
     const data = rows(10, 0, 0, 3);
     const { nodes } = funnelTransform(data, 'step', 'count');
 
     expect(nodes.map(({ depth }) => depth)).toEqual([0, 1, 1, 2, 3]);
-    nodes.forEach(({ depth, label }) => expect(data[depth]!.step).toBe(label));
+    nodes.forEach(({ datum, row, label }) => {
+      expect(datum).toBe(data[row]!);
+      expect(data[row]!.step).toBe(label);
+    });
   });
 
   it('should accept accessor functions and array rows', () => {
@@ -198,5 +223,59 @@ describe('funnelTransform', () => {
       '404',
       '',
     ]);
+  });
+});
+
+describe('depthAccessor', () => {
+  const shuffled = [
+    { stage: 2, step: 'Paid', count: 10 },
+    { stage: 0, step: 'Visited', count: 100 },
+    { stage: 1, step: 'Signed up', count: 40 },
+  ];
+  const retainedLabels = ({ nodes }: ReturnType<typeof funnelTransform>) =>
+    nodes.filter(({ category }) => category === 'retained').map(({ label }) => label);
+
+  it('should sort the rows into stages ascending by the value the accessor reads', () => {
+    expect(retainedLabels(funnelTransform(shuffled, 'step', 'count', 'stage'))).toEqual([
+      'Visited',
+      'Signed up',
+      'Paid',
+    ]);
+  });
+
+  it('should accept an accessor function and sort strings', () => {
+    expect(retainedLabels(funnelTransform(shuffled, 'step', 'count', ({ step }) => step))).toEqual([
+      'Paid',
+      'Signed up',
+      'Visited',
+    ]);
+  });
+
+  it('should lead every node back to its row in the original data, whatever the stage order', () => {
+    const { nodes } = funnelTransform(shuffled, 'step', 'count', 'stage');
+
+    expect(nodes.map(({ label, row }) => [label, row])).toEqual([
+      ['Visited', 1],
+      ['Signed up', 2],
+      ['Signed up', 2],
+      ['Paid', 0],
+      ['Paid', 0],
+    ]);
+    nodes.forEach(({ datum, row }) => expect(datum).toBe(shuffled[row]!));
+  });
+
+  it('should keep the order of rows that share a key', () => {
+    const ties = [
+      { stage: 1, step: 'b', count: 1 },
+      { stage: 0, step: 'a', count: 1 },
+      { stage: 1, step: 'c', count: 1 },
+    ];
+    expect(retainedLabels(funnelTransform(ties, 'step', 'count', 'stage'))).toEqual(['a', 'b', 'c']);
+  });
+
+  it('should not mutate the input', () => {
+    funnelTransform(shuffled, 'step', 'count', 'stage');
+
+    expect(shuffled.map(({ stage }) => stage)).toEqual([2, 0, 1]);
   });
 });

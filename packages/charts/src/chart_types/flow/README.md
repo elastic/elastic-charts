@@ -64,7 +64,7 @@ Every node has a `category`, and it decides the default color of the node. It do
 
 ## The funnel transform
 
-`funnelTransform(data, labelAccessor, valueAccessor)` turns rows into a `FlowGraph<FunnelNode>`. For the values 2500, 630, 351:
+`funnelTransform(data, labelAccessor, valueAccessor, depthAccessor?)` turns rows into a `FlowGraph<FunnelNode>`. For the values 2500, 630, 351:
 
 ```
 depth 0                depth 1                depth 2
@@ -78,12 +78,14 @@ retained 2500 ──630──► retained 630 ──351──►  retained 351
 - Each pair of adjacent `retained` nodes gets one link with the value `min(previous, current)`.
 - Both nodes of a row carry the label of the row. `category` tells them apart.
 - Nodes are listed by depth, `retained` before `dropped`. That is the stacking order: `retained` sits at the baseline.
-- No row is skipped, so `data[node.depth]` is the row a node came from.
+- No stage is skipped: `depth` runs over the stages in order. Each node leads back to its row on its own: `datum` is the row, and `row` its index in `data`.
 - A value that is not a positive finite number counts as 0. That includes numeric strings.
+
+`depthAccessor` orders the rows into the stages: a stable ascending sort by the value it reads from a row, or the rows as given when the spec has no `depthAccessor`. The stage order can differ from `data`, which is why a node carries its own `datum` and `row` — `depth` says where a node is in the funnel, never where its row is in `data`.
 
 ## The funnel layout
 
-`layoutFunnel(graph, area, { orientation, align }, style)` positions the graph within `area` and returns a `FlowLayout`. `orientation` and `align` come from the spec. `style` is the part of the flow theme the layout reads (`FlowLayoutStyle`).
+`layoutFunnel(graph, area, { orientation, align, extraGap }, style)` positions the graph within `area` and returns a `FlowLayout`. `orientation` and `align` come from the spec. `style` is the part of the flow theme the layout reads (`FlowLayoutStyle`).
 
 The flow runs along the depth axis, and values are measured along the value axis.
 
@@ -92,25 +94,32 @@ The flow runs along the depth axis, and values are measured along the value axis
 | `horizontal` | Left to right | Bottom to top |
 | `vertical` | Top to bottom | Left to right |
 
-`align` places the nodes of each depth along the value axis:
+`align` names the screen edge the straight side of the funnel sits on, in reading order:
 
-| Align | Nodes of a depth | Horizontal | Vertical |
+| Align | Edge | Horizontal | Vertical |
 | --- | --- | --- | --- |
-| `start` (default) | Stack from the start of the axis | Up from the bottom | Right from the left |
-| `end` | Stack from the end of the axis | Down from the top | Left from the right |
+| `start` (default) | First in reading order | Top | Left |
+| `end` | Last in reading order | Bottom | Right |
 
-Nodes always stack away from the edge they are aligned to, so the first node of a depth (`retained` in a funnel) sits against it.
+Nodes always stack away from the edge they are aligned to, so the first node of a depth (`retained` in a funnel) sits against it, and that edge stays straight.
 
 There is no `center` yet. 
 
 - A band scale (`ScaleBand`) divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty part of the axis, as a ratio of a step:
-  - `inner` is the space between two depths, which is where the links go.
+  - `inner` is the space between two depths, which is where the links and the labels go.
   - `outer` is the space before the first depth and after the last.
   - The nodes of a depth take the rest of its step, `1 - inner`.
+- `extraGap` reserves one more inner gap, sized like the others, `leading` (before the first depth) or `trailing` (after the last), so every label has a gap with the same room: trailing for a horizontal funnel, where labels follow their depth, and leading for a vertical one, where they precede it.
 - One value scale is shared by all depths: the depth with the largest total fills the value axis.
 - The nodes of a depth stack in the order the graph lists them. `style.nodeGap` keeps them apart, in pixels: it is centered on the edge two nodes share and each gives up half of it, so the outer edges of a stack stay where the values put them. A node thinner than its share of the gap collapses to nothing.
 - A link joins the facing sides of its two nodes and spans the full extent of each, gap included, which is what makes a link taper.
 - The layout reads only the fields of `FlowNode`. It does not look at `category` or `share`.
+
+## Labels
+
+From the second depth on, each node wears its **share**, relative to the first depth by default (`funnel.share.reference: 'first' | 'prev'`), so the shares add up along the funnel:
+
+The selector (`getLabels`) returns positioned texts (`FlowLabels`), each resolved to the font it is drawn with, and `renderFlow` just paints them: like the layout, the drawing does not know what the pieces mean.
 
 ## The spec and the theme
 
@@ -120,9 +129,11 @@ There is no `center` yet.
 | --- | --- |
 | `data` | The steps of the funnel, in order |
 | `labelAccessor`, `valueAccessor` | The label and the value of a row |
+| `depthAccessor` | Optional. Sorts the rows, without it `data` is taken as given |
 | `orientation` | `horizontal` (default) or `vertical` |
 | `align` | `start` (default) or `end` |
 | `color` | Optional. `(node, datum) => Color \| undefined` |
+| `valueFormatter` | Optional. Formats the value a label shows. Defaults to `String` |
 
 `theme.flow` (`theme.ts`) holds the style:
 
@@ -130,15 +141,18 @@ There is no `center` yet.
 | --- | --- |
 | `depthPadding` | `{ inner, outer }`, read by the layout |
 | `nodeGap` | The gap between the nodes of a depth, in pixels, read by the layout |
-| `nodeColors` | The default color of a node, by its category |
 | `node` | How a node is painted: `fill`, `stroke` and `strokeWidth`. The same for every node. `strokeWidth` is 0 by default |
 | `link.opacity` | The opacity of a link, stroke included |
 | `link.fill` | The fill of a link. `ColorVariant.Series` (default) is the gradient between its two nodes |
 | `link.stroke`, `link.strokeWidth` | The outline of a link. `strokeWidth` is 0 by default |
+| `label` | The labels: `visible`, the base font (bold, names the depth), `fontSize`, `padding`, and `valueFont`, what the value line changes about the base font. Hiding them also drops the extra gap and the shares |
+| `funnel` | The parts of the style only a funnel reads. Everything above is shared |
+| `funnel.nodeColors` | The default color of a node, by its category |
+| `funnel.share` | The shares on the nodes, retained and drop-off: `visible`, the `reference` value they are relative to (`first` or `prev`), and a `textColor` that can be `Adaptive` |
 
 The color of a node and the way it is painted are two separate things, as they are for a series of the XY chart.
 
-- The **color** of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.nodeColors[node.category]`. This is where a palette goes: `color` sees `node.depth`, `node.share` and the row.
+- The **color** of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.funnel.nodeColors[node.category]`. This is where a palette goes: `color` sees `node.depth`, `node.share` and the row.
 - The **paint** of a node is `theme.flow.node`, and it does not know about categories or data. Its `fill` and `stroke` are a `Color` or a `ColorVariant`: `ColorVariant.Series` stands for the color of the node, and `ColorVariant.None` for no paint. The default is a `Series` fill and no stroke: the nodes of a depth are kept apart by `nodeGap`, not by an outline.
 
 The same holds for `link.fill` and `link.stroke`, where `ColorVariant.Series` is a gradient along the flow, from the color of the source node of the link to the color of its target node. A `Color` gives every link the same flat paint.
@@ -147,7 +161,7 @@ The same holds for `link.fill` and `link.stroke`, where `ColorVariant.Series` is
 
 `renderFlow` (`renderer/render_flow.ts`) draws a `FlowLayout` through the `Painter`, so it works on canvas and on SVG. The area it draws in is the chart without `theme.chartMargins`.
 
-- Links are drawn first, and nodes on top of them.
+- Links are drawn first, then nodes, then labels on top.
 - A node is a rectangle filled with its color. There is no stroke by default. When there is one, it is drawn inside the rectangle, so the size of the node still matches its value, and a node thinner than two strokes gets none, so the stroke never covers the fill. An inner stroke is not a good separator: the links attach to the edge of the node, not to the edge of what is left of its fill.
 - A link is drawn with a brush (`brush`): two straight ends, the segments on its two nodes, and two long edges that are curves that leave and arrive along the direction of the flow. The edges are offset across the flow axis, which lets the width change (funnel). A Sankey should use a brush perpendicular to the curve, so the width stays constant.
 - A link is filled with `theme.flow.link.fill`, by default the gradient along the flow from the color of its source node to the color of its target node, at `theme.flow.link.opacity`.
@@ -158,4 +172,6 @@ The same holds for `link.fill` and `link.stroke`, where `ColorVariant.Series` is
 - **Links taper.** A link runs from the full extent of one `retained` node to the full extent of the next, which gives the funnel its shape. A Sankey link has a constant width.
 - **There is no link into a `dropped` node.** The taper already shows the loss, and the `dropped` node sits right on top of the `retained` one, so that link would have nothing to draw.
 - **Links are decorative.** Only nodes are picked, so only nodes have tooltips and events.
+- **`align` is named in reading order**, not along the value axis: `start` is the top or the left of the chart, whatever the orientation.
+- **A horizontal label follows its depth, a vertical one heads it.** Horizontal text in a vertical gap reads naturally above what it describes; in a horizontal funnel the gap after a depth is where its flow goes, so the label follows.
 

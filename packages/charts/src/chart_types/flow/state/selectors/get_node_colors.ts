@@ -19,7 +19,5 @@ import { getChartThemeSelector } from '../../../../state/selectors/get_chart_the
 export const getNodeColors = createCustomCachedSelector(
   [getGraph, getFunnelSpec, getChartThemeSelector],
   ({ nodes }, spec, { flow }): Map<string, Color> =>
-    new Map(
-      nodes.map((node) => [node.id, spec?.color?.(node, spec.data[node.depth]) ?? flow.nodeColors[node.category]]),
-    ),
+    new Map(nodes.map((node) => [node.id, spec?.color?.(node, node.datum) ?? flow.funnel.nodeColors[node.category]])),
 );

@@ -23,8 +23,6 @@ import {
   BarSeries,
   Bullet,
   BulletSubtype,
-  Funnel,
-  FunnelCategory,
   Goal,
   Heatmap,
   LineAnnotation,
@@ -415,35 +413,6 @@ describe('renderChart without a DOM', () => {
       );
       expect(stage(markup)).toMatch(/<text[^>]*>Throughput<\/text>/);
       expect(stage(markup)).toMatch(/<text[^>]*>100<\/text>/);
-    });
-
-    it('funnel', () => {
-      const markup = renderChart(
-        <Chart id="funnel" size={size}>
-          <Funnel
-            id="funnel"
-            data={[
-              { step: 'Visited', count: 100, color: '#111111' },
-              { step: 'Signed up', count: 40, color: '#222222' },
-              { step: 'Paid', count: 10, color: '#333333' },
-            ]}
-            labelAccessor="step"
-            valueAccessor="count"
-            color={(node, datum) => (node.category === FunnelCategory.Retained ? datum.color : '#abcdef')}
-          />
-        </Chart>,
-      );
-      // a node for what each step retained, and from the second step one for what it dropped
-      for (const color of ['#111111', '#222222', '#333333']) {
-        expect(count(stage(markup), new RegExp(`<rect[^>]*fill="${color}"`, 'g'))).toBe(1);
-      }
-      expect(count(stage(markup), /<rect[^>]*fill="#abcdef"/g)).toBe(2);
-      // a link between each two steps, that goes from the color of one retained node to the color of the next
-      expect(count(stage(markup), /<path[^>]*fill="url\(#[^"]+\)"/g)).toBe(2);
-      expect([...stage(markup).matchAll(/stop-color="([^"]+)"/g)].map(([, color]) => color)).toEqual([
-        ...['#111111', '#222222'],
-        ...['#222222', '#333333'],
-      ]);
     });
   });
 

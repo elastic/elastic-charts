@@ -8,6 +8,7 @@
 
 import type { FlowStyle } from './theme';
 import type { Rectangle } from '../../common/geometry';
+import type { Font } from '../../common/text_utils';
 import type { Point } from '../../utils/point';
 
 /**
@@ -77,4 +78,26 @@ export interface FlowLinkGeometry {
 export interface FlowLayout<N extends FlowNode = FlowNode> {
   nodes: FlowNodeGeometry<N>[];
   links: FlowLinkGeometry[];
+}
+
+/**
+ * A piece of text, resolved to where and how it is drawn: `x` is its left, right or center by `align`,
+ * `y` is its top, and the font says everything else. The renderer paints it as given.
+ * @internal
+ */
+export interface FlowText {
+  text: string;
+  x: number;
+  y: number;
+  align: 'left' | 'right' | 'center';
+  font: Font;
+  fontSize: number;
+}
+
+/**
+ * Everything the chart writes, already positioned and fit to the room it has.
+ * @internal
+ */
+export interface FlowLabels {
+  texts: FlowText[];
 }

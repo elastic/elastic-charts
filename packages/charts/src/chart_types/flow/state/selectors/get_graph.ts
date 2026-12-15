@@ -18,5 +18,5 @@ const EMPTY_GRAPH: FlowGraph<FunnelNode> = { nodes: [], links: [] };
 export const getGraph = createCustomCachedSelector(
   [getFunnelSpec],
   (spec): FlowGraph<FunnelNode> =>
-    spec ? funnelTransform(spec.data, spec.labelAccessor, spec.valueAccessor) : EMPTY_GRAPH,
+    spec ? funnelTransform(spec.data, spec.labelAccessor, spec.valueAccessor, spec.depthAccessor) : EMPTY_GRAPH,
 );

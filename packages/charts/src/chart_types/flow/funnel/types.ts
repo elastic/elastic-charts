@@ -8,6 +8,7 @@
 
 import type { $Values } from 'utility-types';
 
+import type { Datum } from '../../../utils/common';
 import type { FlowNode } from '../types';
 
 /**
@@ -25,11 +26,8 @@ export const FunnelCategory = Object.freeze({
 export type FunnelCategory = $Values<typeof FunnelCategory>;
 
 /**
- * Where the nodes of each depth sit along the value axis: from its start (the bottom of a horizontal funnel,
- * the left of a vertical one), or from its end.
- *
- * There is no `center` yet. A useful `center` would center the `retained` node and split the `dropped` node
- * in two halves, one on each side of it.
+ * The screen edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel
+ * and the left of a vertical one. The nodes of each depth stack away from that edge. No `center` yet.
  * @alpha
  */
 export const FunnelAlign = Object.freeze({
@@ -52,10 +50,15 @@ export interface FunnelShare {
 }
 
 /**
- * A node of a funnel. Both nodes of a depth carry the label of their row.
+ * A node of a funnel. Both nodes of a depth come from the same row and carry its label, the row itself
+ * (`datum`) and its index in the spec `data` (`row`), which the stage order can differ from.
  * @alpha
  */
 export interface FunnelNode extends FlowNode {
   category: FunnelCategory;
   share: FunnelShare;
+  /** The row of the spec `data` the node comes from */
+  datum: Datum;
+  /** The index of `datum` in the spec `data` */
+  row: number;
 }
