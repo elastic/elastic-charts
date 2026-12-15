@@ -12,6 +12,7 @@ import { getHighlightedTooltipTooltipValuesSelector } from './get_tooltip_values
 import { MockGlobalSpec, MockSeriesSpec } from '../../../../mocks/specs/specs';
 import { MockStore } from '../../../../mocks/store/store';
 import { ScaleType } from '../../../../scales/constants';
+import type { Spec } from '../../../../specs/spec_type';
 import { onPointerMove } from '../../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../../state/chart_state';
 
@@ -111,5 +112,72 @@ describe('Highlight points', () => {
       expect(highlightedGeometries[0]?.seriesIdentifier.specId).toBe('bar1');
       expect(highlightedPoints[0]?.seriesIdentifier.specId).toBe('area1');
     });
+  });
+});
+
+const CustomTooltip = () => null;
+
+const storeWith = (...specs: Spec[]) => {
+  const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'chartId');
+  MockStore.addSpecs(
+    [MockGlobalSpec.settingsNoMargins(), MockGlobalSpec.yAxis({ id: 'y', domain: { min: 0, max: 10 } }), ...specs],
+    store,
+  );
+  return store;
+};
+
+const hover = (store: Store<GlobalChartState>, x: number, y: number) => {
+  store.dispatch(onPointerMove({ position: { x, y }, time: 0 }));
+  return getHighlightedTooltipTooltipValuesSelector(store.getState());
+};
+
+describe('Series custom tooltip', () => {
+  const line = MockSeriesSpec.line({
+    id: 'line',
+    data: [
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 2, y: 1 },
+    ],
+    xScaleType: ScaleType.Linear,
+  });
+  const bubbles = MockSeriesSpec.bubble({
+    id: 'bubbles',
+    data: [
+      { x: 1, y: 5 },
+      { x: 1, y: 5 },
+    ],
+    xScaleType: ScaleType.Linear,
+    customTooltip: CustomTooltip,
+  });
+
+  it('gets the hovered value that onElementClick reports first', () => {
+    const { tooltip, highlightedGeometries } = hover(storeWith(line, bubbles), 150, 150);
+
+    expect(tooltip.seriesTooltip?.component).toBe(CustomTooltip);
+    expect(highlightedGeometries).toHaveLength(2);
+    expect(tooltip.seriesTooltip?.hoveredValue.datum).toBe(highlightedGeometries[0]?.value.datum);
+  });
+
+  it('is not used while no value of its series is under the pointer', () => {
+    const { tooltip } = hover(storeWith(line, bubbles), 150, 270);
+
+    expect(tooltip.values.length).toBeGreaterThan(0);
+    expect(tooltip.seriesTooltip).toBeUndefined();
+  });
+
+  it('works on any xy series', () => {
+    const bars = MockSeriesSpec.bar({
+      id: 'bars',
+      data: [
+        { x: 0, y: 5 },
+        { x: 1, y: 5 },
+      ],
+      xScaleType: ScaleType.Ordinal,
+      customTooltip: CustomTooltip,
+    });
+    const { tooltip } = hover(storeWith(bars), 50, 250);
+
+    expect(tooltip.seriesTooltip?.component).toBe(CustomTooltip);
   });
 });

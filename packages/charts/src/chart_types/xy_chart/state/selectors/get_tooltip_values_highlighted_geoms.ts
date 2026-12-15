@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { ComponentType } from 'react';
+
 import { getComputedScalesSelector } from './get_computed_scales';
 import type { CursorGeometries } from './get_elements_at_cursor_pos';
 import { getCursorGeometriesSelector } from './get_elements_at_cursor_pos';
@@ -14,7 +16,7 @@ import { getProjectedPointerPositionSelector } from './get_projected_pointer_pos
 import { getSiDataSeriesMapSelector } from './get_si_dataseries_map';
 import { getSeriesSpecsSelector, getAxisSpecsSelector } from './get_specs';
 import { hasSingleSeriesSelector } from './has_single_series';
-import type { TooltipInfo } from '../../../../components/tooltip/types';
+import type { CustomSeriesTooltipProps, SeriesTooltipInfo, TooltipInfo } from '../../../../components/tooltip/types';
 import type { PointerEvent, TooltipValue, SettingsSpec, TooltipSpec } from '../../../../specs';
 import { isPointerOutEvent, isFollowTooltipType, getTooltipType } from '../../../../specs';
 import { TooltipType } from '../../../../specs/constants';
@@ -134,6 +136,7 @@ function getTooltipAndHighlightFromValue(
   let isBubbleHeader = false;
   const highlightedGeometries: IndexedGeometry[] = [];
   const highlightedPoints: PointGeometry[] = [];
+  let seriesTooltip: SeriesTooltipInfo | undefined;
   const xValues = new Set<any>();
   const hideNullValues = !tooltip.showNullValues;
   const values = matchingGeoms
@@ -194,6 +197,15 @@ function getTooltipAndHighlightFromValue(
         yAxis,
       );
 
+      // the first hovered value in the sort order above, so it is also the first highlighted geometry
+      if (isTooltipHighlighted && !seriesTooltip && spec.customTooltip) {
+        seriesTooltip = {
+          // the XY typed component fits the generic TooltipInfo slot
+          component: spec.customTooltip as ComponentType<CustomSeriesTooltipProps>,
+          hoveredValue: formattedTooltip,
+        };
+      }
+
       // format only one time the x value, which is the x the pointer snapped to: the bubbles next to other series are
       // found by their position and are at an x of their own
       const isBubble = isBubbleSeriesSpec(spec);
@@ -224,6 +236,7 @@ function getTooltipAndHighlightFromValue(
     tooltip: {
       header,
       values: sortedTooltipValues,
+      ...(seriesTooltip && { seriesTooltip }),
     },
     highlightedGeometries: topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true),
     highlightedPoints,

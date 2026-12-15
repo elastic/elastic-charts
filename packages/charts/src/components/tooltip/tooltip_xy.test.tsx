@@ -14,6 +14,7 @@ import { Provider } from 'react-redux';
 import { TooltipTableBody } from './components/tooltip_table_body';
 import { Tooltip } from './tooltip';
 import { getTooltipInfoSelector } from '../../chart_types/xy_chart/state/selectors/get_tooltip_values_highlighted_geoms';
+import type { CustomSeriesTooltip } from '../../chart_types/xy_chart/utils/specs';
 import { MockGlobalSpec, MockSeriesSpec } from '../../mocks/specs/specs';
 import { MockStore } from '../../mocks/store/store';
 import { ScaleType } from '../../scales/constants';
@@ -198,5 +199,54 @@ describe('xy tooltip rows of bubbles with equal values', () => {
     expect(rowsAt(154)).toHaveLength(2);
     expect(consoleError).not.toHaveBeenCalled();
     consoleError.mockRestore();
+  });
+});
+
+describe('xy tooltip of a series with a custom tooltip', () => {
+  const chartRef = createRef<HTMLDivElement>();
+  const CustomTooltip: CustomSeriesTooltip = ({ hoveredValue }) => <div>{`custom ${hoveredValue.formattedValue}`}</div>;
+
+  it('replaces the default tooltip on its values only', () => {
+    // a 300 x 300 chart with no margins, 150px per x unit and 30px per y unit
+    const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'xy-tooltip');
+    MockStore.addSpecs(
+      [
+        MockGlobalSpec.settingsNoMargins(),
+        MockSeriesSpec.line({
+          data: [
+            { x: 0, y: 0 },
+            { x: 1, y: 1 },
+            { x: 2, y: 10 },
+          ],
+          xScaleType: ScaleType.Linear,
+        }),
+        MockSeriesSpec.bubble({
+          id: 'bubbles',
+          data: [{ x: 1, y: 5 }],
+          xScaleType: ScaleType.Linear,
+          customTooltip: CustomTooltip,
+        }),
+      ],
+      store,
+    );
+    render(
+      <Provider store={store}>
+        <div ref={chartRef} />
+        <Tooltip getChartContainerRef={() => chartRef} />
+      </Provider>,
+    );
+    const hover = (x: number, y: number) => {
+      act(() => {
+        store.dispatch(onPointerMove({ position: { x, y }, time: x + y }));
+      });
+    };
+
+    hover(150, 150);
+    expect(screen.getByText('custom 5')).toBeInTheDocument();
+    expect(screen.queryByTestId('echTooltip')).toBeNull();
+
+    hover(150, 270);
+    expect(screen.queryByText('custom 5')).toBeNull();
+    expect(screen.getByTestId('echTooltip')).toBeInTheDocument();
   });
 });
