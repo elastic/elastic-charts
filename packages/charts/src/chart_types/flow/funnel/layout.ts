@@ -1,0 +1,93 @@
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+import { ScaleBand } from '../../../scales/scale_band';
+import { LayoutDirection } from '../../../utils/common';
+import type { Dimensions } from '../../../utils/dimensions';
+import type { Point } from '../../../utils/point';
+import type { FlowGraph, FlowLayout, FlowLayoutStyle, FlowLinkGeometry, FlowNode, FlowNodeGeometry } from '../types';
+
+/** The extent of a node along the depth axis (`d0` to `d1`) and along the value axis (`v0` to `v1`) */
+interface Box {
+  d0: number;
+  d1: number;
+  v0: number;
+  v1: number;
+}
+
+/**
+ * Positions the nodes and links of a funnel graph within `area`.
+ *
+ * The flow runs along the depth axis, and values are measured along the value axis, from a baseline.
+ * A horizontal funnel flows left to right and its nodes rise from the bottom of the area.
+ * A vertical funnel flows top to bottom and its nodes extend from the left of the area.
+ *
+ * - A band scale divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty
+ *   part of the axis, and the nodes of a depth take the rest of its step.
+ * - One value scale is shared by all depths: the depth with the largest total fills the value axis.
+ * - The nodes of a depth stack from the baseline in the order the graph lists them.
+ * - A link joins the facing sides of its two nodes and spans the full extent of each.
+ * @internal
+ */
+export function layoutFunnel<N extends FlowNode>(
+  { nodes, links }: FlowGraph<N>,
+  area: Dimensions,
+  orientation: LayoutDirection,
+  { depthPadding }: FlowLayoutStyle,
+): FlowLayout<N> {
+  const horizontal = orientation === LayoutDirection.Horizontal;
+  const depthExtent = horizontal ? area.width : area.height;
+  const valueExtent = horizontal ? area.height : area.width;
+  const toScreen = (d: number, v: number): Point =>
+    horizontal ? { x: area.left + d, y: area.top + area.height - v } : { x: area.left + v, y: area.top + d };
+
+  const totals = new Map<number, number>();
+  for (const { depth, value } of nodes) totals.set(depth, (totals.get(depth) ?? 0) + value);
+  const depthCount = Math.max(-1, ...totals.keys()) + 1;
+  const maxTotal = Math.max(0, ...totals.values());
+
+  const depths = Array.from({ length: depthCount }, (_, depth) => depth);
+  const depthScale = new ScaleBand(depths, [0, depthExtent], undefined, depthPadding);
+  const valueScale = maxTotal > 0 ? valueExtent / maxTotal : 0;
+
+  const boxes = new Map<string, Box>();
+  const stacked = new Map<number, number>();
+  const nodeGeometries = nodes.map((node): FlowNodeGeometry<N> => {
+    const d0 = depthScale.scale(node.depth);
+    const d1 = d0 + depthScale.bandwidth;
+    const v0 = stacked.get(node.depth) ?? 0;
+    const v1 = v0 + node.value * valueScale;
+    stacked.set(node.depth, v1);
+    boxes.set(node.id, { d0, d1, v0, v1 });
+
+    const start = toScreen(d0, v0);
+    const end = toScreen(d1, v1);
+    return {
+      node,
+      x0: Math.min(start.x, end.x),
+      y0: Math.min(start.y, end.y),
+      x1: Math.max(start.x, end.x),
+      y1: Math.max(start.y, end.y),
+    };
+  });
+
+  const linkGeometries = links.flatMap((link): FlowLinkGeometry[] => {
+    const source = boxes.get(link.source);
+    const target = boxes.get(link.target);
+    if (!source || !target) return [];
+    return [
+      {
+        link,
+        source: [toScreen(source.d1, source.v0), toScreen(source.d1, source.v1)],
+        target: [toScreen(target.d0, target.v0), toScreen(target.d0, target.v1)],
+      },
+    ];
+  });
+
+  return { nodes: nodeGeometries, links: linkGeometries };
+}

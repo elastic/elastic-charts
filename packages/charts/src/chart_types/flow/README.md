@@ -34,7 +34,7 @@ The chart is a chain of plain functions, each behind a cached selector. The step
 
 Only the first three steps know they are dealing with a funnel. Everything after the layout reads positioned nodes and ribbons, plus `category` for the color.
 
-The layout adds positions to the graph: `x0`, `x1`, `y0` and `y1` on each node, and a source edge and a target edge on each link. Orientation is handled once, in the layout: it works along a depth axis and a value axis and maps them to screen x and y at the end.
+The layout adds positions to the graph, in screen coordinates: `x0`, `x1`, `y0` and `y1` on each node, and a `source` side and a `target` side on each link. Orientation is resolved in the layout: it works along a depth axis and a value axis and maps them to screen x and y at the end. After the layout, only the shape of a ribbon depends on the orientation, because its sides bend along the direction of the flow.
 
 ## Types
 
@@ -44,6 +44,11 @@ Shared, in `types.ts`:
 interface FlowNode { id: string; depth: number; value: number; label: string; category: string }
 interface FlowLink { source: string; target: string; value: number }
 interface FlowGraph<N extends FlowNode = FlowNode> { nodes: N[]; links: FlowLink[] }
+
+// what a layout returns
+interface FlowNodeGeometry<N> { node: N; x0: number; y0: number; x1: number; y1: number }
+interface FlowLinkGeometry { link: FlowLink; source: [Point, Point]; target: [Point, Point] }
+interface FlowLayout<N> { nodes: FlowNodeGeometry<N>[]; links: FlowLinkGeometry[] }
 ```
 
 Funnel only, in `funnel/types.ts`:
@@ -75,6 +80,26 @@ retained 2500 ──630──► retained 630 ──351──►  retained 351
 - Nodes are listed by depth, `retained` before `dropped`. That is the stacking order: `retained` sits at the baseline.
 - No row is skipped, so `data[node.depth]` is the row a node came from.
 - A value that is not a positive finite number counts as 0. That includes numeric strings.
+
+## The funnel layout
+
+`layoutFunnel(graph, area, orientation, style)` positions the graph within `area` and returns a `FlowLayout`. `style` holds the style settings the layout reads (`FlowLayoutStyle`), which come from the flow theme.
+
+The flow runs along the depth axis, and values are measured along the value axis, from a baseline.
+
+| Orientation | Flow | Baseline | Nodes of a depth stack |
+| --- | --- | --- | --- |
+| `horizontal` | Left to right | Bottom of the area | Upwards |
+| `vertical` | Top to bottom | Left of the area | To the right |
+
+- A band scale (`ScaleBand`) divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty part of the axis, as a ratio of a step:
+  - `inner` is the space between two depths, which is where the links go.
+  - `outer` is the space before the first depth and after the last.
+  - The nodes of a depth take the rest of its step, `1 - inner`.
+- One value scale is shared by all depths: the depth with the largest total fills the value axis.
+- The nodes of a depth stack from the baseline in the order the graph lists them.
+- A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes a ribbon taper.
+- The layout reads only the fields of `FlowNode`. It does not look at `category` or `share`.
 
 ## Decisions
 
