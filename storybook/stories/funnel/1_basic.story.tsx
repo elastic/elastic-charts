@@ -16,7 +16,14 @@ import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
 import { customKnobs } from '../utils/knobs';
 
-const STEPS = ['Visited', 'Viewed product', 'Added to cart', 'Checkout', 'Paid'];
+const data = [
+  { step: 'Visited', count: 2500 },
+  { step: 'Viewed product', count: 1600 },
+  { step: 'Added to cart', count: 630 },
+  { step: 'Checkout', count: 351 },
+  { step: 'Paid', count: 290 },
+];
+const sequential = euiPaletteCool(data.length).reverse();
 
 export const Example: ChartsStory = (_, { title, description }) => {
   const baseTheme = useBaseTheme();
@@ -24,13 +31,18 @@ export const Example: ChartsStory = (_, { title, description }) => {
 
   const orientation = customKnobs.fromEnum('orientation', LayoutDirection, LayoutDirection.Horizontal);
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
-  const values = customKnobs.numbersArray('values', [2500, 1600, 630, 351, 290]);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
   const { depthPadding, nodeGap: themeNodeGap, link, label, funnel } = baseTheme.flow;
   const ratio = { range: true, min: 0, max: 1, step: 0.05 } as const;
   const inner = number('depthPadding inner', depthPadding.inner, ratio, 'Theme');
   const outer = number('depthPadding outer', depthPadding.outer, ratio, 'Theme');
+  const depthBandwidth = number(
+    'depthBandwidth (0 uses the theme padding)',
+    0,
+    { range: true, min: 0, max: 200, step: 5 },
+    'Theme',
+  );
   const nodeGap = number('nodeGap', themeNodeGap, { range: true, min: 0, max: 10, step: 1 }, 'Theme');
   const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
   const labelVisible = boolean('label visible', label.visible, 'Theme');
@@ -43,9 +55,6 @@ export const Example: ChartsStory = (_, { title, description }) => {
     'Theme',
   );
 
-  const data = values.map((count, i) => ({ step: STEPS[i] ?? `Step ${i + 1}`, count }));
-  const sequential = euiPaletteCool(data.length).reverse();
-
   return (
     <Chart title={title} description={description}>
       <Settings
@@ -53,6 +62,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
         theme={{
           flow: {
             depthPadding: { inner, outer },
+            depthBandwidth: depthBandwidth || undefined,
             nodeGap,
             link: { opacity: linkOpacity },
             label: { visible: labelVisible, fontSize: labelFontSize },
@@ -84,7 +94,6 @@ export const Example: ChartsStory = (_, { title, description }) => {
 Example.parameters = {
   markdown: `Nodes, links and labels: the tooltip and click events are not there yet.
 
-- **values**: one per step. A value larger than the one before it is an increase, which has no dropped node.
 - **color**: the color of the retained nodes, from the theme or from a palette through the \`color\` accessor.
 - **labels**: each step is labeled in a gap.`,
 };

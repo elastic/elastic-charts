@@ -9,6 +9,7 @@
 import type { FlowStyle } from './theme';
 import type { Rectangle } from '../../common/geometry';
 import type { Font } from '../../common/text_utils';
+import type { Datum } from '../../utils/common';
 import type { Point } from '../../utils/point';
 
 /**
@@ -21,6 +22,7 @@ export interface FlowNode {
   value: number;
   label: string;
   category: string;
+  datum: Datum;
 }
 
 /**
@@ -46,7 +48,7 @@ export interface FlowGraph<N extends FlowNode = FlowNode> {
  * The part of the flow theme a layout reads.
  * @internal
  */
-export type FlowLayoutStyle = Pick<FlowStyle, 'depthPadding' | 'nodeGap'>;
+export type FlowLayoutStyle = Pick<FlowStyle, 'depthPadding' | 'depthBandwidth' | 'nodeGap'>;
 
 /**
  * A node and the rectangle it covers, in screen coordinates.

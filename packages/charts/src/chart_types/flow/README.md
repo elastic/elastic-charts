@@ -140,6 +140,7 @@ The selector (`getLabels`) returns positioned texts (`FlowLabels`), each resolve
 | Setting | Meaning |
 | --- | --- |
 | `depthPadding` | `{ inner, outer }`, read by the layout |
+| `depthBandwidth` | Optional. Fixes the width of the band of a depth in pixels; the gaps absorb the rest of the area |
 | `nodeGap` | The gap between the nodes of a depth, in pixels, read by the layout |
 | `node` | How a node is painted: `fill`, `stroke` and `strokeWidth`. The same for every node. `strokeWidth` is 0 by default |
 | `link.opacity` | The opacity of a link, stroke included |

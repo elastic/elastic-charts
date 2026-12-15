@@ -96,6 +96,11 @@ export interface FlowStyle {
    */
   depthPadding: RelativeBandsPadding;
   /**
+   * A fixed width for the band of a depth, in pixels. The chart still fills the area: the inner gaps
+   * absorb what the bands do not take, and `depthPadding.inner` is ignored.
+   */
+  depthBandwidth?: Pixels;
+  /**
    * The gap between the nodes of a depth, in pixel. It is centered on their shared edge, so each of the two nodes
    * gives up half of it. A node thinner than its share of the gap collapses.
    */
@@ -120,7 +125,7 @@ export interface FlowStyle {
 
 /** @internal */
 export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
-  depthPadding: { inner: 0.8, outer: 0.25 },
+  depthPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
     fill: ColorVariant.Series,
@@ -159,7 +164,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
 
 /** @internal */
 export const DARK_THEME_FLOW_STYLE: FlowStyle = {
-  depthPadding: { inner: 0.8, outer: 0.25 },
+  depthPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
     fill: ColorVariant.Series,

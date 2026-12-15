@@ -157,9 +157,9 @@ describe('layoutFunnel', () => {
     it('should open the gap on both sides of a node in the middle of a stack', () => {
       const graph: FlowGraph = {
         nodes: [
-          { id: 'first', value: 20, depth: 0, label: '', category: '' },
-          { id: 'second', value: 20, depth: 0, label: '', category: '' },
-          { id: 'third', value: 60, depth: 0, label: '', category: '' },
+          { id: 'first', value: 20, depth: 0, label: '', category: '', datum: {} },
+          { id: 'second', value: 20, depth: 0, label: '', category: '', datum: {} },
+          { id: 'third', value: 60, depth: 0, label: '', category: '', datum: {} },
         ],
         links: [],
       };
@@ -215,6 +215,28 @@ describe('layoutFunnel', () => {
     });
   });
 
+  describe('depthBandwidth', () => {
+    const fixed = { ...style, depthBandwidth: 50 };
+
+    it('should fix the width of the bands and still fill the area, widening the gaps', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, horizontal, fixed);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: 50 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 250, x1: 300 });
+    });
+
+    it('should keep the extra gap, sized like the widened ones', () => {
+      const trailing = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'trailing' }, fixed);
+      const leading = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, fixed);
+
+      // the 300px axis holds two 50px bands and two 100px gaps
+      expect(rect(trailing, 'retained:0')).toMatchObject({ x0: 0, x1: 50 });
+      expect(rect(trailing, 'retained:1')).toMatchObject({ x0: 150, x1: 200 });
+      expect(rect(leading, 'retained:0')).toMatchObject({ x0: expect.closeTo(100), x1: 150 });
+      expect(rect(leading, 'retained:1')).toMatchObject({ x0: 250, x1: 300 });
+    });
+  });
+
   it('should move every position by the left and top of the area', () => {
     const layout = layoutFunnel(funnel(100, 40), { ...area, left: 10, top: 20 }, horizontal, style);
 
@@ -239,9 +261,9 @@ describe('layoutFunnel', () => {
   it('should stack the nodes of a depth in the order the graph lists them', () => {
     const graph: FlowGraph = {
       nodes: [
-        { id: 'first', value: 10, depth: 0, label: '', category: '' },
-        { id: 'second', value: 30, depth: 0, label: '', category: '' },
-        { id: 'third', value: 60, depth: 0, label: '', category: '' },
+        { id: 'first', value: 10, depth: 0, label: '', category: '', datum: {} },
+        { id: 'second', value: 30, depth: 0, label: '', category: '', datum: {} },
+        { id: 'third', value: 60, depth: 0, label: '', category: '', datum: {} },
       ],
       links: [],
     };

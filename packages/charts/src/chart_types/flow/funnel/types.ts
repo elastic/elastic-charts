@@ -8,7 +8,6 @@
 
 import type { $Values } from 'utility-types';
 
-import type { Datum } from '../../../utils/common';
 import type { FlowNode } from '../types';
 
 /**
@@ -50,15 +49,13 @@ export interface FunnelShare {
 }
 
 /**
- * A node of a funnel. Both nodes of a depth come from the same row and carry its label, the row itself
- * (`datum`) and its index in the spec `data` (`row`), which the stage order can differ from.
+ * A node of a funnel. Both nodes of a depth come from the same row and carry its label, its `datum` and
+ * its index in the spec `data` (`row`), which the stage order can differ from.
  * @alpha
  */
 export interface FunnelNode extends FlowNode {
   category: FunnelCategory;
   share: FunnelShare;
-  /** The row of the spec `data` the node comes from */
-  datum: Datum;
   /** The index of `datum` in the spec `data` */
   row: number;
 }

@@ -8,7 +8,7 @@
 
 import { FunnelAlign } from './types';
 import { ScaleBand } from '../../../scales/scale_band';
-import { LayoutDirection } from '../../../utils/common';
+import { LayoutDirection, clamp } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
 import type { Point } from '../../../utils/point';
 import type { FlowGraph, FlowLayout, FlowLayoutStyle, FlowLinkGeometry, FlowNode, FlowNodeGeometry } from '../types';
@@ -42,6 +42,8 @@ export interface FunnelLayoutOptions {
  * - `align` names the screen edge the straight side sits on: `start` is the top of a horizontal funnel
  *   and the left of a vertical one. The nodes of a depth stack away from it, in the order the graph lists them.
  * - `extraGap` reserves one more inner gap, before the first depth or after the last, sized like the others.
+ * - `style.depthBandwidth` fixes the band of a depth in pixels; the gaps absorb the rest of the area, and
+ *   `depthPadding.inner` is ignored.
  * - `style.nodeGap` keeps the nodes of a depth apart: it is centered on the edge two nodes share, and each gives up
  *   half of it. The outer edges of a stack stay where the values put them. A node thinner than its share of the
  *   gap collapses to nothing, within its own extent.
@@ -52,7 +54,7 @@ export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
   { orientation, align, extraGap }: FunnelLayoutOptions,
-  { depthPadding, nodeGap }: FlowLayoutStyle,
+  { depthPadding, depthBandwidth, nodeGap }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const depthExtent = horizontal ? area.width : area.height;
@@ -75,13 +77,23 @@ export function layoutFunnel<N extends FlowNode>(
   const maxTotal = Math.max(0, ...totals.values());
 
   const depths = Array.from({ length: depthCount }, (_, depth) => depth);
-  // a band scale fills its range with `depthCount - inner + 2 * outer` steps: shrinking the range by
-  // that over `depthCount + 2 * outer` leaves exactly one more inner gap in the area
-  const { inner, outer } = depthPadding;
+  const { inner: themeInner, outer } = depthPadding;
+
+  const inner =
+    depthBandwidth === undefined
+      ? themeInner
+      : clamp(
+          extraGap
+            ? 1 - (depthBandwidth * (depthCount + 2 * outer)) / depthExtent
+            : (depthExtent - depthBandwidth * (depthCount + 2 * outer)) / Math.max(1, depthExtent - depthBandwidth),
+          0,
+          1,
+        );
+
   const bandSteps = Math.max(1, depthCount - inner + 2 * outer);
-  const bandsExtent = extraGap ? (depthExtent * bandSteps) / Math.max(1, depthCount + 2 * outer) : depthExtent;
-  const bandsOffset = extraGap === 'leading' ? depthExtent - bandsExtent : 0;
-  const depthScale = new ScaleBand(depths, [0, bandsExtent], undefined, depthPadding);
+  const step = depthExtent / (extraGap ? bandSteps + inner : bandSteps);
+  const bandsOffset = extraGap === 'leading' ? step * inner : 0;
+  const depthScale = new ScaleBand(depths, [0, step * bandSteps], depthBandwidth, { inner, outer });
   const valueScale = maxTotal > 0 ? valueExtent / maxTotal : 0;
   const halfGap = Math.max(0, nodeGap) / 2;
 

@@ -144,7 +144,17 @@ export {
 export { LegendStrategy } from './chart_types/partition_chart/layout/utils/highlighted_geoms';
 export type { Pixels, Ratio, TimeMs } from './common/geometry';
 export type { AdditiveNumber } from './utils/accessor';
-export { type FontStyle, FONT_STYLES } from './common/text_utils';
+export {
+  type Font,
+  type PartialFont,
+  type FontFamily,
+  type FontStyle,
+  type FontVariant,
+  type FontWeight,
+  FONT_STYLES,
+  FONT_VARIANTS,
+  FONT_WEIGHTS,
+} from './common/text_utils';
 export type { Color } from './common/colors';
 export type { RGB, A, RgbaTuple } from './common/color_library_wrappers';
 export { Predicate } from './common/predicate';
