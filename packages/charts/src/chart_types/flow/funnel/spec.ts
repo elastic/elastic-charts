@@ -1,0 +1,83 @@
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+import type { ComponentProps } from 'react';
+
+import type { FunnelNode } from './types';
+import { ChartType } from '../..';
+import type { Color } from '../../../common/colors';
+import type { BaseDatum } from '../../../specs';
+import type { Spec } from '../../../specs/spec_type';
+import { SpecType } from '../../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
+import type { SFProps } from '../../../state/spec_factory';
+import { buildSFProps, useSpecFactory } from '../../../state/spec_factory';
+import type { Accessor, AccessorFn } from '../../../utils/accessor';
+import type { Datum } from '../../../utils/common';
+import { LayoutDirection, stripUndefined } from '../../../utils/common';
+
+/**
+ * Returns the color of a funnel node, or `undefined` to keep the color the theme gives to its category.
+ * `datum` is the row the node comes from.
+ * @alpha
+ */
+export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode, datum: D) => Color | undefined;
+
+/**
+ * The spec of a funnel
+ * @alpha
+ */
+export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
+  specType: typeof SpecType.Series;
+  chartType: typeof ChartType.Flow;
+  /**
+   * The steps of the funnel, in order
+   */
+  data: D[];
+  labelAccessor: Accessor<D> | AccessorFn<D>;
+  valueAccessor: Accessor<D> | AccessorFn<D>;
+  /**
+   * The direction of the flow: `horizontal` runs left to right, `vertical` runs top to bottom
+   * @defaultValue `horizontal`
+   */
+  orientation: LayoutDirection;
+  color?: FunnelColorAccessor<D>;
+}
+
+const buildProps = buildSFProps<FunnelSpec>()(
+  {
+    specType: SpecType.Series,
+    chartType: ChartType.Flow,
+  },
+  {
+    orientation: LayoutDirection.Horizontal,
+  },
+);
+
+/**
+ * Adds a funnel spec to the chart
+ * @alpha
+ */
+export const Funnel = function <D extends BaseDatum = Datum>(
+  props: SFProps<
+    FunnelSpec<D>,
+    keyof (typeof buildProps)['overrides'],
+    keyof (typeof buildProps)['defaults'],
+    keyof (typeof buildProps)['optionals'],
+    keyof (typeof buildProps)['requires']
+  >,
+) {
+  const { defaults, overrides } = buildProps;
+  useSpecFactory<FunnelSpec<D>>({ ...defaults, ...stripUndefined(props), ...overrides });
+  return null;
+};
+
+/**
+ * The props of the `Funnel` component
+ * @alpha
+ */
+export type FunnelProps = ComponentProps<typeof Funnel>;

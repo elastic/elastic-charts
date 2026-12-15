@@ -100,7 +100,7 @@ describe('layoutFunnel', () => {
     expect(rect(layout, 'retained:1')).toEqual({ x0: 210, x1: 310, y0: 80, y1: 120 });
   });
 
-  it('should return the nodes and links of the graph, not copies', () => {
+  it('should reference the nodes and links of the graph', () => {
     const graph = funnel(100, 40);
     const layout = layoutFunnel(graph, area, Horizontal, style);
 

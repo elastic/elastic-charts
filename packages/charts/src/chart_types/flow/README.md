@@ -29,12 +29,12 @@ The chart is a chain of plain functions, each behind a cached selector. The step
 | Rows and accessors | Data | `Funnel` spec | No: a Sankey takes nodes and links |
 | Rows to graph | Statistic | `funnelTransform` | No |
 | Graph to positions | Scale, position, coordinates | `layoutFunnel` | The output shape |
-| Positions to marks | Geometry, guides | Nodes, ribbons, labels | Yes |
+| Positions to marks | Geometry, guides | Nodes, links, labels | Yes |
 | Pointer to node | | Picking, tooltip, events | Yes |
 
-Only the first three steps know they are dealing with a funnel. Everything after the layout reads positioned nodes and ribbons, plus `category` for the color.
+Only the first three steps know they are dealing with a funnel. Everything after the layout reads positioned nodes and links, plus `category` for the color.
 
-The layout adds positions to the graph, in screen coordinates: `x0`, `x1`, `y0` and `y1` on each node, and a `source` side and a `target` side on each link. Orientation is resolved in the layout: it works along a depth axis and a value axis and maps them to screen x and y at the end. After the layout, only the shape of a ribbon depends on the orientation, because its sides bend along the direction of the flow.
+The layout adds positions to the graph, in screen coordinates: `x0`, `x1`, `y0` and `y1` on each node, and a `source` side and a `target` side on each link. Orientation is resolved in the layout: it works along a depth axis and a value axis and maps them to screen x and y at the end. After the layout, only the shape of a link depends on the orientation, because its sides bend along the direction of the flow.
 
 ## Types
 
@@ -83,7 +83,7 @@ retained 2500 ──630──► retained 630 ──351──►  retained 351
 
 ## The funnel layout
 
-`layoutFunnel(graph, area, orientation, style)` positions the graph within `area` and returns a `FlowLayout`. `style` holds the style settings the layout reads (`FlowLayoutStyle`), which come from the flow theme.
+`layoutFunnel(graph, area, orientation, style)` positions the graph within `area` and returns a `FlowLayout`. `style` is the part of the flow theme the layout reads (`FlowLayoutStyle`).
 
 The flow runs along the depth axis, and values are measured along the value axis, from a baseline.
 
@@ -98,13 +98,43 @@ The flow runs along the depth axis, and values are measured along the value axis
   - The nodes of a depth take the rest of its step, `1 - inner`.
 - One value scale is shared by all depths: the depth with the largest total fills the value axis.
 - The nodes of a depth stack from the baseline in the order the graph lists them.
-- A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes a ribbon taper.
+- A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes a link taper.
 - The layout reads only the fields of `FlowNode`. It does not look at `category` or `share`.
+
+## The spec and the theme
+
+`Funnel` (`funnel/spec.ts`) is a spec of the `flow` chart type:
+
+| Prop | Meaning |
+| --- | --- |
+| `data` | The steps of the funnel, in order |
+| `labelAccessor`, `valueAccessor` | The label and the value of a row |
+| `orientation` | `horizontal` (default) or `vertical` |
+| `color` | Optional. `(node, datum) => Color \| undefined` |
+
+`theme.flow` (`theme.ts`) holds the style:
+
+| Setting | Meaning |
+| --- | --- |
+| `depthPadding` | `{ inner, outer }`, read by the layout |
+| `nodeColors` | The color of a node, by its category |
+| `linkOpacity` | The opacity of a link |
+
+The color of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.nodeColors[node.category]`.
+
+## Drawing
+
+`renderFlow` (`renderer/render_flow.ts`) draws a `FlowLayout` through the `Painter`, so it works on canvas and on SVG. The area it draws in is the chart without `theme.chartMargins`.
+
+- Links are drawn first, and nodes on top of them.
+- A node is a rectangle filled with its color.
+- A link is drawn with a brush (`brush`): two straight ends, the segments on its two nodes, and two long edges that are curves that leave and arrive along the direction of the flow. The edges are offset across the flow axis, which lets the width change (funnel). A Sankey should use a brush perpendicular to the curve, so the width stays constant.
+- A link is filled with a gradient along the flow, from the color of its source node to the color of its target node, at `theme.flow.linkOpacity`.
 
 ## Decisions
 
 - **The split between funnel and Sankey is the transform, not the layout.** Once the rows are a graph, little about the layout is specific to a funnel. A funnel and a Sankey both use one value scale for all depths.
-- **Ribbons taper.** A ribbon runs from the full extent of one `retained` node to the full extent of the next, which gives the funnel its shape. A Sankey ribbon has a constant width.
+- **Links taper.** A link runs from the full extent of one `retained` node to the full extent of the next, which gives the funnel its shape. A Sankey link has a constant width.
 - **There is no link into a `dropped` node.** The taper already shows the loss, and the `dropped` node sits right on top of the `retained` one, so that link would have nothing to draw.
 - **Links are decorative.** Only nodes are picked, so only nodes have tooltips and events.
 
