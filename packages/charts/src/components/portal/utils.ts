@@ -23,15 +23,9 @@ export const DEFAULT_POPPER_SETTINGS: Required<TooltipPortalSettings, 'fallbackP
  *
  * @internal
  */
-export function getOrCreateNode(
-  id: string,
-  className?: string,
-  parent?: HTMLElement | null,
-  zIndex: number = 0,
-): HTMLDivElement {
+export function getOrCreateNode(id: string, className?: string, parent?: HTMLElement | null): HTMLDivElement {
   const node = document.getElementById(id);
   if (node) {
-    node.style.zIndex = `${zIndex}`;
     return node as HTMLDivElement;
   }
 
@@ -40,7 +34,6 @@ export function getOrCreateNode(
   if (className) {
     newNode.classList.add(className);
   }
-  newNode.style.zIndex = `${zIndex}`;
   (parent ?? document.body).appendChild(newNode);
   return newNode;
 }
@@ -53,15 +46,15 @@ export function isHTMLElement(value: any): value is HTMLElement {
   return typeof value === 'object' && value !== null && 'nodeName' in value;
 }
 
+const POSITIONED = new Set(['relative', 'absolute', 'fixed', 'sticky']);
+const FLEX_OR_GRID_CONTAINER = /flex|grid/;
+
 /**
- * Returns the top-most defined z-index in the element's ancestor hierarchy
- * relative to the `target` element; if no z-index is defined, returns 0
- * @param element {HTMLElement}
- * @param cousin {HTMLElement}
- * @returns {number}
+ * Returns the z-index of the top-most ancestor of `element` (below `body`) where z-index takes effect,
+ * i.e. the z-index a node appended to `body` needs to stack next to `element`; if there is none, returns 0
  * @internal
  */
-export function getElementZIndex(element: HTMLElement, cousin: HTMLElement): number {
+export function getElementZIndex(element: HTMLElement): number {
   /**
    * finding the z-index of `element` is not the full story
    * its the CSS stacking context that is important
@@ -77,41 +70,29 @@ export function getElementZIndex(element: HTMLElement, cousin: HTMLElement): num
    * so `div` needs to copy `section`'s z-index in order to
    * appear next to / over `button`
    *
-   * calculate this by starting at `button` and finding its DOM parents,
-   * then walk the parents from top -> down until the stacking context
+   * calculate this by starting at `button` and collecting its DOM parents up to `body`,
+   * then walk them from top -> down until the stacking context
    * split is found, or if there is no split then a specific z-index is unimportant
    *
-   * `offsetParent` is not enough here: it can skip ancestors that still affect
-   * body-level stacking, such as flex/grid items with a z-index.
+   * z-index only takes effect on positioned elements and flex/grid items (that are not
+   * necessarily `offsetParent`s), but browsers report the declared value on any element
    */
-
-  // build the array of the element + its DOM parents
-  const nodesToInspect: HTMLElement[] = [];
-  let node: HTMLElement | null = element;
-  while (node) {
-    nodesToInspect.push(node);
-    // stop if the parent contains the related element
-    // as this is the z-index ancestor
-    if (node.contains(cousin)) {
-      break;
-    }
-
-    node = node.parentElement;
+  const ancestors: HTMLElement[] = [];
+  for (let node: HTMLElement | null = element; node && node !== document.body; node = node.parentElement) {
+    ancestors.push(node);
   }
 
-  // reverse the nodes to walk from top -> element
-  for (let i = nodesToInspect.length - 1; i >= 0; i--) {
-    const inspectedNode = nodesToInspect[i];
-    if (!inspectedNode) continue;
-
-    // get this node's z-index css value
-    const zIndex = window.document.defaultView!.getComputedStyle(inspectedNode).getPropertyValue('z-index');
-
-    // if the z-index is not a number (e.g. "auto") return null, else the value
-    const parsedZIndex = parseInt(zIndex, 10);
-    if (Number.isFinite(parsedZIndex)) {
-      return parsedZIndex;
+  let parentStyle = getComputedStyle(document.body);
+  for (const node of ancestors.toReversed()) {
+    const style = getComputedStyle(node);
+    const zIndex = Number.parseInt(style.zIndex, 10);
+    if (
+      Number.isFinite(zIndex) &&
+      (POSITIONED.has(style.position) || FLEX_OR_GRID_CONTAINER.test(parentStyle.display))
+    ) {
+      return zIndex;
     }
+    parentStyle = style;
   }
 
   return 0;
