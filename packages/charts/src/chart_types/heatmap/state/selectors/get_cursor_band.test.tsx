@@ -462,3 +462,79 @@ describe('Heatmap cursor band', () => {
     });
   });
 });
+
+function getExternalCursorBand(store: Store<GlobalChartState>, x: number) {
+  store.dispatch(
+    onExternalPointerEvent({
+      chartId: 'otherChart',
+      scale: ScaleType.Linear,
+      type: 'Over',
+      unit: undefined,
+      x,
+      y: [],
+      smVerticalValue: null,
+      smHorizontalValue: null,
+    }),
+  );
+  return getCursorBandPositionSelector(store.getState());
+}
+
+function setupLinearRasterChart(interval: number, data: Datum[]) {
+  const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'chartId');
+  MockStore.addSpecs(
+    [
+      MockGlobalSpec.settingsNoMargins({
+        theme: {
+          heatmap: {
+            grid: { stroke: { width: 0 } },
+            xAxisLabel: { visible: false },
+            yAxisLabel: { visible: false },
+          },
+        },
+      }),
+      MockSeriesSpec.heatmap({ xScale: { type: ScaleType.Linear, interval }, data }),
+    ],
+    store,
+  );
+  return store;
+}
+
+describe('Linear raster heatmap cursor band', () => {
+  let store: Store<GlobalChartState>;
+
+  beforeEach(() => {
+    store = setupLinearRasterChart(10, [
+      { x: 0, y: 'ya', value: 1 },
+      { x: 20, y: 'ya', value: 2 },
+    ]);
+  });
+
+  it('should highlight the bin containing the external pointer', () => {
+    expect(getExternalCursorBand(store, 15)).toMatchObject({ x: 100, width: 100 });
+  });
+
+  it('should highlight the bin starting at the external pointer', () => {
+    expect(getExternalCursorBand(store, 20)).toMatchObject({ x: 200, width: 100 });
+  });
+
+  it('should not highlight any bin when the external pointer is outside the bins', () => {
+    expect(getExternalCursorBand(store, -1)).toBeUndefined();
+    expect(getExternalCursorBand(store, 30)).toBeUndefined();
+  });
+});
+
+describe('Decimal linear raster heatmap cursor band', () => {
+  let store: Store<GlobalChartState>;
+
+  beforeEach(() => {
+    store = setupLinearRasterChart(0.1, [
+      { x: 0.1, y: 'ya', value: 1 },
+      { x: 0.3, y: 'ya', value: 2 },
+    ]);
+  });
+
+  it('should highlight the 0.3 bin for computed values with floating point errors', () => {
+    expect(getExternalCursorBand(store, 0.1 * 3)).toMatchObject({ x: 200, width: 100 });
+    expect(getExternalCursorBand(store, 0.7 - 0.4)).toMatchObject({ x: 200, width: 100 });
+  });
+});
