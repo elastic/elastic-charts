@@ -83,21 +83,32 @@ retained 2500 ──630──► retained 630 ──351──►  retained 351
 
 ## The funnel layout
 
-`layoutFunnel(graph, area, orientation, style)` positions the graph within `area` and returns a `FlowLayout`. `style` is the part of the flow theme the layout reads (`FlowLayoutStyle`).
+`layoutFunnel(graph, area, { orientation, align }, style)` positions the graph within `area` and returns a `FlowLayout`. `orientation` and `align` come from the spec. `style` is the part of the flow theme the layout reads (`FlowLayoutStyle`).
 
-The flow runs along the depth axis, and values are measured along the value axis, from a baseline.
+The flow runs along the depth axis, and values are measured along the value axis.
 
-| Orientation | Flow | Baseline | Nodes of a depth stack |
+| Orientation | Flow | Value axis |
+| --- | --- | --- |
+| `horizontal` | Left to right | Bottom to top |
+| `vertical` | Top to bottom | Left to right |
+
+`align` places the nodes of each depth along the value axis:
+
+| Align | Nodes of a depth | Horizontal | Vertical |
 | --- | --- | --- | --- |
-| `horizontal` | Left to right | Bottom of the area | Upwards |
-| `vertical` | Top to bottom | Left of the area | To the right |
+| `start` (default) | Stack from the start of the axis | Up from the bottom | Right from the left |
+| `end` | Stack from the end of the axis | Down from the top | Left from the right |
+
+Nodes always stack away from the edge they are aligned to, so the first node of a depth (`retained` in a funnel) sits against it.
+
+There is no `center` yet. 
 
 - A band scale (`ScaleBand`) divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty part of the axis, as a ratio of a step:
   - `inner` is the space between two depths, which is where the links go.
   - `outer` is the space before the first depth and after the last.
   - The nodes of a depth take the rest of its step, `1 - inner`.
 - One value scale is shared by all depths: the depth with the largest total fills the value axis.
-- The nodes of a depth stack from the baseline in the order the graph lists them.
+- The nodes of a depth stack in the order the graph lists them.
 - A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes a link taper.
 - The layout reads only the fields of `FlowNode`. It does not look at `category` or `share`.
 
@@ -110,6 +121,7 @@ The flow runs along the depth axis, and values are measured along the value axis
 | `data` | The steps of the funnel, in order |
 | `labelAccessor`, `valueAccessor` | The label and the value of a row |
 | `orientation` | `horizontal` (default) or `vertical` |
+| `align` | `start` (default) or `end` |
 | `color` | Optional. `(node, datum) => Color \| undefined` |
 
 `theme.flow` (`theme.ts`) holds the style:

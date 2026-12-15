@@ -25,6 +25,24 @@ export const FunnelCategory = Object.freeze({
 export type FunnelCategory = $Values<typeof FunnelCategory>;
 
 /**
+ * Where the nodes of each depth sit along the value axis: from its start (the bottom of a horizontal funnel,
+ * the left of a vertical one), or from its end.
+ *
+ * There is no `center` yet. A useful `center` would center the `retained` node and split the `dropped` node
+ * in two halves, one on each side of it.
+ * @alpha
+ */
+export const FunnelAlign = Object.freeze({
+  Start: 'start' as const,
+  End: 'end' as const,
+});
+/**
+ * The alignment of the nodes of a funnel
+ * @alpha
+ */
+export type FunnelAlign = $Values<typeof FunnelAlign>;
+
+/**
  * The value of a funnel node as a ratio of a reference value. It is `NaN` when the reference is zero.
  * @alpha
  */

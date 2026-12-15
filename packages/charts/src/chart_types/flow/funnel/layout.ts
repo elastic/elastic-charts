@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { FunnelAlign } from './types';
 import { ScaleBand } from '../../../scales/scale_band';
 import { LayoutDirection } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
@@ -20,24 +21,31 @@ interface Box {
   v1: number;
 }
 
+/** The settings of a funnel layout that come from its spec @internal */
+export interface FunnelLayoutOptions {
+  orientation: LayoutDirection;
+  align: FunnelAlign;
+}
+
 /**
  * Positions the nodes and links of a funnel graph within `area`.
  *
- * The flow runs along the depth axis, and values are measured along the value axis, from a baseline.
- * A horizontal funnel flows left to right and its nodes rise from the bottom of the area.
- * A vertical funnel flows top to bottom and its nodes extend from the left of the area.
+ * The flow runs along the depth axis, and values are measured along the value axis.
+ * A horizontal funnel flows left to right, and its value axis runs from the bottom of the area to the top.
+ * A vertical funnel flows top to bottom, and its value axis runs from the left of the area to the right.
  *
  * - A band scale divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty
  *   part of the axis, and the nodes of a depth take the rest of its step.
  * - One value scale is shared by all depths: the depth with the largest total fills the value axis.
- * - The nodes of a depth stack from the baseline in the order the graph lists them.
+ * - `align` places the nodes of each depth at the start or the end of the value axis. They stack in the order
+ *   the graph lists them, away from the edge they are aligned to.
  * - A link joins the facing sides of its two nodes and spans the full extent of each.
  * @internal
  */
 export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
-  orientation: LayoutDirection,
+  { orientation, align }: FunnelLayoutOptions,
   { depthPadding }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
@@ -45,6 +53,8 @@ export function layoutFunnel<N extends FlowNode>(
   const valueExtent = horizontal ? area.height : area.width;
   const toScreen = (d: number, v: number): Point =>
     horizontal ? { x: area.left + d, y: area.top + area.height - v } : { x: area.left + v, y: area.top + d };
+  /** a position measured from the aligned edge, as a position on the value axis */
+  const fromEdge = (v: number) => (align === FunnelAlign.End ? valueExtent - v : v);
 
   const totals = new Map<number, number>();
   for (const { depth, value } of nodes) totals.set(depth, (totals.get(depth) ?? 0) + value);
@@ -60,9 +70,11 @@ export function layoutFunnel<N extends FlowNode>(
   const nodeGeometries = nodes.map((node): FlowNodeGeometry<N> => {
     const d0 = depthScale.scale(node.depth);
     const d1 = d0 + depthScale.bandwidth;
-    const v0 = stacked.get(node.depth) ?? 0;
-    const v1 = v0 + node.value * valueScale;
-    stacked.set(node.depth, v1);
+    const s0 = stacked.get(node.depth) ?? 0;
+    const s1 = s0 + node.value * valueScale;
+    stacked.set(node.depth, s1);
+    const v0 = fromEdge(s0);
+    const v1 = fromEdge(s1);
     boxes.set(node.id, { d0, d1, v0, v1 });
 
     const start = toScreen(d0, v0);

@@ -15,6 +15,7 @@ import { LayoutDirection } from '../../../../utils/common';
 import type { Dimensions } from '../../../../utils/dimensions';
 import { layoutFunnel } from '../../funnel/layout';
 import type { FunnelNode } from '../../funnel/types';
+import { FunnelAlign } from '../../funnel/types';
 import type { FlowLayout } from '../../types';
 
 const getParentDimensions = (state: GlobalChartState) => state.parentDimensions;
@@ -38,6 +39,7 @@ const getFlowArea = createCustomCachedSelector(
 
 /** @internal */
 export const getLayout = createCustomCachedSelector(
-  [getGraph, getFlowArea, getOrientation, getChartThemeSelector],
-  (graph, area, orientation, { flow }): FlowLayout<FunnelNode> => layoutFunnel(graph, area, orientation, flow),
+  [getGraph, getFlowArea, getOrientation, getFunnelSpec, getChartThemeSelector],
+  (graph, area, orientation, spec, { flow }): FlowLayout<FunnelNode> =>
+    layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start }, flow),
 );

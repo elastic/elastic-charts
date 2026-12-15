@@ -8,10 +8,14 @@
 
 import { layoutFunnel } from './layout';
 import { funnelTransform } from './transform';
+import { FunnelAlign } from './types';
 import { LayoutDirection } from '../../../utils/common';
 import type { FlowGraph, FlowLayout } from '../types';
 
 const { Horizontal, Vertical } = LayoutDirection;
+const { Start, End } = FunnelAlign;
+const horizontal = { orientation: Horizontal, align: Start };
+const vertical = { orientation: Vertical, align: Start };
 
 /** The graph of a funnel with one row per count */
 const funnel = (...counts: number[]) =>
@@ -41,7 +45,7 @@ describe('layoutFunnel', () => {
     //     │        │        │retained│
     // 100 └────────┘        └────────┘
     const graph = funnel(100, 40);
-    const layout = layoutFunnel(graph, area, Horizontal, style);
+    const layout = layoutFunnel(graph, area, horizontal, style);
 
     it('should place the depths from left to right and stack their nodes from the bottom', () => {
       expect(rect(layout, 'retained:0')).toEqual({ x0: 0, x1: 100, y0: 0, y1: 100 });
@@ -69,7 +73,7 @@ describe('layoutFunnel', () => {
   describe('vertical', () => {
     // the horizontal funnel with x and y swapped: depths go down, and nodes stack from the left
     const graph = funnel(100, 40);
-    const layout = layoutFunnel(graph, { left: 0, top: 0, width: 100, height: 300 }, Vertical, style);
+    const layout = layoutFunnel(graph, { left: 0, top: 0, width: 100, height: 300 }, vertical, style);
 
     it('should place the depths from top to bottom and stack their nodes from the left', () => {
       expect(rect(layout, 'retained:0')).toEqual({ x0: 0, x1: 100, y0: 0, y1: 100 });
@@ -94,22 +98,58 @@ describe('layoutFunnel', () => {
     });
   });
 
+  describe('align', () => {
+    it('should stack the nodes down from the top with end, in a horizontal funnel', () => {
+      const graph = funnel(100, 40);
+      const layout = layoutFunnel(graph, area, { orientation: Horizontal, align: End }, style);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 40 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 40, y1: 100 });
+      expect(layout.links).toEqual([
+        {
+          link: graph.links[0],
+          source: [
+            { x: 100, y: 0 },
+            { x: 100, y: 100 },
+          ],
+          target: [
+            { x: 200, y: 0 },
+            { x: 200, y: 40 },
+          ],
+        },
+      ]);
+    });
+
+    it('should stack the nodes left from the right with end, in a vertical funnel', () => {
+      const layout = layoutFunnel(
+        funnel(100, 40),
+        { left: 0, top: 0, width: 100, height: 300 },
+        { orientation: Vertical, align: End },
+        style,
+      );
+
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 60, x1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ x0: 0, x1: 60 });
+    });
+  });
+
   it('should move every position by the left and top of the area', () => {
-    const layout = layoutFunnel(funnel(100, 40), { ...area, left: 10, top: 20 }, Horizontal, style);
+    const layout = layoutFunnel(funnel(100, 40), { ...area, left: 10, top: 20 }, horizontal, style);
 
     expect(rect(layout, 'retained:1')).toEqual({ x0: 210, x1: 310, y0: 80, y1: 120 });
   });
 
   it('should reference the nodes and links of the graph', () => {
     const graph = funnel(100, 40);
-    const layout = layoutFunnel(graph, area, Horizontal, style);
+    const layout = layoutFunnel(graph, area, horizontal, style);
 
     layout.nodes.forEach(({ node }, i) => expect(node).toBe(graph.nodes[i]));
     layout.links.forEach(({ link }, i) => expect(link).toBe(graph.links[i]));
   });
 
   it('should size every depth on the same scale, so the largest one fills the value axis', () => {
-    const layout = layoutFunnel(funnel(50, 100), area, Horizontal, style);
+    const layout = layoutFunnel(funnel(50, 100), area, horizontal, style);
 
     expect(rect(layout, 'retained:0')).toMatchObject({ y0: 50, y1: 100 });
     expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 100 });
@@ -124,7 +164,7 @@ describe('layoutFunnel', () => {
       ],
       links: [],
     };
-    const layout = layoutFunnel(graph, area, Horizontal, style);
+    const layout = layoutFunnel(graph, area, horizontal, style);
 
     expect(rect(layout, 'first')).toMatchObject({ y0: 90, y1: 100 });
     expect(rect(layout, 'second')).toMatchObject({ y0: 60, y1: 90 });
@@ -132,21 +172,21 @@ describe('layoutFunnel', () => {
   });
 
   it('should give a single node the whole value axis and no links', () => {
-    const layout = layoutFunnel(funnel(50), area, Horizontal, style);
+    const layout = layoutFunnel(funnel(50), area, horizontal, style);
 
     expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
     expect(layout.links).toEqual([]);
   });
 
   it('should flatten every node on the baseline when all values are 0', () => {
-    const layout = layoutFunnel(funnel(0, 0), area, Horizontal, style);
+    const layout = layoutFunnel(funnel(0, 0), area, horizontal, style);
 
     expect(rect(layout, 'retained:0')).toMatchObject({ y0: 100, y1: 100 });
     expect(rect(layout, 'retained:1')).toMatchObject({ y0: 100, y1: 100 });
   });
 
   it('should return an empty layout for an empty graph', () => {
-    const layout = layoutFunnel({ nodes: [], links: [] }, area, Horizontal, style);
+    const layout = layoutFunnel({ nodes: [], links: [] }, area, horizontal, style);
 
     expect(layout).toEqual({ nodes: [], links: [] });
   });
@@ -154,7 +194,7 @@ describe('layoutFunnel', () => {
   it('should leave out a link to a node that is not in the graph', () => {
     const graph = funnel(100, 40);
     graph.links.push({ source: 'retained:1', target: 'missing', value: 1 });
-    const layout = layoutFunnel(graph, area, Horizontal, style);
+    const layout = layoutFunnel(graph, area, horizontal, style);
 
     expect(layout.links.map(({ link }) => link.target)).toEqual(['retained:1']);
   });

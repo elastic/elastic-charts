@@ -9,7 +9,7 @@
 import { boolean, number } from '@storybook/addon-knobs';
 import React from 'react';
 
-import { Chart, Funnel, FunnelCategory, LayoutDirection, Settings } from '@elastic/charts';
+import { Chart, Funnel, FunnelAlign, FunnelCategory, LayoutDirection, Settings } from '@elastic/charts';
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
@@ -22,6 +22,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const { vizColors } = baseTheme.colors;
 
   const orientation = customKnobs.fromEnum('orientation', LayoutDirection, LayoutDirection.Horizontal);
+  const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const values = customKnobs.numbersArray('values', [2500, 1600, 630, 351, 290]);
   const colorByStep = boolean('color by step', false);
 
@@ -40,6 +41,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
         labelAccessor="step"
         valueAccessor="count"
         orientation={orientation}
+        align={align}
         color={
           colorByStep
             ? (node) =>

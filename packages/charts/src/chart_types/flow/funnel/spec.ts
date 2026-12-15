@@ -9,6 +9,7 @@
 import type { ComponentProps } from 'react';
 
 import type { FunnelNode } from './types';
+import { FunnelAlign } from './types';
 import { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
 import type { BaseDatum } from '../../../specs';
@@ -45,6 +46,12 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    * @defaultValue `horizontal`
    */
   orientation: LayoutDirection;
+  /**
+   * Where the nodes of each depth sit along the value axis: `start` is the bottom of a horizontal funnel and
+   * the left of a vertical one, and `end` is the opposite edge
+   * @defaultValue `start`
+   */
+  align: FunnelAlign;
   color?: FunnelColorAccessor<D>;
 }
 
@@ -55,6 +62,7 @@ const buildProps = buildSFProps<FunnelSpec>()(
   },
   {
     orientation: LayoutDirection.Horizontal,
+    align: FunnelAlign.Start,
   },
 );
 
