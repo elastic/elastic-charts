@@ -114,12 +114,19 @@ The layout works along a depth axis (the direction of the flow) and a value axis
 Nodes stack away from the aligned edge, so the first node of a depth (`retained`) sits against it and that edge stays straight. There is no `center` yet.
 
 - A band scale divides the depth axis into one step per depth. `style.depthPadding` (`stepPadding` in the theme) is the empty part of the axis, as a ratio of a step: `inner` between two depths, where the links and labels go, and `outer` before the first depth and after the last.
-- `style.depthBandwidth` (`stepBandwidth` in the theme), when set, fixes the width of a band in pixels instead. The inner gaps then take whatever room is left.
+- `style.depthBandwidth` (`stepBandwidth` in the theme), when set, fixes the width of a band in pixels instead.
 - `extraGap` reserves one more inner gap, so every label has the same room: `trailing` for a horizontal funnel, where a label follows its depth, and `leading` for a vertical one, where it comes before it. It is only added when labels are visible.
-- One value scale is shared by all depths: the depth with the largest total fills the value axis.
-- `style.nodeGap` keeps stacked nodes apart. It is centered on the edge two nodes share, so the outer edges of a stack stay where the values put them. A node thinner than its share of the gap collapses.
+- One value scale is shared by all depths
+- `style.nodeGap` keeps stacked nodes apart. It takes room from the value axis
 - A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes it taper.
 - The layout reads only the fields of `FlowNode`, not `category` or `percentage`.
+
+The two scales are not specific to a funnel, and live in `layout/`, where another flow could use them:
+
+- `depthScale(domain, range, bandwidth, padding, extraStep)` is the band scale of the depth axis
+- `stackScale(stacks, range, padding)` returns a d3 linear scale shared by the stacks
+
+
 
 ## Labels
 

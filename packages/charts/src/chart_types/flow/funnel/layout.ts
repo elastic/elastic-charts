@@ -7,10 +7,11 @@
  */
 
 import { FunnelAlign } from './types';
-import { ScaleBand } from '../../../scales/scale_band';
-import { LayoutDirection, clamp } from '../../../utils/common';
+import { LayoutDirection } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
 import type { Point } from '../../../utils/point';
+import { depthScale } from '../layout/depth_scale';
+import { stackScale } from '../layout/stack_scale';
 import type { FlowGraph, FlowLayout, FlowLayoutStyle, FlowLinkGeometry, FlowNode, FlowNodeGeometry } from '../types';
 
 /** The extent of a node along the depth axis (`d0` to `d1`) and along the value axis (`v0` to `v1`) */
@@ -38,16 +39,16 @@ export interface FunnelLayoutOptions {
  *
  * - A band scale divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty
  *   part of the axis, and the nodes of a depth take the rest of its step.
- * - One value scale is shared by all depths: the depth with the largest total fills the value axis.
+ * - One value scale is shared by all depths, sized so that the depth that needs the most room, its gaps included,
+ *   fills the value axis.
  * - `align` names the screen edge the straight side sits on: `start` is the top of a horizontal funnel
  *   and the left of a vertical one. The nodes of a depth stack away from it, in the order the graph lists them.
  * - `extraGap` reserves one more inner gap, before the first depth or after the last, sized like the others.
  * - `style.depthBandwidth` fixes the band of a depth in pixels; the gaps absorb the rest of the area, and
  *   `depthPadding.inner` is ignored.
- * - `style.nodeGap` keeps the nodes of a depth apart: it is centered on the edge two nodes share, and each gives up
- *   half of it. The outer edges of a stack stay where the values put them. A node thinner than its share of the
- *   gap collapses to nothing, within its own extent.
- * - A link joins the facing sides of its two nodes and spans the full extent of each, gap included.
+ * - `style.nodeGap` keeps the nodes of a depth apart. It takes room from the value axis, never from a node,
+ *   so every node stays proportional to its value.
+ * - A link joins the facing sides of its two nodes and spans the full extent of each.
  * @internal
  */
 export function layoutFunnel<N extends FlowNode>(
@@ -67,52 +68,33 @@ export function layoutFunnel<N extends FlowNode>(
   /** a position measured from the aligned edge, as a position on the value axis */
   const fromEdge = (v: number) => (alignedToAxisStart ? v : valueExtent - v);
 
-  const totals = new Map<number, number>();
-  const counts = new Map<number, number>();
-  for (const { depth, value } of nodes) {
-    totals.set(depth, (totals.get(depth) ?? 0) + value);
-    counts.set(depth, (counts.get(depth) ?? 0) + 1);
-  }
-  const depthCount = Math.max(-1, ...totals.keys()) + 1;
-  const maxTotal = Math.max(0, ...totals.values());
-
-  const depths = Array.from({ length: depthCount }, (_, depth) => depth);
-  const { inner: themeInner, outer } = depthPadding;
-
-  const inner =
-    depthBandwidth === undefined
-      ? themeInner
-      : clamp(
-          extraGap
-            ? 1 - (depthBandwidth * (depthCount + 2 * outer)) / depthExtent
-            : (depthExtent - depthBandwidth * (depthCount + 2 * outer)) / Math.max(1, depthExtent - depthBandwidth),
-          0,
-          1,
-        );
-
-  const bandSteps = Math.max(1, depthCount - inner + 2 * outer);
-  const step = depthExtent / (extraGap ? bandSteps + inner : bandSteps);
-  const bandsOffset = extraGap === 'leading' ? step * inner : 0;
-  const depthScale = new ScaleBand(depths, [0, step * bandSteps], depthBandwidth, { inner, outer });
-  const valueScale = maxTotal > 0 ? valueExtent / maxTotal : 0;
-  const halfGap = Math.max(0, nodeGap) / 2;
+  const depthCount = Math.max(-1, ...nodes.map(({ depth }) => depth)) + 1;
+  const stacks = Array.from({ length: depthCount }, (_, depth) =>
+    nodes.filter((node) => node.depth === depth).map(({ value }) => value),
+  );
+  const depths = depthScale(
+    stacks.map((_, depth) => depth),
+    [0, depthExtent],
+    depthBandwidth,
+    depthPadding,
+    extraGap,
+  );
+  const values = stackScale(stacks, [0, valueExtent], nodeGap);
 
   const boxes = new Map<string, Box>();
   const stacked = new Map<number, number>();
   const placed = new Map<number, number>();
   const nodeGeometries = nodes.map((node): FlowNodeGeometry<N> => {
-    const d0 = depthScale.scale(node.depth) + bandsOffset;
-    const d1 = d0 + depthScale.bandwidth;
-    const s0 = stacked.get(node.depth) ?? 0;
-    const s1 = s0 + node.value * valueScale;
-    stacked.set(node.depth, s1);
-    // half the gap on each side the node shares with another node of its depth
+    const d0 = depths(node.depth) ?? 0;
+    const d1 = d0 + depths.bandwidth();
     const index = placed.get(node.depth) ?? 0;
     placed.set(node.depth, index + 1);
-    const g0 = Math.min(s0 + (index > 0 ? halfGap : 0), s1);
-    const g1 = Math.max(s1 - (index < (counts.get(node.depth) ?? 1) - 1 ? halfGap : 0), g0);
-    const v0 = fromEdge(g0);
-    const v1 = fromEdge(g1);
+    const offset = stacked.get(node.depth) ?? 0;
+    const length = values.scale(node.value);
+    stacked.set(node.depth, offset + length);
+    const s0 = offset + index * values.padding;
+    const v0 = fromEdge(s0);
+    const v1 = fromEdge(s0 + length);
     boxes.set(node.id, { d0, d1, v0, v1 });
 
     const start = toScreen(d0, v0);

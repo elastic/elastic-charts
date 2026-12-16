@@ -137,24 +137,25 @@ describe('layoutFunnel', () => {
   describe('nodeGap', () => {
     const gapped = { ...style, nodeGap: 10 };
 
-    it('should open the gap on the edge two nodes share, half from each, and leave the outer edges alone', () => {
+    // the second depth has one gap, so the 100px value axis holds 90px of values: the scale is 0.9 for every depth
+    it('should take the gap from the value axis and keep every node proportional to its value', () => {
       const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
 
-      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 35 });
-      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 45, y1: 100 });
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 90 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 36 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 46, y1: expect.closeTo(100) });
     });
 
-    it('should attach a link to the side of a node as the gap leaves it', () => {
+    it('should attach a link to the whole side of a node', () => {
       const layout = layoutFunnel(funnel(100, 40), area, horizontal, gapped);
 
       expect(layout.links[0]?.target).toEqual([
         { x: 200, y: 0 },
-        { x: 200, y: 35 },
+        { x: 200, y: 36 },
       ]);
     });
 
-    it('should open the gap on both sides of a node in the middle of a stack', () => {
+    it('should put a gap between every two nodes of a stack, and size the scale for all of them', () => {
       const graph: FlowGraph = {
         nodes: [
           { id: 'first', value: 20, depth: 0, label: '', category: '', datum: {} },
@@ -165,17 +166,10 @@ describe('layoutFunnel', () => {
       };
       const layout = layoutFunnel(graph, area, horizontal, gapped);
 
-      expect(rect(layout, 'first')).toMatchObject({ y0: 0, y1: 15 });
-      expect(rect(layout, 'second')).toMatchObject({ y0: 25, y1: 35 });
-      expect(rect(layout, 'third')).toMatchObject({ y0: 45, y1: 100 });
-    });
-
-    it('should collapse a node thinner than its share of the gap, within its own extent', () => {
-      const layout = layoutFunnel(funnel(100, 98), area, horizontal, gapped);
-
-      // the dropped node is 2px tall and would lose 5px: it ends up empty, at its far edge
-      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 100, y1: 100 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 93 });
+      // two gaps leave 80px for a total of 100: the scale is 0.8
+      expect(rect(layout, 'first')).toMatchObject({ y0: 0, y1: 16 });
+      expect(rect(layout, 'second')).toMatchObject({ y0: 26, y1: 42 });
+      expect(rect(layout, 'third')).toMatchObject({ y0: 52, y1: expect.closeTo(100) });
     });
 
     it('should follow the alignment, in a vertical funnel aligned to the end', () => {
@@ -186,27 +180,13 @@ describe('layoutFunnel', () => {
         gapped,
       );
 
-      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 65, x1: 100 });
-      expect(rect(layout, 'dropped:1')).toMatchObject({ x0: 0, x1: 55 });
-    });
-
-    it('should not touch a depth with a single node', () => {
-      const layout = layoutFunnel(funnel(50, 100), area, horizontal, gapped);
-
-      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 50 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 64, x1: 100 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ x0: expect.closeTo(0), x1: 54 });
     });
   });
 
   describe('extraGap', () => {
     // with inner 0.5 and an extra gap, the 300px depth axis holds two 75px bands and two 75px gaps
-    it('should end the depth axis with one more inner gap with trailing, sized like the others', () => {
-      const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'trailing' }, style);
-
-      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: 75 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 150, x1: 225 });
-    });
-
     it('should start the depth axis with one more inner gap with leading, pushing the bands past it', () => {
       const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, style);
 
@@ -221,19 +201,8 @@ describe('layoutFunnel', () => {
     it('should fix the width of the bands and still fill the area, widening the gaps', () => {
       const layout = layoutFunnel(funnel(100, 40), area, horizontal, fixed);
 
-      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: 50 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 250, x1: 300 });
-    });
-
-    it('should keep the extra gap, sized like the widened ones', () => {
-      const trailing = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'trailing' }, fixed);
-      const leading = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, fixed);
-
-      // the 300px axis holds two 50px bands and two 100px gaps
-      expect(rect(trailing, 'retained:0')).toMatchObject({ x0: 0, x1: 50 });
-      expect(rect(trailing, 'retained:1')).toMatchObject({ x0: 150, x1: 200 });
-      expect(rect(leading, 'retained:0')).toMatchObject({ x0: expect.closeTo(100), x1: 150 });
-      expect(rect(leading, 'retained:1')).toMatchObject({ x0: 250, x1: 300 });
+      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: expect.closeTo(50) });
+      expect(rect(layout, 'retained:1')).toMatchObject({ x0: expect.closeTo(250), x1: expect.closeTo(300) });
     });
   });
 

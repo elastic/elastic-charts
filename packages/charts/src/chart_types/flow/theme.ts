@@ -97,12 +97,12 @@ export interface FlowStyle {
   stepPadding: RelativeBandsPadding;
   /**
    * A fixed width for the band of a step, in pixels. The chart still fills the area: the inner gaps
-   * absorb what the bands do not take, and `stepPadding.inner` is ignored.
+   * absorb what the bands do not take, and `stepPadding.inner` is ignored. A width that would leave no inner gap
+   * is capped.
    */
   stepBandwidth?: Pixels;
   /**
-   * The gap between the nodes of a step, in pixel. It is centered on their shared edge, so each of the two nodes
-   * gives up half of it. A node thinner than its share of the gap collapses.
+   * The gap between the nodes of a step, in pixels.
    */
   nodeGap: Pixels;
   /**
