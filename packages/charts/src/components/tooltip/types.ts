@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, ReactElement, ReactNode } from 'react';
 
 import type { SeriesIdentifier } from '../../common/series_id';
 import type { BaseDatum, TooltipValue, TooltipValueFormatter } from '../../specs';
@@ -77,6 +77,12 @@ export interface CustomTooltipProps<D extends BaseDatum = Datum, SI extends Seri
    * TODO: permit other values than TooltipValue types
    */
   setSelection: (items: TooltipValue<D, SI>[]) => void;
+
+  /**
+   * The tooltip the chart renders when no `customTooltip` is provided, including the `header`, `body`, `footer`
+   * and `actions` configured on the Tooltip spec. Return it to fall back to the default tooltip.
+   */
+  defaultTooltip: ReactElement;
 }
 
 /**

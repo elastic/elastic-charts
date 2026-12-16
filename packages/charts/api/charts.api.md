@@ -897,6 +897,7 @@ export type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifi
 // @public
 export interface CustomTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> extends TooltipInfo<D, SI> {
     backgroundColor: string;
+    defaultTooltip: ReactElement;
     // (undocumented)
     dir: 'ltr' | 'rtl';
     // (undocumented)

@@ -63,6 +63,7 @@ Unit for event (i.e. `time`, `feet`, `count`, etc.).
 - Type: <code>customTooltip?: CustomTooltip\<D, SI\></code>
 
 Render custom tooltip given header and values.
+Return the `defaultTooltip` prop to render the default tooltip, for example only for some values.
 
 ### `stickTo`
 - Type: <code>stickTo?: TooltipStickTo</code>
@@ -79,7 +80,7 @@ Show null values on the tooltip
 ### `header`
 - Type: <code>header: 'default' | 'none' | ComponentType\<\{ items: TooltipValue\<D, SI\>[]; header: PointerValue\<D\> | null \}\></code>
 
-Custom header for tooltip. Ignored when used with `customTooltip`.
+Custom header for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
 
 :::note
 This is not the table headers but spans the entire tooltip.
@@ -88,7 +89,7 @@ This is not the table headers but spans the entire tooltip.
 ### `body`
 - Type: <code>body: 'default' | 'none' | ComponentType\<\{ items: TooltipValue\<D, SI\>[]; header: PointerValue\<D\> | null \}\></code>
 
-Custom body for tooltip. Ignored when used with `customTooltip`.
+Custom body for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
 
 
 :::note
@@ -98,7 +99,7 @@ This is not the table body but spans the entire tooltip.
 ### `footer`
 - Type: <code>footer: 'default' | 'none' | ComponentType\<\{ items: TooltipValue\<D, SI\>[]; header: PointerValue\<D\> | null \}\></code>
 
-Custom footer for tooltip. Ignored when used with `customTooltip`.
+Custom footer for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
 
 :::note
 This is not the table footers but spans the entire tooltip.

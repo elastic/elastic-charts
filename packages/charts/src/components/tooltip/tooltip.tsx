@@ -234,6 +234,48 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
   const headerBottomDividerVisibility = hasHeader && (hasBody || hasFooter);
   const bodyBottomDividerVisibility = hasBody && hasFooter;
 
+  const defaultTooltip = (
+    <TooltipWrapper
+      actions={info.disableActions || !canPinTooltip ? [] : actions}
+      actionPrompt={actionPrompt}
+      pinningPrompt={pinningPrompt}
+      selectionPrompt={selectionPrompt}
+      actionsLoading={actionsLoading}
+      noActionsLoaded={noActionsLoaded}
+    >
+      {TooltipCustomHeader === 'none' ? null : TooltipCustomHeader === 'default' ? (
+        <TooltipHeader header={info.header} formatter={headerFormatter} />
+      ) : (
+        <TooltipHeader>
+          <TooltipCustomHeader items={info.values} header={info.header} />
+        </TooltipHeader>
+      )}
+
+      {headerBottomDividerVisibility && <TooltipDivider />}
+
+      {TooltipCustomBody === 'none' ? null : TooltipCustomBody === 'default' ? (
+        <TooltipTable
+          columns={columns}
+          items={info.values}
+          pinned={pinned}
+          onSelect={toggleSelectedTooltipItem}
+          selected={selected}
+          maxHeight={computeTableMaxHeight(pinned, columns, tooltipTheme.maxTableHeight, maxVisibleTooltipItems)}
+        />
+      ) : (
+        <TooltipCustomBody items={info.values} header={info.header} />
+      )}
+
+      {bodyBottomDividerVisibility && <TooltipDivider />}
+
+      {TooltipCustomFooter === 'default' || TooltipCustomFooter === 'none' ? null : (
+        <TooltipFooter>
+          <TooltipCustomFooter items={info.values} header={info.header} />
+        </TooltipFooter>
+      )}
+    </TooltipWrapper>
+  );
+
   return (
     <TooltipPortal
       scope="MainTooltip"
@@ -273,52 +315,10 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
               toggleSelected={toggleSelectedTooltipItem}
               headerFormatter={headerFormatter}
               backgroundColor={backgroundColor}
+              defaultTooltip={defaultTooltip}
             />
           ) : (
-            <TooltipWrapper
-              actions={info.disableActions || !canPinTooltip ? [] : actions}
-              actionPrompt={actionPrompt}
-              pinningPrompt={pinningPrompt}
-              selectionPrompt={selectionPrompt}
-              actionsLoading={actionsLoading}
-              noActionsLoaded={noActionsLoaded}
-            >
-              {TooltipCustomHeader === 'none' ? null : TooltipCustomHeader === 'default' ? (
-                <TooltipHeader header={info.header} formatter={headerFormatter} />
-              ) : (
-                <TooltipHeader>
-                  <TooltipCustomHeader items={info.values} header={info.header} />
-                </TooltipHeader>
-              )}
-
-              {headerBottomDividerVisibility && <TooltipDivider />}
-
-              {TooltipCustomBody === 'none' ? null : TooltipCustomBody === 'default' ? (
-                <TooltipTable
-                  columns={columns}
-                  items={info.values}
-                  pinned={pinned}
-                  onSelect={toggleSelectedTooltipItem}
-                  selected={selected}
-                  maxHeight={computeTableMaxHeight(
-                    pinned,
-                    columns,
-                    tooltipTheme.maxTableHeight,
-                    maxVisibleTooltipItems,
-                  )}
-                />
-              ) : (
-                <TooltipCustomBody items={info.values} header={info.header} />
-              )}
-
-              {bodyBottomDividerVisibility && <TooltipDivider />}
-
-              {TooltipCustomFooter === 'default' || TooltipCustomFooter === 'none' ? null : (
-                <TooltipFooter>
-                  <TooltipCustomFooter items={info.values} header={info.header} />
-                </TooltipFooter>
-              )}
-            </TooltipWrapper>
+            defaultTooltip
           )}
         </div>
       </TooltipProvider>

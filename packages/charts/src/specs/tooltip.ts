@@ -169,7 +169,8 @@ export interface TooltipSpec<D extends BaseDatum = Datum, SI extends SeriesIdent
   unit?: string;
 
   /**
-   * Render custom tooltip given header and values
+   * Render custom tooltip given header and values.
+   * Return the `defaultTooltip` prop to render the default tooltip, for example only for some values.
    */
   customTooltip?: CustomTooltip<D, SI>;
 
@@ -186,18 +187,18 @@ export interface TooltipSpec<D extends BaseDatum = Datum, SI extends SeriesIdent
   showNullValues: boolean;
 
   /**
-   * Custom header for tooltip. Ignored when used with `customTooltip`.
+   * Custom header for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
    * Note: This is not the table headers but spans the entire tooltip.
    */
   header: 'default' | 'none' | ComponentType<{ items: TooltipValue<D, SI>[]; header: PointerValue<D> | null }>;
 
   /**
-   * Custom body for tooltip. Ignored when used with `customTooltip`.
+   * Custom body for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
    * Note: This is not the table body but spans the entire tooltip.
    */
   body: 'default' | 'none' | ComponentType<{ items: TooltipValue<D, SI>[]; header: PointerValue<D> | null }>;
   /**
-   * Custom footer for tooltip. Ignored when used with `customTooltip`.
+   * Custom footer for tooltip. Only applied to the default tooltip, which a `customTooltip` can render through its `defaultTooltip` prop.
    * Note: This is not the table footers but spans the entire tooltip.
    */
   footer: 'default' | 'none' | ComponentType<{ items: TooltipValue<D, SI>[]; header: PointerValue<D> | null }>;

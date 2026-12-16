@@ -13,6 +13,7 @@ import { Provider } from 'react-redux';
 
 import { TooltipTableBody } from './components/tooltip_table_body';
 import { Tooltip } from './tooltip';
+import type { CustomTooltip } from './types';
 import { getTooltipInfoSelector } from '../../chart_types/xy_chart/state/selectors/get_tooltip_values_highlighted_geoms';
 import { MockGlobalSpec, MockSeriesSpec } from '../../mocks/specs/specs';
 import { MockStore } from '../../mocks/store/store';
@@ -104,6 +105,48 @@ describe('xy tooltip hover sizing', () => {
     expect(narrowTooltip.getBoundingClientRect().width).toBeLessThan(wideWidth);
     expect(narrowTooltip.style.minWidth).toBe('');
   });
+});
+
+it('lets a custom tooltip fall back to the default tooltip for some values', () => {
+  const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'xy-tooltip');
+  const customTooltip: CustomTooltip = ({ values, defaultTooltip }) =>
+    values.some(({ value }) => value > 2) ? <div>large value</div> : defaultTooltip;
+  MockStore.addSpecs(
+    [
+      MockGlobalSpec.settingsNoMargins(),
+      MockGlobalSpec.tooltip({ customTooltip }),
+      MockSeriesSpec.bar({
+        data: [
+          { x: 'small', y: 1 },
+          { x: 'large', y: 5 },
+        ],
+        xScaleType: ScaleType.Ordinal,
+      }),
+    ],
+    store,
+  );
+  const chartRef = createRef<HTMLDivElement>();
+  render(
+    <Provider store={store}>
+      <div ref={chartRef} />
+      <Tooltip getChartContainerRef={() => chartRef} />
+    </Provider>,
+  );
+  const hover = (x: number) =>
+    act(() => {
+      store.dispatch(onPointerMove({ position: { x, y: 150 }, time: x }));
+    });
+
+  hover(220);
+  expect(screen.getByText('large value')).toBeInTheDocument();
+  expect(screen.queryByRole('row')).toBeNull();
+
+  hover(80);
+  expect(screen.queryByText('large value')).toBeNull();
+  expect(screen.getByTestId('echTooltip')).toHaveTextContent('small');
+  expect(screen.getAllByRole('row')).toHaveLength(1);
+
+  document.querySelectorAll('.echTooltipPortal, .echAnchorMainTooltip__xy-tooltip').forEach((node) => node.remove());
 });
 
 it('preserves focus in a custom cell when a preceding tooltip row disappears', () => {

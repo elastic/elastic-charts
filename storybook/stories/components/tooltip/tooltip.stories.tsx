@@ -17,6 +17,7 @@ export { Example as CartesianCharts } from './10_cartesian_chart.story';
 export { Example as PartitionCharts } from './11_partition_chart.story';
 export { Example as HeatmapChart } from './12_heatmap.story';
 export { Example as Flamegraph } from './13_flamegraph.story';
+export { Example as CustomTooltipFallback } from './14_custom_tooltip_fallback.story';
 
 export default {
   title: 'Components/Tooltip',
