@@ -13,7 +13,7 @@ A Sankey is a likely extension. Some of the code is written with that in mind, m
 | **graph** | The nodes and the links between them | Built from the rows by the transform |
 | **depth** | The position of a node along the flow, starting at 0 | The index of the step. The funnel API uses step |
 | **value** | The size of a node or a link | The row value, or the amount lost |
-| **category** | What a node counts. Nodes of a category share a default color | `retained` or `dropped` |
+| **series** | What a node counts. Nodes of a series share a label and a default color | `retained` or `dropped` |
 | **percentage** | The value of a node as a ratio of a reference value | `percentage.prev` and `percentage.first` |
 
 - `percentage.prev` is relative to the `retained` value at the previous depth. The first depth is its own reference.
@@ -40,7 +40,7 @@ The selectors in `state/` are funnel-specific for now: they read the `Funnel` sp
 Shared, in `types.ts`:
 
 ```ts
-interface FlowNode { id: string; depth: number; value: number; label: string; category: string; datum: Datum }
+interface FlowNode { id: string; depth: number; value: number; label: string; series: string; datum: Datum }
 interface FlowLink { source: string; target: string; value: number }
 interface FlowGraph<N extends FlowNode = FlowNode> { nodes: N[]; links: FlowLink[] }
 
@@ -58,17 +58,19 @@ Funnel only, in `funnel/types.ts`:
 
 ```ts
 interface FunnelNode extends FlowNode {
-  category: 'retained' | 'dropped'; // narrows the category of FlowNode
+  series: 'retained' | 'dropped'; // narrows the series of FlowNode
   percentage: { prev: number; first: number };
   index: number; // the index of `datum` in the spec `data`
 }
 ```
 
-Every node has a `category`, and it decides the default color of the node. It does not decide stacking: the nodes of a depth stack in the order the graph lists them.
+Every node has a `series`, and it decides the label and the default color of the node. It does not decide stacking: the nodes of a depth stack in the order the graph lists them.
+
+"Series" is the word the rest of the library uses for this: a set of values across the steps that shares a label and a color, like the series of a stacked bar chart. A step is the category, in the library's sense. Whether a Sankey node would call its group a series is not clear yet.
 
 ## The funnel transform
 
-`funnelTransform({ data, labelAccessor, valueAccessor, stepAccessor?, stepOrder? }, locale?)` turns rows into a `FlowGraph<FunnelNode>`. For the values 2500, 630, 351:
+`funnelTransform({ data, stepAccessor, valueAccessor, stepLabel?, stepOrder? }, locale?)` turns rows into a `FlowGraph<FunnelNode>`. For the values 2500, 630, 351:
 
 ```
 depth 0                depth 1                depth 2
@@ -80,7 +82,8 @@ retained 2500 ──630──► retained 630 ──351──►  retained 351
 - Each row gives one `retained` node holding the row value.
 - From the second row on, a `dropped` node holds `previous - current`. It is left out when that is not above 0.
 - Each pair of adjacent `retained` nodes gets one link with the value `min(previous, current)`.
-- Both nodes of a row carry the label of the row. `category` tells them apart.
+- `stepAccessor` reads the key of a row, which is what identifies its step. The label of the step is that key as a string, or what `stepLabel(key, datum)` returns.
+- Both nodes of a row carry the label of the step. `series` tells them apart.
 - Nodes are listed by depth, `retained` before `dropped`. That is the stacking order: `retained` sits against the aligned edge.
 - A value that is not a positive finite number counts as 0. That includes numeric strings.
 
@@ -89,13 +92,13 @@ The order of the steps is not cosmetic: the first step is the reference of every
 - `stepOrder` is `dataIndex` by default, which keeps the rows as given.
 - Any other `Predicate` sorts the rows by the key `stepAccessor` reads, through `getPredicateFn` and the chart locale, like the other chart types. The sort is stable.
 - A list of keys keeps the rows whose key it lists, in its order, and leaves out the others. A key no row has is skipped, since there would be no row to give its node a `datum`. Keys match strictly: `1` is not `'1'`.
-- `stepAccessor` defaults to `labelAccessor`, so a list can name the steps by their labels.
+- The order only ever looks at the key, never at the label.
 
 The step order can differ from `data`, which is why a node carries its own `datum` and `index`: `depth` says where a node is in the funnel, not where its row is in `data`.
 
 ## The funnel layout
 
-`layoutFunnel(graph, area, { orientation, align, extraGap }, style)` positions the graph within `area` and returns a `FlowLayout`. `orientation` and `align` come from the spec, and `style` is the part of the flow theme the layout reads.
+`layoutFunnel(graph, area, { orientation, align, extraGap }, style)` positions the graph within `area` and returns a `FlowLayout`. `orientation` comes from the `Settings` `rotation` (0 is horizontal, 90 is vertical), `align` comes from the spec, and `style` is the part of the flow theme the layout reads.
 
 The layout works along a depth axis (the direction of the flow) and a value axis, and maps them to screen x and y at the end, so the steps after it don't need to know the orientation.
 
@@ -119,7 +122,7 @@ Nodes stack away from the aligned edge, so the first node of a depth (`retained`
 - One value scale is shared by all depths
 - `style.nodeGap` keeps stacked nodes apart. It takes room from the value axis
 - A link joins the facing sides of its two nodes and spans the full extent of each, which is what makes it taper.
-- The layout reads only the fields of `FlowNode`, not `category` or `percentage`.
+- The layout reads `id`, `depth` and `value` of a node, not its `series` or `percentage`.
 
 The two scales are not specific to a funnel, and live in `layout/`, where another flow could use them:
 
@@ -141,13 +144,15 @@ The two scales are not specific to a funnel, and live in `layout/`, where anothe
 | Prop | Meaning |
 | --- | --- |
 | `data` | The steps of the funnel |
-| `labelAccessor`, `valueAccessor` | The label and the value of a row |
-| `stepAccessor` | Optional. Reads the step key of a row. Defaults to `labelAccessor` |
+| `stepAccessor`, `valueAccessor` | The step key and the value of a row |
+| `stepLabel` | Optional. `(key, datum) => string`, the label of a step. Defaults to the key as a string |
 | `stepOrder` | Optional. A `Predicate` (`dataIndex` by default), or a list of step keys |
-| `orientation` | `horizontal` (default) or `vertical` |
 | `align` | `start` (default) or `end` |
 | `color` | Optional. `(node, datum) => Color \| undefined` |
-| `valueFormatter` | Optional. Formats the value a label shows. Defaults to `String` |
+| `seriesLabels` | Optional. The label of each series in the tooltip and the screen reader text. Defaults to `Retained` and `Dropped` |
+| `valueFormatter` | Optional. Formats a value where the chart shows it: the labels, the tooltip and the screen reader text. Defaults to `String` |
+
+The direction of the flow is the `Settings` `rotation`.
 
 `theme.flow` (`theme.ts`) holds the style. Most of it is written to be generic, and the parts only a funnel reads are under `theme.flow.funnel`:
 
@@ -156,20 +161,19 @@ The two scales are not specific to a funnel, and live in `layout/`, where anothe
 | `stepPadding` | `{ inner, outer }`, read by the layout |
 | `stepBandwidth` | Optional. Fixes the width of a band in pixels |
 | `nodeGap` | The gap between stacked nodes, in pixels |
-| `node` | How a node is painted: `fill`, `stroke` and `strokeWidth` (0 by default) |
+| `node` | How a node is painted: `fill`, `stroke` and `strokeWidth` (0 by default). In a funnel, the `retained` nodes |
 | `link` | How a link is painted: `fill`, `stroke`, `strokeWidth` (0 by default) and `opacity`, stroke included |
 | `label` | `visible`, the base font (bold, for the name), `fontSize`, `padding`, and `valueFont`, what the value line changes about the base font |
-| `funnel.nodeColors` | The default color of a node, by its category |
+| `funnel.dropped` | What a `dropped` node changes about `node`: any of its settings, and by default only the `fill` |
 | `funnel.percentage` | `visible`, the `reference` (`first` or `prev`), and a `textColor` that can be `Adaptive` |
 
 `stepPadding` and `stepBandwidth` fit the band layout of the funnel. A Sankey might want something different there, like a node width, but that's not decided.
 
-The color of a node and the way it is painted are kept separate, as they are for a series of the XY chart:
+A node has one color, resolved in (`getNodeStyles`).
 
-- The **color** of a node is what `color` returns for it. When that is `undefined`, or there is no `color`, it is `theme.flow.funnel.nodeColors[node.category]`. This is where a palette goes: `color` sees `node.depth`, `node.percentage` and the row.
-- The **paint** of a node is `theme.flow.node`, which doesn't know about categories or data. `ColorVariant.Series` stands for the color of the node, and `ColorVariant.None` for no paint. The default is a `Series` fill and no stroke: stacked nodes are kept apart by `nodeGap`, not by an outline.
-
-The same goes for links, where `ColorVariant.Series` is a gradient along the flow from the color of the source node to the color of the target node. A `Color` gives every link the same flat paint.
+- It is what `color` returns for the node. This is where a palette goes: `color` sees `node.depth`, `node.percentage` and the row.
+- When that is `undefined`, or there is no `color`, it is the `fill` of the theme: `theme.flow.node.fill` for a `retained` node, `theme.flow.funnel.dropped.fill` for a `dropped` one.
+For a link, `ColorVariant.Series` is a gradient along the flow from the color of the source node to the color of the target node. A `Color` gives every link the same flat paint.
 
 ## Drawing
 
@@ -184,6 +188,6 @@ The same goes for links, where `ColorVariant.Series` is a gradient along the flo
 - **The funnel goes through a generic graph.** Rows become nodes and links first, and the layout, labels and drawing work from that. It costs a bit of indirection for a chart this simple, but it keeps the drawing generic and leaves room for other flows.
 - **Links taper.** A link runs from the full extent of one `retained` node to the full extent of the next, which gives the funnel its shape.
 - **There is no link into a `dropped` node.** The taper already shows the loss, and the `dropped` node sits right next to the `retained` one, so that link would have nothing to draw.
-- **Links are decorative.** Only nodes are meant to be picked, so only nodes would have tooltips and events.
+- **Screen readers get a table.** A step and its series are rows and columns, so a table lets a reader move along a step or down a series.
 - **`align` is named in reading order**, not along the value axis: `start` is the top or the left of the chart, whatever the orientation.
 - **A horizontal label follows its depth, a vertical one heads it.** In a vertical funnel, horizontal text reads naturally above what it describes. In a horizontal funnel, the gap after a depth is where its flow goes, so the label follows.

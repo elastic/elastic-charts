@@ -985,6 +985,10 @@ export interface DebugState {
     bars?: DebugStateBar[];
     // (undocumented)
     bullet?: BulletDebugState;
+    // Warning: (ae-incompatible-release-tags) The symbol "flow" is marked as @public, but its signature references "FlowDebugState" which is marked as @alpha
+    //
+    // (undocumented)
+    flow?: FlowDebugState;
     // Warning: (ae-forgotten-export) The symbol "HeatmapDebugState" needs to be exported by the entry point index.d.ts
     //
     // (undocumented)
@@ -1191,13 +1195,17 @@ export interface DomainRange {
     minInterval?: number;
 }
 
+// Warning: (ae-incompatible-release-tags) The symbol "ElementClickListener" is marked as @public, but its signature references "FunnelElementEvent" which is marked as @alpha
+//
 // @public
-export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>, options?: {
+export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>, options?: {
     keyPressed: KeyPressed;
 }) => void;
 
+// Warning: (ae-incompatible-release-tags) The symbol "ElementOverListener" is marked as @public, but its signature references "FunnelElementEvent" which is marked as @alpha
+//
 // @public (undocumented)
-export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>) => void;
+export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>) => void;
 
 // @public (undocumented)
 export const entryKey: (input: ArrayEntry) => string;
@@ -1339,6 +1347,34 @@ export interface FlameSpec<D extends BaseDatum = Datum> extends Spec, LegacyAnim
     valueGetter: (datumIndex: number) => number;
 }
 
+// @alpha (undocumented)
+export interface FlowDebugState {
+    // (undocumented)
+    nodes: FlowDebugStateNode[];
+}
+
+// @alpha
+export interface FlowDebugStateNode {
+    // (undocumented)
+    color: string;
+    // (undocumented)
+    depth: number;
+    // (undocumented)
+    height: Pixels;
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    series: string;
+    // (undocumented)
+    value: number;
+    // (undocumented)
+    width: Pixels;
+    // (undocumented)
+    x: Pixels;
+    // (undocumented)
+    y: Pixels;
+}
+
 // @alpha
 export interface FlowLabelStyle extends Font {
     // (undocumented)
@@ -1353,19 +1389,17 @@ export interface FlowLabelStyle extends Font {
 // @alpha
 export interface FlowLinkStyle {
     // (undocumented)
-    fill: Color | ColorVariant;
+    fill: Color | typeof ColorVariant.Series;
     // (undocumented)
     opacity: Ratio;
     // (undocumented)
-    stroke: Color | ColorVariant;
+    stroke: Color | typeof ColorVariant.Series;
     // (undocumented)
     strokeWidth: number;
 }
 
 // @alpha
 export interface FlowNode {
-    // (undocumented)
-    category: string;
     // (undocumented)
     datum: Datum;
     // (undocumented)
@@ -1375,15 +1409,17 @@ export interface FlowNode {
     // (undocumented)
     label: string;
     // (undocumented)
+    series: string;
+    // (undocumented)
     value: number;
 }
 
 // @alpha
 export interface FlowNodeStyle {
     // (undocumented)
-    fill: Color | ColorVariant;
+    fill: Color;
     // (undocumented)
-    stroke: Color | ColorVariant;
+    stroke: Color;
     // (undocumented)
     strokeWidth: number;
 }
@@ -1449,24 +1485,21 @@ export const FunnelAlign: Readonly<{
 export type FunnelAlign = $Values<typeof FunnelAlign>;
 
 // @alpha
-export const FunnelCategory: Readonly<{
-    Retained: "retained";
-    Dropped: "dropped";
-}>;
-
-// @alpha
-export type FunnelCategory = $Values<typeof FunnelCategory>;
-
-// @alpha
 export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode, datum: D) => Color | undefined;
 
 // @alpha
+export type FunnelElementEvent = {
+    type: 'funnelElementEvent';
+    node: FunnelNode;
+};
+
+// @alpha
 export interface FunnelNode extends FlowNode {
-    // (undocumented)
-    category: FunnelCategory;
     index: number;
     // (undocumented)
     percentage: FunnelPercentage;
+    // (undocumented)
+    series: FunnelSeries;
 }
 
 // @alpha
@@ -1488,6 +1521,15 @@ export interface FunnelPercentageStyle {
 export type FunnelProps = ComponentProps<typeof Funnel>;
 
 // @alpha
+export const FunnelSeries: Readonly<{
+    Retained: "retained";
+    Dropped: "dropped";
+}>;
+
+// @alpha
+export type FunnelSeries = $Values<typeof FunnelSeries>;
+
+// @alpha
 export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     align: FunnelAlign;
     // (undocumented)
@@ -1496,21 +1538,20 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     color?: FunnelColorAccessor<D>;
     // (undocumented)
     data: D[];
-    // (undocumented)
-    labelAccessor: Accessor<D> | AccessorFn<D>;
-    orientation: LayoutDirection;
+    seriesLabels?: Partial<Record<FunnelSeries, string>>;
     // (undocumented)
     specType: typeof SpecType.Series;
-    stepAccessor?: Accessor<D> | AccessorFn<D>;
+    stepAccessor: Accessor<D> | AccessorFn<D>;
+    stepLabel?: (step: string | number, datum: D) => string;
     stepOrder?: Predicate | Array<string | number>;
     // (undocumented)
     valueAccessor: Accessor<D> | AccessorFn<D>;
-    valueFormatter?: ValueFormatter;
+    valueFormatter: ValueFormatter;
 }
 
 // @alpha
 export interface FunnelStyle {
-    nodeColors: Record<FunnelCategory, Color>;
+    dropped: Partial<FlowNodeStyle>;
     percentage: FunnelPercentageStyle;
 }
 
@@ -1965,6 +2006,9 @@ export const INPUT_KEY = "inputIndex";
 
 // @public
 export type IsAny<T, True, False = never> = True | False extends (T extends never ? True : False) ? True : False;
+
+// @alpha
+export function isFunnelElementEvent(e: Parameters<ElementClickListener>[0][0]): e is FunnelElementEvent;
 
 // @public
 export function isMetricElementEvent(e: Parameters<ElementClickListener>[0][0]): e is MetricElementEvent;
