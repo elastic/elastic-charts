@@ -7,7 +7,7 @@
  */
 
 import type { RefObject } from 'react';
-import React from 'react';
+import React, { useCallback } from 'react';
 import { connect } from 'react-redux';
 
 import type { FlowRenderProps } from './render_flow';
@@ -42,44 +42,48 @@ interface ReactiveChartOwnProps {
 
 type Props = ReactiveChartStateProps & DispatchProps & ReactiveChartOwnProps;
 
-class Component extends React.Component<Props> {
-  static displayName = 'Flow';
+const Component = (props: Props) => {
+  const {
+    chartContainerDimensions: { width, height },
+    forwardStageRef,
+    a11ySettings,
+    renderer,
+    devicePixelRatio,
+    chartId,
+    dispatch,
+    layout,
+    nodeStyles,
+    labels,
+    linkStyle,
+    background,
+  } = props;
+  const paint = useCallback(
+    (painter: Painter) => renderFlow(painter, { layout, nodeStyles, labels, linkStyle, background }),
+    [layout, nodeStyles, labels, linkStyle, background],
+  );
+  const onRendered = useCallback(() => dispatch(onChartRendered()), [dispatch]);
 
-  private paint = (painter: Painter) => {
-    renderFlow(painter, this.props);
-  };
-
-  render() {
-    const {
-      chartContainerDimensions: { width, height },
-      forwardStageRef,
-      a11ySettings,
-      renderer,
-      devicePixelRatio,
-      chartId,
-      dispatch,
-    } = this.props;
-    if (width === 0 || height === 0) {
-      return null;
-    }
-    return (
-      <figure aria-labelledby={a11ySettings.labelId} aria-describedby={a11ySettings.descriptionId}>
-        <Stage
-          renderer={renderer}
-          width={width}
-          height={height}
-          devicePixelRatio={devicePixelRatio}
-          idPrefix={`${chartId}-flow`}
-          forwardStageRef={forwardStageRef}
-          paint={this.paint}
-          onRendered={() => dispatch(onChartRendered())}
-        />
-        <ScreenReaderSummary />
-        <ScreenReaderFunnelTable />
-      </figure>
-    );
+  if (width === 0 || height === 0) {
+    return null;
   }
-}
+  return (
+    <figure aria-labelledby={a11ySettings.labelId} aria-describedby={a11ySettings.descriptionId}>
+      <Stage
+        renderer={renderer}
+        width={width}
+        height={height}
+        devicePixelRatio={devicePixelRatio}
+        idPrefix={`${chartId}-flow`}
+        forwardStageRef={forwardStageRef}
+        paint={paint}
+        onRendered={onRendered}
+      />
+      <ScreenReaderSummary />
+      <ScreenReaderFunnelTable />
+    </figure>
+  );
+};
+Component.displayName = 'Flow';
 
 const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
   const theme = getChartThemeSelector(state);
