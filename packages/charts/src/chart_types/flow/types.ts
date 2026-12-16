@@ -9,7 +9,8 @@
 import type { FlowStyle } from './theme';
 import type { Rectangle } from '../../common/geometry';
 import type { Font } from '../../common/text_utils';
-import type { Datum } from '../../utils/common';
+import type { Datum, LayoutDirection } from '../../utils/common';
+import type { Dimensions } from '../../utils/dimensions';
 import type { Point } from '../../utils/point';
 
 /**
@@ -21,7 +22,7 @@ export interface FlowNode {
   depth: number;
   value: number;
   label: string;
-  category: string;
+  series: string;
   datum: Datum;
 }
 
@@ -83,6 +84,12 @@ export interface FlowLinkGeometry {
 export interface FlowLayout<N extends FlowNode = FlowNode> {
   nodes: FlowNodeGeometry<N>[];
   links: FlowLinkGeometry[];
+}
+
+/** @internal */
+export interface FlowChartLayout<N extends FlowNode = FlowNode> extends FlowLayout<N> {
+  orientation: LayoutDirection;
+  area: Dimensions;
 }
 
 /**

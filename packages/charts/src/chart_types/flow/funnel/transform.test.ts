@@ -12,7 +12,7 @@ import { funnelTransform } from './transform';
 type Row = { step: string; count: unknown };
 
 const rows = (...counts: unknown[]): Row[] => counts.map((count, i) => ({ step: `step ${i}`, count }));
-const accessors = { labelAccessor: 'step', valueAccessor: 'count' } as const;
+const accessors = { stepAccessor: 'step', valueAccessor: 'count' } as const;
 const transform = (...counts: unknown[]) => funnelTransform({ data: rows(...counts), ...accessors });
 
 describe('funnelTransform', () => {
@@ -26,7 +26,7 @@ describe('funnelTransform', () => {
         depth: 0,
         label: 'step 0',
         value: 2500,
-        category: 'retained',
+        series: 'retained',
         percentage: { prev: 1, first: 1 },
         datum: data[0],
         index: 0,
@@ -36,7 +36,7 @@ describe('funnelTransform', () => {
         depth: 1,
         label: 'step 1',
         value: 630,
-        category: 'retained',
+        series: 'retained',
         percentage: { prev: 630 / 2500, first: 630 / 2500 },
         datum: data[1],
         index: 1,
@@ -46,7 +46,7 @@ describe('funnelTransform', () => {
         depth: 1,
         label: 'step 1',
         value: 1870,
-        category: 'dropped',
+        series: 'dropped',
         percentage: { prev: 1870 / 2500, first: 1870 / 2500 },
         datum: data[1],
         index: 1,
@@ -56,7 +56,7 @@ describe('funnelTransform', () => {
         depth: 2,
         label: 'step 2',
         value: 351,
-        category: 'retained',
+        series: 'retained',
         percentage: { prev: 351 / 630, first: 351 / 2500 },
         datum: data[2],
         index: 2,
@@ -66,7 +66,7 @@ describe('funnelTransform', () => {
         depth: 2,
         label: 'step 2',
         value: 279,
-        category: 'dropped',
+        series: 'dropped',
         percentage: { prev: 279 / 630, first: 279 / 2500 },
         datum: data[2],
         index: 2,
@@ -76,7 +76,7 @@ describe('funnelTransform', () => {
         depth: 3,
         label: 'step 3',
         value: 351,
-        category: 'retained',
+        series: 'retained',
         percentage: { prev: 1, first: 351 / 2500 },
         datum: data[3],
         index: 3,
@@ -159,7 +159,7 @@ describe('funnelTransform', () => {
         depth: 0,
         label: 'step 0',
         value: 42,
-        category: 'retained',
+        series: 'retained',
         percentage: { prev: 1, first: 1 },
         datum: data[0],
         index: 0,
@@ -182,7 +182,7 @@ describe('funnelTransform', () => {
   it('should accept accessor functions and array rows', () => {
     const byFunction = funnelTransform({
       data: rows(10, 4),
-      labelAccessor: ({ step }) => step.toUpperCase(),
+      stepAccessor: ({ step }) => step.toUpperCase(),
       valueAccessor: ({ count }) => Number(count) * 2,
     });
     expect(byFunction.nodes.map(({ label, value }) => [label, value])).toEqual([
@@ -196,7 +196,7 @@ describe('funnelTransform', () => {
         ['visits', 10],
         ['orders', 4],
       ],
-      labelAccessor: 0,
+      stepAccessor: 0,
       valueAccessor: 1,
     });
     expect(byIndex.nodes.map(({ label, value }) => [label, value])).toEqual([
@@ -206,7 +206,17 @@ describe('funnelTransform', () => {
     ]);
   });
 
-  it('should give unique ids to rows that share a label and turn any label into a string', () => {
+  it('should label a step from its key and its row with stepLabel', () => {
+    const { nodes } = funnelTransform({
+      data: rows(10, 4),
+      ...accessors,
+      stepLabel: (step, { count }) => `${step} (${count})`,
+    });
+
+    expect(nodes.map(({ label }) => label)).toEqual(['step 0 (10)', 'step 1 (4)', 'step 1 (4)']);
+  });
+
+  it('should give unique ids to rows that share a step and label a step with its key as a string', () => {
     const { nodes } = funnelTransform({
       data: [
         { step: 'Any event', count: 9 },
@@ -218,7 +228,7 @@ describe('funnelTransform', () => {
     });
 
     expect(new Set(nodes.map(({ id }) => id)).size).toBe(nodes.length);
-    expect(nodes.filter(({ category }) => category === 'retained').map(({ label }) => label)).toEqual([
+    expect(nodes.filter(({ series }) => series === 'retained').map(({ label }) => label)).toEqual([
       'Any event',
       'Any event',
       '404',
@@ -234,12 +244,13 @@ describe('stepOrder', () => {
     { stage: 1, step: 'Signed up', count: 40 },
   ];
   type Stage = (typeof shuffled)[number];
-  const graph = (steps: Pick<FunnelSpec<Stage>, 'stepAccessor' | 'stepOrder'>, data: Stage[] = shuffled) =>
-    funnelTransform({ data, ...accessors, ...steps });
+  // the steps are keyed by their name unless a test says otherwise, and always labeled with it
+  const graph = (steps: Partial<Pick<FunnelSpec<Stage>, 'stepAccessor' | 'stepOrder'>>, data: Stage[] = shuffled) =>
+    funnelTransform({ data, ...accessors, stepLabel: (_, { step }) => step, ...steps });
   const retainedLabels = ({ nodes }: ReturnType<typeof funnelTransform>) =>
-    nodes.filter(({ category }) => category === 'retained').map(({ label }) => label);
+    nodes.filter(({ series }) => series === 'retained').map(({ label }) => label);
 
-  it('should keep the rows as given by default, even with a step accessor', () => {
+  it('should keep the rows as given by default, whatever the step accessor', () => {
     expect(retainedLabels(graph({}))).toEqual(['Paid', 'Visited', 'Signed up']);
     expect(retainedLabels(graph({ stepAccessor: 'stage' }))).toEqual(['Paid', 'Visited', 'Signed up']);
   });
@@ -264,12 +275,12 @@ describe('stepOrder', () => {
     const { nodes } = graph({ stepAccessor: 'stage', stepOrder: 'numAsc' });
 
     expect(nodes[0]).toMatchObject({ label: 'Visited', percentage: { first: 1 } });
-    expect(nodes.find(({ label, category }) => label === 'Paid' && category === 'retained')).toMatchObject({
+    expect(nodes.find(({ label, series }) => label === 'Paid' && series === 'retained')).toMatchObject({
       percentage: { first: 0.1 },
     });
   });
 
-  it('should sort the rows by the label with an alphabetical predicate', () => {
+  it('should sort the rows by a text key with an alphabetical predicate', () => {
     expect(retainedLabels(graph({ stepOrder: 'alphaAsc' }))).toEqual(['Paid', 'Signed up', 'Visited']);
     expect(retainedLabels(graph({ stepOrder: 'alphaDesc' }))).toEqual(['Visited', 'Signed up', 'Paid']);
   });
@@ -283,7 +294,7 @@ describe('stepOrder', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: 'numAsc' }, ties))).toEqual(['a', 'b', 'c']);
   });
 
-  it('should order the rows by a list of labels without a step accessor', () => {
+  it('should order the rows by a list of step keys', () => {
     const order = ['Visited', 'Signed up', 'Paid'];
     expect(retainedLabels(graph({ stepOrder: order }))).toEqual(order);
   });

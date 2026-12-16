@@ -8,16 +8,25 @@
 
 import { getFunnelSpec } from './get_funnel_spec';
 import { getGraph } from './get_graph';
-import type { Color } from '../../../../common/colors';
+import { Colors } from '../../../../common/colors';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
+import { funnelNodeStyles } from '../../funnel/styles';
+import type { FlowNodeStyle } from '../../theme';
 
-/**
- * The color of each node, by node id: the one the spec gives it, or else the one the theme gives its category
- * @internal
- */
-export const getNodeColors = createCustomCachedSelector(
+const NO_PAINT: FlowNodeStyle = {
+  fill: Colors.Transparent.keyword,
+  stroke: Colors.Transparent.keyword,
+  strokeWidth: 0,
+};
+
+/** @internal */
+export const styleOf = (nodeStyles: Map<string, FlowNodeStyle>, id: string): FlowNodeStyle =>
+  nodeStyles.get(id) ?? NO_PAINT;
+
+/** @internal */
+export const getNodeStyles = createCustomCachedSelector(
   [getGraph, getFunnelSpec, getChartThemeSelector],
-  ({ nodes }, spec, { flow }): Map<string, Color> =>
-    new Map(nodes.map((node) => [node.id, spec?.color?.(node, node.datum) ?? flow.funnel.nodeColors[node.category]])),
+  ({ nodes }, spec, { flow }): Map<string, FlowNodeStyle> =>
+    funnelNodeStyles(nodes, flow.node, flow.funnel, spec?.color),
 );

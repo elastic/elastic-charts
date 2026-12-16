@@ -7,10 +7,12 @@
  */
 
 import { euiPaletteCool } from '@elastic/eui';
+import { action } from '@storybook/addon-actions';
 import { boolean, number, select } from '@storybook/addon-knobs';
 import React from 'react';
 
-import { Chart, Funnel, FunnelAlign, FunnelCategory, LayoutDirection, Settings } from '@elastic/charts';
+import type { Rotation } from '@elastic/charts';
+import { Chart, Funnel, FunnelAlign, FunnelSeries, Settings } from '@elastic/charts';
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
@@ -29,7 +31,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const baseTheme = useBaseTheme();
   const { vizColors } = baseTheme.colors;
 
-  const orientation = customKnobs.fromEnum('orientation', LayoutDirection, LayoutDirection.Horizontal);
+  const rotation = select<Rotation>('rotation', { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 }, 0);
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
@@ -59,6 +61,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
     <Chart title={title} description={description}>
       <Settings
         baseTheme={baseTheme}
+        rotation={rotation}
         theme={{
           flow: {
             stepPadding: { inner, outer },
@@ -69,20 +72,22 @@ export const Example: ChartsStory = (_, { title, description }) => {
             funnel: { percentage: { visible: percentageVisible, reference: percentageReference } },
           },
         }}
+        onElementClick={action('onElementClick')}
+        onElementOver={action('onElementOver')}
+        onElementOut={action('onElementOut')}
       />
       <Funnel
         id="funnel"
         data={data}
-        labelAccessor="step"
+        stepAccessor="step"
         valueAccessor="count"
         valueFormatter={(value) => value.toLocaleString('en-US')}
-        orientation={orientation}
         align={align}
         color={
           colorBy === 'theme'
             ? undefined
             : (node) => {
-                if (node.category !== FunnelCategory.Retained) return undefined;
+                if (node.series !== FunnelSeries.Retained) return undefined;
                 return colorBy === 'categorical' ? vizColors[node.depth % vizColors.length] : sequential[node.depth];
               }
         }
@@ -92,8 +97,9 @@ export const Example: ChartsStory = (_, { title, description }) => {
 };
 
 Example.parameters = {
-  markdown: `Nodes, links and labels: the tooltip and click events are not there yet.
+  markdown: `Nodes, links and labels.
 
 - **color**: the color of the retained nodes, from the theme or from a palette through the \`color\` accessor.
-- **labels**: each step is labeled in a gap.`,
+- **labels**: each step is labeled in a gap.
+- **interaction**: hovering a node lightens it and shows the tooltip of its step. The click, over and out events are logged in the Actions panel.`,
 };

@@ -10,42 +10,37 @@ import { getFunnelSpec } from './get_funnel_spec';
 import { getGraph } from './get_graph';
 import type { GlobalChartState } from '../../../../state/chart_state';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
+import { getChartRotationSelector } from '../../../../state/selectors/get_chart_rotation';
 import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
 import { LayoutDirection } from '../../../../utils/common';
 import type { Dimensions } from '../../../../utils/dimensions';
 import { layoutFunnel } from '../../funnel/layout';
 import type { FunnelNode } from '../../funnel/types';
-import { FunnelAlign } from '../../funnel/types';
-import type { FlowLayout } from '../../types';
+import type { FlowChartLayout } from '../../types';
 
 const getParentDimensions = (state: GlobalChartState) => state.parentDimensions;
 
 /** @internal */
-export const getOrientation = createCustomCachedSelector(
-  [getFunnelSpec],
-  (spec): LayoutDirection => spec?.orientation ?? LayoutDirection.Horizontal,
-);
-
-/** The part of the chart the nodes and links are drawn in: the chart without its margins @internal */
-export const getFlowArea = createCustomCachedSelector(
-  [getParentDimensions, getChartThemeSelector],
-  ({ width, height }, { chartMargins: { left, right, top, bottom } }): Dimensions => ({
-    left,
-    top,
-    width: Math.max(0, width - left - right),
-    height: Math.max(0, height - top - bottom),
-  }),
-);
-
-/** @internal */
 export const getLayout = createCustomCachedSelector(
-  [getGraph, getFlowArea, getOrientation, getFunnelSpec, getChartThemeSelector],
-  (graph, area, orientation, spec, { flow }): FlowLayout<FunnelNode> => {
+  [getGraph, getParentDimensions, getChartRotationSelector, getFunnelSpec, getChartThemeSelector],
+  (graph, { width, height }, rotation, spec, { chartMargins, flow }): FlowChartLayout<FunnelNode> => {
+    // the steps keep their reading order, so a rotation of 180 draws as 0 and -90 as 90; the spec `align` moves
+    // the straight side to the opposite edge
+    const orientation = rotation === 0 || rotation === 180 ? LayoutDirection.Horizontal : LayoutDirection.Vertical;
+    const { left, right, top, bottom } = chartMargins;
+    const area: Dimensions = {
+      left,
+      top,
+      width: Math.max(0, width - left - right),
+      height: Math.max(0, height - top - bottom),
+    };
+    if (!spec) return { nodes: [], links: [], orientation, area };
+
     // the labels need one more gap, on the side where `funnelLabels` writes them: a horizontal label
     // follows its depth, a vertical one heads it
     const labelGapSide = orientation === LayoutDirection.Horizontal ? 'trailing' : 'leading';
     const extraGap = flow.label.visible ? labelGapSide : undefined;
     const style = { depthPadding: flow.stepPadding, depthBandwidth: flow.stepBandwidth, nodeGap: flow.nodeGap };
-    return layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start, extraGap }, style);
+    return { ...layoutFunnel(graph, area, { orientation, align: spec.align, extraGap }, style), orientation, area };
   },
 );

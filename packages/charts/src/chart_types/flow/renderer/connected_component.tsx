@@ -12,6 +12,7 @@ import { connect } from 'react-redux';
 
 import type { FlowRenderProps } from './render_flow';
 import { renderFlow } from './render_flow';
+import { ScreenReaderFunnelTable } from './screen_reader_funnel_table';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
@@ -25,9 +26,8 @@ import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import type { Dimensions } from '../../../utils/dimensions';
 import { getLabels } from '../state/selectors/get_labels';
-import { getLayout, getOrientation } from '../state/selectors/get_layout';
-import { getNodeColors } from '../state/selectors/get_node_colors';
-
+import { getLayout } from '../state/selectors/get_layout';
+import { getNodeStyles } from '../state/selectors/get_node_styles';
 interface ReactiveChartStateProps extends FlowRenderProps {
   chartId: string;
   renderer: RendererType;
@@ -75,6 +75,7 @@ class Component extends React.Component<Props> {
           onRendered={() => dispatch(onChartRendered())}
         />
         <ScreenReaderSummary />
+        <ScreenReaderFunnelTable />
       </figure>
     );
   }
@@ -89,10 +90,9 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     a11ySettings: getA11ySettingsSelector(state),
     devicePixelRatio: getDevicePixelRatioSelector(state),
     layout: getLayout(state),
-    nodeColors: getNodeColors(state),
+    nodeStyles: getNodeStyles(state),
     labels: getLabels(state),
-    orientation: getOrientation(state),
-    style: theme.flow,
+    linkStyle: theme.flow.link,
     background: theme.background.color,
   };
 };

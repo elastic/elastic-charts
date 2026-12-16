@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { FunnelCategory } from './funnel/types';
 import type { Color } from '../../common/colors';
 import { DEFAULT_FONT_FAMILY } from '../../common/default_theme_attributes';
 import type { Pixels, Ratio } from '../../common/geometry';
@@ -22,12 +21,12 @@ import {
 import { BOREALIS_DARK_DEFAULT_VIS_COLOR, BOREALIS_LIGHT_DEFAULT_VIS_COLOR } from '../../utils/themes/borealis_colors';
 
 /**
- * How a node of a flow chart is painted, given its color. `ColorVariant.Series` stands for the color of the node.
+ * How a node of a flow chart is painted.
  * @alpha
  */
 export interface FlowNodeStyle {
-  fill: Color | ColorVariant;
-  stroke: Color | ColorVariant;
+  fill: Color;
+  stroke: Color;
   strokeWidth: number;
 }
 
@@ -38,8 +37,8 @@ export interface FlowNodeStyle {
  */
 export interface FlowLinkStyle {
   opacity: Ratio;
-  fill: Color | ColorVariant;
-  stroke: Color | ColorVariant;
+  fill: Color | typeof ColorVariant.Series;
+  stroke: Color | typeof ColorVariant.Series;
   strokeWidth: number;
 }
 
@@ -63,9 +62,10 @@ export interface FunnelPercentageStyle {
  */
 export interface FunnelStyle {
   /**
-   * The default color of a node, by its category. The `color` of the spec takes precedence.
+   * What a `dropped` node changes about `theme.flow.node`, which is how a `retained` node is painted.
+   * By default, its fill.
    */
-  nodeColors: Record<FunnelCategory, Color>;
+  dropped: Partial<FlowNodeStyle>;
   /**
    * The percentages on the nodes, from the second step on
    */
@@ -128,7 +128,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
   stepPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
-    fill: ColorVariant.Series,
+    fill: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
     stroke: LIGHT_BACKGROUND_COLORS.backgroundBasePlain,
     strokeWidth: 0,
   },
@@ -150,10 +150,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
     valueFont: { fontWeight: 400 },
   },
   funnel: {
-    nodeColors: {
-      retained: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
-      dropped: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
-    },
+    dropped: { fill: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled },
     percentage: {
       visible: true,
       reference: 'first',
@@ -167,7 +164,7 @@ export const DARK_THEME_FLOW_STYLE: FlowStyle = {
   stepPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
-    fill: ColorVariant.Series,
+    fill: BOREALIS_DARK_DEFAULT_VIS_COLOR,
     stroke: DARK_BACKGROUND_COLORS.backgroundBasePlain,
     strokeWidth: 0,
   },
@@ -189,10 +186,7 @@ export const DARK_THEME_FLOW_STYLE: FlowStyle = {
     valueFont: { fontWeight: 400 },
   },
   funnel: {
-    nodeColors: {
-      retained: BOREALIS_DARK_DEFAULT_VIS_COLOR,
-      dropped: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
-    },
+    dropped: { fill: DARK_BACKGROUND_COLORS.backgroundBaseDisabled },
     percentage: {
       visible: true,
       reference: 'first',

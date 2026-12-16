@@ -37,13 +37,14 @@ const percentage: FunnelPercentageStyle = { visible: true, reference: 'first', t
 // fontSize 10 and padding 5: lines advance by 13 and start 5 from the edges. in the row of a vertical
 // label the name sits 8 before the value, and the row keeps the padding off the sides of the area.
 
-const deps: FunnelLabelDeps = { valueFormatter: String, nodeColors: new Map(), background: '#fff', locale: 'en-US' };
+const deps: FunnelLabelDeps = { valueFormatter: String, nodeStyles: new Map(), background: '#fff', locale: 'en-US' };
+const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0 });
 
 const layoutStyle = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0 };
 
 const rows = (...counts: number[]) =>
   counts.map((count, i) => ({ step: String.fromCharCode(65 + i), count })) as { step: string; count: number }[];
-const accessors = { labelAccessor: 'step', valueAccessor: 'count' } as const;
+const accessors = { stepAccessor: 'step', valueAccessor: 'count' } as const;
 
 /**
  * Steps A, B, ... with the extra label gap. On a 400px depth axis with two steps the horizontal bands
@@ -163,7 +164,7 @@ describe('funnelLabels', () => {
 
   it('should adapt the percentage color to the node it sits on', () => {
     const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
-    const labelDeps = { ...deps, nodeColors: new Map([['retained:1', '#000']]) };
+    const labelDeps = { ...deps, nodeStyles: new Map([['retained:1', filled('#000')]]) };
     const result = labels(Horizontal, Start, { percentageStyle, labelDeps });
 
     expect(textOf(result, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
@@ -225,7 +226,7 @@ describe('funnelLabels', () => {
 
   it('should adapt a drop-off outside its node to the background, not the node', () => {
     const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
-    const labelDeps = { ...deps, nodeColors: new Map([['dropped:2', '#fff']]) };
+    const labelDeps = { ...deps, nodeStyles: new Map([['dropped:2', filled('#fff')]]) };
     const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
 
     // a white node on a white background still gets a dark drop-off, as the text sits beside the node

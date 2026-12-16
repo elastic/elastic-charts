@@ -21,7 +21,7 @@ const vertical = { orientation: Vertical, align: Start };
 const funnel = (...counts: number[]) =>
   funnelTransform({
     data: counts.map((count, i) => ({ step: `step ${i}`, count })),
-    labelAccessor: 'step',
+    stepAccessor: 'step',
     valueAccessor: 'count',
   });
 
@@ -158,9 +158,9 @@ describe('layoutFunnel', () => {
     it('should put a gap between every two nodes of a stack, and size the scale for all of them', () => {
       const graph: FlowGraph = {
         nodes: [
-          { id: 'first', value: 20, depth: 0, label: '', category: '', datum: {} },
-          { id: 'second', value: 20, depth: 0, label: '', category: '', datum: {} },
-          { id: 'third', value: 60, depth: 0, label: '', category: '', datum: {} },
+          { id: 'first', value: 20, depth: 0, label: '', series: '', datum: {} },
+          { id: 'second', value: 20, depth: 0, label: '', series: '', datum: {} },
+          { id: 'third', value: 60, depth: 0, label: '', series: '', datum: {} },
         ],
         links: [],
       };
@@ -230,9 +230,9 @@ describe('layoutFunnel', () => {
   it('should stack the nodes of a depth in the order the graph lists them', () => {
     const graph: FlowGraph = {
       nodes: [
-        { id: 'first', value: 10, depth: 0, label: '', category: '', datum: {} },
-        { id: 'second', value: 30, depth: 0, label: '', category: '', datum: {} },
-        { id: 'third', value: 60, depth: 0, label: '', category: '', datum: {} },
+        { id: 'first', value: 10, depth: 0, label: '', series: '', datum: {} },
+        { id: 'second', value: 30, depth: 0, label: '', series: '', datum: {} },
+        { id: 'third', value: 60, depth: 0, label: '', series: '', datum: {} },
       ],
       links: [],
     };

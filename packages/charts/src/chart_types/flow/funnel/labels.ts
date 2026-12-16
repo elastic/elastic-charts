@@ -6,9 +6,10 @@
  * Side Public License, v 1.
  */
 
+import { formatPercentage } from './format';
 import type { FunnelLayoutOptions } from './layout';
 import type { FunnelNode } from './types';
-import { FunnelAlign, FunnelCategory } from './types';
+import { FunnelAlign, FunnelSeries } from './types';
 import type { Color } from '../../../common/colors';
 import { fillTextColor } from '../../../common/fill_text_color';
 import type { Rectangle } from '../../../common/geometry';
@@ -19,7 +20,7 @@ import type { ValueFormatter } from '../../../utils/common';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
 import type { Dimensions, Size } from '../../../utils/dimensions';
 import { wrapText } from '../../../utils/text/wrap';
-import type { FlowLabelStyle, FunnelPercentageStyle } from '../theme';
+import type { FlowLabelStyle, FlowNodeStyle, FunnelPercentageStyle } from '../theme';
 import type { FlowLabels, FlowLayout, FlowNodeGeometry, FlowText } from '../types';
 
 const LINE_SPACING = 0.3;
@@ -30,7 +31,7 @@ const PERCENTAGE_PADDING = 2;
 /** @internal */
 export interface FunnelLabelDeps {
   valueFormatter: ValueFormatter;
-  nodeColors: Map<string, Color>;
+  nodeStyles: Map<string, FlowNodeStyle>;
   background: Color;
   locale: string;
 }
@@ -62,13 +63,13 @@ export function funnelLabels(
   layout: FlowLayout<FunnelNode>,
   area: Dimensions,
   { orientation, align }: FunnelLayoutOptions,
-  { valueFormatter, nodeColors, background, locale }: FunnelLabelDeps,
+  { valueFormatter, nodeStyles, background, locale }: FunnelLabelDeps,
   label: FlowLabelStyle,
   percentage: FunnelPercentageStyle,
   measure: TextMeasure,
 ): FlowLabels {
   const type = typesetter(label, measure, locale);
-  const retained = layout.nodes.filter(({ node }) => node.category === FunnelCategory.Retained);
+  const retained = layout.nodes.filter(({ node }) => node.series === FunnelSeries.Retained);
 
   const names = retained.flatMap(({ node, ...rect }, index) => {
     const gapRect = gap(rect, retained[index - 1], retained[index + 1], area, orientation, label.padding);
@@ -87,7 +88,7 @@ export function funnelLabels(
     // `Adaptive` reads against the node the text sits on, or the background off it
     const color =
       percentage.textColor === ColorVariant.Adaptive
-        ? fillTextColor(background, inside ? nodeColors.get(node.id) ?? null : null, background).color.keyword
+        ? fillTextColor(background, inside ? nodeStyles.get(node.id)?.fill ?? null : null, background).color.keyword
         : percentage.textColor;
     return { text, ...anchor, font: { ...type.nameFont, textColor: color }, fontSize: type.fontSize };
   });
@@ -194,7 +195,7 @@ function placePercentages(
   const percentages = nodes.flatMap(({ node, ...rect }, index) => {
     const ratio = node.percentage[reference];
     if (node.depth === 0 || !Number.isFinite(ratio)) return [];
-    const text = `${Math.round(ratio * 100)}%`;
+    const text = formatPercentage(ratio);
     const size = { width: type.width(text, type.nameFont), height: type.fontSize };
     // nodes are listed in stacking order: nothing is stacked past the last node of a step
     const last = nodes[index + 1]?.node.depth !== node.depth;

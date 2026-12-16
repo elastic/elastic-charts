@@ -8,7 +8,7 @@
 
 import type { ComponentProps } from 'react';
 
-import type { FunnelNode } from './types';
+import type { FunnelNode, FunnelSeries } from './types';
 import { FunnelAlign } from './types';
 import { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
@@ -20,11 +20,11 @@ import type { SFProps } from '../../../state/spec_factory';
 import { buildSFProps, useSpecFactory } from '../../../state/spec_factory';
 import type { Accessor, AccessorFn } from '../../../utils/accessor';
 import type { Datum, ValueFormatter } from '../../../utils/common';
-import { LayoutDirection, stripUndefined } from '../../../utils/common';
+import { stripUndefined } from '../../../utils/common';
 
 /**
- * Returns the color of a funnel node, or `undefined` to keep the color the theme gives to its category.
- * `datum` is the row the node comes from.
+ * Returns the color of a funnel node, or `undefined` to keep the fill the theme gives it: `theme.flow.node.fill`
+ * for a `retained` node, `theme.flow.funnel.dropped.fill` for a `dropped` one. `datum` is the row the node comes from.
  * @alpha
  */
 export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode, datum: D) => Color | undefined;
@@ -37,15 +37,18 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
   specType: typeof SpecType.Series;
   chartType: typeof ChartType.Flow;
   data: D[];
-  labelAccessor: Accessor<D> | AccessorFn<D>;
+  /**
+   * The step of a row: the key `stepOrder` sorts or lists
+   */
+  stepAccessor: Accessor<D> | AccessorFn<D>;
   valueAccessor: Accessor<D> | AccessorFn<D>;
   /**
-   * The step of a row
-   * @defaultValue the `labelAccessor`
+   * The label of a step, from its key and its row
+   * @defaultValue the key, as a string
    */
-  stepAccessor?: Accessor<D> | AccessorFn<D>;
+  stepLabel?: (step: string | number, datum: D) => string;
   /**
-   * The order of the steps: a predicate, or the steps to show, in order
+   * The order of the steps: a predicate, or the keys of the steps to show, in order
    * @defaultValue `dataIndex`
    */
   stepOrder?: Predicate | Array<string | number>;
@@ -53,12 +56,7 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    * Formats a value where the chart shows it, as in the label of a step
    * @defaultValue `String`
    */
-  valueFormatter?: ValueFormatter;
-  /**
-   * The direction of the flow: `horizontal` runs left to right, `vertical` runs top to bottom
-   * @defaultValue `horizontal`
-   */
-  orientation: LayoutDirection;
+  valueFormatter: ValueFormatter;
   /**
    * The screen edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel and
    * the left of a vertical one, and `end` is the opposite edge
@@ -66,6 +64,11 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    */
   align: FunnelAlign;
   color?: FunnelColorAccessor<D>;
+  /**
+   * The label of each series, where the chart writes it out: the tooltip and the screen reader text.
+   * @defaultValue `{ retained: 'Retained', dropped: 'Dropped' }`
+   */
+  seriesLabels?: Partial<Record<FunnelSeries, string>>;
 }
 
 const buildProps = buildSFProps<FunnelSpec>()(
@@ -74,8 +77,8 @@ const buildProps = buildSFProps<FunnelSpec>()(
     chartType: ChartType.Flow,
   },
   {
-    orientation: LayoutDirection.Horizontal,
     align: FunnelAlign.Start,
+    valueFormatter: String,
   },
 );
 
