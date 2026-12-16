@@ -110,14 +110,14 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
             ctx.translate(x, y);
             const font: TextFont = {
               ...theme.yAxisLabel,
-              baseline: 'middle' /* fixed */,
+              baseline: 'middle',
               align: 'right' /* fixed */,
             };
             const { padding } = theme.yAxisLabel;
             const horizontalPadding = horizontalPad(padding);
             yValues
               .filter(({ visible }) => visible)
-              .forEach(({ x, y, text }) => {
+              .forEach(({ x, y, text, baseline = font.baseline }) => {
                 const textLines = wrapLines(
                   ctx,
                   text,
@@ -128,7 +128,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
                   { shouldAddEllipsis: true, wrapAtWord: false },
                 ).lines;
                 // TODO improve the `wrapLines` code to handle results with short width
-                if (textLines[0]) renderText(ctx, { x, y }, textLines[0], font);
+                if (textLines[0]) renderText(ctx, { x, y }, textLines[0], { ...font, baseline });
               });
           });
         });
@@ -140,7 +140,7 @@ export function renderHeatmap(ctx: Painter, props: ReactiveChartStateProps) {
 
         heatmapViewModels.forEach(({ xValues, gridOrigin: { x, y } }) => {
           withContext(ctx, () => {
-            ctx.translate(x, y + elementSizes.xAxis.top);
+            ctx.translate(x, y);
             xValues
               .filter(({ visible }) => visible)
               .forEach(({ x, y, text, align }) => {

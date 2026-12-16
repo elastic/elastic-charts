@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import type { ScaleBand } from 'd3-scale';
 import { scaleBand, scaleQuantize } from 'd3-scale';
 
 import { colorToRgba } from '../../../../common/color_library_wrappers';
@@ -21,22 +20,28 @@ import {
   hasSMDomain,
   isPointerOverPanelFn,
 } from '../../../../common/panel_utils';
-import type { Box, Font } from '../../../../common/text_utils';
+import type { Font } from '../../../../common/text_utils';
 import { maximiseFontSize } from '../../../../common/text_utils';
 import { ScaleType } from '../../../../scales/constants';
-import type { LinearScale, OrdinalScale, RasterTimeScale, BaseDatum } from '../../../../specs';
+import type { BaseDatum } from '../../../../specs';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
-import { addIntervalToTime, roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
+import { roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
 import type { Datum } from '../../../../utils/common';
 import { clamp, isFiniteNumber, isNil } from '../../../../utils/common';
 import type { ChartDimensions } from '../../../../utils/dimensions';
 import { innerPad, pad } from '../../../../utils/dimensions';
 import { Logger } from '../../../../utils/logger';
+import type { Point } from '../../../../utils/point';
 import type { HeatmapStyle, Theme, Visible } from '../../../../utils/themes/theme';
 import type { PrimitiveValue } from '../../../partition_chart/layout/utils/group_by_rollup';
 import type { HeatmapSpec } from '../../specs';
 import type { ChartElementSizes } from '../../state/selectors/compute_chart_element_sizes';
+import type { HeatmapScales } from '../../state/selectors/get_heatmap_scales';
 import type { HeatmapTable } from '../../state/selectors/get_heatmap_table';
+import type { Tick } from '../../state/utils/axis';
+import { getXLabelAlign, getYLabelBaseline } from '../../state/utils/axis';
+import type { RasterScale } from '../../state/utils/raster';
+import { addRasterInterval, findLinearBinIndex, isRasterScale } from '../../state/utils/raster';
 import type {
   Cell,
   GridCell,
@@ -70,6 +75,24 @@ function getValuesInRange(
   return values.slice(startIndex, endIndex);
 }
 
+/** Returns the raster bins overlapping the `[start, end)` range */
+function getRasterValuesInRange(
+  scale: RasterScale,
+  values: NonNullable<PrimitiveValue>[],
+  range: Array<NonNullable<PrimitiveValue>>,
+  timeZone: string,
+) {
+  const [min, max] = [range[0], range.at(-1)];
+  // a single value or non numeric bounds are matched as bins
+  if (range.length < 2 || typeof min !== 'number' || typeof max !== 'number') {
+    return values.filter((value) => range.includes(value));
+  }
+
+  return values.filter(
+    (bin) => isFiniteNumber(bin) && bin < max && (bin >= min || addRasterInterval(scale, bin, timeZone) > min),
+  );
+}
+
 function clampWithOffset(value: number, lowerBound: number, upperBound: number, offset: number): number {
   return clamp(value, lowerBound + offset, upperBound + offset) - offset;
 }
@@ -82,24 +105,21 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   { chartDimensions }: ChartDimensions,
   elementSizes: ChartElementSizes,
   heatmapTable: HeatmapTable,
+  scales: HeatmapScales,
   colorScale: ColorScale,
   smScales: SmallMultipleScales,
   groupBySpec: SmallMultiplesGroupBy,
   bandsToHide: Array<[number, number]>,
 ): ShapeViewModel {
-  const { table, yValues, xValues } = heatmapTable;
+  const { table, xValues, xTicks } = heatmapTable;
+  const isYRaster = isRasterScale(scales.y);
   const gridStrokeWidth = heatmapTheme.grid.stroke.width;
   const isPointerOverPanel = isPointerOverPanelFn(smScales, chartDimensions, gridStrokeWidth);
 
-  // measure the text width of all rows values to get the grid area width
-  const boxedYValues = yValues.map<Box & { value: NonNullable<PrimitiveValue> }>((value) => ({
-    text: spec.yAxisLabelFormatter(value),
-    value,
-    isValue: false,
-    ...heatmapTheme.yAxisLabel,
-  }));
-
   const panelSize = getPanelSize(smScales);
+
+  // raster bins ascend upwards
+  const yValues = isYRaster ? [...heatmapTable.yValues].reverse() : heatmapTable.yValues;
 
   // compute the scale for the rows positions
   const yScale = scaleBand<NonNullable<PrimitiveValue>>().domain(yValues).range([0, panelSize.height]);
@@ -122,29 +142,24 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   const cellHeight = yScale.bandwidth();
 
   // compute the position of each column label
-  const textXValues = getXTicks(
+  const textXValues = getXTickLabels(
     spec,
     heatmapTheme.xAxisLabel,
-    xScale,
-    heatmapTable.xValues,
-    chartMargins,
-    chartPaddings,
+    xTicks,
+    panelSize.width,
+    panelSize.height + gridStrokeWidth / 2 + chartPaddings.bottom,
     elementSizes.xAxisTickCadence,
   );
 
-  const { padding } = heatmapTheme.yAxisLabel;
-
-  // compute the position of each row label
-  const textYValues = boxedYValues.map<TextBox>((d, i) => {
-    return {
-      ...d,
-      // position of the Y labels
-      x: -pad(padding, 'right') - chartPaddings.left,
-      y: cellHeight / 2 + (yScale(d.value) || 0),
-      align: 'right',
-      visible: i % elementSizes.yAxisTickCadence === 0,
-    };
-  });
+  const textYValues = getYTickLabels(
+    spec,
+    heatmapTheme.yAxisLabel,
+    heatmapTable.yTicks,
+    panelSize.height,
+    chartPaddings,
+    isYRaster,
+    elementSizes.yAxisTickCadence,
+  );
 
   const cellWidthInner = cellWidth - gridStrokeWidth;
   const cellHeightInner = cellHeight - gridStrokeWidth;
@@ -325,9 +340,9 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
   };
 
   /**
-   * Return selected cells and X,Y ranges based on the drag selection.
+   * Return the X,Y values and ranges covered by the drag selection, confined to the start panel.
    */
-  const pickDragArea: PickDragFunction = (bound) => {
+  const getDragBounds = (bound: [start: Point, end: Point]) => {
     const [start, end] = bound;
 
     const { left, top } = chartDimensions;
@@ -358,24 +373,44 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     const allXValuesInRange: Array<NonNullable<PrimitiveValue>> = getValuesInRange(xValues, startX, endX);
     const allYValuesInRange: Array<NonNullable<PrimitiveValue>> = getValuesInRange(yValues, startY, endY);
     const invertedXValues: Array<NonNullable<PrimitiveValue>> =
-      isRasterTimeScale(spec.xScale) && typeof endX === 'number'
-        ? [startX, addIntervalToTime(endX, spec.xScale.interval, spec.timeZone)]
+      isRasterScale(scales.x) && typeof endX === 'number'
+        ? [startX, addRasterInterval(scales.x, endX, spec.timeZone)]
         : [...allXValuesInRange];
+    const invertedYValues: Array<NonNullable<PrimitiveValue>> =
+      isRasterScale(scales.y) && typeof startY === 'number'
+        ? [endY, addRasterInterval(scales.y, startY, spec.timeZone)]
+        : [...allYValuesInRange];
+
+    return {
+      allXValuesInRange,
+      allYValuesInRange,
+      x: invertedXValues,
+      y: invertedYValues,
+      smHorizontalAccessorValue,
+      smVerticalAccessorValue,
+    };
+  };
+
+  /**
+   * Return selected cells and X,Y ranges based on the drag selection.
+   */
+  const pickDragArea: PickDragFunction = (bound) => {
+    const { allXValuesInRange, allYValuesInRange, x, y, smHorizontalAccessorValue, smVerticalAccessorValue } =
+      getDragBounds(bound);
+    const panelCells = panelCellMap.get(getPanelKey(smHorizontalAccessorValue, smVerticalAccessorValue));
     const cells: Cell[] = [];
 
-    allXValuesInRange.forEach((x) => {
-      allYValuesInRange.forEach((y) => {
-        const panelKey = getPanelKey(smHorizontalAccessorValue, smVerticalAccessorValue);
-        const cellKey = getCellKey(x, y);
-        const cellValue = panelCellMap.get(panelKey)?.get(cellKey);
+    allXValuesInRange.forEach((xValue) => {
+      allYValuesInRange.forEach((yValue) => {
+        const cellValue = panelCells?.get(getCellKey(xValue, yValue));
         if (cellValue) cells.push(cellValue);
       });
     });
 
     return {
-      cells: cells.filter(Boolean),
-      x: invertedXValues,
-      y: allYValuesInRange,
+      cells,
+      x,
+      y,
       smHorizontalAccessorValue,
       smVerticalAccessorValue,
     };
@@ -392,10 +427,16 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     smHorizontalAccessorValue?: string | number,
     smVerticalAccessorValue?: string | number,
   ) => {
-    const startValue = x[0];
-    const endValue = x.at(-1);
+    const highlightedXValues = isRasterScale(scales.x)
+      ? getRasterValuesInRange(scales.x, xValues, x, spec.timeZone)
+      : x;
+    if (highlightedXValues.length === 0) return null;
+
+    const startValue = highlightedXValues[0];
+    const endValue = highlightedXValues.at(-1);
+
     const leftIndex = xValues.indexOf(startValue ?? NaN);
-    const rightIndex = xValues.indexOf(endValue ?? NaN) + (isRasterTimeScale(spec.xScale) && x.length > 1 ? 0 : 1);
+    const rightIndex = xValues.indexOf(endValue ?? NaN) + 1;
 
     const isRightOutOfRange = rightIndex > xValues.length - 1 || rightIndex < 0;
     const isLeftOutOfRange = leftIndex > xValues.length - 1 || leftIndex < 0;
@@ -415,22 +456,24 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     // extend the range in case the right boundary has been selected
     const width = endFromScale - startFromScale + (isRightOutOfRange || isLeftOutOfRange ? cellWidth : 0);
 
+    const highlightedYValues = isRasterScale(scales.y)
+      ? getRasterValuesInRange(scales.y, yValues, y, spec.timeZone)
+      : y.filter((v) => yValues.includes(v));
+
     // resolve Y coordinated making sure the order is correct
-    const { y: yStart, totalHeight } = y
-      .filter((v) => yValues.includes(v))
-      .reduce(
-        (acc, current, i) => {
-          if (i === 0) {
-            acc.y = (yScale(current) || 0) + panelYOffset;
-          }
-          acc.totalHeight += cellHeight;
-          return acc;
-        },
-        { y: 0, totalHeight: 0 },
-      );
+    const { y: yStart, totalHeight } = highlightedYValues.reduce(
+      (acc, current, i) => {
+        if (i === 0) {
+          acc.y = (yScale(current) || 0) + panelYOffset;
+        }
+        acc.totalHeight += cellHeight;
+        return acc;
+      },
+      { y: 0, totalHeight: 0 },
+    );
     return {
       x: xStart,
-      y: yStart + chartMargins.top + chartPaddings.top + gridStrokeWidth / 2,
+      y: yStart + chartDimensions.top,
       width,
       height: totalHeight,
     };
@@ -440,18 +483,21 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
    * Resolves coordinates and metrics of the selected rect area.
    */
   const pickDragShape: PickDragShapeFunction = (bound) => {
-    const { x, y, smHorizontalAccessorValue, smVerticalAccessorValue } = pickDragArea(bound);
+    const { x, y, smHorizontalAccessorValue, smVerticalAccessorValue } = getDragBounds(bound);
     return pickHighlightedArea(x, y, smHorizontalAccessorValue, smVerticalAccessorValue);
   };
 
-  const pickCursorBand: PickCursorBand = ({ x, smHorizontalAccessorValue, smVerticalAccessorValue }) => {
-    // TODO for Linear scale we need to round the numerical interval. see also https://github.com/elastic/elastic-charts/issues/1701
-    const roundedValue =
-      isRasterTimeScale(spec.xScale) && isFiniteNumber(x)
-        ? roundDateToESInterval(x, spec.xScale.interval, 'start', spec.timeZone)
-        : x;
+  const getXValueIndex = (x: NonNullable<PrimitiveValue>) => {
+    if (!isFiniteNumber(x)) return xValues.indexOf(x);
+    if (scales.x.type === ScaleType.Time) {
+      return xValues.indexOf(roundDateToESInterval(x, scales.x.interval, 'start', spec.timeZone));
+    }
+    if (scales.x.type === ScaleType.Linear) return findLinearBinIndex(scales.x, xValues as number[], x);
+    return xValues.indexOf(x);
+  };
 
-    const index = xValues.indexOf(roundedValue);
+  const pickCursorBand: PickCursorBand = ({ x, smHorizontalAccessorValue, smVerticalAccessorValue }) => {
+    const index = getXValueIndex(x);
     if (index < 0) return undefined;
 
     const bucketX = xScale(xValues[index] ?? NaN) ?? NaN;
@@ -534,15 +580,12 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
             origin: {
               x: chartDimensions.width / 2,
               y:
-                chartDimensions.top +
                 chartDimensions.height +
                 elementSizes.xAxis.height +
                 axisPanelTitleHeight +
                 innerPad(axisTitle.padding) / 2 +
-                axisTitle.fontSize / 2 -
-                chartPaddings.top +
-                chartPaddings.bottom -
-                chartMargins.top,
+                axisTitle.fontSize / 2 +
+                chartPaddings.bottom,
             },
             ...axisTitleFont,
             text: spec.xAxisTitle,
@@ -554,7 +597,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
           titles.push({
             origin: {
               x: -chartDimensions.left + axisTitle.fontSize / 2 + chartMargins.left,
-              y: chartDimensions.top + chartDimensions.height / 2 - chartMargins.top - chartPaddings.top,
+              y: chartDimensions.height / 2,
             },
             ...axisTitleFont,
             text: spec.yAxisTitle,
@@ -568,14 +611,11 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
           origin: {
             x: panelSize.width / 2,
             y:
-              chartDimensions.top +
               chartDimensions.height +
               elementSizes.xAxis.height +
               innerPad(axisPanelTitle.padding) +
-              axisPanelTitle.fontSize / 2 -
-              chartPaddings.top +
-              chartPaddings.bottom -
-              chartMargins.top,
+              axisPanelTitle.fontSize / 2 +
+              chartPaddings.bottom,
           },
           ...axisPanelTitleFont,
           text: getPanelTitle(false, v, h, groupBySpec),
@@ -588,7 +628,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
         titles.push({
           origin: {
             x: -chartDimensions.left + axisTitleWidth + axisPanelTitle.fontSize / 2 + chartMargins.left,
-            y: chartDimensions.top + panelSize.height / 2 - chartMargins.top - chartPaddings.top,
+            y: panelSize.height / 2,
           },
           ...axisPanelTitleFont,
           text: getPanelTitle(true, v, h, groupBySpec),
@@ -640,32 +680,64 @@ export function isValueInRanges(value: number, ranges: Array<[number, number]>) 
   return ranges.some(([min, max]) => min <= value && value < max);
 }
 
-/** @internal */
-export function isRasterTimeScale(scale: RasterTimeScale | OrdinalScale | LinearScale): scale is RasterTimeScale {
-  return scale.type === ScaleType.Time;
-}
-
-function getXTicks(
+function getXTickLabels(
   spec: HeatmapSpec,
   style: HeatmapStyle['xAxisLabel'],
-  scale: ScaleBand<NonNullable<PrimitiveValue>>,
-  values: NonNullable<PrimitiveValue>[],
-  chartMargins: Theme['chartMargins'],
-  chartPaddings: Theme['chartPaddings'],
-  tickCadence: number,
+  ticks: Tick[],
+  width: number,
+  top: number,
+  cadence: number,
 ): Array<TextBox> {
-  const isTimeScale = isRasterTimeScale(spec.xScale);
-  const isRotated = style.rotation !== 0;
-  return values.map<TextBox>((value, i) => {
-    return {
-      text: spec.xAxisLabelFormatter(value),
-      value,
+  return ticks.map<TextBox>((tick, i) => ({
+    text: spec.xAxisLabelFormatter(tick.value),
+    value: tick.value,
+    isValue: false,
+    ...style,
+    y: top + style.fontSize / 2 + pad(style.padding, 'top'),
+    x: tick.position * width,
+    align: getXLabelAlign(tick, style.rotation),
+    visible: i % cadence === 0,
+  }));
+}
+
+/** Returns the row labels ordered from top to bottom. */
+function getYTickLabels(
+  spec: HeatmapSpec,
+  style: HeatmapStyle['yAxisLabel'],
+  ticks: Tick[],
+  height: number,
+  chartPaddings: Theme['chartPaddings'],
+  hasEdgeTick: boolean,
+  cadence: number,
+): Array<TextBox> {
+  const edgeTick = hasEdgeTick ? ticks.at(-1) : undefined;
+  const hideEdgeTick = !!edgeTick && overlapsYTick(edgeTick, ticks.at(-2), style, height);
+  return ticks
+    .map<TextBox>((tick, i) => ({
+      text: spec.yAxisLabelFormatter(tick.value),
+      value: tick.value,
       isValue: false,
       ...style,
-      y: style.fontSize / 2 + pad(style.padding, 'top') - chartMargins.top - chartPaddings.top + chartPaddings.bottom,
-      x: (scale(value) ?? 0) + (isTimeScale ? 0 : scale.bandwidth() / 2),
-      align: isRotated ? 'right' : isTimeScale ? 'left' : 'center',
-      visible: i % tickCadence === 0,
-    };
-  });
+      x: -pad(style.padding, 'right') - chartPaddings.left,
+      y: tick.position * height,
+      align: 'right',
+      baseline: getYLabelBaseline(tick),
+      visible: i % cadence === 0 && !(hideEdgeTick && tick === edgeTick),
+    }))
+    .sort((a, b) => a.y - b.y);
+}
+
+/** True if the two labels are closer than the label padding. */
+function overlapsYTick(a: Tick, b: Tick | undefined, style: HeatmapStyle['yAxisLabel'], height: number): boolean {
+  if (!b) return false;
+  const extent = (tick: Tick): [number, number] => {
+    const y = tick.position * height;
+    const baseline = getYLabelBaseline(tick);
+    const top = baseline === 'bottom' ? y - style.fontSize : baseline === 'middle' ? y - style.fontSize / 2 : y;
+    return [top, top + style.fontSize];
+  };
+  const [aTop, aBottom] = extent(a);
+  const [bTop, bBottom] = extent(b);
+  const gap = pad(style.padding, 'top');
+  return aBottom + gap > bTop && bBottom + gap > aTop;
 }

@@ -8,17 +8,30 @@
 
 import { extent } from 'd3-array';
 
+import { getHeatmapScalesSelector } from './get_heatmap_scales';
 import { getHeatmapSpecSelector } from './get_heatmap_spec';
 import type { SmallMultiplesSeriesDomains } from '../../../../common/panel_utils';
 import { getPredicateFn, Predicate } from '../../../../common/predicate';
 import { ScaleType } from '../../../../scales/constants';
+import type { CustomXDomain } from '../../../../specs';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
 import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { getSmallMultiplesIndexOrderSelector } from '../../../../state/selectors/get_small_multiples_index_order';
 import { getAccessorValue } from '../../../../utils/accessor';
-import { addIntervalToTime, timeRange } from '../../../../utils/chrono/elasticsearch';
+import { timeRange } from '../../../../utils/chrono/elasticsearch';
 import { isFiniteNumber, isNil, isNonNullablePrimitiveValue } from '../../../../utils/common';
 import type { HeatmapCellDatum } from '../../layout/viewmodel/viewmodel';
+import type { Tick } from '../utils/axis';
+import { getTicks } from '../utils/axis';
+import {
+  addRasterInterval,
+  getRasterDomainFilter,
+  hasRasterDomain,
+  isRasterScale,
+  linearRange,
+  snapLinearRasterBins,
+} from '../utils/raster';
+import type { ResolvedHeatmapScale } from '../utils/scales';
 
 /**
  * @internal
@@ -27,8 +40,8 @@ export interface HeatmapTable extends SmallMultiplesSeriesDomains {
   table: Array<HeatmapCellDatum>;
   yValues: Array<string | number>;
   xValues: Array<string | number>;
-  xNumericExtent: [number, number];
-  extent: [number, number];
+  xTicks: Tick[];
+  yTicks: Tick[];
 }
 
 /**
@@ -36,24 +49,25 @@ export interface HeatmapTable extends SmallMultiplesSeriesDomains {
  * @internal
  */
 export const getHeatmapTableSelector = createCustomCachedSelector(
-  [getHeatmapSpecSelector, getSettingsSpecSelector, getSmallMultiplesIndexOrderSelector],
-  (spec, { xDomain, locale }, smallMultiples): HeatmapTable => {
-    const { data, valueAccessor, xAccessor, yAccessor, xSortPredicate, ySortPredicate, xScale, timeZone } = spec;
+  [getHeatmapSpecSelector, getHeatmapScalesSelector, getSettingsSpecSelector, getSmallMultiplesIndexOrderSelector],
+  (spec, scales, { xDomain, locale }, smallMultiples): HeatmapTable => {
+    const { data, valueAccessor, xAccessor, yAccessor, timeZone } = spec;
     const smVValues = new Set<string | number>();
     const smHValues = new Set<string | number>();
+    const isInXDomain = hasRasterDomain(scales.x) ? getRasterDomainFilter(scales.x, timeZone) : () => true;
+    const isInYDomain = hasRasterDomain(scales.y) ? getRasterDomainFilter(scales.y, timeZone) : () => true;
+
     const resultData = data.reduce<HeatmapTable>(
       (acc, curr, index) => {
         const x = getAccessorValue(curr, xAccessor);
         const y = getAccessorValue(curr, yAccessor);
         const value = getAccessorValue(curr, valueAccessor);
 
-        if (!isNonNullablePrimitiveValue(x) || !isNonNullablePrimitiveValue(y)) {
+        if (!isNonNullablePrimitiveValue(x) || !isNonNullablePrimitiveValue(y) || !isInXDomain(x) || !isInYDomain(y)) {
           return acc;
         }
-        // add a cell and update extent only if the value is finite
+        // add a cell only if the value is finite
         if (isFiniteNumber(value)) {
-          acc.extent = [Math.min(acc.extent[0], value), Math.max(acc.extent[1], value)];
-
           // extract small multiples aggregation values
           const smH = smallMultiples?.horizontal?.by?.(spec, curr);
           const smV = smallMultiples?.vertical?.by?.(spec, curr);
@@ -84,28 +98,19 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
         table: [],
         xValues: [],
         yValues: [],
+        xTicks: [],
+        yTicks: [],
         smHDomain: [],
         smVDomain: [],
-        extent: [+Infinity, -Infinity],
-        xNumericExtent: [+Infinity, -Infinity],
       },
     );
-    if (xScale.type === ScaleType.Time) {
-      const [xDataMin = NaN, xDataMax = NaN] = extent(resultData.xValues as number[]);
-      // to correctly compute the time extent from data, we need to add an interval to the max value of the dataset
-      const dataMaxExtended = xDataMax ? addIntervalToTime(xDataMax, xScale.interval, timeZone) : NaN;
+    const xValues = getAxisDomain(resultData.xValues, scales.x, timeZone, locale, xDomain);
+    const yValues = getAxisDomain(resultData.yValues, scales.y, timeZone, locale);
 
-      const [customMin, customMax] = !Array.isArray(xDomain) ? [xDomain?.min ?? NaN, xDomain?.max ?? NaN] : [NaN, NaN];
-      const [min, max] = extent([xDataMin, customMin, customMax, dataMaxExtended]);
-      resultData.xNumericExtent = [min ?? NaN, max ?? NaN];
-      resultData.xValues =
-        isFiniteNumber(min) && isFiniteNumber(max) ? timeRange(min, max, xScale.interval, timeZone) : [];
-    } else if (xScale.type === ScaleType.Ordinal) {
-      resultData.xValues.sort(getPredicateFn(xSortPredicate, locale));
-    }
-
-    // sort Y values by their predicates
-    resultData.yValues.sort(getPredicateFn(ySortPredicate, locale));
+    const table =
+      scales.x.type === ScaleType.Linear || scales.y.type === ScaleType.Linear
+        ? snapLinearRasterBins(resultData.table, scales, xValues, yValues)
+        : resultData.table;
 
     // sort small multiples values
     const horizontalPredicate = smallMultiples?.horizontal?.sort ?? Predicate.DataIndex;
@@ -116,8 +121,45 @@ export const getHeatmapTableSelector = createCustomCachedSelector(
 
     return {
       ...resultData,
+      table,
+      xValues,
+      xTicks: getTicks(scales.x, xValues),
+      yValues,
+      yTicks: getTicks(scales.y, yValues, isRasterScale(scales.y)),
       smHDomain,
       smVDomain,
     };
   },
 );
+
+function getAxisDomain(
+  dataValues: Array<string | number>,
+  scale: ResolvedHeatmapScale,
+  timeZone: string,
+  locale: string,
+  fallbackDomain?: CustomXDomain,
+): Array<string | number> {
+  if (!isRasterScale(scale)) return [...dataValues].sort(getPredicateFn(scale.sort, locale));
+
+  const [dataMin = NaN, dataMax = NaN] = extent(dataValues.filter(isFiniteNumber));
+  const { min: customMin = NaN, max: customMax = NaN } = scale.domain ?? {};
+
+  const [fallbackMin, fallbackMax] = Array.isArray(fallbackDomain)
+    ? [NaN, NaN]
+    : [fallbackDomain?.min ?? NaN, fallbackDomain?.max ?? NaN];
+
+  // the last data value is the start of the last bin
+  const dataEnd = isFiniteNumber(dataMax) ? addRasterInterval(scale, dataMax, timeZone) : NaN;
+  const [min = NaN, max = NaN] = scale.domain
+    ? [isFiniteNumber(customMin) ? customMin : dataMin, isFiniteNumber(customMax) ? customMax : dataEnd]
+    : extent([dataMin, fallbackMin, fallbackMax, dataEnd]);
+
+  if (scale.type === ScaleType.Time) {
+    return isFiniteNumber(min) && isFiniteNumber(max) && min <= max
+      ? timeRange(min, max, scale.interval, timeZone)
+      : [];
+  }
+
+  const anchor = isFiniteNumber(dataMin) ? dataMin : min;
+  return isFiniteNumber(min) && isFiniteNumber(max) && min < max ? linearRange(min, max, scale.interval, anchor) : [];
+}

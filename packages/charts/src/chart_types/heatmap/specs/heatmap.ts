@@ -8,7 +8,7 @@
 
 import type { ComponentProps } from 'react';
 
-import { X_SCALE_DEFAULT } from './scale_defaults';
+import { X_SCALE_DEFAULT, Y_SCALE_DEFAULT } from './scale_defaults';
 import { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
 import type { SmallMultiplesDatum } from '../../../common/panel_utils';
@@ -23,6 +23,7 @@ import type { Accessor, AccessorFn } from '../../../utils/accessor';
 import type { ESCalendarInterval, ESFixedInterval } from '../../../utils/chrono/elasticsearch';
 import type { Datum, LabelAccessor, ValueFormatter } from '../../../utils/common';
 import { stripUndefined } from '../../../utils/common';
+import type { DomainRange } from '../../xy_chart/utils/specs';
 import type { Cell } from '../layout/types/viewmodel_types';
 
 /** @public */
@@ -57,22 +58,52 @@ export interface TimeScale {
   type: typeof ScaleType.Time;
 }
 
+/**
+ * Raster domain to be rendered, will match the bins overlapping `[min, max)`, this means a bound
+ * inside a bin keeps the whole bin, data outside is excluded.
+ * `min: NaN` or `max: NaN` can be used for either or both extrema, when unbounded.
+ * @public
+ */
+export type RasterDomain = Pick<DomainRange, 'min' | 'max'>;
+
 /** @public */
 export interface RasterTimeScale extends TimeScale {
   interval: ESCalendarInterval | ESFixedInterval;
+  domain?: RasterDomain;
 }
 
-/** @public */
+/**
+ * Without an `interval`, values are rendered as ordinal bands in ascending numeric order.
+ * Use {@link RasterLinearScale} for numeric bins.
+ * @public
+ */
 export interface LinearScale {
   type: typeof ScaleType.Linear;
+}
+
+/**
+ * A numeric scale of uniform bins, e.g. the buckets of a histogram aggregation.
+ * The data values are expected to be the start of their bin.
+ * @public
+ */
+export interface RasterLinearScale extends LinearScale {
+  interval: number;
+  domain?: RasterDomain;
 }
 
 /** @public */
 export interface OrdinalScale {
   type: typeof ScaleType.Ordinal;
+  /**
+   * The order of the categories. `Predicate.DataIndex` preserves the data order.
+   * Falls back to the axis sort predicate of the spec.
+   */
+  sort?: Predicate;
 }
 
 /**
+ * The selected values of each axis. On raster axes, `[start, end]` selects the bins in `[start, end)`
+ * On ordinal axes, the array lists the selected values.
  * @public
  */
 export interface HeatmapHighlightedData extends SmallMultiplesDatum {
@@ -90,9 +121,15 @@ export interface HeatmapSpec<D extends BaseDatum = Datum> extends Spec {
   yAccessor: Accessor<D> | AccessorFn<D>;
   valueAccessor: Accessor<never> | AccessorFn;
   valueFormatter: ValueFormatter;
+  /** @deprecated use `xScale.sort` instead */
   xSortPredicate: Predicate;
+  /** @deprecated use `yScale.sort` instead */
   ySortPredicate: Predicate;
-  xScale: RasterTimeScale | OrdinalScale | LinearScale;
+  xScale: RasterTimeScale | RasterLinearScale | OrdinalScale | LinearScale;
+  /**
+   * @defaultValue `{ type: ScaleType.Ordinal }`
+   */
+  yScale?: RasterLinearScale | OrdinalScale;
   highlightedData?: HeatmapHighlightedData;
   name?: string;
   timeZone: string;
@@ -103,8 +140,8 @@ export interface HeatmapSpec<D extends BaseDatum = Datum> extends Spec {
    * Shows all the X axis labels, also the overlapping ones.
    * When `false`, labels are rendered at a regular interval to avoid overlaps.
    * Rotated labels first get a higher rotation, and are thinned only if they still collide.
-   * Not applied to time scales: horizontal time labels are thinned when they overlap,
-   * rotated time labels only get a higher rotation.
+   * Not applied to raster scales: horizontal raster labels are thinned when they overlap,
+   * rotated raster labels only get a higher rotation.
    * @defaultValue true
    */
   xAxisShowOverlappingLabels: boolean;
@@ -128,7 +165,8 @@ export const heatmapBuildProps = buildSFProps<HeatmapSpec>()(
   {
     data: [],
     valueAccessor: ({ value }) => value,
-    xScale: { type: X_SCALE_DEFAULT.type },
+    xScale: X_SCALE_DEFAULT,
+    yScale: Y_SCALE_DEFAULT,
     valueFormatter: (value) => `${value}`,
     xSortPredicate: Predicate.AlphaAsc,
     ySortPredicate: Predicate.AlphaAsc,

@@ -23,6 +23,8 @@ const COUNTRIES = Array.from(
   (_, i) => `${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`,
 );
 
+const AIRLINES = Array.from({ length: MAX_CATEGORIES }, (_, i) => `Airline ${String(i + 1).padStart(3, '0')}`);
+
 const RANGE_STEPS = {
   Categories: { x: 0, y: 250 },
   Ranges: { x: 5, y: 250 },
@@ -41,6 +43,7 @@ const rangeFormatter = (step: number) => (value: string | number) => {
 
 export const Example: ChartsStory = (_, { title, description }) => {
   const datasetKey = select('Dataset', Object.keys(RANGE_STEPS) as DatasetKey[], 'Categories');
+  const isYNumeric = select('Y scale', ['Categorical', 'Numeric'], 'Categorical') === 'Numeric';
   const xCount = number('X categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });
   const yCount = number('Y categories', 80, { min: 1, max: MAX_CATEGORIES, step: 1, range: true });
   const rotation = number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true });
@@ -54,7 +57,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const data = Array.from({ length: xCount }, (__, xIndex) =>
     Array.from({ length: yCount }, (___, yIndex) => ({
       x: isRange ? xIndex * steps.x : COUNTRIES[xIndex],
-      y: yIndex * steps.y,
+      y: isYNumeric ? yIndex * steps.y : AIRLINES[yIndex],
       value: ((xIndex * 7 + yIndex * 13) % 100) * 10,
     })),
   ).flat();
@@ -83,20 +86,21 @@ export const Example: ChartsStory = (_, { title, description }) => {
             { start: 750, end: Infinity, color: '#3B528B' },
           ],
         }}
-        xScale={{ type: ScaleType.Ordinal }}
+        xScale={{ type: ScaleType.Ordinal, sort: isRange ? 'numAsc' : 'alphaAsc' }}
+        yScale={
+          isYNumeric ? { type: ScaleType.Linear, interval: steps.y } : { type: ScaleType.Ordinal, sort: 'alphaAsc' }
+        }
         data={data}
         xAccessor="x"
         yAccessor="y"
         valueAccessor="value"
         valueFormatter={(d) => `${Number(d.toFixed(2))}`}
-        xSortPredicate={isRange ? 'numAsc' : 'alphaAsc'}
-        ySortPredicate="numAsc"
         xAxisLabelFormatter={isRange ? rangeFormatter(steps.x) : String}
-        yAxisLabelFormatter={isRange ? rangeFormatter(steps.y) : String}
+        yAxisLabelFormatter={(value) => (typeof value === 'number' ? formatValue(value) : value)}
         xAxisShowOverlappingLabels={xAxisShowOverlappingLabels}
         yAxisShowOverlappingLabels={yAxisShowOverlappingLabels}
         xAxisTitle={isRange ? 'Duration (s)' : 'Origin country'}
-        yAxisTitle="Distance (km)"
+        yAxisTitle={isYNumeric ? 'Distance (km)' : 'Airline'}
       />
     </Chart>
   );
@@ -111,6 +115,8 @@ prefer enlarging the chart when possible.
 Set \`xAxisShowOverlappingLabels\` and \`yAxisShowOverlappingLabels\` to \`false\` to render the labels
 at a regular interval and avoid overlaps when there are more categories than the available space.
 
-With the \`Ranges\` and \`Decimal ranges\` datasets, both axes use numeric buckets
-formatted as \`start - end\` ranges.`,
+With the \`Ranges\` and \`Decimal ranges\` datasets, the X axis uses numeric buckets
+formatted as \`start - end\` ranges.
+
+Set \`Y scale\` to \`Numeric\` to render the Y axis as a linear scale of distance bins, labelled at the bin edges.`,
 };

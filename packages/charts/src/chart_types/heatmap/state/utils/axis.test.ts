@@ -6,12 +6,73 @@
  * Side Public License, v 1.
  */
 
-import { getXAxisSize, getYAxisHorizontalUsedSpace, getYAxisTickCadence } from './axis';
+import { getTicks, getXAxisSize, getYAxisHorizontalUsedSpace, getYAxisTickCadence } from './axis';
+import type { ResolvedHeatmapScale } from './scales';
+import { Predicate } from '../../../../common/predicate';
+import { ScaleType } from '../../../../scales/constants';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
 import { degToRad } from '../../../../utils/common';
 import { horizontalPad, pad } from '../../../../utils/dimensions';
 import { LIGHT_THEME } from '../../../../utils/themes/light_theme';
 import type { HeatmapStyle } from '../../../../utils/themes/theme';
+
+const ordinal: ResolvedHeatmapScale = { type: ScaleType.Ordinal, sort: Predicate.DataIndex };
+const linear: ResolvedHeatmapScale = { type: ScaleType.Linear, interval: 10 };
+const time: ResolvedHeatmapScale = { type: ScaleType.Time, interval: { type: 'fixed', unit: 'h', value: 1 } };
+const HOUR = 60 * 60 * 1000;
+
+describe('getTicks', () => {
+  it('centers ordinal ticks in their band', () => {
+    expect(getTicks(ordinal, ['a', 'b', 'c', 'd'])).toEqual([
+      { value: 'a', position: 0.125, align: 'center' },
+      { value: 'b', position: 0.375, align: 'center' },
+      { value: 'c', position: 0.625, align: 'center' },
+      { value: 'd', position: 0.875, align: 'center' },
+    ]);
+  });
+
+  it('places time ticks at the start of each bin without a domain end tick', () => {
+    expect(getTicks(time, [0, HOUR, 2 * HOUR, 3 * HOUR])).toEqual([
+      { value: 0, position: 0, align: 'start' },
+      { value: HOUR, position: 0.25, align: 'start' },
+      { value: 2 * HOUR, position: 0.5, align: 'start' },
+      { value: 3 * HOUR, position: 0.75, align: 'start' },
+    ]);
+  });
+
+  it('places linear ticks at the start of each bin and adds a centered tick at the domain end', () => {
+    expect(getTicks(linear, [0, 10, 20, 30])).toEqual([
+      { value: 0, position: 0, align: 'start' },
+      { value: 10, position: 0.25, align: 'start' },
+      { value: 20, position: 0.5, align: 'start' },
+      { value: 30, position: 0.75, align: 'start' },
+      { value: 40, position: 1, align: 'center' },
+    ]);
+  });
+
+  it('flips the positions and swaps the alignment when reversed', () => {
+    expect(getTicks(linear, [0, 10, 20, 30], true)).toEqual([
+      { value: 0, position: 1, align: 'end' },
+      { value: 10, position: 0.75, align: 'end' },
+      { value: 20, position: 0.5, align: 'end' },
+      { value: 30, position: 0.25, align: 'end' },
+      { value: 40, position: 0, align: 'center' },
+    ]);
+  });
+
+  it('keeps centered ticks centered when reversed', () => {
+    expect(getTicks(ordinal, ['a', 'b'], true)).toEqual([
+      { value: 'a', position: 0.75, align: 'center' },
+      { value: 'b', position: 0.25, align: 'center' },
+    ]);
+  });
+
+  it('returns no ticks without values', () => {
+    expect(getTicks(ordinal, [])).toEqual([]);
+    expect(getTicks(time, [])).toEqual([]);
+    expect(getTicks(linear, [])).toEqual([]);
+  });
+});
 
 const CHAR_WIDTH = 7;
 const FONT_SIZE = LIGHT_THEME.heatmap.xAxisLabel.fontSize;
@@ -68,7 +129,16 @@ describe('Heatmap axis', () => {
   describe('getXAxisSize with a categorical scale', () => {
     it('should render every label when they fit', () => {
       const labels = getLabels(3);
-      const size = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, 600, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        600,
+        [0, 0],
+        false,
+      );
       expectRenderedAxis(size, { left: 0, height: axisHeight(LABEL_WIDTH), tickCadence: 1, minRotation: 0 });
     });
 
@@ -76,7 +146,16 @@ describe('Heatmap axis', () => {
       const style = getXStyle();
       const labels = getLabels(50);
       const containerWidth = 400;
-      const size = getXAxisSize(true, style, formatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        style,
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       // the first label sets the left inset, so the scale is compressed to 375.8px: a 7.5px step.
       // a label and its padding take 66px, so 9 steps are needed
       expectRenderedAxis(size, {
@@ -92,14 +171,32 @@ describe('Heatmap axis', () => {
 
     it('should keep a non-overlapping label that sets the right bound', () => {
       const labels = ['A', 'B'.repeat(20)];
-      const size = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, 200, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        200,
+        [0, 0],
+        false,
+      );
       // the long label compresses the scale from the right and still fits beside the short one
       expectRenderedAxis(size, { left: 0, height: axisHeight(CHAR_WIDTH), tickCadence: 1, minRotation: 0 });
     });
 
     it('should thin two labels when only that pair overlaps', () => {
       const labels = ['W'.repeat(10), 'W'.repeat(10)];
-      const size = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, 120, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        120,
+        [0, 0],
+        false,
+      );
       expectRenderedAxis(size, { left: 0, height: axisHeight(10 * CHAR_WIDTH), tickCadence: 2, minRotation: 0 });
     });
 
@@ -108,12 +205,21 @@ describe('Heatmap axis', () => {
       const containerWidth = 200;
       const wideLabelWidth = 26 * CHAR_WIDTH;
       // fitting every label lets the wide one shrink the scale and push the axis right
-      const fittingAll = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, containerWidth, [0, 0], true);
-      const fittingVisible = getXAxisSize(
-        true,
+      const fittingAll = getXAxisSize(
+        ordinal,
         getXStyle(),
         formatter,
-        labels,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
+      const fittingVisible = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        formatter,
+        getTicks(ordinal, labels),
         textMeasure,
         containerWidth,
         [0, 0],
@@ -133,7 +239,16 @@ describe('Heatmap axis', () => {
     it('should render every overlapping label when showOverlappingLabels is set', () => {
       const labels = getLabels(50);
       const containerWidth = 400;
-      const size = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, containerWidth, [0, 0], true);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
       // the first and the last labels protrude on both sides
       expectRenderedAxis(size, {
         left: protrudingLeft(
@@ -149,7 +264,16 @@ describe('Heatmap axis', () => {
 
     it('should keep the requested rotation when rotated labels fit', () => {
       const rotation = degToRad(45);
-      const size = getXAxisSize(true, getXStyle(45), formatter, getLabels(5), textMeasure, 600, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(45),
+        formatter,
+        getTicks(ordinal, getLabels(5)),
+        textMeasure,
+        600,
+        [0, 0],
+        false,
+      );
       expectRenderedAxis(size, {
         left: 0,
         height: axisHeight(LABEL_WIDTH, rotation),
@@ -162,7 +286,16 @@ describe('Heatmap axis', () => {
       const rotation = degToRad(45);
       const labels = getLabels(10);
       const containerWidth = 400;
-      const size = getXAxisSize(true, getXStyle(45), formatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(45),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       // the horizontal box of a 45° label is wider than the cell, but the step projected on its normal
       // is larger than the font height
       const step = containerWidth / labels.length;
@@ -194,8 +327,26 @@ describe('Heatmap axis', () => {
         height: axisHeight(14, minRotation),
         minRotation,
       });
-      const showAll = getXAxisSize(true, getXStyle(45), formatter, labels, boxMeasure, containerWidth, [0, 0], true);
-      const skip = getXAxisSize(true, getXStyle(45), formatter, labels, boxMeasure, containerWidth, [0, 0], false);
+      const showAll = getXAxisSize(
+        ordinal,
+        getXStyle(45),
+        formatter,
+        getTicks(ordinal, labels),
+        boxMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
+      const skip = getXAxisSize(
+        ordinal,
+        getXStyle(45),
+        formatter,
+        getTicks(ordinal, labels),
+        boxMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       expectRenderedAxis(showAll, { ...expected(rotation), tickCadence: 1 });
       // the step projects on the label normal to the label height at about 46.7°
       expectRenderedAxis(skip, { ...expected(Math.asin(12 / step)), tickCadence: 1 });
@@ -211,10 +362,10 @@ describe('Heatmap axis', () => {
       const containerWidth = yAxisWidth + step * labels.length;
 
       const size = getXAxisSize(
-        true,
+        ordinal,
         getXStyle(90),
         formatter,
-        labels,
+        getTicks(ordinal, labels),
         boxMeasure,
         containerWidth,
         [yAxisWidth, 0],
@@ -240,10 +391,10 @@ describe('Heatmap axis', () => {
       expect(rotatedSides(20 * CHAR_WIDTH, rotation)[0]).toBeLessThan(yAxisWidth);
 
       const size = getXAxisSize(
-        true,
+        ordinal,
         getXStyle(45),
         formatter,
-        labels,
+        getTicks(ordinal, labels),
         textMeasure,
         containerWidth,
         [yAxisWidth, 0],
@@ -266,10 +417,10 @@ describe('Heatmap axis', () => {
       expect(rotatedSides(20 * CHAR_WIDTH, degToRad(45))[0]).toBeGreaterThan(yAxisWidth);
 
       const size = getXAxisSize(
-        true,
+        ordinal,
         getXStyle(45),
         formatter,
-        labels,
+        getTicks(ordinal, labels),
         textMeasure,
         containerWidth,
         [yAxisWidth, 0],
@@ -292,9 +443,27 @@ describe('Heatmap axis', () => {
       const style = getXStyle(45);
       // 45° clears the short labels, but the wide first label protrudes past the Y axis
       expect(rotatedSides(20 * CHAR_WIDTH, degToRad(45))[0]).toBeGreaterThan(yAxisWidth + step / 2);
-      const at45 = getXAxisSize(true, style, formatter, labels, textMeasure, containerWidth, [yAxisWidth, 0], true);
+      const at45 = getXAxisSize(
+        ordinal,
+        style,
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [yAxisWidth, 0],
+        true,
+      );
 
-      const size = getXAxisSize(true, style, formatter, labels, textMeasure, containerWidth, [yAxisWidth, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        style,
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [yAxisWidth, 0],
+        false,
+      );
       // a steeper rotation protrudes less, so every label is kept
       expect(size.tickCadence).toBe(1);
       expect(size.minRotation).toBeGreaterThan(degToRad(45));
@@ -312,10 +481,10 @@ describe('Heatmap axis', () => {
         const containerWidth = yAxisWidth + step * labels.length;
         const getSize = (maxHeight?: number) =>
           getXAxisSize(
-            true,
+            ordinal,
             getXStyle(45),
             formatter,
-            labels,
+            getTicks(ordinal, labels),
             textMeasure,
             containerWidth,
             [yAxisWidth, 0],
@@ -340,10 +509,10 @@ describe('Heatmap axis', () => {
       const containerWidth = yAxisWidth + step * labels.length;
       const getSize = (maxHeight?: number) =>
         getXAxisSize(
-          true,
+          ordinal,
           getXStyle(45),
           formatter,
-          labels,
+          getTicks(ordinal, labels),
           textMeasure,
           containerWidth,
           [yAxisWidth, 0],
@@ -362,7 +531,16 @@ describe('Heatmap axis', () => {
       const style = getXStyle(45);
       const labels = getLabels(200);
       const containerWidth = 300;
-      const size = getXAxisSize(true, style, formatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        style,
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       // a 1.5px step forces vertical labels: each takes the font size and its padding, 22px, horizontally
       expectRenderedAxis(size, {
         left: protrudingLeft(containerWidth, [FONT_SIZE / 2, bandCenter(0, labels.length)]),
@@ -378,7 +556,16 @@ describe('Heatmap axis', () => {
     it('should increase the rotation but render every rotated label when showOverlappingLabels is set', () => {
       const labels = getLabels(200);
       const containerWidth = 300;
-      const size = getXAxisSize(true, getXStyle(45), formatter, labels, textMeasure, containerWidth, [0, 0], true);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(45),
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
       expectRenderedAxis(size, {
         left: protrudingLeft(
           containerWidth,
@@ -395,7 +582,16 @@ describe('Heatmap axis', () => {
       'should hide the axis when no label can fit the container with showOverlappingLabels %s',
       (showOverlappingLabels) => {
         const labels = getLabels(10);
-        const size = getXAxisSize(true, getXStyle(), formatter, labels, textMeasure, 20, [0, 0], showOverlappingLabels);
+        const size = getXAxisSize(
+          ordinal,
+          getXStyle(),
+          formatter,
+          getTicks(ordinal, labels),
+          textMeasure,
+          20,
+          [0, 0],
+          showOverlappingLabels,
+        );
         expect(size.tickCadence).toBeNaN();
         expect(size.height).toBe(0);
         expect(size.left).toBe(0);
@@ -407,7 +603,16 @@ describe('Heatmap axis', () => {
   describe('getXAxisSize with range labels', () => {
     it('should render every range label when they fit', () => {
       const labels = getRangeLabels(4);
-      const size = getXAxisSize(true, getXStyle(), rangeFormatter, labels, textMeasure, 800, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        getXStyle(),
+        rangeFormatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        800,
+        [0, 0],
+        false,
+      );
       expectRenderedAxis(size, { left: 0, height: axisHeight(CHAR_WIDTH), tickCadence: 1, minRotation: 0 });
     });
 
@@ -416,7 +621,16 @@ describe('Heatmap axis', () => {
       // label widths vary, e.g. `0 – 0.25`, `10.25 – 10.5`, `24.75 – 25`
       const labels = getRangeLabels(100);
       const containerWidth = 600;
-      const size = getXAxisSize(true, style, rangeFormatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        style,
+        rangeFormatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       // `0 – 0.25` protrudes on the left, and the last visible label `24 – 24.25` bounds the right side
       expectRenderedAxis(size, {
         left: protrudingLeft(
@@ -444,8 +658,26 @@ describe('Heatmap axis', () => {
       const labels = getRangeLabels(100);
       const style = getXStyle();
       const containerWidth = 600;
-      const range = getXAxisSize(true, style, rangeFormatter, labels, textMeasure, containerWidth, [0, 0], false);
-      const category = getXAxisSize(true, style, formatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const range = getXAxisSize(
+        ordinal,
+        style,
+        rangeFormatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
+      const category = getXAxisSize(
+        ordinal,
+        style,
+        formatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       expect(range.tickCadence).toBeGreaterThan(category.tickCadence);
       expectRenderedAxis(category, {
         left: protrudingLeft(containerWidth, [CHAR_WIDTH / 2, bandCenter(0, labels.length)]),
@@ -459,7 +691,16 @@ describe('Heatmap axis', () => {
       const style = getXStyle(rotation);
       const labels = getRangeLabels(200);
       const containerWidth = 400;
-      const size = getXAxisSize(true, style, rangeFormatter, labels, textMeasure, containerWidth, [0, 0], false);
+      const size = getXAxisSize(
+        ordinal,
+        style,
+        rangeFormatter,
+        getTicks(ordinal, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
       // the rotation is raised to vertical labels, and only the visible ones set the axis height
       const visibleLabels = labels.filter((_, i) => i % 12 === 0);
       expectRenderedAxis(size, {
@@ -482,10 +723,10 @@ describe('Heatmap axis', () => {
       'should skip overlapping labels regardless of showOverlappingLabels %s',
       (showOverlappingLabels) => {
         const size = getXAxisSize(
-          false,
+          time,
           getXStyle(),
           formatter,
-          labels,
+          getTicks(time, labels),
           textMeasure,
           400,
           [0, 0],
@@ -511,7 +752,16 @@ describe('Heatmap axis', () => {
       expect(middleLabelWidth).toBeLessThan(step);
       expect(middleLabelWidth + horizontalPad(style.padding)).toBeGreaterThan(step);
 
-      const size = getXAxisSize(false, style, formatter, [0, 1, 2], widthMeasure, containerWidth, [0, 0], true);
+      const size = getXAxisSize(
+        time,
+        style,
+        formatter,
+        getTicks(time, [0, 1, 2]),
+        widthMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
       expectRenderedAxis(size, { left: 0, height: axisHeight(middleLabelWidth), tickCadence: 1, minRotation: 0 });
 
       // the same gap between the first two labels is checked, and thins the axis
@@ -520,7 +770,16 @@ describe('Heatmap axis', () => {
         width: firstPairWidths[Number(text)] ?? 0,
         height: fontSize,
       });
-      const thinned = getXAxisSize(false, style, formatter, [0, 1, 2], firstPairMeasure, containerWidth, [0, 0], true);
+      const thinned = getXAxisSize(
+        time,
+        style,
+        formatter,
+        getTicks(time, [0, 1, 2]),
+        firstPairMeasure,
+        containerWidth,
+        [0, 0],
+        true,
+      );
       expect(thinned.tickCadence).toBeGreaterThan(1);
     });
 
@@ -528,10 +787,10 @@ describe('Heatmap axis', () => {
       'should raise the rotation but keep every rotated label that still collides regardless of showOverlappingLabels %s',
       (showOverlappingLabels) => {
         const size = getXAxisSize(
-          false,
+          time,
           getXStyle(45),
           formatter,
-          labels,
+          getTicks(time, labels),
           textMeasure,
           400,
           [0, 0],
@@ -552,10 +811,10 @@ describe('Heatmap axis', () => {
       (showOverlappingLabels) => {
         const rotation = degToRad(45);
         const size = getXAxisSize(
-          false,
+          time,
           getXStyle(45),
           formatter,
-          labels.slice(0, 10),
+          getTicks(time, labels.slice(0, 10)),
           textMeasure,
           400,
           [0, 0],
@@ -572,18 +831,67 @@ describe('Heatmap axis', () => {
     );
   });
 
+  describe('getXAxisSize with a linear scale', () => {
+    it('should reserve the right space for the domain end label, centered on the right edge', () => {
+      const containerWidth = 300;
+      const size = getXAxisSize(
+        linear,
+        getXStyle(),
+        formatter,
+        getTicks(linear, [0, 10, 20]),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
+      // `30` closes the domain and protrudes by half its width
+      const endLabelHalfWidth = (2 * CHAR_WIDTH) / 2;
+      expectRenderedAxis(size, { left: 0, height: axisHeight(2 * CHAR_WIDTH), tickCadence: 1, minRotation: 0 });
+      expect(size.right).toBeCloseTo(endLabelHalfWidth);
+      expect(size.width).toBeCloseTo(containerWidth - endLabelHalfWidth);
+    });
+
+    it('should not reserve the right space once thinning hides the domain end label', () => {
+      const containerWidth = 400;
+      // 100 bins and the domain end: index 100 stays visible only at a cadence dividing 100
+      const labels = Array.from({ length: 100 }, (_, i) => i * 10);
+      const size = getXAxisSize(
+        linear,
+        getXStyle(),
+        formatter,
+        getTicks(linear, labels),
+        textMeasure,
+        containerWidth,
+        [0, 0],
+        false,
+      );
+      expect(size.tickCadence).toBeGreaterThan(1);
+      expect(100 % size.tickCadence).not.toBe(0);
+      expect(size.right).toBe(0);
+    });
+  });
+
   describe('getYAxisHorizontalUsedSpace with range labels', () => {
     const style = LIGHT_THEME.heatmap.yAxisLabel;
     const labels = getRangeLabels(100);
     const longestLabelWidth = getMaxLabelWidth(labels, rangeFormatter) + horizontalPad(style.padding);
 
     it('should fit the longest range label with an auto width', () => {
-      expect(getYAxisHorizontalUsedSpace(labels, style, rangeFormatter, textMeasure)).toBe(longestLabelWidth);
+      expect(getYAxisHorizontalUsedSpace(getTicks(ordinal, labels), style, rangeFormatter, textMeasure)).toBe(
+        longestLabelWidth,
+      );
     });
 
     it('should cap the width to the max width, truncating the longest range labels', () => {
       const max = longestLabelWidth / 2;
-      expect(getYAxisHorizontalUsedSpace(labels, { ...style, width: { max } }, rangeFormatter, textMeasure)).toBe(max);
+      expect(
+        getYAxisHorizontalUsedSpace(
+          getTicks(ordinal, labels),
+          { ...style, width: { max } },
+          rangeFormatter,
+          textMeasure,
+        ),
+      ).toBe(max);
     });
   });
 

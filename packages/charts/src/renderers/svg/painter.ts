@@ -8,7 +8,6 @@
 
 import { round, SvgPathBuilder } from './path';
 import { baselineOffset, textAnchor } from './text';
-import { colorToRgba } from '../../common/color_library_wrappers';
 import type { Color } from '../../common/colors';
 import { Colors } from '../../common/colors';
 import type { Texture } from '../../geoms/types';
@@ -104,24 +103,6 @@ class SvgPattern implements PatternHandle {
   setTransform() {
     // the tile transform is part of the texture
   }
-}
-
-const HAS_ALPHA_RE = /^(rgba|hsla)\(|^#[\da-f]{4}$|^#[\da-f]{8}$/i;
-const splitAlphaCache = new Map<string, { color: string; opacity: number }>();
-
-/**
- * Splits the alpha channel out of a CSS color into a separate opacity, so the emitted markup
- * uses `rgb()` plus `*-opacity`, which every SVG consumer understands.
- */
-function splitAlpha(color: string): { color: string; opacity: number } {
-  if (!HAS_ALPHA_RE.test(color)) return { color, opacity: 1 };
-  let split = splitAlphaCache.get(color);
-  if (!split) {
-    const [r, g, b, a] = colorToRgba(color);
-    split = { color: `rgb(${r},${g},${b})`, opacity: a };
-    splitAlphaCache.set(color, split);
-  }
-  return split;
 }
 
 // the library's easing curves are the CSS keywords' curves
@@ -388,8 +369,6 @@ export class SvgPainter implements Painter {
     ]
       .filter(Boolean)
       .join(' ');
-    const strokeSplit = splitAlpha(stroke);
-    const fillSplit = fill ? splitAlpha(fill) : undefined;
     this.defs.push({
       tag: 'pattern',
       attrs: {
@@ -407,12 +386,10 @@ export class SvgPainter implements Painter {
             transform: `translate(${round(width / 2)} ${round(height / 2)})${
               shapeRotation ? ` rotate(${round(shapeRotation)})` : ''
             }`,
-            fill: fillSplit ? fillSplit.color : 'none',
-            ...(fillSplit && fillSplit.opacity !== 1 && { fillOpacity: round(fillSplit.opacity) }),
+            fill: fill ?? 'none',
             // the canvas tile strokes first and fills over the inner half of the stroke
-            ...(fillSplit && { paintOrder: 'stroke' }),
-            stroke: strokeSplit.color,
-            ...(strokeSplit.opacity !== 1 && { strokeOpacity: round(strokeSplit.opacity) }),
+            ...(fill && { paintOrder: 'stroke' }),
+            stroke,
             ...(strokeWidth !== 1 && { strokeWidth: round(strokeWidth) }),
             ...(dash && dash.length > 0 && { strokeDasharray: dash.map(round).join(' ') }),
             ...(opacity !== 1 && { opacity: round(opacity) }),
@@ -426,9 +403,9 @@ export class SvgPainter implements Painter {
     const { globalAlpha } = this.style;
     const opacityKey = `${kind}Opacity`;
     if (typeof paint === 'string') {
-      const { color, opacity } = splitAlpha(paint);
-      const combined = opacity * globalAlpha;
-      return { [kind]: color, ...(combined !== 1 && { [opacityKey]: round(combined) }) };
+      // the color goes out as it came in, alpha included, so the browser reads it as a canvas context
+      // does; the opacity attribute carries the global alpha only, and multiplies with the color's own
+      return { [kind]: paint, ...(globalAlpha !== 1 && { [opacityKey]: round(globalAlpha) }) };
     }
     if (paint instanceof SvgGradient) {
       if (!paint.registered) {
@@ -443,13 +420,7 @@ export class SvgPainter implements Painter {
             x2: round(paint.x1),
             y2: round(paint.y1),
           },
-          children: paint.stops.map(({ offset, color }) => {
-            const split = splitAlpha(color);
-            return {
-              tag: 'stop',
-              attrs: { offset, stopColor: split.color, ...(split.opacity !== 1 && { stopOpacity: split.opacity }) },
-            };
-          }),
+          children: paint.stops.map(({ offset, color }) => ({ tag: 'stop', attrs: { offset, stopColor: color } })),
         });
       }
       return { [kind]: `url(#${paint.id})`, ...(globalAlpha !== 1 && { [opacityKey]: round(globalAlpha) }) };
