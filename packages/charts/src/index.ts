@@ -30,6 +30,8 @@ export type {
   DebugStateLegendItem,
   BulletDebugState,
   BulletDebugStateRow,
+  FlowDebugState,
+  FlowDebugStateNode,
   PointerValue,
 } from './state/types';
 export { toEntries } from './utils/common';

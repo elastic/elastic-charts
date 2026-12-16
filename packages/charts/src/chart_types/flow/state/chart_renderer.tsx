@@ -8,10 +8,16 @@
 
 import React from 'react';
 
+import { Tooltip } from '../../../components/tooltip/tooltip';
 import type { ChartRenderer } from '../../../state/internal_chart_renderer';
 import { Flow } from '../renderer/connected_component';
+import { FlowHighlighter } from '../renderer/highlighter';
 
 /** @internal */
-export const chartRenderer: ChartRenderer = (_containerRef, forwardStageRef) => (
-  <Flow forwardStageRef={forwardStageRef} />
+export const chartRenderer: ChartRenderer = (containerRef, forwardStageRef) => (
+  <>
+    <Tooltip getChartContainerRef={containerRef} />
+    <Flow forwardStageRef={forwardStageRef} />
+    <FlowHighlighter />
+  </>
 );

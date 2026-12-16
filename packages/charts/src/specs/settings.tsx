@@ -16,6 +16,7 @@ import type { PointerUpdateTrigger } from './pointer_update_trigger';
 import type { ProjectedValues, PointerOutEvent, PointerOverEvent, PointerEvent } from './settings_types';
 import { PointerEventType } from './settings_types';
 import type { Spec } from './spec_type';
+import type { FunnelNode } from '../chart_types/flow/funnel/types';
 import type { Cell } from '../chart_types/heatmap/layout/types/viewmodel_types';
 import type { PrimitiveValue } from '../chart_types/partition_chart/layout/utils/group_by_rollup';
 import type { LegendStrategy } from '../chart_types/partition_chart/layout/utils/highlighted_geoms';
@@ -167,6 +168,24 @@ export function isMetricElementEvent(e: Parameters<ElementClickListener>[0][0]):
 }
 
 /**
+ * Describes the node of a funnel that is the subject of an interaction.
+ * The node leads back to its row through `datum` and `index`.
+ * @alpha
+ */
+export type FunnelElementEvent = {
+  type: 'funnelElementEvent';
+  node: FunnelNode;
+};
+
+/**
+ * A type-guard for FunnelElementEvents
+ * @alpha
+ */
+export function isFunnelElementEvent(e: Parameters<ElementClickListener>[0][0]): e is FunnelElementEvent {
+  return 'type' in e && e.type === 'funnelElementEvent';
+}
+
+/**
  * @public
  * The listener type for click on the projection area.
  */
@@ -191,6 +210,7 @@ export type ElementClickListener = (
     | HeatmapElementEvent
     | WordCloudElementEvent
     | MetricElementEvent
+    | FunnelElementEvent
   >,
   options?: { keyPressed: KeyPressed },
 ) => void;
@@ -204,6 +224,7 @@ export type ElementOverListener = (
     | HeatmapElementEvent
     | WordCloudElementEvent
     | MetricElementEvent
+    | FunnelElementEvent
   >,
 ) => void;
 
