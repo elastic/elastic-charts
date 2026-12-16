@@ -73,7 +73,7 @@ export {
 export type { BulletStyle } from './bullet_graph/theme';
 
 export { Funnel, type FunnelProps, type FunnelSpec, type FunnelColorAccessor } from './flow/funnel/spec';
-export { FunnelAlign, FunnelCategory, type FunnelNode, type FunnelShare } from './flow/funnel/types';
+export { FunnelAlign, FunnelCategory, type FunnelNode, type FunnelPercentage } from './flow/funnel/types';
 export type { FlowNode } from './flow/types';
 export type {
   FlowStyle,
@@ -81,5 +81,5 @@ export type {
   FlowLinkStyle,
   FlowLabelStyle,
   FunnelStyle,
-  FunnelShareStyle,
+  FunnelPercentageStyle,
 } from './flow/theme';

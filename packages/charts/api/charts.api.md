@@ -1390,13 +1390,13 @@ export interface FlowNodeStyle {
 
 // @alpha
 export interface FlowStyle {
-    depthBandwidth?: Pixels;
-    depthPadding: RelativeBandsPadding;
     funnel: FunnelStyle;
     label: FlowLabelStyle;
     link: FlowLinkStyle;
     node: FlowNodeStyle;
     nodeGap: Pixels;
+    stepBandwidth?: Pixels;
+    stepPadding: RelativeBandsPadding;
 }
 
 // @public
@@ -1464,16 +1464,13 @@ export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode
 export interface FunnelNode extends FlowNode {
     // (undocumented)
     category: FunnelCategory;
-    row: number;
+    index: number;
     // (undocumented)
-    share: FunnelShare;
+    percentage: FunnelPercentage;
 }
 
 // @alpha
-export type FunnelProps = ComponentProps<typeof Funnel>;
-
-// @alpha
-export interface FunnelShare {
+export interface FunnelPercentage {
     // (undocumented)
     first: number;
     // (undocumented)
@@ -1481,11 +1478,14 @@ export interface FunnelShare {
 }
 
 // @alpha
-export interface FunnelShareStyle {
+export interface FunnelPercentageStyle {
     reference: 'first' | 'prev';
-    textColor: Color | ColorVariant;
+    textColor: Color | typeof ColorVariant.Adaptive;
     visible: boolean;
 }
+
+// @alpha
+export type FunnelProps = ComponentProps<typeof Funnel>;
 
 // @alpha
 export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
@@ -1497,12 +1497,12 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     // (undocumented)
     data: D[];
     // (undocumented)
-    depthAccessor?: Accessor<D> | AccessorFn<D>;
-    // (undocumented)
     labelAccessor: Accessor<D> | AccessorFn<D>;
     orientation: LayoutDirection;
     // (undocumented)
     specType: typeof SpecType.Series;
+    stepAccessor?: Accessor<D> | AccessorFn<D>;
+    stepOrder?: Predicate | Array<string | number>;
     // (undocumented)
     valueAccessor: Accessor<D> | AccessorFn<D>;
     valueFormatter?: ValueFormatter;
@@ -1511,7 +1511,7 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
 // @alpha
 export interface FunnelStyle {
     nodeColors: Record<FunnelCategory, Color>;
-    share: FunnelShareStyle;
+    percentage: FunnelPercentageStyle;
 }
 
 // @public (undocumented)

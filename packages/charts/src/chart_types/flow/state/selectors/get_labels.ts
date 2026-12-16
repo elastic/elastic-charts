@@ -37,7 +37,7 @@ export const getLabels = createCustomCachedSelector(
     const options = { orientation, align: spec.align ?? FunnelAlign.Start };
     const deps = { valueFormatter: spec.valueFormatter ?? String, nodeColors, background: background.color, locale };
     return withTextMeasure((measure) =>
-      funnelLabels(layout, area, options, deps, flow.label, flow.funnel.share, measure),
+      funnelLabels(layout, area, options, deps, flow.label, flow.funnel.percentage, measure),
     );
   },
 );

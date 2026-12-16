@@ -19,11 +19,11 @@ const vertical = { orientation: Vertical, align: Start };
 
 /** The graph of a funnel with one row per count */
 const funnel = (...counts: number[]) =>
-  funnelTransform(
-    counts.map((count, i) => ({ step: `step ${i}`, count })),
-    'step',
-    'count',
-  );
+  funnelTransform({
+    data: counts.map((count, i) => ({ step: `step ${i}`, count })),
+    labelAccessor: 'step',
+    valueAccessor: 'count',
+  });
 
 /** The rectangle of the node with the given id */
 const rect = ({ nodes }: FlowLayout, id: string) => {

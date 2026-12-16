@@ -11,20 +11,21 @@ import type { FunnelNode } from './types';
 import { FunnelAlign, FunnelCategory } from './types';
 import type { Color } from '../../../common/colors';
 import { fillTextColor } from '../../../common/fill_text_color';
+import type { Rectangle } from '../../../common/geometry';
 import type { Font } from '../../../common/text_utils';
 import { fitText } from '../../../common/text_utils';
 import type { TextMeasure } from '../../../utils/bbox/canvas_text_bbox_calculator';
 import type { ValueFormatter } from '../../../utils/common';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
-import type { Dimensions } from '../../../utils/dimensions';
+import type { Dimensions, Size } from '../../../utils/dimensions';
 import { wrapText } from '../../../utils/text/wrap';
-import type { FlowLabelStyle, FunnelShareStyle } from '../theme';
-import type { FlowLabels, FlowLayout, FlowText } from '../types';
+import type { FlowLabelStyle, FunnelPercentageStyle } from '../theme';
+import type { FlowLabels, FlowLayout, FlowNodeGeometry, FlowText } from '../types';
 
 const LINE_SPACING = 0.3;
 const MIN_LABEL_WIDTH_RATIO = 4;
 const ROW_GAP = 8;
-const SHARE_PADDING = 2;
+const PERCENTAGE_PADDING = 2;
 
 /** @internal */
 export interface FunnelLabelDeps {
@@ -34,14 +35,27 @@ export interface FunnelLabelDeps {
   locale: string;
 }
 
-const shareText = (share: number) => `${Math.round(share * 100)}%`;
+type TextLine = Pick<FlowText, 'text' | 'font'>;
+/** Where a text is anchored: the point, and which side of the text sits on it */
+type Anchor = Pick<FlowText, 'x' | 'y' | 'align'>;
+
+/** Sets text in the label style: the fonts, their size, and how text is measured to fit a width */
+interface Typesetter {
+  fontSize: number;
+  lineAdvance: number;
+  nameFont: Font;
+  valueFont: Font;
+  width(text: string, font: Font): number;
+  /** The text, truncated to `width`, with the width it ends up taking */
+  fit(text: string, width: number, font: Font): TextLine & { width: number };
+  wrap(text: string, width: number, maxLines: number): TextLine[];
+}
 
 /**
  * The labels of a funnel, as positioned texts the renderer paints.
  *
- * Each depth is labeled in a gap, pinned to the aligned edge: a horizontal label stacks the name over
- * the value, wrapping a long name, and a vertical one reads them in one row across the value axis.
- * Text never rotates: it truncates with an ellipsis, or disappears when its block cannot fit.
+ * Each step is labeled in the gap next to it, and its percentages sit on its nodes.
+ * Text never rotates: it truncates with an ellipsis, or disappears when it cannot fit.
  * @internal
  */
 export function funnelLabels(
@@ -50,133 +64,182 @@ export function funnelLabels(
   { orientation, align }: FunnelLayoutOptions,
   { valueFormatter, nodeColors, background, locale }: FunnelLabelDeps,
   label: FlowLabelStyle,
-  share: FunnelShareStyle,
+  percentage: FunnelPercentageStyle,
   measure: TextMeasure,
 ): FlowLabels {
-  const { fontSize, padding } = label;
-  const horizontal = orientation === LayoutDirection.Horizontal;
-  const atStart = align === FunnelAlign.Start;
-  const lineAdvance = Math.round(fontSize * (1 + LINE_SPACING));
-  const minLabelWidth = fontSize * MIN_LABEL_WIDTH_RATIO;
-  const edgeTextAlign: FlowText['align'] = horizontal || atStart ? 'left' : 'right';
-
-  const { fontFamily, fontStyle, fontVariant, fontWeight, textColor } = label;
-  const nameFont: Font = { fontFamily, fontStyle, fontVariant, fontWeight, textColor };
-  const valueFont: Font = { ...nameFont, ...label.valueFont };
+  const type = typesetter(label, measure, locale);
   const retained = layout.nodes.filter(({ node }) => node.category === FunnelCategory.Retained);
 
-  /** One label per depth: in the gap after it (horizontal) or before it (vertical, as its heading) */
-  const gapLabels = (): FlowText[] => {
-    const texts: FlowText[] = [];
-    retained.forEach(({ node, x1, y0 }, index) => {
-      const gapStart = horizontal ? x1 : retained[index - 1]?.y1 ?? area.top;
-      const gapEnd = horizontal ? retained[index + 1]?.x0 ?? area.left + area.width : y0;
-
-      if (horizontal) {
-        // as column
-        const width = gapEnd - gapStart - 2 * padding;
-        const room = area.height - 2 * padding;
-        if (width < minLabelWidth || room < lineAdvance + fontSize) return;
-
-        const maxNameLines = Math.floor((room - fontSize) / lineAdvance);
-        const name = wrapText(node.label, nameFont, fontSize, width, maxNameLines, measure, locale);
-        const blockHeight = name.length * lineAdvance + fontSize;
-        const x = gapStart + padding;
-        const y = area.top + (atStart ? padding : area.height - padding - blockHeight);
-        name.forEach((line, lineIndex) => {
-          texts.push({ text: line, x, y: y + lineIndex * lineAdvance, align: 'left', font: nameFont, fontSize });
-        });
-        const value = fitText(measure, valueFormatter(node.value), width, fontSize, valueFont);
-
-        if (value.text.length > 0) {
-          const valueY = y + name.length * lineAdvance;
-          texts.push({ text: value.text, x, y: valueY, align: 'left', font: valueFont, fontSize });
-        }
-      } else {
-        // as row
-        const width = area.width - 2 * padding;
-        const room = gapEnd - gapStart - 2 * padding;
-        if (width < minLabelWidth || room < fontSize) return;
-
-        const y = gapEnd - padding - fontSize;
-        const value = fitText(measure, valueFormatter(node.value), width, fontSize, valueFont);
-        const name = fitText(measure, node.label, width - value.width - ROW_GAP, fontSize, nameFont);
-        const nameAdvance = name.text.length > 0 ? name.width + ROW_GAP : 0;
-        const x = area.left + padding + (atStart ? 0 : width - nameAdvance - value.width);
-        if (name.text.length > 0) {
-          texts.push({ text: name.text, x, y, align: 'left', font: nameFont, fontSize });
-        }
-        if (value.text.length > 0) {
-          texts.push({ text: value.text, x: x + nameAdvance, y, align: 'left', font: valueFont, fontSize });
-        }
-      }
-    });
-    return texts;
-  };
-
-  const shareOf = (node: FunnelNode) => node.share[share.reference];
-
-  const shareColor = (id: string, onNode: boolean): Color | null => {
-    if (share.textColor === ColorVariant.Adaptive) {
-      const fill = onNode ? nodeColors.get(id) ?? null : null;
-      return fillTextColor(background, fill, background).color.keyword;
-    }
-    if (share.textColor === ColorVariant.Series) return nodeColors.get(id) ?? null;
-    return share.textColor;
-  };
-
-  /**
-   * Where a share sits inside its bar: centered on the band, pinned at the label padding to the edge
-   * its bar starts on, so the retained share rails with the labels and the drop-off follows it.
-   */
-  const shareInside = ({ x0, y0, x1, y1 }: { x0: number; y0: number; x1: number; y1: number }, textWidth: number) => ({
-    fits: horizontal
-      ? x1 - x0 >= textWidth + 2 * SHARE_PADDING && y1 - y0 >= padding + fontSize + SHARE_PADDING
-      : y1 - y0 >= fontSize + 2 * SHARE_PADDING && x1 - x0 >= padding + textWidth + SHARE_PADDING,
-    x: horizontal ? (x0 + x1) / 2 : atStart ? x0 + padding : x1 - padding,
-    y: horizontal ? (atStart ? y0 + padding : y1 - padding - fontSize) : (y0 + y1) / 2 - fontSize / 2,
-    align: horizontal ? ('center' as const) : edgeTextAlign,
+  const names = retained.flatMap(({ node, ...rect }, index) => {
+    const gapRect = gap(rect, retained[index - 1], retained[index + 1], area, orientation, label.padding);
+    // too narrow for a few characters
+    if (gapRect.x1 - gapRect.x0 < type.fontSize * MIN_LABEL_WIDTH_RATIO) return [];
+    const value = valueFormatter(node.value);
+    return orientation === LayoutDirection.Horizontal
+      ? stacked(node.label, value, gapRect, align, type)
+      : inline(node.label, value, gapRect, align, type);
   });
 
-  /** The spot just past the outer edge of a node too small for its drop-off, or null at the area edge */
-  const shareOutside = (
-    { x0, y0, x1, y1 }: { x0: number; y0: number; x1: number; y1: number },
-    textWidth: number,
-  ): Pick<FlowText, 'x' | 'y' | 'align'> | null => {
-    if (horizontal) {
-      const y = atStart ? y1 + SHARE_PADDING : y0 - SHARE_PADDING - fontSize;
-      if (y < area.top || y + fontSize > area.top + area.height) return null;
-      return { x: (x0 + x1) / 2, y, align: 'center' };
-    }
-    const x = atStart ? x1 + SHARE_PADDING : x0 - SHARE_PADDING;
-    if (atStart ? x + textWidth > area.left + area.width : x - textWidth < area.left) return null;
-    return { x, y: (y0 + y1) / 2 - fontSize / 2, align: atStart ? 'left' : 'right' };
-  };
+  const placed = percentage.visible
+    ? placePercentages(layout.nodes, percentage.reference, area, orientation, align, label.padding, type)
+    : [];
+  const percentages = placed.map(({ node, text, anchor, inside }): FlowText => {
+    // `Adaptive` reads against the node the text sits on, or the background off it
+    const color =
+      percentage.textColor === ColorVariant.Adaptive
+        ? fillTextColor(background, inside ? nodeColors.get(node.id) ?? null : null, background).color.keyword
+        : percentage.textColor;
+    return { text, ...anchor, font: { ...type.nameFont, textColor: color }, fontSize: type.fontSize };
+  });
 
-  const shares = (): FlowText[] | null => {
-    // `None` hides the shares without constraining the geometry
-    if (share.textColor === ColorVariant.None) return [];
-    const placed: FlowText[] = [];
-    for (const { node, x0, y0, x1, y1 } of layout.nodes) {
-      if (node.depth === 0 || !Number.isFinite(shareOf(node))) continue;
-      const text = shareText(shareOf(node));
-      const textWidth = measure(text, nameFont, fontSize).width;
-      const inside = shareInside({ x0, y0, x1, y1 }, textWidth);
-      const spot = inside.fits
-        ? inside
-        : node.category === FunnelCategory.Dropped
-          ? shareOutside({ x0, y0, x1, y1 }, textWidth)
-          : null;
-      if (!spot) return null;
-      const color = shareColor(node.id, inside.fits);
-      if (!color) continue;
-      const { x, y, align } = spot;
-      placed.push({ text, x, y, align, font: { ...nameFont, textColor: color }, fontSize });
-    }
-    return placed;
-  };
+  return { texts: [...names, ...percentages] };
+}
 
-  const texts = gapLabels();
-  const placedShares = share.visible ? shares() : [];
-  return { texts: placedShares ? [...texts, ...placedShares] : texts };
+function typesetter(label: FlowLabelStyle, measure: TextMeasure, locale: string): Typesetter {
+  const { fontSize, fontFamily, fontStyle, fontVariant, fontWeight, textColor } = label;
+  const nameFont: Font = { fontFamily, fontStyle, fontVariant, fontWeight, textColor };
+  return {
+    fontSize,
+    lineAdvance: Math.round(fontSize * (1 + LINE_SPACING)),
+    nameFont,
+    valueFont: { ...nameFont, ...label.valueFont },
+    width: (text, font) => measure(text, font, fontSize).width,
+    fit: (text, width, font) => ({ ...fitText(measure, text, width, fontSize, font), font }),
+    wrap: (text, width, maxLines) =>
+      wrapText(text, nameFont, fontSize, width, maxLines, measure, locale).map((line) => ({
+        text: line,
+        font: nameFont,
+      })),
+  };
+}
+
+/** The gap between a node and its neighbor along the flow, across the whole area, inset by `padding` */
+function gap(
+  node: Rectangle,
+  prev: Rectangle | undefined,
+  next: Rectangle | undefined,
+  area: Dimensions,
+  orientation: LayoutDirection,
+  padding: number,
+): Rectangle {
+  const right = area.left + area.width;
+  const bottom = area.top + area.height;
+  const { x0, y0, x1, y1 } =
+    orientation === LayoutDirection.Horizontal
+      ? { x0: node.x1, x1: next?.x0 ?? right, y0: area.top, y1: bottom }
+      : { x0: area.left, x1: right, y0: prev?.y1 ?? area.top, y1: node.y0 };
+  return { x0: x0 + padding, y0: y0 + padding, x1: x1 - padding, y1: y1 - padding };
+}
+
+/** The start of a block of `size` placed at the start or at the end of a span */
+function offset(start: number, end: number, size: number, align: FunnelAlign): number {
+  return align === FunnelAlign.Start ? start : end - size;
+}
+
+/** The name, wrapped over the lines the rect can spare, above the value, at its top or bottom */
+function stacked(name: string, value: string, rect: Rectangle, align: FunnelAlign, type: Typesetter): FlowText[] {
+  const { fontSize, lineAdvance } = type;
+  const width = rect.x1 - rect.x0;
+  const room = rect.y1 - rect.y0;
+  if (room < lineAdvance + fontSize) return [];
+
+  const lines = [
+    ...type.wrap(name, width, Math.floor((room - fontSize) / lineAdvance)),
+    type.fit(value, width, type.valueFont),
+  ];
+  const y = offset(rect.y0, rect.y1, (lines.length - 1) * lineAdvance + fontSize, align);
+  // one under the other: an empty line keeps its place but is left out
+  return lines
+    .map((line, index): FlowText => ({ ...line, x: rect.x0, y: y + index * lineAdvance, align: 'left', fontSize }))
+    .filter(({ text }) => text.length > 0);
+}
+
+/** The name then the value on the bottom line of the rect, at its start or end. The value keeps its room first. */
+function inline(name: string, value: string, rect: Rectangle, align: FunnelAlign, type: Typesetter): FlowText[] {
+  const { fontSize } = type;
+  const width = rect.x1 - rect.x0;
+  if (rect.y1 - rect.y0 < fontSize) return [];
+
+  const fittedValue = type.fit(value, width, type.valueFont);
+  const fittedName = type.fit(name, width - fittedValue.width - ROW_GAP, type.nameFont);
+  const nameAdvance = fittedName.text.length > 0 ? fittedName.width + ROW_GAP : 0;
+  const x = offset(rect.x0, rect.x1, nameAdvance + fittedValue.width, align);
+  // the name, then the value after it, leaving out what was truncated away
+  return [
+    { ...fittedName, x },
+    { ...fittedValue, x: x + nameAdvance },
+  ]
+    .filter(({ text }) => text.length > 0)
+    .map(
+      ({ text, font, x: left }): FlowText => ({ text, font, x: left, y: rect.y1 - fontSize, align: 'left', fontSize }),
+    );
+}
+
+/**
+ * The percentage of each node past the first step and where it is anchored: inside its node, or just past
+ * the outer edge of the last node of a step when the node is too short for it. A node too short with no
+ * room past it goes without, but none show when one is wider than its band.
+ */
+function placePercentages(
+  nodes: FlowNodeGeometry<FunnelNode>[],
+  reference: FunnelPercentageStyle['reference'],
+  area: Dimensions,
+  orientation: LayoutDirection,
+  align: FunnelAlign,
+  padding: number,
+  type: Typesetter,
+) {
+  const horizontal = orientation === LayoutDirection.Horizontal;
+  const atStart = align === FunnelAlign.Start;
+  const percentages = nodes.flatMap(({ node, ...rect }, index) => {
+    const ratio = node.percentage[reference];
+    if (node.depth === 0 || !Number.isFinite(ratio)) return [];
+    const text = `${Math.round(ratio * 100)}%`;
+    const size = { width: type.width(text, type.nameFont), height: type.fontSize };
+    // nodes are listed in stacking order: nothing is stacked past the last node of a step
+    const last = nodes[index + 1]?.node.depth !== node.depth;
+    return [{ node, rect, text, size, last }];
+  });
+
+  // every node spans its whole band, so a percentage wider than the band fits nowhere, inside or past it
+  const fitBand = percentages.every(({ rect: { x0, y0, x1, y1 }, size }) =>
+    horizontal ? x1 - x0 >= size.width + 2 * PERCENTAGE_PADDING : y1 - y0 >= size.height + 2 * PERCENTAGE_PADDING,
+  );
+  if (!fitBand) return [];
+
+  return percentages.flatMap(({ node, rect, text, size, last }) => {
+    const { x0, y0, x1, y1 } = rect;
+    // along the value axis: `padding` from the aligned edge, a small margin past the text
+    const inside = horizontal
+      ? y1 - y0 >= padding + size.height + PERCENTAGE_PADDING
+      : x1 - x0 >= padding + size.width + PERCENTAGE_PADDING;
+    // inside: centered on the band, `padding` from the aligned edge
+    const insideAnchor: Anchor = horizontal
+      ? { x: (x0 + x1) / 2, y: atStart ? y0 + padding : y1 - padding - size.height, align: 'center' }
+      : {
+          x: atStart ? x0 + padding : x1 - padding,
+          y: (y0 + y1) / 2 - size.height / 2,
+          align: atStart ? 'left' : 'right',
+        };
+    const anchor = inside ? insideAnchor : last ? anchorOutside(rect, size, area, orientation, align) : null;
+    return anchor ? [{ node, text, anchor, inside }] : [];
+  });
+}
+
+/** A text just past the outer edge of a node, or null when it would leave the area */
+function anchorOutside(
+  { x0, y0, x1, y1 }: Rectangle,
+  { width, height }: Size,
+  area: Dimensions,
+  orientation: LayoutDirection,
+  align: FunnelAlign,
+): Anchor | null {
+  const atStart = align === FunnelAlign.Start;
+  if (orientation === LayoutDirection.Horizontal) {
+    const y = atStart ? y1 + PERCENTAGE_PADDING : y0 - PERCENTAGE_PADDING - height;
+    return y < area.top || y + height > area.top + area.height ? null : { x: (x0 + x1) / 2, y, align: 'center' };
+  }
+  const x = atStart ? x1 + PERCENTAGE_PADDING : x0 - PERCENTAGE_PADDING;
+  const outside = atStart ? x + width > area.left + area.width : x - width < area.left;
+  return outside ? null : { x, y: (y0 + y1) / 2 - height / 2, align: atStart ? 'left' : 'right' };
 }

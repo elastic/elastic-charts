@@ -33,12 +33,12 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
-  const { depthPadding, nodeGap: themeNodeGap, link, label, funnel } = baseTheme.flow;
+  const { stepPadding, nodeGap: themeNodeGap, link, label, funnel } = baseTheme.flow;
   const ratio = { range: true, min: 0, max: 1, step: 0.05 } as const;
-  const inner = number('depthPadding inner', depthPadding.inner, ratio, 'Theme');
-  const outer = number('depthPadding outer', depthPadding.outer, ratio, 'Theme');
-  const depthBandwidth = number(
-    'depthBandwidth (0 uses the theme padding)',
+  const inner = number('stepPadding inner', stepPadding.inner, ratio, 'Theme');
+  const outer = number('stepPadding outer', stepPadding.outer, ratio, 'Theme');
+  const stepBandwidth = number(
+    'stepBandwidth (0 uses the theme padding)',
     0,
     { range: true, min: 0, max: 200, step: 5 },
     'Theme',
@@ -47,11 +47,11 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
   const labelVisible = boolean('label visible', label.visible, 'Theme');
   const labelFontSize = number('label fontSize', label.fontSize, { range: true, min: 8, max: 20, step: 1 }, 'Theme');
-  const shareVisible = boolean('share visible', funnel.share.visible, 'Theme');
-  const shareReference = select(
-    'share reference',
+  const percentageVisible = boolean('percentage visible', funnel.percentage.visible, 'Theme');
+  const percentageReference = select(
+    'percentage reference',
     { First: 'first', Previous: 'prev' },
-    funnel.share.reference,
+    funnel.percentage.reference,
     'Theme',
   );
 
@@ -61,12 +61,12 @@ export const Example: ChartsStory = (_, { title, description }) => {
         baseTheme={baseTheme}
         theme={{
           flow: {
-            depthPadding: { inner, outer },
-            depthBandwidth: depthBandwidth || undefined,
+            stepPadding: { inner, outer },
+            stepBandwidth: stepBandwidth || undefined,
             nodeGap,
             link: { opacity: linkOpacity },
             label: { visible: labelVisible, fontSize: labelFontSize },
-            funnel: { share: { visible: shareVisible, reference: shareReference } },
+            funnel: { percentage: { visible: percentageVisible, reference: percentageReference } },
           },
         }}
       />

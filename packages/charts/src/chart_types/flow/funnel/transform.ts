@@ -6,8 +6,10 @@
  * Side Public License, v 1.
  */
 
-import type { FunnelNode, FunnelShare } from './types';
+import type { FunnelSpec } from './spec';
+import type { FunnelNode, FunnelPercentage } from './types';
 import { FunnelCategory } from './types';
+import { getPredicateFn, Predicate } from '../../../common/predicate';
 import type { Accessor, AccessorFn } from '../../../utils/accessor';
 import { getAccessorValue } from '../../../utils/accessor';
 import { isFiniteNumber } from '../../../utils/common';
@@ -19,52 +21,66 @@ export function funnelNodeId(depth: number, category: FunnelCategory): string {
   return `${category}:${depth}`;
 }
 
-/** The rows in stage order, each with its index in `data`: a stable ascending sort by the accessor key */
-function orderRows<D extends BaseDatum>(
+/**
+ * The rows by their key, each with its index in `data`. A list keeps only the rows whose key it has, in its order.
+ */
+function sort<D extends BaseDatum>(
   data: D[],
-  depthAccessor?: Accessor<D> | AccessorFn<D>,
-): { datum: D; row: number }[] {
-  const rows = data.map((datum, row) => ({ datum, row }));
-  if (depthAccessor === undefined) return rows;
-  return (
-    rows
-      // keys of mixed types do not compare under `<`: they read as equal and keep their input order
-      .map(({ datum, row }) => ({ datum, row, key: getAccessorValue(datum, depthAccessor) as number | string }))
-      .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
-  );
+  accessor: Accessor<D> | AccessorFn<D>,
+  order: Predicate | Array<string | number>,
+  locale: string,
+): { datum: D; index: number }[] {
+  const rows = data.map((datum, index) => ({ datum, index, key: getAccessorValue(datum, accessor) }));
+  if (!Array.isArray(order)) return rows.sort(getPredicateFn(order, locale, 'key'));
+
+  const ranks = new Map<unknown, number>(order.map((key, rank) => [key, rank]));
+  return rows.filter(({ key }) => ranks.has(key)).sort((a, b) => (ranks.get(a.key) ?? 0) - (ranks.get(b.key) ?? 0));
 }
 
 /**
- * Builds the flow graph of a funnel from its rows, one per depth, sorted into stage order by
- * `depthAccessor` (ascending, stable) or taken as given.
+ * Builds the flow graph of a funnel from its rows, one per step.
  *
  * Each row gives a `retained` node. From the second row on, a `dropped` node holds what was lost —
  * left out when nothing was, as in an increase — and a link carries what passed to the next `retained`
- * node. A node leads back to its row through `datum` and `row`, whatever the stage order.
+ * node. A node leads back to its row through `datum` and `index`, whatever the step order.
  * A value that is not a positive finite number counts as 0.
  * @internal
  */
 export function funnelTransform<D extends BaseDatum>(
-  data: D[],
-  labelAccessor: Accessor<D> | AccessorFn<D>,
-  valueAccessor: Accessor<D> | AccessorFn<D>,
-  depthAccessor?: Accessor<D> | AccessorFn<D>,
+  {
+    data,
+    labelAccessor,
+    valueAccessor,
+    stepAccessor = labelAccessor,
+    stepOrder = Predicate.DataIndex,
+  }: Pick<FunnelSpec<D>, 'data' | 'labelAccessor' | 'valueAccessor' | 'stepAccessor' | 'stepOrder'>,
+  locale = 'en-US',
 ): FlowGraph<FunnelNode> {
   const nodes: FunnelNode[] = [];
   const links: FlowLink[] = [];
-  const ordered = orderRows(data, depthAccessor);
+  const ordered = sort(data, stepAccessor, stepOrder, locale);
   const values = ordered.map(({ datum }) => toValue(getAccessorValue(datum, valueAccessor)));
   const first = values[0] ?? 0;
 
-  ordered.forEach(({ datum, row }, depth) => {
+  ordered.forEach(({ datum, index }, depth) => {
     const label = String(getAccessorValue(datum, labelAccessor) ?? '');
     const value = values[depth] ?? 0;
     const prev = values[depth - 1] ?? value;
-    const share = (v: number): FunnelShare => ({ prev: ratio(v, prev), first: ratio(v, first) });
+    const percentage = (v: number): FunnelPercentage => ({ prev: ratio(v, prev), first: ratio(v, first) });
 
     // the retained node comes first: it is the one at the baseline of the stack
     const id = funnelNodeId(depth, FunnelCategory.Retained);
-    nodes.push({ id, depth, label, value, category: FunnelCategory.Retained, share: share(value), datum, row });
+
+    nodes.push({
+      id,
+      depth,
+      label,
+      value,
+      category: FunnelCategory.Retained,
+      percentage: percentage(value),
+      datum,
+      index,
+    });
 
     if (depth === 0) return;
 
@@ -76,9 +92,9 @@ export function funnelTransform<D extends BaseDatum>(
         label,
         value: dropped,
         category: FunnelCategory.Dropped,
-        share: share(dropped),
+        percentage: percentage(dropped),
         datum,
-        row,
+        index,
       });
     }
 

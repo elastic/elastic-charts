@@ -45,6 +45,7 @@ export const getLayout = createCustomCachedSelector(
     // follows its depth, a vertical one heads it
     const labelGapSide = orientation === LayoutDirection.Horizontal ? 'trailing' : 'leading';
     const extraGap = flow.label.visible ? labelGapSide : undefined;
-    return layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start, extraGap }, flow);
+    const style = { depthPadding: flow.stepPadding, depthBandwidth: flow.stepBandwidth, nodeGap: flow.nodeGap };
+    return layoutFunnel(graph, area, { orientation, align: spec?.align ?? FunnelAlign.Start, extraGap }, style);
   },
 );

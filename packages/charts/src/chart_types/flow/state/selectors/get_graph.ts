@@ -8,6 +8,7 @@
 
 import { getFunnelSpec } from './get_funnel_spec';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
+import { getSettingsSpecSelector } from '../../../../state/selectors/get_settings_spec';
 import { funnelTransform } from '../../funnel/transform';
 import type { FunnelNode } from '../../funnel/types';
 import type { FlowGraph } from '../../types';
@@ -16,7 +17,6 @@ const EMPTY_GRAPH: FlowGraph<FunnelNode> = { nodes: [], links: [] };
 
 /** @internal */
 export const getGraph = createCustomCachedSelector(
-  [getFunnelSpec],
-  (spec): FlowGraph<FunnelNode> =>
-    spec ? funnelTransform(spec.data, spec.labelAccessor, spec.valueAccessor, spec.depthAccessor) : EMPTY_GRAPH,
+  [getFunnelSpec, getSettingsSpecSelector],
+  (spec, { locale }): FlowGraph<FunnelNode> => (spec ? funnelTransform(spec, locale) : EMPTY_GRAPH),
 );

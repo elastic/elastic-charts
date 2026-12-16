@@ -44,17 +44,17 @@ export interface FlowLinkStyle {
 }
 
 /**
- * The shares a funnel depth wears on its nodes: what it kept on the `retained` node, what it lost on
+ * The percentages a funnel step wears on its nodes: what it kept on the `retained` node, what it lost on
  * the `dropped` one.
  * @alpha
  */
-export interface FunnelShareStyle {
-  /** Whether the shares are drawn. Hiding the labels (`label.visible`) hides the shares too */
+export interface FunnelPercentageStyle {
+  /** Whether the percentages are drawn. Hiding the labels (`label.visible`) hides the percentages too */
   visible: boolean;
-  /** What a share is relative to: the first depth, so the shares add up along the funnel, or the previous one */
+  /** What a percentage is relative to: the first step, so they add up along the funnel, or the previous one */
   reference: 'first' | 'prev';
   /** `ColorVariant.Adaptive` picks a readable color against whatever the text sits on */
-  textColor: Color | ColorVariant;
+  textColor: Color | typeof ColorVariant.Adaptive;
 }
 
 /**
@@ -67,9 +67,9 @@ export interface FunnelStyle {
    */
   nodeColors: Record<FunnelCategory, Color>;
   /**
-   * The shares on the nodes, from the second depth on
+   * The percentages on the nodes, from the second step on
    */
-  share: FunnelShareStyle;
+  percentage: FunnelPercentageStyle;
 }
 
 /**
@@ -91,17 +91,17 @@ export interface FlowLabelStyle extends Font {
  */
 export interface FlowStyle {
   /**
-   * The padding between the nodes of a depth (`inner`), and before the first depth and after the last (`outer`),
-   * as a ratio of the band of a depth
+   * The padding between two steps (`inner`), and before the first step and after the last (`outer`),
+   * as a ratio of the band of a step
    */
-  depthPadding: RelativeBandsPadding;
+  stepPadding: RelativeBandsPadding;
   /**
-   * A fixed width for the band of a depth, in pixels. The chart still fills the area: the inner gaps
-   * absorb what the bands do not take, and `depthPadding.inner` is ignored.
+   * A fixed width for the band of a step, in pixels. The chart still fills the area: the inner gaps
+   * absorb what the bands do not take, and `stepPadding.inner` is ignored.
    */
-  depthBandwidth?: Pixels;
+  stepBandwidth?: Pixels;
   /**
-   * The gap between the nodes of a depth, in pixel. It is centered on their shared edge, so each of the two nodes
+   * The gap between the nodes of a step, in pixel. It is centered on their shared edge, so each of the two nodes
    * gives up half of it. A node thinner than its share of the gap collapses.
    */
   nodeGap: Pixels;
@@ -114,7 +114,7 @@ export interface FlowStyle {
    */
   link: FlowLinkStyle;
   /**
-   * How the label of a depth is drawn
+   * How the label of a step is drawn
    */
   label: FlowLabelStyle;
   /**
@@ -125,7 +125,7 @@ export interface FlowStyle {
 
 /** @internal */
 export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
-  depthPadding: { inner: 0.75, outer: 0.25 },
+  stepPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
     fill: ColorVariant.Series,
@@ -154,7 +154,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
       retained: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
       dropped: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
     },
-    share: {
+    percentage: {
       visible: true,
       reference: 'first',
       textColor: ColorVariant.Adaptive,
@@ -164,7 +164,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
 
 /** @internal */
 export const DARK_THEME_FLOW_STYLE: FlowStyle = {
-  depthPadding: { inner: 0.75, outer: 0.25 },
+  stepPadding: { inner: 0.75, outer: 0.25 },
   nodeGap: 2,
   node: {
     fill: ColorVariant.Series,
@@ -193,7 +193,7 @@ export const DARK_THEME_FLOW_STYLE: FlowStyle = {
       retained: BOREALIS_DARK_DEFAULT_VIS_COLOR,
       dropped: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
     },
-    share: {
+    percentage: {
       visible: true,
       reference: 'first',
       textColor: ColorVariant.Adaptive,

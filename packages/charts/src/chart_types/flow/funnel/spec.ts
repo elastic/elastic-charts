@@ -12,6 +12,7 @@ import type { FunnelNode } from './types';
 import { FunnelAlign } from './types';
 import { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
+import type { Predicate } from '../../../common/predicate';
 import type { BaseDatum } from '../../../specs';
 import type { Spec } from '../../../specs/spec_type';
 import { SpecType } from '../../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
@@ -38,9 +39,18 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
   data: D[];
   labelAccessor: Accessor<D> | AccessorFn<D>;
   valueAccessor: Accessor<D> | AccessorFn<D>;
-  depthAccessor?: Accessor<D> | AccessorFn<D>;
   /**
-   * Formats a value where the chart shows it, as in the label of a depth
+   * The step of a row
+   * @defaultValue the `labelAccessor`
+   */
+  stepAccessor?: Accessor<D> | AccessorFn<D>;
+  /**
+   * The order of the steps: a predicate, or the steps to show, in order
+   * @defaultValue `dataIndex`
+   */
+  stepOrder?: Predicate | Array<string | number>;
+  /**
+   * Formats a value where the chart shows it, as in the label of a step
    * @defaultValue `String`
    */
   valueFormatter?: ValueFormatter;
