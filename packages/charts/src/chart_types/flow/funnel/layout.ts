@@ -88,7 +88,7 @@ export function layoutFunnel<N extends FlowNode>(
     const d0 = depths(node.depth) ?? 0;
     const d1 = d0 + depths.bandwidth();
     const index = placed.get(node.depth) ?? 0;
-    placed.set(node.depth, index + 1);
+    if (node.value > 0) placed.set(node.depth, index + 1);
     const offset = stacked.get(node.depth) ?? 0;
     const length = values.scale(node.value);
     stacked.set(node.depth, offset + length);
@@ -111,7 +111,7 @@ export function layoutFunnel<N extends FlowNode>(
   const linkGeometries = links.flatMap((link): FlowLinkGeometry[] => {
     const source = boxes.get(link.source);
     const target = boxes.get(link.target);
-    if (!source || !target) return [];
+    if (!source || !target || link.value <= 0) return [];
     return [
       {
         link,

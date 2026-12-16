@@ -47,6 +47,7 @@ describe('stackScale', () => {
   });
 
   it('should scale every value to 0 when no stack has a positive sum', () => {
+    expect(stackScale([[0, 50]], [0, 100], 10).scale(50)).toBe(100);
     expect(stackScale([], [0, 100], 10).scale(10)).toBe(0);
     expect(stackScale([[], [0, 0]], [0, 100], 10).scale(10)).toBe(0);
   });

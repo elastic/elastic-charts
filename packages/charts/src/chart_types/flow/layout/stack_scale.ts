@@ -29,7 +29,7 @@ export function stackScale(domain: number[][], [r0, r1]: Range, padding: Pixels)
   const stacks = domain
     .map((values) => ({
       sum: values.reduce((acc, value) => acc + value, 0),
-      length: Math.max(0, Math.abs(r1 - r0) - (values.length - 1) * gap),
+      length: Math.max(0, Math.abs(r1 - r0) - Math.max(0, values.filter((v) => v > 0).length - 1) * gap),
     }))
     .filter(({ sum }) => sum > 0);
   // the stack with the least length per unit of value: if it fits the range, every other stack does

@@ -14,7 +14,7 @@ import type { FlowNodeStyle, FunnelStyle } from '../theme';
 
 /**
  * The style of each node, by node id: `nodeStyle`, with what the funnel style changes on a dropped node, and the
- * fill the spec `color` gives, if any
+ * fill the spec `color` gives, if any.
  * @internal
  */
 export function funnelNodeStyles(
@@ -26,7 +26,7 @@ export function funnelNodeStyles(
   const droppedStyle = mergePartial(nodeStyle, dropped);
   return new Map(
     nodes.map((node) => {
-      const style = node.series === FunnelSeries.Dropped ? droppedStyle : nodeStyle;
+      const style = node.series === FunnelSeries.Dropped || node.value <= 0 ? droppedStyle : nodeStyle;
       return [node.id, { ...style, fill: color?.(node, node.datum) ?? style.fill }];
     }),
   );

@@ -16,6 +16,8 @@ import { styleOf } from '../state/selectors/get_node_styles';
 import type { FlowLinkStyle, FlowNodeStyle } from '../theme';
 import type { FlowChartLayout, FlowLabels } from '../types';
 
+const EMPTY_DEPTH_LINE_WIDTH = 2;
+
 const linkPaint = (paint: FlowLinkStyle['fill'], gradient: Paint): Paint =>
   paint === ColorVariant.Series ? gradient : paint;
 
@@ -35,6 +37,7 @@ export interface FlowRenderProps {
  */
 export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkStyle, background }: FlowRenderProps) {
   const horizontal = layout.orientation === LayoutDirection.Horizontal;
+  const filledDepths = new Set(layout.nodes.filter(({ node }) => node.value > 0).map(({ node }) => node.depth));
 
   withContext(painter, () => {
     painter.clear(background);
@@ -66,6 +69,16 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
       const { fill, stroke, strokeWidth } = styleOf(nodeStyles, node.id);
       const width = x1 - x0;
       const height = y1 - y0;
+      // a depth level with nothing in it shows as a line across its band, so the step is still there
+      if (!filledDepths.has(node.depth)) {
+        painter.strokeStyle = fill;
+        painter.lineWidth = EMPTY_DEPTH_LINE_WIDTH;
+        painter.beginPath();
+        painter.moveTo(x0, y0);
+        painter.lineTo(x1, y1);
+        painter.stroke();
+        continue;
+      }
       painter.fillStyle = fill;
       painter.fillRect(x0, y0, width, height);
       // the stroke is inside the node, so that its size still matches its value. A node thinner than two

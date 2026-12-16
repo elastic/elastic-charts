@@ -1379,8 +1379,10 @@ export interface FlowDebugStateNode {
 export interface FlowLabelStyle extends Font {
     // (undocumented)
     fontSize: Pixels;
-    // (undocumented)
-    padding: Pixels;
+    padding: Pixels | {
+        step: Pixels;
+        stack: Pixels;
+    };
     valueFont: PartialFont;
     // (undocumented)
     visible: boolean;

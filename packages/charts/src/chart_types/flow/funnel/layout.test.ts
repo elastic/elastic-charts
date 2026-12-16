@@ -172,6 +172,14 @@ describe('layoutFunnel', () => {
       expect(rect(layout, 'third')).toMatchObject({ y0: 52, y1: expect.closeTo(100) });
     });
 
+    it('should not put a gap past a node of 0, so the next node starts on the straight edge', () => {
+      const layout = layoutFunnel(funnel(100, 0), area, horizontal, gapped);
+
+      expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
+      expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 0 });
+      expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 100 });
+    });
+
     it('should follow the alignment, in a vertical funnel aligned to the end', () => {
       const layout = layoutFunnel(
         funnel(100, 40),
@@ -255,6 +263,12 @@ describe('layoutFunnel', () => {
 
     expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 0 });
     expect(rect(layout, 'retained:1')).toMatchObject({ y0: 0, y1: 0 });
+  });
+
+  it('should leave out a link of 0', () => {
+    const layout = layoutFunnel(funnel(100, 0, 0), area, horizontal, style);
+
+    expect(layout.links).toEqual([]);
   });
 
   it('should return an empty layout for an empty graph', () => {

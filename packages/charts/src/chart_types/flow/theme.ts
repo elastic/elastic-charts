@@ -80,7 +80,11 @@ export interface FunnelStyle {
 export interface FlowLabelStyle extends Font {
   visible: boolean;
   fontSize: Pixels;
-  padding: Pixels;
+  /**
+   * The room a label keeps around it: along the flow, off the steps before and after it (`step`),
+   * and across it, off the edges of the chart (`stack`). A single value applies to both.
+   */
+  padding: Pixels | { step: Pixels; stack: Pixels };
   /** What the value line changes about the base font */
   valueFont: PartialFont;
 }
@@ -146,7 +150,7 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
     fontVariant: 'normal',
     fontWeight: 700,
     textColor: LIGHT_TEXT_COLORS.textParagraph,
-    padding: 8,
+    padding: { step: 6, stack: 4 },
     valueFont: { fontWeight: 400 },
   },
   funnel: {
@@ -182,7 +186,7 @@ export const DARK_THEME_FLOW_STYLE: FlowStyle = {
     fontVariant: 'normal',
     fontWeight: 700,
     textColor: DARK_TEXT_COLORS.textParagraph,
-    padding: 8,
+    padding: { step: 3, stack: 8 },
     valueFont: { fontWeight: 400 },
   },
   funnel: {

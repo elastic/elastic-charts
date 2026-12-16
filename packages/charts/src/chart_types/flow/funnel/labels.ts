@@ -69,10 +69,11 @@ export function funnelLabels(
   measure: TextMeasure,
 ): FlowLabels {
   const type = typesetter(label, measure, locale);
+  const padding = typeof label.padding === 'number' ? { step: label.padding, stack: label.padding } : label.padding;
   const retained = layout.nodes.filter(({ node }) => node.series === FunnelSeries.Retained);
 
   const names = retained.flatMap(({ node, ...rect }, index) => {
-    const gapRect = gap(rect, retained[index - 1], retained[index + 1], area, orientation, label.padding);
+    const gapRect = gap(rect, retained[index - 1], retained[index + 1], area, orientation, padding);
     // too narrow for a few characters
     if (gapRect.x1 - gapRect.x0 < type.fontSize * MIN_LABEL_WIDTH_RATIO) return [];
     const value = valueFormatter(node.value);
@@ -82,7 +83,7 @@ export function funnelLabels(
   });
 
   const placed = percentage.visible
-    ? placePercentages(layout.nodes, percentage.reference, area, orientation, align, label.padding, type)
+    ? placePercentages(layout.nodes, percentage.reference, area, orientation, align, padding.stack, type)
     : [];
   const percentages = placed.map(({ node, text, anchor, inside }): FlowText => {
     // `Adaptive` reads against the node the text sits on, or the background off it
@@ -114,22 +115,23 @@ function typesetter(label: FlowLabelStyle, measure: TextMeasure, locale: string)
   };
 }
 
-/** The gap between a node and its neighbor along the flow, across the whole area, inset by `padding` */
+/**
+ * The gap between a node and its neighbor along the flow, across the whole area, inset by `padding.step`
+ * along the flow and by `padding.stack` across it
+ */
 function gap(
   node: Rectangle,
   prev: Rectangle | undefined,
   next: Rectangle | undefined,
   area: Dimensions,
   orientation: LayoutDirection,
-  padding: number,
+  { step, stack }: { step: number; stack: number },
 ): Rectangle {
   const right = area.left + area.width;
   const bottom = area.top + area.height;
-  const { x0, y0, x1, y1 } =
-    orientation === LayoutDirection.Horizontal
-      ? { x0: node.x1, x1: next?.x0 ?? right, y0: area.top, y1: bottom }
-      : { x0: area.left, x1: right, y0: prev?.y1 ?? area.top, y1: node.y0 };
-  return { x0: x0 + padding, y0: y0 + padding, x1: x1 - padding, y1: y1 - padding };
+  return orientation === LayoutDirection.Horizontal
+    ? { x0: node.x1 + step, x1: (next?.x0 ?? right) - step, y0: area.top + stack, y1: bottom - stack }
+    : { x0: area.left + stack, x1: right - stack, y0: (prev?.y1 ?? area.top) + step, y1: node.y0 - step };
 }
 
 /** The start of a block of `size` placed at the start or at the end of a span */
@@ -196,6 +198,7 @@ function placePercentages(
     const ratio = node.percentage[reference];
     if (node.depth === 0 || !Number.isFinite(ratio)) return [];
     const text = formatPercentage(ratio);
+    if (text === formatPercentage(0)) return [];
     const size = { width: type.width(text, type.nameFont), height: type.fontSize };
     // nodes are listed in stacking order: nothing is stacked past the last node of a step
     const last = nodes[index + 1]?.node.depth !== node.depth;
