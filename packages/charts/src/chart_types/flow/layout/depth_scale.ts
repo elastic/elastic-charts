@@ -9,7 +9,7 @@
 import type { ScaleBand } from 'd3-scale';
 import { scaleBand } from 'd3-scale';
 
-import type { Pixels, Ratio } from '../../../common/geometry';
+import type { Pixels } from '../../../common/geometry';
 import type { RelativeBandsPadding } from '../../../specs';
 import { clamp } from '../../../utils/common';
 import type { Range } from '../../../utils/domain';
@@ -17,7 +17,7 @@ import type { Range } from '../../../utils/domain';
 /**
  * A d3 band scale with one band per depth, over the whole `range`.
  *
- * - `padding` is a ratio of a step. A single ratio is the inner padding, with half of it as outer padding.
+ * - `padding` is the inner and outer padding as a ratio of a step.
  * - `bandwidth`, when positive, fixes the width of a band in pixels. The inner padding then takes what the bands
  *   leave, and `padding.inner` is ignored. It is capped where the inner padding would be 0, so the bands never
  *   overflow. A single band with no padding to absorb the rest is centered.
@@ -29,13 +29,12 @@ export function depthScale(
   domain: number[],
   [r0, r1]: Range,
   bandwidth?: Pixels,
-  padding: Ratio | RelativeBandsPadding = 0,
+  { inner, outer }: RelativeBandsPadding = { inner: 0, outer: 0 },
   extraStep?: 'leading' | 'trailing',
 ): ScaleBand<number> {
   const extent = r1 - r0;
   const count = domain.length;
   const extra = extraStep ? 1 : 0;
-  const { inner, outer } = typeof padding === 'number' ? { inner: padding, outer: padding / 2 } : padding;
   const scale = scaleBand<number>().domain(domain);
 
   if (bandwidth === undefined || bandwidth <= 0) {

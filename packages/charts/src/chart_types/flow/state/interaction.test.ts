@@ -70,7 +70,11 @@ describe('Flow interaction', () => {
 
   const hover = (position: Point) => store.dispatch(onPointerMove({ position, time: 0 }));
   const picked = () => getPickedNode(store.getState())?.node.id;
-  const debugColors = () => selectors.getDebugState(store.getState()).flow?.nodes.map(({ color }) => color);
+  const nodeColors = () => {
+    const state = store.getState();
+    const styles = getNodeStyles(state);
+    return getGraph(state).nodes.map(({ id }) => styles.get(id)?.fill);
+  };
   const screenReaderTable = (state: GlobalChartState) =>
     funnelScreenReaderTable(
       getGraph(state).nodes,
@@ -206,12 +210,12 @@ describe('Flow interaction', () => {
 
     it('should be the fill of the theme: the one of a node when retained, the one of the drop-off when dropped', () => {
       withColor();
-      expect(debugColors()).toEqual(['blue', 'blue', 'grey']);
+      expect(nodeColors()).toEqual(['blue', 'blue', 'grey']);
     });
 
     it('should be the one the spec gives it, whatever its series, and the fill of the theme where it gives none', () => {
       withColor((node) => (node.depth === 1 ? 'red' : undefined));
-      expect(debugColors()).toEqual(['blue', 'red', 'red']);
+      expect(nodeColors()).toEqual(['blue', 'red', 'red']);
     });
 
     it('should be the same in the tooltip', () => {
@@ -232,14 +236,5 @@ describe('Flow interaction', () => {
 
     expect(droppedStyle({ fill: 'grey' })).toEqual({ fill: 'grey', stroke: 'white', strokeWidth: 2 });
     expect(droppedStyle({ stroke: 'black' })).toEqual({ fill: expect.any(String), stroke: 'black', strokeWidth: 2 });
-  });
-
-  it('should list the nodes in the debug state', () => {
-    const color = expect.any(String);
-    expect(selectors.getDebugState(store.getState()).flow?.nodes).toEqual([
-      { label: 'Visits', series: 'retained', depth: 0, value: 100, color, x: 0, y: 0, width: 100, height: 100 },
-      { label: 'Signups', series: 'retained', depth: 1, value: 40, color, x: 200, y: 0, width: 100, height: 40 },
-      { label: 'Signups', series: 'dropped', depth: 1, value: 60, color, x: 200, y: 40, width: 100, height: 60 },
-    ]);
   });
 });

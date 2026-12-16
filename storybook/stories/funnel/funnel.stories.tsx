@@ -11,6 +11,6 @@ export default {
 };
 
 export { Example as basic } from './1_basic.story';
-export { Example as sorting } from './3_sorting.story';
-export { Example as zeroValues } from './5_zero_values.story';
-export { Example as denseLabels } from './6_dense_labels.story';
+export { Example as sorting } from './2_sorting.story';
+export { Example as zeroValues } from './3_zero_values.story';
+export { Example as denseLabels } from './4_dense_labels.story';

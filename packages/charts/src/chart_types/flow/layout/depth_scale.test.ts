@@ -24,11 +24,6 @@ describe('depthScale', () => {
     expect(bands(depthScale([0, 1], [0, 300], undefined, padding))).toEqual({ starts: [0, 200], bandwidth: 100 });
   });
 
-  it('should take a single ratio as the inner padding, with half of it as outer padding, like ScaleBand', () => {
-    // 2 steps, less 0.5 of inner padding, plus 2 outer paddings of 0.25, make 2 steps of 150px with 75px bands
-    expect(bands(depthScale([0, 1], [0, 300], undefined, 0.5))).toEqual({ starts: [37.5, 187.5], bandwidth: 75 });
-  });
-
   it('should start the bands at the start of the range', () => {
     expect(bands(depthScale([0, 1], [50, 350], undefined, padding)).starts).toEqual([50, 250]);
   });

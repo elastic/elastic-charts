@@ -143,27 +143,6 @@ export interface BulletDebugState {
 }
 
 /**
- * A node of a flow chart, with its color and the rectangle it covers
- * @alpha
- */
-export interface FlowDebugStateNode {
-  label: string;
-  series: string;
-  depth: number;
-  value: number;
-  color: string;
-  x: Pixels;
-  y: Pixels;
-  width: Pixels;
-  height: Pixels;
-}
-
-/** @alpha */
-export interface FlowDebugState {
-  nodes: FlowDebugStateNode[];
-}
-
-/**
  * Describes _visible_ chart state for use in functional tests
  *
  * TODO: add other chart types to debug state
@@ -179,7 +158,6 @@ export interface DebugState {
   heatmap?: HeatmapDebugState;
   partition?: PartitionDebugState[];
   bullet?: BulletDebugState;
-  flow?: FlowDebugState;
 }
 
 /**

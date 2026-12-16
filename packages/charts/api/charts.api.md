@@ -985,10 +985,6 @@ export interface DebugState {
     bars?: DebugStateBar[];
     // (undocumented)
     bullet?: BulletDebugState;
-    // Warning: (ae-incompatible-release-tags) The symbol "flow" is marked as @public, but its signature references "FlowDebugState" which is marked as @alpha
-    //
-    // (undocumented)
-    flow?: FlowDebugState;
     // Warning: (ae-forgotten-export) The symbol "HeatmapDebugState" needs to be exported by the entry point index.d.ts
     //
     // (undocumented)
@@ -1345,34 +1341,6 @@ export interface FlameSpec<D extends BaseDatum = Datum> extends Spec, LegacyAnim
     valueFormatter: ValueFormatter;
     // (undocumented)
     valueGetter: (datumIndex: number) => number;
-}
-
-// @alpha (undocumented)
-export interface FlowDebugState {
-    // (undocumented)
-    nodes: FlowDebugStateNode[];
-}
-
-// @alpha
-export interface FlowDebugStateNode {
-    // (undocumented)
-    color: string;
-    // (undocumented)
-    depth: number;
-    // (undocumented)
-    height: Pixels;
-    // (undocumented)
-    label: string;
-    // (undocumented)
-    series: string;
-    // (undocumented)
-    value: number;
-    // (undocumented)
-    width: Pixels;
-    // (undocumented)
-    x: Pixels;
-    // (undocumented)
-    y: Pixels;
 }
 
 // @alpha

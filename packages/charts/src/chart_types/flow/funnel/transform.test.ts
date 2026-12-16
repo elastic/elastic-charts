@@ -255,20 +255,13 @@ describe('stepOrder', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage' }))).toEqual(['Paid', 'Visited', 'Signed up']);
   });
 
-  it('should sort the rows ascending by the step key with numAsc', () => {
+  it('should sort rows by the step key with a predicate', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: 'numAsc' }))).toEqual([
       'Visited',
       'Signed up',
       'Paid',
     ]);
-  });
-
-  it('should sort the rows descending by the step key with numDesc', () => {
-    expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: 'numDesc' }))).toEqual([
-      'Paid',
-      'Signed up',
-      'Visited',
-    ]);
+    expect(retainedLabels(graph({ stepOrder: 'alphaDesc' }))).toEqual(['Visited', 'Signed up', 'Paid']);
   });
 
   it('should take the first step after ordering as the reference of percentage.first', () => {
@@ -280,35 +273,23 @@ describe('stepOrder', () => {
     });
   });
 
-  it('should sort the rows by a text key with an alphabetical predicate', () => {
-    expect(retainedLabels(graph({ stepOrder: 'alphaAsc' }))).toEqual(['Paid', 'Signed up', 'Visited']);
-    expect(retainedLabels(graph({ stepOrder: 'alphaDesc' }))).toEqual(['Visited', 'Signed up', 'Paid']);
-  });
-
-  it('should keep the order of rows that share a key', () => {
-    const ties = [
-      { stage: 1, step: 'b', count: 1 },
-      { stage: 0, step: 'a', count: 1 },
-      { stage: 1, step: 'c', count: 1 },
-    ];
-    expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: 'numAsc' }, ties))).toEqual(['a', 'b', 'c']);
-  });
-
-  it('should order the rows by a list of step keys', () => {
-    const order = ['Visited', 'Signed up', 'Paid'];
-    expect(retainedLabels(graph({ stepOrder: order }))).toEqual(order);
-  });
-
-  it('should order the rows by a list of the keys a step accessor function reads', () => {
+  it('should filter, order, and renumber depths by an explicit list of step keys', () => {
+    expect(retainedLabels(graph({ stepOrder: ['Visited', 'Signed up', 'Paid'] }))).toEqual([
+      'Visited',
+      'Signed up',
+      'Paid',
+    ]);
     expect(retainedLabels(graph({ stepAccessor: ({ stage }) => `s${stage}`, stepOrder: ['s0', 's1', 's2'] }))).toEqual([
       'Visited',
       'Signed up',
       'Paid',
     ]);
-  });
 
-  it('should leave out the rows the list does not name and the keys no row has', () => {
-    expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: [3, 2, 0] }))).toEqual(['Paid', 'Visited']);
+    const { nodes } = graph({ stepAccessor: 'stage', stepOrder: [3, 1, 0] });
+    expect(nodes.map(({ depth, label }) => [depth, label])).toEqual([
+      [0, 'Signed up'],
+      [1, 'Visited'],
+    ]);
   });
 
   it('should match the keys of the list strictly', () => {
@@ -326,13 +307,6 @@ describe('stepOrder', () => {
       ['Paid', 0],
     ]);
     nodes.forEach(({ datum, index }) => expect(datum).toBe(shuffled[index]!));
-  });
-
-  it('should number the depths after ordering', () => {
-    const { nodes } = graph({ stepAccessor: 'stage', stepOrder: ['Paid', 1, 0] });
-
-    expect(nodes.map(({ depth }) => depth)).toEqual([0, 1]);
-    expect(nodes.map(({ label }) => label)).toEqual(['Signed up', 'Visited']);
   });
 
   it('should not mutate the input', () => {

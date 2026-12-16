@@ -26,10 +26,11 @@ export interface StackScale {
  */
 export function stackScale(domain: number[][], [r0, r1]: Range, padding: Pixels): StackScale {
   const gap = Math.max(0, padding);
+  const extent = Math.max(0, r1 - r0);
   const stacks = domain
     .map((values) => ({
       sum: values.reduce((acc, value) => acc + value, 0),
-      length: Math.max(0, Math.abs(r1 - r0) - Math.max(0, values.filter((v) => v > 0).length - 1) * gap),
+      length: Math.max(0, extent - Math.max(0, values.filter((v) => v > 0).length - 1) * gap),
     }))
     .filter(({ sum }) => sum > 0);
   // the stack with the least length per unit of value: if it fits the range, every other stack does
@@ -39,6 +40,6 @@ export function stackScale(domain: number[][], [r0, r1]: Range, padding: Pixels)
   );
   const scale = scaleLinear()
     .domain([0, tightest.sum])
-    .range([r0, r0 + Math.sign(r1 - r0) * tightest.length]);
+    .range([r0, r0 + tightest.length]);
   return { scale, padding: gap };
 }

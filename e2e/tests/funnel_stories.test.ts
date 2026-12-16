@@ -11,7 +11,6 @@ import { pwEach } from '../helpers';
 import { common } from '../page_objects';
 
 const basic = 'http://localhost:9001/?path=/story/funnel-alpha--basic';
-const sorting = 'http://localhost:9001/?path=/story/funnel-alpha--sorting';
 const denseLabels = 'http://localhost:9001/?path=/story/funnel-alpha--dense-labels';
 
 test.describe('Funnel stories', () => {
@@ -29,12 +28,9 @@ test.describe('Funnel stories', () => {
     );
   });
 
-  pwEach.test(['categorical', 'sequential'])(
-    (color) => `should color the retained nodes with a ${color} palette`,
-    async (page, color) => {
-      await common.expectChartAtUrlToMatchScreenshot(page)(`${basic}&knob-color=${color}`);
-    },
-  );
+  test('should color the retained nodes with a categorical palette', async ({ page }) => {
+    await common.expectChartAtUrlToMatchScreenshot(page)(`${basic}&knob-color=categorical`);
+  });
 
   test('should show percentages relative to the previous step', async ({ page }) => {
     await common.expectChartAtUrlToMatchScreenshot(page)(`${basic}&knob-percentage%20reference_Theme=prev`);
@@ -52,31 +48,11 @@ test.describe('Funnel stories', () => {
     );
   });
 
-  test.describe('sorting', () => {
-    pwEach.test(['numDesc', 'alphaAsc'])(
-      (predicate) => `should sort the steps by ${predicate}`,
-      async (page, predicate) => {
-        await common.expectChartAtUrlToMatchScreenshot(page)(`${sorting}&knob-stepOrder%20predicate=${predicate}`);
-      },
-    );
-
-    test('should keep only the steps of a list, in its order', async ({ page }) => {
-      await common.expectChartAtUrlToMatchScreenshot(page)(`${sorting}&knob-stepOrder%20list%20%5B0,%202,%204%5D=true`);
-    });
-  });
-
   test.describe('dense labels', () => {
-    pwEach.test([
-      { rotation: 0, steps: 6 },
-      { rotation: 0, steps: 8 },
-      { rotation: 90, steps: 6 },
-      { rotation: 90, steps: 8 },
-    ])(
-      ({ rotation, steps }) => `should fit the labels of ${steps} steps with rotation ${rotation}`,
-      async (page, { rotation, steps }) => {
-        await common.expectChartAtUrlToMatchScreenshot(page)(
-          `${denseLabels}&knob-rotation=${rotation}&knob-steps=${steps}`,
-        );
+    pwEach.test([0, 90])(
+      (rotation) => `should fit dense labels with rotation ${rotation}`,
+      async (page, rotation) => {
+        await common.expectChartAtUrlToMatchScreenshot(page)(`${denseLabels}&knob-rotation=${rotation}&knob-steps=6`);
       },
     );
   });

@@ -32,13 +32,6 @@ describe('stackScale', () => {
     expect(scale(100)).toBeCloseTo(66.67);
   });
 
-  it('should map 0 to the start of the range, whatever its direction', () => {
-    const { scale } = stackScale([[10, 10]], [100, 0], 20);
-
-    expect(scale(0)).toBe(100);
-    expect(scale(20)).toBe(20);
-  });
-
   it('should treat a negative padding as none', () => {
     const { scale, padding } = stackScale([[50, 50]], [0, 100], -10);
 

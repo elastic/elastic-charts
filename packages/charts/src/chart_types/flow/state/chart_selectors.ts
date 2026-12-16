@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import { getDebugState } from './selectors/get_debug_state';
 import { getFunnelSpec } from './selectors/get_funnel_spec';
 import { getGraph } from './selectors/get_graph';
 import { getPickedNode } from './selectors/get_picked_node';
@@ -30,7 +29,6 @@ export const chartSelectorsFactory = createChartSelectorsFactory(
     isTooltipVisible,
     getTooltipInfo,
     getTooltipAnchor,
-    getDebugState,
   },
   [createOnElementClickCaller, createOnElementHoverCaller],
 );

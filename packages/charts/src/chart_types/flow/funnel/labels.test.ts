@@ -13,8 +13,9 @@ import { funnelTransform } from './transform';
 import { FunnelAlign } from './types';
 import type { TextMeasure } from '../../../utils/bbox/canvas_text_bbox_calculator';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
+import type { Dimensions } from '../../../utils/dimensions';
 import type { FlowLabelStyle, FunnelPercentageStyle } from '../theme';
-import type { FlowLabels, FlowText } from '../types';
+import type { FlowLabels, FlowLayoutStyle, FlowText } from '../types';
 
 const { Horizontal, Vertical } = LayoutDirection;
 const { Start, End } = FunnelAlign;
@@ -51,32 +52,39 @@ const accessors = { stepAccessor: 'step', valueAccessor: 'count' } as const;
  * are 0-100 and 200-300, each followed by a 100px gap; the vertical bands are 100-200 and 300-400,
  * each preceded by one.
  */
-const funnel = (orientation: LayoutDirection, align: FunnelAlign, counts = [100, 40]) => {
-  const graph = funnelTransform({ data: rows(...counts), ...accessors });
-  const horizontal = orientation === Horizontal;
-  const area = { left: 0, top: 0, width: horizontal ? 400 : 100, height: horizontal ? 100 : 400 };
-  const extraGap = horizontal ? 'trailing' : 'leading';
-  const layout = layoutFunnel(graph, area, { orientation, align, extraGap }, layoutStyle);
-  return { layout, area, options: { orientation, align } };
-};
-
 const labels = (
   orientation: LayoutDirection,
   align: FunnelAlign,
   {
-    counts,
+    counts = [100, 40],
+    data = rows(...counts),
+    area,
+    layout = layoutStyle,
     labelStyle = style,
     percentageStyle = percentage,
     labelDeps = deps,
   }: {
     counts?: number[];
+    data?: { step: string; count: number }[];
+    area?: Partial<Dimensions>;
+    layout?: FlowLayoutStyle;
     labelStyle?: FlowLabelStyle;
     percentageStyle?: FunnelPercentageStyle;
     labelDeps?: FunnelLabelDeps;
   } = {},
 ): FlowLabels => {
-  const { layout, area, options } = funnel(orientation, align, counts);
-  return funnelLabels(layout, area, options, labelDeps, labelStyle, percentageStyle, measure);
+  const horizontal = orientation === Horizontal;
+  const fullArea: Dimensions = {
+    left: 0,
+    top: 0,
+    width: horizontal ? 400 : 100,
+    height: horizontal ? 100 : 400,
+    ...area,
+  };
+  const extraGap = horizontal ? 'trailing' : 'leading';
+  const graph = funnelTransform({ data, ...accessors });
+  const flowLayout = layoutFunnel(graph, fullArea, { orientation, align, extraGap }, layout);
+  return funnelLabels(flowLayout, fullArea, { orientation, align }, labelDeps, labelStyle, percentageStyle, measure);
 };
 
 const textOf = ({ texts }: FlowLabels, text: string): FlowText | undefined => texts.find((t) => t.text === text);
@@ -181,36 +189,21 @@ describe('funnelLabels', () => {
 
   it('should hide every percentage once one is wider than its band', () => {
     // three steps on 180px make 30px bands, under the 34px the padded 40% needs; the 4% would fit, but not alone
-    const graph = funnelTransform({ data: rows(100, 40, 36), ...accessors });
-    const area = { left: 0, top: 0, width: 180, height: 100 };
-    const options = { orientation: Horizontal, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'trailing' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
+    const result = labels(Horizontal, Start, { counts: [100, 40, 36], area: { width: 180 } });
 
     expect(result.texts.filter(({ text }) => text.endsWith('%'))).toEqual([]);
   });
 
   it('should move a drop-off that does not fit its node just past its outer edge', () => {
     // the dropped node of C spans 38-40 of the value axis: 2px cannot hold the percentage, so it goes 2 under
-    const graph = funnelTransform({ data: rows(100, 40, 38), ...accessors });
-    const area = { left: 0, top: 0, width: 600, height: 100 };
-    const options = { orientation: Horizontal, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'trailing' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
+    const result = labels(Horizontal, Start, { counts: [100, 40, 38], area: { width: 600 } });
 
     // C lost 2% of the first depth; the third 100px band spans 400-500
     expect(textOf(result, '2%')).toMatchObject({ x: 450, y: 42, align: 'center', fontSize: 10 });
   });
 
   it('should put an overflowing drop-off beside its node in a vertical funnel, reading away from it', () => {
-    const graph = funnelTransform({ data: rows(100, 40, 38), ...accessors });
-    const area = { left: 0, top: 0, width: 100, height: 600 };
-    const options = { orientation: Vertical, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'leading' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
+    const result = labels(Vertical, Start, { counts: [100, 40, 38], area: { height: 600 } });
 
     // the dropped node of C spans 38-40 by 500-600: the percentage reads to its right, centered on the band
     expect(textOf(result, '2%')).toMatchObject({ x: 42, y: 545, align: 'left', fontSize: 10 });
@@ -234,18 +227,13 @@ describe('funnelLabels', () => {
   });
 
   it('should wrap a long name over several lines of its gap, in a horizontal funnel', () => {
-    const graph = funnelTransform({
+    const result = labels(Horizontal, Start, {
       data: [
         { step: 'ABCDEFGHIJKL', count: 100 },
         { step: 'B', count: 40 },
       ],
-      ...accessors,
+      area: { width: 300 },
     });
-    const area = { left: 0, top: 0, width: 300, height: 100 };
-    const options = { orientation: Horizontal, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'trailing' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
 
     // each 75px band is followed by a 75px gap: 65px hold 6 characters, so the name breaks in two,
     // and the value follows the last line
@@ -255,18 +243,13 @@ describe('funnelLabels', () => {
   });
 
   it('should truncate the last line of a name that wraps past the room above the value', () => {
-    const graph = funnelTransform({
+    const result = labels(Horizontal, Start, {
       data: [
         { step: 'ABCDEFGHIJKLMNOPQR', count: 100 },
         { step: 'B', count: 40 },
       ],
-      ...accessors,
+      area: { width: 300, height: 50 },
     });
-    const area = { left: 0, top: 0, width: 300, height: 50 };
-    const options = { orientation: Horizontal, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'trailing' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
 
     // the 40px of room hold two name lines and the value: the 18 characters would need three
     expect(textOf(result, 'ABCDEF')).toBeDefined();
@@ -275,20 +258,10 @@ describe('funnelLabels', () => {
   });
 
   it('should drop the gap label of a depth whose gap is too shallow, but keep the percentage, in a vertical funnel', () => {
-    const tight = { ...layoutStyle, depthPadding: { inner: 0.1, outer: 0 } };
-    const graph = funnelTransform({ data: rows(100, 40), ...accessors });
-    const area = { left: 0, top: 0, width: 100, height: 200 };
-    const layout = layoutFunnel(graph, area, { orientation: Vertical, align: Start, extraGap: 'leading' }, tight);
-
-    const result = funnelLabels(
-      layout,
-      area,
-      { orientation: Vertical, align: Start },
-      deps,
-      style,
-      percentage,
-      measure,
-    );
+    const result = labels(Vertical, Start, {
+      area: { height: 200 },
+      layout: { ...layoutStyle, depthPadding: { inner: 0.1, outer: 0 } },
+    });
 
     // the gaps are 10px tall and the padded row needs 20: only the in-node percentages survive
     expect(result.texts.map(({ text }) => text)).toEqual(['40%', '60%']);
@@ -296,12 +269,7 @@ describe('funnelLabels', () => {
 
   it('should not attempt a label in a gap narrower than a few characters, but keep the percentages', () => {
     // six depths on 500px make 31.67px wide gaps, under the 40px (four font sizes) a readable label needs
-    const graph = funnelTransform({ data: rows(100, 60, 50, 40, 30, 20), ...accessors });
-    const area = { left: 0, top: 0, width: 500, height: 100 };
-    const options = { orientation: Horizontal, align: Start };
-    const layout = layoutFunnel(graph, area, { ...options, extraGap: 'trailing' as const }, layoutStyle);
-
-    const result = funnelLabels(layout, area, options, deps, style, percentage, measure);
+    const result = labels(Horizontal, Start, { counts: [100, 60, 50, 40, 30, 20], area: { width: 500 } });
 
     expect(textOf(result, 'A')).toBeUndefined();
     expect(textOf(result, '100')).toBeUndefined();
@@ -315,18 +283,6 @@ describe('funnelLabels', () => {
   });
 
   it('should return no labels for an empty layout', () => {
-    const area = { left: 0, top: 0, width: 400, height: 100 };
-
-    expect(
-      funnelLabels(
-        { nodes: [], links: [] },
-        area,
-        { orientation: Horizontal, align: Start },
-        deps,
-        style,
-        percentage,
-        measure,
-      ),
-    ).toEqual({ texts: [] });
+    expect(labels(Horizontal, Start, { counts: [] })).toEqual({ texts: [] });
   });
 });

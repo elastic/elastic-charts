@@ -127,74 +127,51 @@ export interface FlowStyle {
   funnel: FunnelStyle;
 }
 
-/** @internal */
-export const LIGHT_THEME_FLOW_STYLE: FlowStyle = {
-  stepPadding: { inner: 0.75, outer: 0.25 },
-  nodeGap: 2,
-  node: {
-    fill: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
-    stroke: LIGHT_BACKGROUND_COLORS.backgroundBasePlain,
-    strokeWidth: 0,
-  },
-  link: {
-    opacity: 0.2,
-    fill: ColorVariant.Series,
-    stroke: ColorVariant.Series,
-    strokeWidth: 0,
-  },
-  label: {
-    visible: true,
-    fontSize: 11,
-    fontFamily: DEFAULT_FONT_FAMILY,
-    fontStyle: 'normal',
-    fontVariant: 'normal',
-    fontWeight: 700,
-    textColor: LIGHT_TEXT_COLORS.textParagraph,
-    padding: { step: 6, stack: 4 },
-    valueFont: { fontWeight: 400 },
-  },
-  funnel: {
-    dropped: { fill: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled },
-    percentage: {
-      visible: true,
-      reference: 'first',
-      textColor: ColorVariant.Adaptive,
+function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color; droppedFill: Color }): FlowStyle {
+  return {
+    stepPadding: { inner: 0.75, outer: 0.25 },
+    nodeGap: 2,
+    node: { fill: colors.fill, stroke: colors.stroke, strokeWidth: 0 },
+    link: {
+      opacity: 0.2,
+      fill: ColorVariant.Series,
+      stroke: ColorVariant.Series,
+      strokeWidth: 0,
     },
-  },
-};
+    label: {
+      visible: true,
+      fontSize: 11,
+      fontFamily: DEFAULT_FONT_FAMILY,
+      fontStyle: 'normal',
+      fontVariant: 'normal',
+      fontWeight: 700,
+      textColor: colors.textColor,
+      padding: { step: 6, stack: 4 },
+      valueFont: { fontWeight: 400 },
+    },
+    funnel: {
+      dropped: { fill: colors.droppedFill },
+      percentage: {
+        visible: true,
+        reference: 'first',
+        textColor: ColorVariant.Adaptive,
+      },
+    },
+  };
+}
 
 /** @internal */
-export const DARK_THEME_FLOW_STYLE: FlowStyle = {
-  stepPadding: { inner: 0.75, outer: 0.25 },
-  nodeGap: 2,
-  node: {
-    fill: BOREALIS_DARK_DEFAULT_VIS_COLOR,
-    stroke: DARK_BACKGROUND_COLORS.backgroundBasePlain,
-    strokeWidth: 0,
-  },
-  link: {
-    opacity: 0.2,
-    fill: ColorVariant.Series,
-    stroke: ColorVariant.Series,
-    strokeWidth: 0,
-  },
-  label: {
-    visible: true,
-    fontSize: 11,
-    fontFamily: DEFAULT_FONT_FAMILY,
-    fontStyle: 'normal',
-    fontVariant: 'normal',
-    fontWeight: 700,
-    textColor: DARK_TEXT_COLORS.textParagraph,
-    padding: { step: 3, stack: 8 },
-    valueFont: { fontWeight: 400 },
-  },
-  funnel: {
-    dropped: { fill: DARK_BACKGROUND_COLORS.backgroundBaseDisabled },
-    percentage: {
-      visible: true,
-      reference: 'first',
-      textColor: ColorVariant.Adaptive,
-    },
-  },
-};
+export const LIGHT_THEME_FLOW_STYLE: FlowStyle = createFlowStyle({
+  fill: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
+  stroke: LIGHT_BACKGROUND_COLORS.backgroundBasePlain,
+  textColor: LIGHT_TEXT_COLORS.textParagraph,
+  droppedFill: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
+});
+
+/** @internal */
+export const DARK_THEME_FLOW_STYLE: FlowStyle = createFlowStyle({
+  fill: BOREALIS_DARK_DEFAULT_VIS_COLOR,
+  stroke: DARK_BACKGROUND_COLORS.backgroundBasePlain,
+  textColor: DARK_TEXT_COLORS.textParagraph,
+  droppedFill: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
+});

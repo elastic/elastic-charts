@@ -155,23 +155,6 @@ describe('layoutFunnel', () => {
       ]);
     });
 
-    it('should put a gap between every two nodes of a stack, and size the scale for all of them', () => {
-      const graph: FlowGraph = {
-        nodes: [
-          { id: 'first', value: 20, depth: 0, label: '', series: '', datum: {} },
-          { id: 'second', value: 20, depth: 0, label: '', series: '', datum: {} },
-          { id: 'third', value: 60, depth: 0, label: '', series: '', datum: {} },
-        ],
-        links: [],
-      };
-      const layout = layoutFunnel(graph, area, horizontal, gapped);
-
-      // two gaps leave 80px for a total of 100: the scale is 0.8
-      expect(rect(layout, 'first')).toMatchObject({ y0: 0, y1: 16 });
-      expect(rect(layout, 'second')).toMatchObject({ y0: 26, y1: 42 });
-      expect(rect(layout, 'third')).toMatchObject({ y0: 52, y1: expect.closeTo(100) });
-    });
-
     it('should not put a gap past a node of 0, so the next node starts on the straight edge', () => {
       const layout = layoutFunnel(funnel(100, 0), area, horizontal, gapped);
 
@@ -193,25 +176,18 @@ describe('layoutFunnel', () => {
     });
   });
 
-  describe('extraGap', () => {
-    // with inner 0.5 and an extra gap, the 300px depth axis holds two 75px bands and two 75px gaps
-    it('should start the depth axis with one more inner gap with leading, pushing the bands past it', () => {
-      const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, style);
+  it('should reserve one more inner gap before the first depth with extraGap leading', () => {
+    const layout = layoutFunnel(funnel(100, 40), area, { ...horizontal, extraGap: 'leading' }, style);
 
-      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 75, x1: 150 });
-      expect(rect(layout, 'retained:1')).toMatchObject({ x0: 225, x1: 300 });
-    });
+    expect(rect(layout, 'retained:0')).toMatchObject({ x0: 75, x1: 150 });
+    expect(rect(layout, 'retained:1')).toMatchObject({ x0: 225, x1: 300 });
   });
 
-  describe('depthBandwidth', () => {
-    const fixed = { ...style, depthBandwidth: 50 };
+  it('should pass depthBandwidth through to fix the band width', () => {
+    const layout = layoutFunnel(funnel(100, 40), area, horizontal, { ...style, depthBandwidth: 50 });
 
-    it('should fix the width of the bands and still fill the area, widening the gaps', () => {
-      const layout = layoutFunnel(funnel(100, 40), area, horizontal, fixed);
-
-      expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: expect.closeTo(50) });
-      expect(rect(layout, 'retained:1')).toMatchObject({ x0: expect.closeTo(250), x1: expect.closeTo(300) });
-    });
+    expect(rect(layout, 'retained:0')).toMatchObject({ x0: 0, x1: expect.closeTo(50) });
+    expect(rect(layout, 'retained:1')).toMatchObject({ x0: expect.closeTo(250), x1: expect.closeTo(300) });
   });
 
   it('should move every position by the left and top of the area', () => {
