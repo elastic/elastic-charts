@@ -472,6 +472,7 @@ export type BubbleSeriesSpec<D extends BaseDatum = Datum> = BasicSeriesSpec<D, '
     seriesType: typeof SeriesType.Bubble;
     bubbleSeriesStyle?: RecursivePartial<BubbleSeriesStyle>;
     pointStyleAccessor?: PointStyleAccessor;
+    pointBuffer?: MarkBuffer;
 };
 
 // @public (undocumented)
