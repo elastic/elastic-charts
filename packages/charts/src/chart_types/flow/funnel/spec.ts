@@ -42,8 +42,7 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    */
   stepAccessor: Accessor<D> | AccessorFn<D>;
   /**
-   * The value of a step, from its key and its row
-   * @defaultValue the value, as a number
+   * The value of a row: non-positive or non-finite values count as `0`
    */
   valueAccessor: Accessor<D> | AccessorFn<D>;
   /**

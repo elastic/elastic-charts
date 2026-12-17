@@ -38,7 +38,12 @@ const percentage: FunnelPercentageStyle = { visible: true, reference: 'first', t
 // fontSize 10 and padding 5: lines advance by 13 and start 5 from the edges. in the row of a vertical
 // label the name sits 8 before the value, and the row keeps the padding off the sides of the area.
 
-const deps: FunnelLabelDeps = { valueFormatter: String, nodeStyles: new Map(), background: '#fff', locale: 'en-US' };
+const deps: FunnelLabelDeps = {
+  valueFormatter: String,
+  nodeStyles: new Map(),
+  background: { color: '#fff', fallbackColor: '#fff' },
+  locale: 'en-US',
+};
 const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0 });
 
 const layoutStyle = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0 };
@@ -163,6 +168,19 @@ describe('funnelLabels', () => {
 
     // 40% sits inside the dark retained node (light text); 2% overflows the dark dropped node onto the white background (dark text)
     expect(textOf(result, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
+    expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
+  });
+
+  it('should use the background fallbackColor for adaptive percentages on a transparent background', () => {
+    const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
+    const labelDeps = {
+      ...deps,
+      background: { color: 'transparent', fallbackColor: '#fff' },
+      nodeStyles: new Map([['dropped:2', filled('#000')]]),
+    };
+    const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
+
+    // 2% sits outside the node on a transparent background with a white fallback (dark text)
     expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
   });
 

@@ -10,7 +10,6 @@ import { formatPercentage } from './format';
 import type { FunnelLayoutOptions } from './layout';
 import type { FunnelNode } from './types';
 import { FunnelAlign, FunnelSeries } from './types';
-import type { Color } from '../../../common/colors';
 import { fillTextColor } from '../../../common/fill_text_color';
 import type { Rectangle } from '../../../common/geometry';
 import type { Font } from '../../../common/text_utils';
@@ -20,6 +19,7 @@ import type { ValueFormatter } from '../../../utils/common';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
 import type { Dimensions, Size } from '../../../utils/dimensions';
 import { wrapText } from '../../../utils/text/wrap';
+import type { BackgroundStyle } from '../../../utils/themes/theme';
 import type { FlowLabelStyle, FlowNodeStyle, FunnelPercentageStyle } from '../theme';
 import type { FlowLabels, FlowLayout, FlowNodeGeometry, FlowText } from '../types';
 
@@ -32,7 +32,7 @@ const PERCENTAGE_PADDING = 2;
 export interface FunnelLabelDeps {
   valueFormatter: ValueFormatter;
   nodeStyles: Map<string, FlowNodeStyle>;
-  background: Color;
+  background: BackgroundStyle;
   locale: string;
 }
 
@@ -89,7 +89,11 @@ export function funnelLabels(
     // `Adaptive` reads against the node the text sits on, or the background off it
     const color =
       percentage.textColor === ColorVariant.Adaptive
-        ? fillTextColor(background, inside ? nodeStyles.get(node.id)?.fill ?? null : null, background).color.keyword
+        ? fillTextColor(
+            background.fallbackColor,
+            inside ? nodeStyles.get(node.id)?.fill ?? null : null,
+            background.color,
+          ).color.keyword
         : percentage.textColor;
     return { text, ...anchor, font: { ...type.nameFont, textColor: color }, fontSize: type.fontSize };
   });

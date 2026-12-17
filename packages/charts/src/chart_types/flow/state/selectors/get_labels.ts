@@ -26,7 +26,7 @@ export const getLabels = createCustomCachedSelector(
   (layout, spec, nodeStyles, { flow, background }, { locale }): FlowLabels => {
     if (!spec || !flow.label.visible) return EMPTY_LABELS;
     const options = { orientation: layout.orientation, align: spec.align };
-    const deps = { valueFormatter: spec.valueFormatter, nodeStyles, background: background.color, locale };
+    const deps = { valueFormatter: spec.valueFormatter, nodeStyles, background, locale };
     return withTextMeasure((measure) =>
       funnelLabels(layout, layout.area, options, deps, flow.label, flow.funnel.percentage, measure),
     );
