@@ -116,6 +116,7 @@ describe('Highlight points', () => {
 });
 
 const CustomTooltip = () => null;
+const OtherTooltip = () => null;
 
 const storeWith = (...specs: Spec[]) => {
   const store = MockStore.default({ width: 300, height: 300, top: 0, left: 0 }, 'chartId');
@@ -157,6 +158,31 @@ describe('Series custom tooltip', () => {
     expect(tooltip.seriesTooltip?.component).toBe(CustomTooltip);
     expect(highlightedGeometries).toHaveLength(2);
     expect(tooltip.seriesTooltip?.hoveredValue.datum).toBe(highlightedGeometries[0]?.value.datum);
+  });
+
+  it('gets the value onElementClick reports when points of several series overlap', () => {
+    const data = [
+      { x: 0, y: 1 },
+      { x: 1, y: 5 },
+      { x: 2, y: 1 },
+    ];
+    const first = MockSeriesSpec.line({
+      id: 'first',
+      data,
+      xScaleType: ScaleType.Linear,
+      customTooltip: CustomTooltip,
+    });
+    const second = MockSeriesSpec.line({
+      id: 'second',
+      data,
+      xScaleType: ScaleType.Linear,
+      customTooltip: OtherTooltip,
+    });
+    const { tooltip, highlightedGeometries } = hover(storeWith(first, second), 150, 150);
+
+    expect(highlightedGeometries.map(({ seriesIdentifier }) => seriesIdentifier.specId)).toEqual(['second']);
+    expect(tooltip.seriesTooltip?.component).toBe(OtherTooltip);
+    expect(tooltip.seriesTooltip?.hoveredValue.seriesIdentifier.specId).toBe('second');
   });
 
   it('is not used while no value of its series is under the pointer', () => {

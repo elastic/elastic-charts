@@ -136,7 +136,7 @@ function getTooltipAndHighlightFromValue(
   let isBubbleHeader = false;
   const highlightedGeometries: IndexedGeometry[] = [];
   const highlightedPoints: PointGeometry[] = [];
-  let seriesTooltip: SeriesTooltipInfo | undefined;
+  const seriesTooltips = new Map<IndexedGeometry, SeriesTooltipInfo>();
   const xValues = new Set<any>();
   const hideNullValues = !tooltip.showNullValues;
   const values = matchingGeoms
@@ -197,13 +197,12 @@ function getTooltipAndHighlightFromValue(
         yAxis,
       );
 
-      // the first hovered value in the sort order above, so it is also the first highlighted geometry
-      if (isTooltipHighlighted && !seriesTooltip && spec.customTooltip) {
-        seriesTooltip = {
-          // the XY typed component fits the generic TooltipInfo slot
+      if (isTooltipHighlighted && spec.customTooltip) {
+        seriesTooltips.set(indexedGeometry, {
+          // safe: TooltipInfo types its values with the generic SeriesIdentifier, but they are all built from XY geometries
           component: spec.customTooltip as ComponentType<CustomSeriesTooltipProps>,
           hoveredValue: formattedTooltip,
-        };
+        });
       }
 
       // format only one time the x value, which is the x the pointer snapped to: the bubbles next to other series are
@@ -232,13 +231,17 @@ function getTooltipAndHighlightFromValue(
     return tooltipSortFn(a.seriesIdentifier, b.seriesIdentifier);
   });
 
+  const topHighlightedGeometries = topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true);
+  // picked from the geometries onElementClick receives, as topPoints can drop an overlapped series
+  const seriesTooltip = topHighlightedGeometries.map((geom) => seriesTooltips.get(geom)).find(Boolean);
+
   return {
     tooltip: {
       header,
       values: sortedTooltipValues,
       ...(seriesTooltip && { seriesTooltip }),
     },
-    highlightedGeometries: topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true),
+    highlightedGeometries: topHighlightedGeometries,
     highlightedPoints,
   };
 }
