@@ -1504,7 +1504,6 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     align: FunnelAlign;
     // (undocumented)
     chartType: typeof ChartType.Flow;
-    // (undocumented)
     color?: FunnelColorAccessor<D>;
     // (undocumented)
     data: D[];
@@ -1514,7 +1513,6 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     stepAccessor: Accessor<D> | AccessorFn<D>;
     stepLabel?: (step: string | number, datum: D) => string;
     stepOrder?: Predicate | Array<string | number>;
-    // (undocumented)
     valueAccessor: Accessor<D> | AccessorFn<D>;
     valueFormatter: ValueFormatter;
 }
