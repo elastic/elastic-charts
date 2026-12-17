@@ -131,7 +131,7 @@ describe('Flow interaction', () => {
     expect(selectors.getTooltipAnchor(store.getState())).toEqual({ x: 70, y: 200, width: 0, height: 100 });
   });
 
-  it('should call onElementClick with the clicked node and the keys pressed', () => {
+  it('should call onElementClick with the clicked node and the keys pressed, and ignore clicks on links', () => {
     const keyPressed = getModifierKeys({ metaKey: true });
     simulateClickSequence({ store, position: over.retained, keysOnMouseDown: keyPressed });
 
@@ -140,11 +140,9 @@ describe('Flow interaction', () => {
     expect(isFunnelElementEvent(event)).toBe(true);
     expect(event.node).toMatchObject({ id: 'retained:1', value: 40, datum: data[1], index: 1 });
     expect(options).toEqual({ keyPressed });
-  });
 
-  it('should not call onElementClick for a click on a link', () => {
     simulateClickSequence({ store, position: over.link });
-    expect(listeners.onElementClick).not.toHaveBeenCalled();
+    expect(listeners.onElementClick).toHaveBeenCalledTimes(1);
   });
 
   it('should call onElementOver once for each node the pointer comes over, and onElementOut when it leaves them', () => {
@@ -213,13 +211,10 @@ describe('Flow interaction', () => {
       expect(nodeColors()).toEqual(['blue', 'blue', 'grey']);
     });
 
-    it('should be the one the spec gives it, whatever its series, and the fill of the theme where it gives none', () => {
-      withColor((node) => (node.depth === 1 ? 'red' : undefined));
-      expect(nodeColors()).toEqual(['blue', 'red', 'red']);
-    });
-
-    it('should be the same in the tooltip', () => {
+    it('should use the spec color where given, fall back to the theme fill, and reflect it in the tooltip', () => {
       withColor((node) => (node.id === 'retained:1' ? 'red' : undefined));
+      expect(nodeColors()).toEqual(['blue', 'red', 'grey']);
+
       hover(over.dropped);
       const tooltip = selectors.getTooltipInfo(store.getState());
       expect(tooltip?.values.map(({ color }) => color)).toEqual(['red', 'grey']);

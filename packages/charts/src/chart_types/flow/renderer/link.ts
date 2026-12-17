@@ -14,11 +14,11 @@ import type { FlowLinkGeometry } from '../types';
  * Its two long edges are curves that leave and arrive along the direction of the flow.
  *
  * The two edges are offset from each other across the flow axis, not across the curve, so the width can change
- * from one end to the other (funnel), and a sloped link looks thinner than its ends. A Sankey should use a brush
+ * from one end to the other (funnel), and a sloped link looks thinner than its ends. A Sankey should offset them
  * perpendicular to the curve instead, so that the width of a link stays constant along it.
  * @internal
  */
-export function brush({ source: [s0, s1], target: [t0, t1] }: FlowLinkGeometry, horizontal: boolean): string {
+export function link({ source: [s0, s1], target: [t0, t1] }: FlowLinkGeometry, horizontal: boolean): string {
   const curveTo = (from: Point, to: Point) => {
     const [c1, c2] = horizontal
       ? [

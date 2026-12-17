@@ -16,11 +16,6 @@ import type { Range } from '../../../utils/domain';
 
 /**
  * A d3 band scale with one band per depth, over the whole `range`.
- *
- * - `padding` is the inner and outer padding as a ratio of a step.
- * - `bandwidth`, when positive, fixes the width of a band in pixels. The inner padding then takes what the bands
- *   leave, and `padding.inner` is ignored. It is capped where the inner padding would be 0, so the bands never
- *   overflow. A single band with no padding to absorb the rest is centered.
  * - `extraStep` reserves one more inner padding, before the first band (`leading`) or after the last (`trailing`),
  *   sized like the others.
  * @internal

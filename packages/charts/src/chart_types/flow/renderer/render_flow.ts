@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { brush } from './brush';
+import { link } from './link';
 import type { Color } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
@@ -46,15 +46,15 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
       painter.globalAlpha = linkStyle.opacity;
       painter.lineWidth = linkStyle.strokeWidth;
       for (const geometry of layout.links) {
-        const { link, source, target } = geometry;
+        const { source, target } = geometry;
         // `Series` is a gradient along the flow, from the color of the source node to the one of the target node
         const gradient = horizontal
           ? painter.createLinearGradient(source[0].x, 0, target[0].x, 0)
           : painter.createLinearGradient(0, source[0].y, 0, target[0].y);
-        gradient.addColorStop(0, styleOf(nodeStyles, link.source).fill);
-        gradient.addColorStop(1, styleOf(nodeStyles, link.target).fill);
+        gradient.addColorStop(0, styleOf(nodeStyles, geometry.link.source).fill);
+        gradient.addColorStop(1, styleOf(nodeStyles, geometry.link.target).fill);
 
-        const path = brush(geometry, horizontal);
+        const path = link(geometry, horizontal);
         painter.fillStyle = linkPaint(linkStyle.fill, gradient);
         painter.fillPath(path);
         // a canvas ignores a line width of 0 and keeps the previous one

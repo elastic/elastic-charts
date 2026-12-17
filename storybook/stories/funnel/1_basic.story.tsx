@@ -31,7 +31,11 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const baseTheme = useBaseTheme();
   const { vizColors } = baseTheme.colors;
 
-  const rotation = select<Rotation>('rotation', { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 }, 0);
+  const rotation = customKnobs.numberSelect<Rotation>(
+    'rotation',
+    { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 },
+    0,
+  );
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 

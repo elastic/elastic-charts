@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { number, select } from '@storybook/addon-knobs';
+import { number } from '@storybook/addon-knobs';
 import React from 'react';
 
 import type { Rotation } from '@elastic/charts';
@@ -14,6 +14,7 @@ import { Chart, Funnel, Settings } from '@elastic/charts';
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
+import { customKnobs } from '../utils/knobs';
 
 const STEPS = [
   'Landed on the home page from a search engine',
@@ -30,9 +31,15 @@ const STEPS = [
   'Paid',
 ];
 
+const DEFAULT_STEPS = 7;
+
 export const Example: ChartsStory = (_, { title, description }) => {
-  const rotation = select<Rotation>('rotation', { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 }, 0);
-  const stepCount = number('steps', STEPS.length, { range: true, min: 1, max: STEPS.length, step: 1 });
+  const rotation = customKnobs.numberSelect<Rotation>(
+    'rotation',
+    { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 },
+    0,
+  );
+  const stepCount = number('steps', DEFAULT_STEPS, { range: true, min: 1, max: STEPS.length, step: 1 });
   const data = STEPS.slice(0, stepCount).map((step, i) => ({ step, count: Math.round(182340 * 0.62 ** i) }));
 
   return (

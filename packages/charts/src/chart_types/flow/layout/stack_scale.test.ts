@@ -16,12 +16,13 @@ describe('stackScale', () => {
     expect(scale(50)).toBe(25);
   });
 
-  it('should take the padding out of the range, never out of a value', () => {
+  it('should take the padding out of the range, never out of a value, ignoring zero items', () => {
     const { scale, padding } = stackScale([[25, 25, 50]], [0, 100], 10);
 
     expect(padding).toBe(10);
     expect(scale(100)).toBe(80);
     expect(scale(25)).toBe(20);
+    expect(stackScale([[0, 50]], [0, 100], 10).scale(50)).toBe(100);
   });
 
   it('should be sized by the stack that needs the most room, which is not always the largest', () => {
@@ -40,7 +41,6 @@ describe('stackScale', () => {
   });
 
   it('should scale every value to 0 when no stack has a positive sum', () => {
-    expect(stackScale([[0, 50]], [0, 100], 10).scale(50)).toBe(100);
     expect(stackScale([], [0, 100], 10).scale(10)).toBe(0);
     expect(stackScale([[], [0, 0]], [0, 100], 10).scale(10)).toBe(0);
   });

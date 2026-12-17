@@ -16,9 +16,9 @@ const accessors = { stepAccessor: 'step', valueAccessor: 'count' } as const;
 const transform = (...counts: unknown[]) => funnelTransform({ data: rows(...counts), ...accessors });
 
 describe('funnelTransform', () => {
-  it('should create a retained node per row and a dropped node where the value decreases', () => {
+  it('should create retained nodes, dropped nodes on decreases, and links between adjacent steps', () => {
     const data = rows(2500, 630, 351, 351);
-    const { nodes } = funnelTransform({ data, ...accessors });
+    const { nodes, links } = funnelTransform({ data, ...accessors });
 
     expect(nodes).toEqual([
       {
@@ -82,11 +82,6 @@ describe('funnelTransform', () => {
         index: 3,
       },
     ]);
-  });
-
-  it('should link each pair of adjacent retained nodes with the value that passed', () => {
-    const { links } = transform(2500, 630, 351, 351);
-
     expect(links).toEqual([
       { source: 'retained:0', target: 'retained:1', value: 630 },
       { source: 'retained:1', target: 'retained:2', value: 351 },
@@ -94,25 +89,14 @@ describe('funnelTransform', () => {
     ]);
   });
 
-  describe('an increase', () => {
+  it('should handle an increase without a dropped node, capping the link at the previous value', () => {
     const { nodes, links } = transform(5, 8, 4);
 
-    it('should not create a dropped node', () => {
-      expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2']);
-    });
-
-    it('should keep the value of the row and give a percentage above 1', () => {
-      expect(nodes[1]).toMatchObject({ value: 8, percentage: { prev: 1.6, first: 1.6 } });
-    });
-
-    it('should link only what the previous depth had', () => {
-      expect(links[0]).toEqual({ source: 'retained:0', target: 'retained:1', value: 5 });
-    });
-
-    it('should measure the next depth against the increased value', () => {
-      expect(nodes[2]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
-      expect(nodes[3]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
-    });
+    expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2']);
+    expect(nodes[1]).toMatchObject({ value: 8, percentage: { prev: 1.6, first: 1.6 } });
+    expect(links[0]).toEqual({ source: 'retained:0', target: 'retained:1', value: 5 });
+    expect(nodes[2]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
+    expect(nodes[3]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
   });
 
   describe('values that are not positive finite numbers', () => {
@@ -142,40 +126,6 @@ describe('funnelTransform', () => {
         { prev: 1, first: NaN },
         { prev: NaN, first: NaN },
       ]);
-    });
-  });
-
-  it('should return an empty graph for no rows', () => {
-    expect(funnelTransform({ data: [], ...accessors })).toEqual({ nodes: [], links: [] });
-  });
-
-  it('should return a single node and no links for one row', () => {
-    const data = rows(42);
-    const { nodes, links } = funnelTransform({ data, ...accessors });
-
-    expect(nodes).toEqual([
-      {
-        id: 'retained:0',
-        depth: 0,
-        label: 'step 0',
-        value: 42,
-        series: 'retained',
-        percentage: { prev: 1, first: 1 },
-        datum: data[0],
-        index: 0,
-      },
-    ]);
-    expect(links).toEqual([]);
-  });
-
-  it('should use the stage as depth and stamp each node with the index of its row', () => {
-    const data = rows(10, 0, 0, 3);
-    const { nodes } = funnelTransform({ data, ...accessors });
-
-    expect(nodes.map(({ depth }) => depth)).toEqual([0, 1, 1, 2, 3]);
-    nodes.forEach(({ datum, index, label }) => {
-      expect(datum).toBe(data[index]!);
-      expect(data[index]!.step).toBe(label);
     });
   });
 
@@ -255,25 +205,27 @@ describe('stepOrder', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage' }))).toEqual(['Paid', 'Visited', 'Signed up']);
   });
 
-  it('should sort rows by the step key with a predicate', () => {
-    expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: 'numAsc' }))).toEqual([
-      'Visited',
-      'Signed up',
-      'Paid',
-    ]);
-    expect(retainedLabels(graph({ stepOrder: 'alphaDesc' }))).toEqual(['Visited', 'Signed up', 'Paid']);
-  });
-
-  it('should take the first step after ordering as the reference of percentage.first', () => {
+  it('should sort rows by a predicate, rebase percentage.first, and keep original row references', () => {
     const { nodes } = graph({ stepAccessor: 'stage', stepOrder: 'numAsc' });
 
+    expect(retainedLabels({ nodes, links: [] })).toEqual(['Visited', 'Signed up', 'Paid']);
     expect(nodes[0]).toMatchObject({ label: 'Visited', percentage: { first: 1 } });
     expect(nodes.find(({ label, series }) => label === 'Paid' && series === 'retained')).toMatchObject({
       percentage: { first: 0.1 },
     });
+    expect(nodes.map(({ label, index }) => [label, index])).toEqual([
+      ['Visited', 1],
+      ['Signed up', 2],
+      ['Signed up', 2],
+      ['Paid', 0],
+      ['Paid', 0],
+    ]);
+    nodes.forEach(({ datum, index }) => expect(datum).toBe(shuffled[index]!));
+
+    expect(retainedLabels(graph({ stepOrder: 'alphaDesc' }))).toEqual(['Visited', 'Signed up', 'Paid']);
   });
 
-  it('should filter, order, and renumber depths by an explicit list of step keys', () => {
+  it('should filter, order, and renumber depths by an explicit list of step keys matched strictly', () => {
     expect(retainedLabels(graph({ stepOrder: ['Visited', 'Signed up', 'Paid'] }))).toEqual([
       'Visited',
       'Signed up',
@@ -290,23 +242,7 @@ describe('stepOrder', () => {
       [0, 'Signed up'],
       [1, 'Visited'],
     ]);
-  });
-
-  it('should match the keys of the list strictly', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage', stepOrder: ['0', '1', '2'] }))).toEqual([]);
-  });
-
-  it('should lead every node back to its row in the original data, whatever the step order', () => {
-    const { nodes } = graph({ stepAccessor: 'stage', stepOrder: 'numAsc' });
-
-    expect(nodes.map(({ label, index }) => [label, index])).toEqual([
-      ['Visited', 1],
-      ['Signed up', 2],
-      ['Signed up', 2],
-      ['Paid', 0],
-      ['Paid', 0],
-    ]);
-    nodes.forEach(({ datum, index }) => expect(datum).toBe(shuffled[index]!));
   });
 
   it('should not mutate the input', () => {

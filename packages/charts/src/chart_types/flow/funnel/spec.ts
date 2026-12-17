@@ -41,6 +41,10 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    * The step of a row: the key `stepOrder` sorts or lists
    */
   stepAccessor: Accessor<D> | AccessorFn<D>;
+  /**
+   * The value of a step, from its key and its row
+   * @defaultValue the value, as a number
+   */
   valueAccessor: Accessor<D> | AccessorFn<D>;
   /**
    * The label of a step, from its key and its row
@@ -63,6 +67,11 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    * @defaultValue `start`
    */
   align: FunnelAlign;
+  /**
+   * The color of a funnel node, or `undefined` to keep the fill the theme gives it: `theme.flow.node.fill`
+   * for a `retained` node, `theme.flow.funnel.dropped.fill` for a `dropped` one.
+   * @defaultValue `undefined`
+   */
   color?: FunnelColorAccessor<D>;
   /**
    * The label of each series, where the chart writes it out: the tooltip and the screen reader text.

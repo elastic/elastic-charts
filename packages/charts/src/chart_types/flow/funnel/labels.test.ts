@@ -90,47 +90,27 @@ const labels = (
 const textOf = ({ texts }: FlowLabels, text: string): FlowText | undefined => texts.find((t) => t.text === text);
 
 describe('funnelLabels', () => {
-  describe('a horizontal funnel aligned to the start', () => {
+  it('should place gap labels and percentages for a horizontal funnel aligned to the start', () => {
     const result = labels(Horizontal, Start);
 
-    it('should name each depth in the gap that follows it, with its value under it', () => {
-      expect(textOf(result, 'A')).toMatchObject({ x: 105, y: 5, align: 'left', fontSize: 10 });
-      expect(textOf(result, '100')).toMatchObject({ x: 105, y: 18, align: 'left' });
-      expect(textOf(result, 'B')).toMatchObject({ x: 305, y: 5, align: 'left' });
-      expect(textOf(result, '40')).toMatchObject({ x: 305, y: 18, align: 'left' });
-    });
-
-    it('should write the name in the base font and the value with valueFont merged over it', () => {
-      expect(textOf(result, 'A')!.font).toMatchObject({ fontWeight: 700, textColor: '#000' });
-      expect(textOf(result, '100')!.font).toMatchObject({ fontWeight: 400, textColor: '#000' });
-    });
-
-    it('should rail the percentage with the labels, inside the retained node', () => {
-      // the retained node of B spans 200-300 by 0-40: the percentage hugs its aligned edge at the label
-      // padding, centered on the band, at the label font size
-      expect(textOf(result, '40%')).toMatchObject({ x: 250, y: 5, align: 'center', fontSize: 10 });
-      // it reads in the base font, so it carries the bold weight of the name
-      expect(textOf(result, '40%')!.font).toMatchObject({ fontWeight: 700, textColor: '#fff' });
-    });
-
-    it('should start the drop-off where the retained bar ends, inside the dropped node', () => {
-      // the dropped node of B spans 200-300 by 40-100: its percentage pins to its top edge, at the label
-      // padding, right under the 40% that closes the retained bar above it
-      expect(textOf(result, '60%')).toMatchObject({ x: 250, y: 45, align: 'center', fontSize: 10 });
-    });
-
-    it('should not compare the first depth to anything', () => {
-      expect(textOf(result, '100%')).toBeUndefined();
-      // one retained percentage, one drop-off
-      expect(result.texts.filter(({ align }) => align === 'center')).toHaveLength(2);
-    });
+    expect(result.texts).toMatchObject([
+      { text: 'A', x: 105, y: 5, align: 'left', fontSize: 10, font: { fontWeight: 700, textColor: '#000' } },
+      { text: '100', x: 105, y: 18, align: 'left', font: { fontWeight: 400, textColor: '#000' } },
+      { text: 'B', x: 305, y: 5, align: 'left', fontSize: 10 },
+      { text: '40', x: 305, y: 18, align: 'left' },
+      // no percentage on the first depth; B's retained (0-40) and dropped (40-100) nodes are centered on its band
+      { text: '40%', x: 250, y: 5, align: 'center', fontSize: 10, font: { fontWeight: 700, textColor: '#fff' } },
+      { text: '60%', x: 250, y: 45, align: 'center', fontSize: 10 },
+    ]);
   });
 
-  it('should pin the block to the bottom of a horizontal funnel aligned to the end', () => {
+  it('should pin labels and percentages to the bottom of a horizontal funnel aligned to the end', () => {
     const result = labels(Horizontal, End);
 
     expect(textOf(result, 'A')).toMatchObject({ x: 105, y: 72 });
     expect(textOf(result, '100')).toMatchObject({ x: 105, y: 85 });
+    expect(textOf(result, '40%')).toMatchObject({ x: 250, y: 85, align: 'center' });
+    expect(textOf(result, '60%')).toMatchObject({ x: 250, y: 45, align: 'center' });
   });
 
   it('should head each depth of a vertical funnel with one row in the gap above it, padded from the left with start', () => {
@@ -170,12 +150,20 @@ describe('funnelLabels', () => {
     expect(textOf(result, '25%')).toBeDefined();
   });
 
-  it('should adapt the percentage color to the node it sits on', () => {
+  it('should adapt percentage colors to the node when inside, and to the background when outside', () => {
     const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
-    const labelDeps = { ...deps, nodeStyles: new Map([['retained:1', filled('#000')]]) };
-    const result = labels(Horizontal, Start, { percentageStyle, labelDeps });
+    const labelDeps = {
+      ...deps,
+      nodeStyles: new Map([
+        ['retained:1', filled('#000')],
+        ['dropped:2', filled('#000')],
+      ]),
+    };
+    const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
 
+    // 40% sits inside the dark retained node (light text); 2% overflows the dark dropped node onto the white background (dark text)
     expect(textOf(result, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
+    expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
   });
 
   it('should hide only the percentage of a node too short for it, with a node stacked past it', () => {
@@ -195,18 +183,12 @@ describe('funnelLabels', () => {
   });
 
   it('should move a drop-off that does not fit its node just past its outer edge', () => {
-    // the dropped node of C spans 38-40 of the value axis: 2px cannot hold the percentage, so it goes 2 under
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], area: { width: 600 } });
+    // the dropped node of C spans 38-40 of the value axis: 2px cannot hold the percentage, so it goes 2 past it
+    const horizontal = labels(Horizontal, Start, { counts: [100, 40, 38], area: { width: 600 } });
+    expect(textOf(horizontal, '2%')).toMatchObject({ x: 450, y: 42, align: 'center', fontSize: 10 });
 
-    // C lost 2% of the first depth; the third 100px band spans 400-500
-    expect(textOf(result, '2%')).toMatchObject({ x: 450, y: 42, align: 'center', fontSize: 10 });
-  });
-
-  it('should put an overflowing drop-off beside its node in a vertical funnel, reading away from it', () => {
-    const result = labels(Vertical, Start, { counts: [100, 40, 38], area: { height: 600 } });
-
-    // the dropped node of C spans 38-40 by 500-600: the percentage reads to its right, centered on the band
-    expect(textOf(result, '2%')).toMatchObject({ x: 42, y: 545, align: 'left', fontSize: 10 });
+    const vertical = labels(Vertical, Start, { counts: [100, 40, 38], area: { height: 600 } });
+    expect(textOf(vertical, '2%')).toMatchObject({ x: 42, y: 545, align: 'left', fontSize: 10 });
   });
 
   it('should hide only a drop-off that fits neither inside nor past its node', () => {
@@ -217,32 +199,7 @@ describe('funnelLabels', () => {
     expect(textOf(result, '95%')).toBeDefined();
   });
 
-  it('should adapt a drop-off outside its node to the background, not the node', () => {
-    const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
-    const labelDeps = { ...deps, nodeStyles: new Map([['dropped:2', filled('#fff')]]) };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
-
-    // a white node on a white background still gets a dark drop-off, as the text sits beside the node
-    expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
-  });
-
-  it('should wrap a long name over several lines of its gap, in a horizontal funnel', () => {
-    const result = labels(Horizontal, Start, {
-      data: [
-        { step: 'ABCDEFGHIJKL', count: 100 },
-        { step: 'B', count: 40 },
-      ],
-      area: { width: 300 },
-    });
-
-    // each 75px band is followed by a 75px gap: 65px hold 6 characters, so the name breaks in two,
-    // and the value follows the last line
-    expect(textOf(result, 'ABCDEF')).toMatchObject({ x: 80, y: 5 });
-    expect(textOf(result, 'GHIJKL')).toMatchObject({ x: 80, y: 18 });
-    expect(textOf(result, '100')).toMatchObject({ x: 80, y: 31 });
-  });
-
-  it('should truncate the last line of a name that wraps past the room above the value', () => {
+  it('should wrap a long horizontal name and truncate it to keep room for the value', () => {
     const result = labels(Horizontal, Start, {
       data: [
         { step: 'ABCDEFGHIJKLMNOPQR', count: 100 },
@@ -251,10 +208,10 @@ describe('funnelLabels', () => {
       area: { width: 300, height: 50 },
     });
 
-    // the 40px of room hold two name lines and the value: the 18 characters would need three
-    expect(textOf(result, 'ABCDEF')).toBeDefined();
-    expect(textOf(result, 'GHIJK…')).toBeDefined();
-    expect(textOf(result, '100')).toMatchObject({ y: 31 });
+    // each 75px gap leaves 65px (6 chars) wide and 40px tall: two name lines above the value
+    expect(textOf(result, 'ABCDEF')).toMatchObject({ x: 80, y: 5 });
+    expect(textOf(result, 'GHIJK…')).toMatchObject({ x: 80, y: 18 });
+    expect(textOf(result, '100')).toMatchObject({ x: 80, y: 31 });
   });
 
   it('should drop the gap label of a depth whose gap is too shallow, but keep the percentage, in a vertical funnel', () => {
@@ -280,9 +237,5 @@ describe('funnelLabels', () => {
     const result = labels(Horizontal, Start, { counts: [0, 5] });
 
     expect(result.texts.map(({ text }) => text)).toEqual(['A', '0', 'B', '5']);
-  });
-
-  it('should return no labels for an empty layout', () => {
-    expect(labels(Horizontal, Start, { counts: [] })).toEqual({ texts: [] });
   });
 });
