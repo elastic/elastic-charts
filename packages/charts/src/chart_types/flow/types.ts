@@ -48,7 +48,7 @@ export interface FlowGraph<N extends FlowNode = FlowNode> {
  * The part of the flow theme a layout reads.
  * @internal
  */
-export interface FlowLayoutStyle extends Pick<FlowStyle, 'nodeGap'> {
+export interface FlowLayoutStyle extends Pick<FlowStyle, 'nodeGap' | 'linkGap'> {
   depthPadding: FlowStyle['stepPadding'];
   depthBandwidth?: FlowStyle['stepBandwidth'];
 }
@@ -65,9 +65,9 @@ export interface FlowNodeGeometry<N extends FlowNode = FlowNode> extends Rectang
  * A link and the two segments it joins, in screen coordinates: `source` is where it leaves its source node
  * and `target` is where it enters its target node. Both list their two ends in the same order.
  *
- * A segment lies on the side of its node, and spans all of the side or a part of it. The two segments can
- * differ in width, so a link can taper (funnel). The center and width of an end are the midpoint of its segment and
- * the distance between its two ends.
+ * Each segment runs parallel to the facing side of its node (inset by `linkGap` along the flow), and spans all
+ * of the side or a part of it. The two segments can differ in width, so a link can taper (funnel). The center and
+ * width of an end are the midpoint of its segment and the distance between its two ends.
  * @internal
  */
 export interface FlowLinkGeometry {

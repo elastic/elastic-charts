@@ -48,14 +48,15 @@ export interface FunnelLayoutOptions {
  *   `depthPadding.inner` is ignored.
  * - `style.nodeGap` keeps the nodes of a depth apart. It takes room from the value axis, never from a node,
  *   so every node stays proportional to its value.
- * - A link joins the facing sides of its two nodes and spans the full extent of each.
+ * - A link joins the facing sides of its two nodes, inset along the depth axis by `style.linkGap`,
+ *   and spans the full extent of each.
  * @internal
  */
 export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
   { orientation, align, extraGap }: FunnelLayoutOptions,
-  { depthPadding, depthBandwidth, nodeGap }: FlowLayoutStyle,
+  { depthPadding, depthBandwidth, nodeGap, linkGap }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const depthStart = horizontal ? area.left : area.top;
@@ -89,17 +90,23 @@ export function layoutFunnel<N extends FlowNode>(
     const d0 = depths(node.depth) ?? 0;
     const d1 = d0 + depths.bandwidth();
     const index = placed.get(node.depth) ?? 0;
+
     if (node.value > 0) placed.set(node.depth, index + 1);
+
     const offset = stacked.get(node.depth) ?? 0;
     const length = values.scale(node.value);
+
     stacked.set(node.depth, offset + length);
+
     const s0 = offset + index * values.padding;
     const v0 = fromEdge(s0);
     const v1 = fromEdge(s0 + length);
+
     boxes.set(node.id, { d0, d1, v0, v1 });
 
     const start = toScreen(d0, v0);
     const end = toScreen(d1, v1);
+
     return {
       node,
       x0: Math.min(start.x, end.x),
@@ -109,15 +116,22 @@ export function layoutFunnel<N extends FlowNode>(
     };
   });
 
+  const inset = Math.max(0, linkGap);
   const linkGeometries = links.flatMap((link): FlowLinkGeometry[] => {
     const source = boxes.get(link.source);
     const target = boxes.get(link.target);
+
     if (!source || !target || link.value <= 0) return [];
+
+    const sourceD = source.d1 + inset;
+    const targetD = target.d0 - inset;
+
+    if (sourceD >= targetD) return [];
     return [
       {
         link,
-        source: [toScreen(source.d1, source.v0), toScreen(source.d1, source.v1)],
-        target: [toScreen(target.d0, target.v0), toScreen(target.d0, target.v1)],
+        source: [toScreen(sourceD, source.v0), toScreen(sourceD, source.v1)],
+        target: [toScreen(targetD, target.v0), toScreen(targetD, target.v1)],
       },
     ];
   });

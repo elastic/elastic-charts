@@ -39,7 +39,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const align = customKnobs.fromEnum('align', FunnelAlign, FunnelAlign.Start);
   const colorBy = select('color', { theme: 'theme', categorical: 'categorical', sequential: 'sequential' }, 'theme');
 
-  const { stepPadding, nodeGap: themeNodeGap, link, label, funnel } = baseTheme.flow;
+  const { stepPadding, nodeGap: themeNodeGap, linkGap: themeLinkGap, node, link, label, funnel } = baseTheme.flow;
   const ratio = { range: true, min: 0, max: 1, step: 0.05 } as const;
   const inner = number('stepPadding inner', stepPadding.inner, ratio, 'Theme');
   const outer = number('stepPadding outer', stepPadding.outer, ratio, 'Theme');
@@ -50,6 +50,8 @@ export const Example: ChartsStory = (_, { title, description }) => {
     'Theme',
   );
   const nodeGap = number('nodeGap', themeNodeGap, { range: true, min: 0, max: 10, step: 1 }, 'Theme');
+  const linkGap = boolean('linkGap', themeLinkGap > 0, 'Theme') ? themeLinkGap : 0;
+  const rounded = boolean('borderRadius', node.borderRadius > 0, 'Theme');
   const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
   const labelVisible = boolean('label visible', label.visible, 'Theme');
   const labelFontSize = number('label fontSize', label.fontSize, { range: true, min: 8, max: 20, step: 1 }, 'Theme');
@@ -71,7 +73,9 @@ export const Example: ChartsStory = (_, { title, description }) => {
             stepPadding: { inner, outer },
             stepBandwidth: stepBandwidth || undefined,
             nodeGap,
-            link: { opacity: linkOpacity },
+            linkGap,
+            node: { borderRadius: rounded ? node.borderRadius : 0 },
+            link: { opacity: linkOpacity, borderRadius: rounded ? link.borderRadius : 0 },
             label: { visible: labelVisible, fontSize: labelFontSize },
             funnel: { ratio: { visible: ratioVisible, reference: ratioReference } },
           },

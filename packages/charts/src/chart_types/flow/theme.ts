@@ -28,6 +28,7 @@ export interface FlowNodeStyle {
   fill: Color;
   stroke: Color;
   strokeWidth: number;
+  borderRadius: Pixels;
 }
 
 /**
@@ -40,6 +41,7 @@ export interface FlowLinkStyle {
   fill: Color | typeof ColorVariant.Series;
   stroke: Color | typeof ColorVariant.Series;
   strokeWidth: number;
+  borderRadius: Pixels;
 }
 
 /**
@@ -110,6 +112,10 @@ export interface FlowStyle {
    */
   nodeGap: Pixels;
   /**
+   * The gap between a link and the nodes it joins, in pixels.
+   */
+  linkGap: Pixels;
+  /**
    * How a node is painted
    */
   node: FlowNodeStyle;
@@ -131,12 +137,14 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
   return {
     stepPadding: { inner: 0.75, outer: 0.25 },
     nodeGap: 2,
-    node: { fill: colors.fill, stroke: colors.stroke, strokeWidth: 0 },
+    linkGap: 2,
+    node: { fill: colors.fill, stroke: colors.stroke, strokeWidth: 0, borderRadius: 2 },
     link: {
       opacity: 0.2,
       fill: ColorVariant.Series,
       stroke: ColorVariant.Series,
       strokeWidth: 0,
+      borderRadius: 2,
     },
     label: {
       visible: true,
@@ -146,7 +154,7 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
       fontVariant: 'normal',
       fontWeight: 700,
       textColor: colors.textColor,
-      padding: { step: 6, stack: 4 },
+      padding: { step: 8, stack: 8 },
       valueFont: { fontWeight: 400 },
     },
     funnel: {

@@ -46,9 +46,9 @@ const deps: FunnelLabelDeps = {
   background: { color: '#fff', fallbackColor: '#fff' },
   locale: 'en-US',
 };
-const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0 });
+const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0, borderRadius: 0 });
 
-const layoutStyle = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0 };
+const layoutStyle = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
 
 const rows = (...counts: number[]) =>
   counts.map((count, i) => ({ step: String.fromCharCode(65 + i), count })) as { step: string; count: number }[];

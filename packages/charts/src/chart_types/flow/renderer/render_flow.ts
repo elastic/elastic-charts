@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { link } from './link';
+import { link, roundedRect } from './link';
 import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
@@ -53,7 +53,7 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
         gradient.addColorStop(0, styleOf(nodeStyles, geometry.link.source).fill);
         gradient.addColorStop(1, styleOf(nodeStyles, geometry.link.target).fill);
 
-        const path = link(geometry, horizontal);
+        const path = link(geometry, horizontal, linkStyle.borderRadius);
         painter.fillStyle = linkPaint(linkStyle.fill, gradient);
         painter.fillPath(path);
         // a canvas ignores a line width of 0 and keeps the previous one
@@ -65,7 +65,7 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
     });
 
     for (const { node, x0, y0, x1, y1 } of layout.nodes) {
-      const { fill, stroke, strokeWidth } = styleOf(nodeStyles, node.id);
+      const { fill, stroke, strokeWidth, borderRadius } = styleOf(nodeStyles, node.id);
       const width = x1 - x0;
       const height = y1 - y0;
       // a depth level with nothing in it shows as a line across its band, so the step is still there
@@ -78,16 +78,28 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
         painter.stroke();
         continue;
       }
+      if (width <= 0 || height <= 0) continue;
+      const r = Math.min(Math.max(0, borderRadius), width / 2, height / 2);
       painter.fillStyle = fill;
-      painter.fillRect(x0, y0, width, height);
+      if (r > 0) {
+        painter.fillPath(roundedRect(x0, y0, width, height, r));
+      } else {
+        painter.fillRect(x0, y0, width, height);
+      }
       // the stroke is inside the node, so that its size still matches its value. A node thinner than two
       // strokes is left without one, otherwise the stroke would cover its fill.
       if (strokeWidth > 0 && width > 2 * strokeWidth && height > 2 * strokeWidth) {
         painter.strokeStyle = stroke;
         painter.lineWidth = strokeWidth;
-        painter.beginPath();
-        painter.rect(x0 + strokeWidth / 2, y0 + strokeWidth / 2, width - strokeWidth, height - strokeWidth);
-        painter.stroke();
+        const inset = strokeWidth / 2;
+        const innerR = Math.max(0, r - inset);
+        if (innerR > 0) {
+          painter.strokePath(roundedRect(x0 + inset, y0 + inset, width - strokeWidth, height - strokeWidth, innerR));
+        } else {
+          painter.beginPath();
+          painter.rect(x0 + inset, y0 + inset, width - strokeWidth, height - strokeWidth);
+          painter.stroke();
+        }
       }
     }
     // labels go on top

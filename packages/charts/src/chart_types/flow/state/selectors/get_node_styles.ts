@@ -18,6 +18,7 @@ const NO_PAINT: FlowNodeStyle = {
   fill: Colors.Transparent.keyword,
   stroke: Colors.Transparent.keyword,
   strokeWidth: 0,
+  borderRadius: 0,
 };
 
 /** @internal */

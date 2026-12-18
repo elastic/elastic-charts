@@ -374,14 +374,19 @@ describe('Flow interaction', () => {
   });
 
   it('should paint a dropped node as the theme paints a node, but for what the theme changes about it', () => {
-    const node = { fill: 'blue', stroke: 'white', strokeWidth: 2 };
+    const node = { fill: 'blue', stroke: 'white', strokeWidth: 2, borderRadius: 4 };
     const droppedStyle = (dropped: { fill?: string; stroke?: string }) => {
       const flow = { ...theme.flow, node, funnel: { dropped } };
       MockStore.addSpecs([MockGlobalSpec.settingsNoMargins({ theme: { flow } }), spec], store);
       return getNodeStyles(store.getState()).get('dropped:1');
     };
 
-    expect(droppedStyle({ fill: 'grey' })).toEqual({ fill: 'grey', stroke: 'white', strokeWidth: 2 });
-    expect(droppedStyle({ stroke: 'black' })).toEqual({ fill: expect.any(String), stroke: 'black', strokeWidth: 2 });
+    expect(droppedStyle({ fill: 'grey' })).toEqual({ fill: 'grey', stroke: 'white', strokeWidth: 2, borderRadius: 4 });
+    expect(droppedStyle({ stroke: 'black' })).toEqual({
+      fill: expect.any(String),
+      stroke: 'black',
+      strokeWidth: 2,
+      borderRadius: 4,
+    });
   });
 });

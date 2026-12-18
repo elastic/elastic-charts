@@ -32,7 +32,7 @@ const rect = ({ nodes }: FlowLayout, id: string) => {
 };
 
 // With this padding, two depths split the depth axis in three equal parts: a node, a link, a node.
-const style = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0 };
+const style = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
 
 const area = { left: 0, top: 0, width: 300, height: 100 };
 
@@ -159,6 +159,61 @@ describe('layoutFunnel', () => {
 
       expect(rect(layout, 'retained:1')).toMatchObject({ x0: 64, x1: 100 });
       expect(rect(layout, 'dropped:1')).toMatchObject({ x0: expect.closeTo(0), x1: 54 });
+    });
+  });
+
+  describe('linkGap', () => {
+    const gapped = { ...style, linkGap: 2 };
+
+    it('should inset link ends from the source and target nodes in a horizontal funnel', () => {
+      const graph = funnel(100, 40);
+      const layout = layoutFunnel(graph, area, horizontal, gapped);
+
+      expect(layout.links).toEqual([
+        {
+          link: graph.links[0],
+          source: [
+            { x: 102, y: 0 },
+            { x: 102, y: 100 },
+          ],
+          target: [
+            { x: 198, y: 0 },
+            { x: 198, y: 40 },
+          ],
+        },
+      ]);
+    });
+
+    it('should inset link ends from the source and target nodes in a vertical funnel', () => {
+      const graph = funnel(100, 40);
+      const layout = layoutFunnel(graph, { left: 0, top: 0, width: 100, height: 300 }, vertical, gapped);
+
+      expect(layout.links).toEqual([
+        {
+          link: graph.links[0],
+          source: [
+            { x: 0, y: 102 },
+            { x: 100, y: 102 },
+          ],
+          target: [
+            { x: 0, y: 198 },
+            { x: 40, y: 198 },
+          ],
+        },
+      ]);
+    });
+
+    it('should omit a link when the gap leaves no room between its nodes', () => {
+      // the gap between the two depths is 100px, so a linkGap of 50px or more leaves no room
+      expect(layoutFunnel(funnel(100, 40), area, horizontal, { ...style, linkGap: 50 }).links).toEqual([]);
+      expect(layoutFunnel(funnel(100, 40), area, horizontal, { ...style, linkGap: 60 }).links).toEqual([]);
+    });
+
+    it('should clamp negative linkGap to 0', () => {
+      const layout = layoutFunnel(funnel(100, 40), area, horizontal, { ...style, linkGap: -5 });
+
+      expect(layout.links[0]?.source[0].x).toBe(100);
+      expect(layout.links[0]?.target[0].x).toBe(200);
     });
   });
 

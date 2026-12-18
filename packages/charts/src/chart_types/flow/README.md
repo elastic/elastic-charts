@@ -67,7 +67,7 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 - The depth axis is a band scale, one band per step. The gaps between bands hold the links and the labels.
 - All steps share one value scale, so node sizes compare across the funnel.
 - The nodes of a step stack away from the aligned edge, `retained` first, so that edge stays straight.
-- A link spans the whole facing side of both of its nodes, so it tapers. A Sankey link keeps a constant width and would need a different path.
+- A link spans the whole facing side of both of its nodes, inset from each node by `linkGap`, so it tapers. A Sankey link keeps a constant width and would need a different path.
 
 ## Labels
 

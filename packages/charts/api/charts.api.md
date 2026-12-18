@@ -1359,6 +1359,8 @@ export interface FlowLabelStyle extends Font {
 // @alpha
 export interface FlowLinkStyle {
     // (undocumented)
+    borderRadius: Pixels;
+    // (undocumented)
     fill: Color | typeof ColorVariant.Series;
     // (undocumented)
     opacity: Ratio;
@@ -1385,6 +1387,8 @@ export interface FlowNode {
 // @alpha
 export interface FlowNodeStyle {
     // (undocumented)
+    borderRadius: Pixels;
+    // (undocumented)
     fill: Color;
     // (undocumented)
     stroke: Color;
@@ -1397,6 +1401,7 @@ export interface FlowStyle {
     funnel: FunnelStyle;
     label: FlowLabelStyle;
     link: FlowLinkStyle;
+    linkGap: Pixels;
     node: FlowNodeStyle;
     nodeGap: Pixels;
     stepBandwidth?: Pixels;
