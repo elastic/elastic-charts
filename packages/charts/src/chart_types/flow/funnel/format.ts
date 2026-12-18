@@ -21,4 +21,4 @@ export const DEFAULT_FUNNEL_LABELS: FunnelLabels = {
 };
 
 /** @internal */
-export const formatPercentage = (ratio: number): string => `${Math.round(ratio * 100)}%`;
+export const asPercentage = (ratio: number): string => `${Math.round(ratio * 100)}%`;

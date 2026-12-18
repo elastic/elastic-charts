@@ -43,7 +43,7 @@ export type FunnelAlign = $Values<typeof FunnelAlign>;
  * The value of a funnel node as a ratio of a reference value. It is `NaN` when the reference is zero.
  * @alpha
  */
-export interface FunnelPercentage {
+export interface FunnelRatio {
   prev: number;
   first: number;
 }
@@ -55,7 +55,7 @@ export interface FunnelPercentage {
  */
 export interface FunnelNode extends FlowNode {
   status: FunnelStatus;
-  percentage: FunnelPercentage;
+  ratio: FunnelRatio;
   /** The index of `datum` in the spec `data` */
   index: number;
 }

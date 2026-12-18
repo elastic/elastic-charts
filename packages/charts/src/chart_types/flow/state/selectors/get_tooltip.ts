@@ -21,12 +21,9 @@ import { getActivePointerPosition } from '../../../../state/selectors/get_active
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
 import type { TooltipVisibility } from '../../../../state/tooltip_visibility';
 import { LayoutDirection, mergePartial } from '../../../../utils/common';
-import { DEFAULT_FUNNEL_LABELS, formatPercentage } from '../../funnel/format';
+import { DEFAULT_FUNNEL_LABELS } from '../../funnel/format';
 
 const MISSING = '—';
-
-const formatRatio = (ratio: number | undefined): string =>
-  ratio !== undefined && Number.isFinite(ratio) ? formatPercentage(ratio) : MISSING;
 
 /** @internal */
 export const getTooltipInfo = createCustomCachedSelector(
@@ -35,6 +32,8 @@ export const getTooltipInfo = createCustomCachedSelector(
     if (!picked || !spec) return EMPTY_TOOLTIP;
     const { id, depth, label } = picked.node;
     const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
+    const formatRatio = (ratio: number | undefined): string =>
+      ratio !== undefined && Number.isFinite(ratio) ? spec.ratioFormatter(ratio) : MISSING;
     const stepNodes = nodes.filter((node) => node.depth === depth);
     const byId = new Map(stepNodes.map((node) => [node.id, node]));
     const columns: TooltipTableColumn[] = [
@@ -60,7 +59,7 @@ export const getTooltipInfo = createCustomCachedSelector(
         header: labels.prev,
         hidden: depth < 1,
         style: { textAlign: 'right' },
-        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.percentage.prev),
+        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.ratio.prev),
       },
       {
         id: 'first',
@@ -68,7 +67,7 @@ export const getTooltipInfo = createCustomCachedSelector(
         header: labels.first,
         hidden: depth < 2,
         style: { textAlign: 'right' },
-        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.percentage.first),
+        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.ratio.first),
       },
     ];
     return {

@@ -78,13 +78,19 @@ A value that is not a positive finite number counts as `0`.
 - Type: <code>stepOrder?: Predicate | Array\<string | number\></code>
 - Default: `Predicate.DataIndex`
 
-The first step is the reference of every `percentage.first`, and each step is compared to the one before it. A `Predicate` sorts the rows by step key. A list keeps only the steps it names, in that order.
+The first step is the reference of every `ratio.first`, and each step is compared to the one before it. A `Predicate` sorts the rows by step key. A list keeps only the steps it names, in that order.
 
 ### `valueFormatter`
 - Type: <code>valueFormatter: ValueFormatter</code>
 - Default: `String`
 
 Formats values in the labels, the tooltip and the screen reader table.
+
+### `ratioFormatter`
+- Type: <code>ratioFormatter: ValueFormatter</code>
+- Default: <code>(ratio) =&gt; `${Math.round(ratio * 100)}%`</code>
+
+Formats node ratios (for example `0.4` for 40%) in the node labels, the tooltip and the screen reader table. Only called with finite numbers.
 
 ### `align`
 - Type: <code>align: FunnelAlign</code>
@@ -95,7 +101,7 @@ The edge the straight side of the funnel sits on: `start` is the top of a horizo
 ### `color`
 - Type: <code>color?: FunnelColorAccessor\<D\></code>
 
-`(node, datum) => Color | undefined`. Returning `undefined` keeps the theme fill: `theme.flow.node.fill` for `retained` nodes and `theme.flow.funnel.dropped.fill` for `dropped` ones. Use it to apply a palette by `node.depth` or `node.percentage`.
+`(node, datum) => Color | undefined`. Returning `undefined` keeps the theme fill: `theme.flow.node.fill` for `retained` nodes and `theme.flow.funnel.dropped.fill` for `dropped` ones. Use it to apply a palette by `node.depth` or `node.ratio`.
 
 ### `labels`
 - Type: <code>labels?: Partial\<FunnelLabels\></code>
@@ -105,7 +111,7 @@ Labels used in the tooltip table and the screen reader table. Omit keys to keep 
 
 ## Theme
 
-Styles live under `theme.flow` ([`FlowStyle`](/all-types/interfaces/FlowStyle)): `stepPadding`, `stepBandwidth`, `nodeGap`, `node`, `link` and `label`, plus `funnel.dropped` and `funnel.percentage`, which only the funnel reads.
+Styles live under `theme.flow` ([`FlowStyle`](/all-types/interfaces/FlowStyle)): `stepPadding`, `stepBandwidth`, `nodeGap`, `node`, `link` and `label`, plus `funnel.dropped` and `funnel.ratio`, which only the funnel reads.
 
 ## Events
 

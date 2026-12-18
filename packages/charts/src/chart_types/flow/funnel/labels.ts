@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import { formatPercentage } from './format';
 import type { FunnelLayoutOptions } from './layout';
 import type { FunnelNode } from './types';
 import { FunnelAlign, FunnelStatus } from './types';
@@ -20,17 +19,18 @@ import { ColorVariant, LayoutDirection } from '../../../utils/common';
 import type { Dimensions, Size } from '../../../utils/dimensions';
 import { wrapText } from '../../../utils/text/wrap';
 import type { BackgroundStyle } from '../../../utils/themes/theme';
-import type { FlowLabelStyle, FlowNodeStyle, FunnelPercentageStyle } from '../theme';
+import type { FlowLabelStyle, FlowNodeStyle, FunnelRatioStyle } from '../theme';
 import type { FlowLabels, FlowLayout, FlowNodeGeometry, FlowText } from '../types';
 
 const LINE_SPACING = 0.3;
 const MIN_LABEL_WIDTH_RATIO = 4;
 const ROW_GAP = 8;
-const PERCENTAGE_PADDING = 2;
+const RATIO_PADDING = 2;
 
 /** @internal */
 export interface FunnelLabelDeps {
   valueFormatter: ValueFormatter;
+  ratioFormatter: ValueFormatter;
   nodeStyles: Map<string, FlowNodeStyle>;
   background: BackgroundStyle;
   locale: string;
@@ -55,7 +55,7 @@ interface Typesetter {
 /**
  * The labels of a funnel, as positioned texts the renderer paints.
  *
- * Each step is labeled in the gap next to it, and its percentages sit on its nodes.
+ * Each step is labeled in the gap next to it, and its ratios sit on its nodes.
  * Text never rotates: it truncates with an ellipsis, or disappears when it cannot fit.
  * @internal
  */
@@ -63,9 +63,9 @@ export function funnelLabels(
   layout: FlowLayout<FunnelNode>,
   area: Dimensions,
   { orientation, align }: FunnelLayoutOptions,
-  { valueFormatter, nodeStyles, background, locale }: FunnelLabelDeps,
+  { valueFormatter, ratioFormatter, nodeStyles, background, locale }: FunnelLabelDeps,
   label: FlowLabelStyle,
-  percentage: FunnelPercentageStyle,
+  ratio: FunnelRatioStyle,
   measure: TextMeasure,
 ): FlowLabels {
   const type = typesetter(label, measure, locale);
@@ -82,23 +82,32 @@ export function funnelLabels(
       : inline(node.label, value, gapRect, align, type);
   });
 
-  const placed = percentage.visible
-    ? placePercentages(layout.nodes, percentage.reference, area, orientation, align, padding.stack, type)
+  const placed = ratio.visible
+    ? placeRatios({
+        nodes: layout.nodes,
+        reference: ratio.reference,
+        ratioFormatter,
+        area,
+        orientation,
+        align,
+        padding: padding.stack,
+        type,
+      })
     : [];
-  const percentages = placed.map(({ node, text, anchor, inside }): FlowText => {
+  const ratios = placed.map(({ node, text, anchor, inside }): FlowText => {
     // `Adaptive` reads against the node the text sits on, or the background off it
     const color =
-      percentage.textColor === ColorVariant.Adaptive
+      ratio.textColor === ColorVariant.Adaptive
         ? fillTextColor(
             background.fallbackColor,
             inside ? nodeStyles.get(node.id)?.fill ?? null : null,
             background.color,
           ).color.keyword
-        : percentage.textColor;
+        : ratio.textColor;
     return { text, ...anchor, font: { ...type.nameFont, textColor: color }, fontSize: type.fontSize };
   });
 
-  return { texts: [...names, ...percentages] };
+  return { texts: [...names, ...ratios] };
 }
 
 function typesetter(label: FlowLabelStyle, measure: TextMeasure, locale: string): Typesetter {
@@ -183,44 +192,55 @@ function inline(name: string, value: string, rect: Rectangle, align: FunnelAlign
 }
 
 /**
- * The percentage of each node past the first step and where it is anchored: inside its node, or just past
+ * The ratio of each node past the first step and where it is anchored: inside its node, or just past
  * the outer edge of the last node of a step when the node is too short for it. A node too short with no
  * room past it goes without, but none show when one is wider than its band.
  */
-function placePercentages(
-  nodes: FlowNodeGeometry<FunnelNode>[],
-  reference: FunnelPercentageStyle['reference'],
-  area: Dimensions,
-  orientation: LayoutDirection,
-  align: FunnelAlign,
-  padding: number,
-  type: Typesetter,
-) {
+function placeRatios({
+  nodes,
+  reference,
+  ratioFormatter,
+  area,
+  orientation,
+  align,
+  padding,
+  type,
+}: {
+  nodes: FlowNodeGeometry<FunnelNode>[];
+  reference: FunnelRatioStyle['reference'];
+  ratioFormatter: ValueFormatter;
+  area: Dimensions;
+  orientation: LayoutDirection;
+  align: FunnelAlign;
+  padding: number;
+  type: Typesetter;
+}) {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const atStart = align === FunnelAlign.Start;
-  const percentages = nodes.flatMap(({ node, ...rect }, index) => {
-    const ratio = node.percentage[reference];
-    if (node.depth === 0 || !Number.isFinite(ratio)) return [];
-    const text = formatPercentage(ratio);
-    if (text === formatPercentage(0)) return [];
+  let zero: string | undefined;
+  const ratios = nodes.flatMap(({ node, ...rect }, index) => {
+    const ratio = node.ratio[reference];
+    if (node.depth === 0 || !Number.isFinite(ratio) || ratio === 0) return [];
+    const text = ratioFormatter(ratio);
+    if (!text || text === (zero ??= ratioFormatter(0))) return [];
     const size = { width: type.width(text, type.nameFont), height: type.fontSize };
     // nodes are listed in stacking order: nothing is stacked past the last node of a step
     const last = nodes[index + 1]?.node.depth !== node.depth;
     return [{ node, rect, text, size, last }];
   });
 
-  // every node spans its whole band, so a percentage wider than the band fits nowhere, inside or past it
-  const fitBand = percentages.every(({ rect: { x0, y0, x1, y1 }, size }) =>
-    horizontal ? x1 - x0 >= size.width + 2 * PERCENTAGE_PADDING : y1 - y0 >= size.height + 2 * PERCENTAGE_PADDING,
+  // every node spans its whole band, so a ratio wider than the band fits nowhere, inside or past it
+  const fitBand = ratios.every(({ rect: { x0, y0, x1, y1 }, size }) =>
+    horizontal ? x1 - x0 >= size.width + 2 * RATIO_PADDING : y1 - y0 >= size.height + 2 * RATIO_PADDING,
   );
   if (!fitBand) return [];
 
-  return percentages.flatMap(({ node, rect, text, size, last }) => {
+  return ratios.flatMap(({ node, rect, text, size, last }) => {
     const { x0, y0, x1, y1 } = rect;
     // along the value axis: `padding` from the aligned edge, a small margin past the text
     const inside = horizontal
-      ? y1 - y0 >= padding + size.height + PERCENTAGE_PADDING
-      : x1 - x0 >= padding + size.width + PERCENTAGE_PADDING;
+      ? y1 - y0 >= padding + size.height + RATIO_PADDING
+      : x1 - x0 >= padding + size.width + RATIO_PADDING;
     // inside: centered on the band, `padding` from the aligned edge
     const insideAnchor: Anchor = horizontal
       ? { x: (x0 + x1) / 2, y: atStart ? y0 + padding : y1 - padding - size.height, align: 'center' }
@@ -244,10 +264,10 @@ function anchorOutside(
 ): Anchor | null {
   const atStart = align === FunnelAlign.Start;
   if (orientation === LayoutDirection.Horizontal) {
-    const y = atStart ? y1 + PERCENTAGE_PADDING : y0 - PERCENTAGE_PADDING - height;
+    const y = atStart ? y1 + RATIO_PADDING : y0 - RATIO_PADDING - height;
     return y < area.top || y + height > area.top + area.height ? null : { x: (x0 + x1) / 2, y, align: 'center' };
   }
-  const x = atStart ? x1 + PERCENTAGE_PADDING : x0 - PERCENTAGE_PADDING;
+  const x = atStart ? x1 + RATIO_PADDING : x0 - RATIO_PADDING;
   const outside = atStart ? x + width > area.left + area.width : x - width < area.left;
   return outside ? null : { x, y: (y0 + y1) / 2 - height / 2, align: atStart ? 'left' : 'right' };
 }

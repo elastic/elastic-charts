@@ -1483,13 +1483,16 @@ export interface FunnelLabels {
 export interface FunnelNode extends FlowNode {
     index: number;
     // (undocumented)
-    percentage: FunnelPercentage;
+    ratio: FunnelRatio;
     // (undocumented)
     status: FunnelStatus;
 }
 
 // @alpha
-export interface FunnelPercentage {
+export type FunnelProps = ComponentProps<typeof Funnel>;
+
+// @alpha
+export interface FunnelRatio {
     // (undocumented)
     first: number;
     // (undocumented)
@@ -1497,14 +1500,11 @@ export interface FunnelPercentage {
 }
 
 // @alpha
-export interface FunnelPercentageStyle {
+export interface FunnelRatioStyle {
     reference: 'first' | 'prev';
     textColor: Color | typeof ColorVariant.Adaptive;
     visible: boolean;
 }
-
-// @alpha
-export type FunnelProps = ComponentProps<typeof Funnel>;
 
 // @alpha
 export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
@@ -1515,6 +1515,7 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     // (undocumented)
     data: D[];
     labels?: Partial<FunnelLabels>;
+    ratioFormatter: ValueFormatter;
     // (undocumented)
     specType: typeof SpecType.Series;
     stepAccessor: Accessor<D> | AccessorFn<D>;
@@ -1536,7 +1537,7 @@ export type FunnelStatus = $Values<typeof FunnelStatus>;
 // @alpha
 export interface FunnelStyle {
     dropped: Partial<FlowNodeStyle>;
-    percentage: FunnelPercentageStyle;
+    ratio: FunnelRatioStyle;
 }
 
 // @public (undocumented)

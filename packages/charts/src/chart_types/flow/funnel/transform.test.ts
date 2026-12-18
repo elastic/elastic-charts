@@ -27,7 +27,7 @@ describe('funnelTransform', () => {
         label: 'step 0',
         value: 2500,
         status: 'retained',
-        percentage: { prev: 1, first: 1 },
+        ratio: { prev: 1, first: 1 },
         datum: data[0],
         index: 0,
       },
@@ -37,7 +37,7 @@ describe('funnelTransform', () => {
         label: 'step 1',
         value: 630,
         status: 'retained',
-        percentage: { prev: 630 / 2500, first: 630 / 2500 },
+        ratio: { prev: 630 / 2500, first: 630 / 2500 },
         datum: data[1],
         index: 1,
       },
@@ -47,7 +47,7 @@ describe('funnelTransform', () => {
         label: 'step 1',
         value: 1870,
         status: 'dropped',
-        percentage: { prev: 1870 / 2500, first: 1870 / 2500 },
+        ratio: { prev: 1870 / 2500, first: 1870 / 2500 },
         datum: data[1],
         index: 1,
       },
@@ -57,7 +57,7 @@ describe('funnelTransform', () => {
         label: 'step 2',
         value: 351,
         status: 'retained',
-        percentage: { prev: 351 / 630, first: 351 / 2500 },
+        ratio: { prev: 351 / 630, first: 351 / 2500 },
         datum: data[2],
         index: 2,
       },
@@ -67,7 +67,7 @@ describe('funnelTransform', () => {
         label: 'step 2',
         value: 279,
         status: 'dropped',
-        percentage: { prev: 279 / 630, first: 279 / 2500 },
+        ratio: { prev: 279 / 630, first: 279 / 2500 },
         datum: data[2],
         index: 2,
       },
@@ -77,7 +77,7 @@ describe('funnelTransform', () => {
         label: 'step 3',
         value: 351,
         status: 'retained',
-        percentage: { prev: 1, first: 351 / 2500 },
+        ratio: { prev: 1, first: 351 / 2500 },
         datum: data[3],
         index: 3,
       },
@@ -93,10 +93,10 @@ describe('funnelTransform', () => {
     const { nodes, links } = transform(5, 8, 4);
 
     expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2']);
-    expect(nodes[1]).toMatchObject({ value: 8, percentage: { prev: 1.6, first: 1.6 } });
+    expect(nodes[1]).toMatchObject({ value: 8, ratio: { prev: 1.6, first: 1.6 } });
     expect(links[0]).toEqual({ source: 'retained:0', target: 'retained:1', value: 5 });
-    expect(nodes[2]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
-    expect(nodes[3]).toMatchObject({ value: 4, percentage: { prev: 0.5, first: 0.8 } });
+    expect(nodes[2]).toMatchObject({ value: 4, ratio: { prev: 0.5, first: 0.8 } });
+    expect(nodes[3]).toMatchObject({ value: 4, ratio: { prev: 0.5, first: 0.8 } });
   });
 
   describe('values that are not positive finite numbers', () => {
@@ -110,16 +110,16 @@ describe('funnelTransform', () => {
     ])('should count %s as 0', (_, count) => {
       const { nodes, links } = transform(10, count);
 
-      expect(nodes[1]).toMatchObject({ id: 'retained:1', value: 0, percentage: { prev: 0, first: 0 } });
-      expect(nodes[2]).toMatchObject({ id: 'dropped:1', value: 10, percentage: { prev: 1, first: 1 } });
+      expect(nodes[1]).toMatchObject({ id: 'retained:1', value: 0, ratio: { prev: 0, first: 0 } });
+      expect(nodes[2]).toMatchObject({ id: 'dropped:1', value: 10, ratio: { prev: 1, first: 1 } });
       expect(links).toEqual([{ source: 'retained:0', target: 'retained:1', value: 0 }]);
     });
 
-    it('should give a NaN percentage when the reference value is 0', () => {
+    it('should give a NaN ratio when the reference value is 0', () => {
       const { nodes } = transform(0, 5, 0, 2);
 
       expect(nodes.map(({ id }) => id)).toEqual(['retained:0', 'retained:1', 'retained:2', 'dropped:2', 'retained:3']);
-      expect(nodes.map(({ percentage }) => percentage)).toEqual([
+      expect(nodes.map(({ ratio }) => ratio)).toEqual([
         { prev: NaN, first: NaN },
         { prev: NaN, first: NaN },
         { prev: 0, first: NaN },
@@ -205,13 +205,13 @@ describe('stepOrder', () => {
     expect(retainedLabels(graph({ stepAccessor: 'stage' }))).toEqual(['Paid', 'Visited', 'Signed up']);
   });
 
-  it('should sort rows by a predicate, rebase percentage.first, and keep original row references', () => {
+  it('should sort rows by a predicate, rebase ratio.first, and keep original row references', () => {
     const { nodes } = graph({ stepAccessor: 'stage', stepOrder: 'numAsc' });
 
     expect(retainedLabels({ nodes, links: [] })).toEqual(['Visited', 'Signed up', 'Paid']);
-    expect(nodes[0]).toMatchObject({ label: 'Visited', percentage: { first: 1 } });
+    expect(nodes[0]).toMatchObject({ label: 'Visited', ratio: { first: 1 } });
     expect(nodes.find(({ label, status }) => label === 'Paid' && status === 'retained')).toMatchObject({
-      percentage: { first: 0.1 },
+      ratio: { first: 0.1 },
     });
     expect(nodes.map(({ label, index }) => [label, index])).toEqual([
       ['Visited', 1],

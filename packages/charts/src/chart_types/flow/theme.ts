@@ -43,14 +43,14 @@ export interface FlowLinkStyle {
 }
 
 /**
- * The percentages a funnel step wears on its nodes: what it kept on the `retained` node, what it lost on
+ * The ratios a funnel step wears on its nodes: what it kept on the `retained` node, what it lost on
  * the `dropped` one.
  * @alpha
  */
-export interface FunnelPercentageStyle {
-  /** Whether the percentages are drawn. Hiding the labels (`label.visible`) hides the percentages too */
+export interface FunnelRatioStyle {
+  /** Whether the ratios are drawn. Hiding the labels (`label.visible`) hides the ratios too */
   visible: boolean;
-  /** What a percentage is relative to: the first step, so they add up along the funnel, or the previous one */
+  /** What a ratio is relative to: the first step, so they add up along the funnel, or the previous one */
   reference: 'first' | 'prev';
   /** `ColorVariant.Adaptive` picks a readable color against whatever the text sits on */
   textColor: Color | typeof ColorVariant.Adaptive;
@@ -67,9 +67,9 @@ export interface FunnelStyle {
    */
   dropped: Partial<FlowNodeStyle>;
   /**
-   * The percentages on the nodes, from the second step on
+   * The ratios on the nodes, from the second step on
    */
-  percentage: FunnelPercentageStyle;
+  ratio: FunnelRatioStyle;
 }
 
 /**
@@ -151,7 +151,7 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
     },
     funnel: {
       dropped: { fill: colors.droppedFill },
-      percentage: {
+      ratio: {
         visible: true,
         reference: 'first',
         textColor: ColorVariant.Adaptive,

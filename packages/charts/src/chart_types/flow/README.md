@@ -14,7 +14,7 @@ The model of nodes, links and depths is general enough for other flows, such as 
 | **depth** | The position of a node along the flow, from 0 | The index of the step. The user-facing API says **step** |
 | **value** | The size of a node or a link | The row value, or the amount lost |
 | **status** | What a node counts. Nodes of a status share a label and a default color | `retained` or `dropped` |
-| **percentage** | A node value as a ratio of a reference value | Relative to the first step, or to the previous one |
+| **ratio** | A node value relative to a reference value | Relative to the first step, or to the previous one |
 | **orientation** | The direction of the flow | From the `Settings` `rotation` |
 | **align** | The screen edge the straight side of the funnel sits on | `start` or `end` |
 
@@ -44,9 +44,9 @@ Each flow chart implements the first three stages (the funnel ones live in `funn
 - A value that is not a positive finite number counts as 0.
 - Both nodes of a step carry the step label and the row they come from.
 
-The step order matters, not just for display: the first step is the reference for "percentage of first", and each step is compared to the one before it. By default, steps keep the order of `data`. They can be sorted by a predicate on the step key, or picked and ordered by an explicit list of keys. Because the order can differ from `data`, each node keeps its own row and that row's index.
+The step order matters, not just for display: the first step is the reference for "ratio of first", and each step is compared to the one before it. By default, steps keep the order of `data`. They can be sorted by a predicate on the step key, or picked and ordered by an explicit list of keys. Because the order can differ from `data`, each node keeps its own row and that row's index.
 
-Percentages are `NaN` when the reference is 0, and can exceed 100% after an increase.
+Ratios are `NaN` when the reference is 0, and can exceed 1 after an increase.
 
 ## Geometry
 
@@ -73,7 +73,7 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 
 - Each step is labeled in the gap next to it: after it when the flow is horizontal, before it when vertical.
 - A label has a name and a formatted value, stacked when horizontal and on one line when vertical.
-- From the second step on, nodes show their percentage, inside the node when it fits.
+- From the second step on, nodes show their formatted ratio, inside the node when it fits.
 - Text never rotates. It wraps, truncates with an ellipsis, or is left out when it can't fit.
 
 ## Styles
@@ -86,5 +86,5 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 
 - Only nodes are interactive. Links are decorative.
 - Hovering a node highlights it and shows a tooltip with every node of its step.
-- Click and hover events carry the funnel node, including its status, percentages and row.
-- Screen readers get a table with one row per step and columns for each status's value and percentages.
+- Click and hover events carry the funnel node, including its status, ratios and row.
+- Screen readers get a table with one row per step and columns for each status's value and ratios.

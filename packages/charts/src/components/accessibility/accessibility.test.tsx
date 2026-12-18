@@ -251,20 +251,26 @@ describe('Accessibility', () => {
             data={data}
             stepAccessor="step"
             valueAccessor="count"
+            ratioFormatter={(ratio) => `${(ratio * 100).toFixed(1)}%`}
             labels={{ step: 'Stage', retained: 'Converted', dropped: 'Abandoned', prev: 'Prior %', first: 'Total %' }}
           />
         </Chart>,
       );
       const table = screen.getByTestId('echScreenReaderTable');
       expect(table.querySelector('caption')?.textContent).toBe('Checkout funnel');
-      expect(rowTexts()[0]).toEqual([
-        'Stage',
-        'Converted',
-        'Converted (Prior %)',
-        'Converted (Total %)',
-        'Abandoned',
-        'Abandoned (Prior %)',
-        'Abandoned (Total %)',
+      expect(rowTexts()).toEqual([
+        [
+          'Stage',
+          'Converted',
+          'Converted (Prior %)',
+          'Converted (Total %)',
+          'Abandoned',
+          'Abandoned (Prior %)',
+          'Abandoned (Total %)',
+        ],
+        ['Visits', '1000', '', '', '', '', ''],
+        ['Signups', '400', '40.0%', '40.0%', '600', '60.0%', '60.0%'],
+        ['Paid', '100', '25.0%', '10.0%', '300', '75.0%', '30.0%'],
       ]);
     });
   });

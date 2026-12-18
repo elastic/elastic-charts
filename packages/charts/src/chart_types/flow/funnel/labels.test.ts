@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { asPercentage } from './format';
 import type { FunnelLabelDeps } from './labels';
 import { funnelLabels } from './labels';
 import { layoutFunnel } from './layout';
@@ -14,7 +15,7 @@ import { FunnelAlign } from './types';
 import type { TextMeasure } from '../../../utils/bbox/canvas_text_bbox_calculator';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
-import type { FlowLabelStyle, FunnelPercentageStyle } from '../theme';
+import type { FlowLabelStyle, FunnelRatioStyle } from '../theme';
 import type { FlowLabels, FlowLayoutStyle, FlowText } from '../types';
 
 const { Horizontal, Vertical } = LayoutDirection;
@@ -34,12 +35,13 @@ const style: FlowLabelStyle = {
   padding: 5,
   valueFont: { fontWeight: 400 },
 };
-const percentage: FunnelPercentageStyle = { visible: true, reference: 'first', textColor: '#fff' };
+const ratioStyleDefault: FunnelRatioStyle = { visible: true, reference: 'first', textColor: '#fff' };
 // fontSize 10 and padding 5: lines advance by 13 and start 5 from the edges. in the row of a vertical
 // label the name sits 8 before the value, and the row keeps the padding off the sides of the area.
 
 const deps: FunnelLabelDeps = {
   valueFormatter: String,
+  ratioFormatter: asPercentage,
   nodeStyles: new Map(),
   background: { color: '#fff', fallbackColor: '#fff' },
   locale: 'en-US',
@@ -66,7 +68,7 @@ const labels = (
     area,
     layout = layoutStyle,
     labelStyle = style,
-    percentageStyle = percentage,
+    ratioStyle = ratioStyleDefault,
     labelDeps = deps,
   }: {
     counts?: number[];
@@ -74,7 +76,7 @@ const labels = (
     area?: Partial<Dimensions>;
     layout?: FlowLayoutStyle;
     labelStyle?: FlowLabelStyle;
-    percentageStyle?: FunnelPercentageStyle;
+    ratioStyle?: FunnelRatioStyle;
     labelDeps?: FunnelLabelDeps;
   } = {},
 ): FlowLabels => {
@@ -89,7 +91,7 @@ const labels = (
   const extraGap = horizontal ? 'trailing' : 'leading';
   const graph = funnelTransform({ data, ...accessors });
   const flowLayout = layoutFunnel(graph, fullArea, { orientation, align, extraGap }, layout);
-  return funnelLabels(flowLayout, fullArea, { orientation, align }, labelDeps, labelStyle, percentageStyle, measure);
+  return funnelLabels(flowLayout, fullArea, { orientation, align }, labelDeps, labelStyle, ratioStyle, measure);
 };
 
 const textOf = ({ texts }: FlowLabels, text: string): FlowText | undefined => texts.find((t) => t.text === text);
@@ -146,17 +148,17 @@ describe('funnelLabels', () => {
     expect(textOf(result, 'B')).toBeUndefined();
   });
 
-  it('should show percentages relative to the previous depth with reference prev', () => {
-    const percentageStyle = { ...percentage, reference: 'prev' as const };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 30], percentageStyle });
+  it('should show ratios relative to the previous depth with reference prev', () => {
+    const ratioStyle = { ...ratioStyleDefault, reference: 'prev' as const };
+    const result = labels(Horizontal, Start, { counts: [100, 40, 30], ratioStyle });
 
     // the retained bar of C keeps 75% of B, and its dropped bar holds the 25% that left
     expect(textOf(result, '75%')).toBeDefined();
     expect(textOf(result, '25%')).toBeDefined();
   });
 
-  it('should adapt percentage colors to the node when inside, and to the background when outside', () => {
-    const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
+  it('should adapt ratio colors to the node when inside, and to the background when outside', () => {
+    const ratioStyle = { ...ratioStyleDefault, textColor: ColorVariant.Adaptive };
     const labelDeps = {
       ...deps,
       nodeStyles: new Map([
@@ -164,21 +166,21 @@ describe('funnelLabels', () => {
         ['dropped:2', filled('#000')],
       ]),
     };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
+    const result = labels(Horizontal, Start, { counts: [100, 40, 38], ratioStyle, labelDeps });
 
     // 40% sits inside the dark retained node (light text); 2% overflows the dark dropped node onto the white background (dark text)
     expect(textOf(result, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
     expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
   });
 
-  it('should use the background fallbackColor for adaptive percentages on a transparent background', () => {
-    const percentageStyle = { ...percentage, textColor: ColorVariant.Adaptive };
+  it('should use the background fallbackColor for adaptive ratios on a transparent background', () => {
+    const ratioStyle = { ...ratioStyleDefault, textColor: ColorVariant.Adaptive };
     const labelDeps = {
       ...deps,
       background: { color: 'transparent', fallbackColor: '#fff' },
       nodeStyles: new Map([['dropped:2', filled('#000')]]),
     };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], percentageStyle, labelDeps });
+    const result = labels(Horizontal, Start, { counts: [100, 40, 38], ratioStyle, labelDeps });
 
     // 2% sits outside the node on a transparent background with a white fallback (dark text)
     expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
@@ -255,5 +257,16 @@ describe('funnelLabels', () => {
     const result = labels(Horizontal, Start, { counts: [0, 5] });
 
     expect(result.texts.map(({ text }) => text)).toEqual(['A', '0', 'B', '5']);
+  });
+
+  it('should format node ratios with ratioFormatter and hide values that format as zero', () => {
+    const ratioFormatter = (ratio: number) => `${(ratio * 100).toFixed(1)}%`;
+    const labelDeps = { ...deps, ratioFormatter };
+    // C drops 0.4% (formats to "0.4%", overflows below y=50); D drops 0.04% (formats to "0.0%", hidden)
+    const result = labels(Horizontal, Start, { counts: [10000, 5000, 4960, 4956], area: { width: 1200 }, labelDeps });
+
+    expect(textOf(result, '50.0%')).toBeDefined();
+    expect(textOf(result, '0.4%')).toBeDefined();
+    expect(textOf(result, '0.0%')).toBeUndefined();
   });
 });

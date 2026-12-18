@@ -6,14 +6,17 @@
  * Side Public License, v 1.
  */
 
-import { DEFAULT_FUNNEL_LABELS, formatPercentage } from './format';
+import { DEFAULT_FUNNEL_LABELS } from './format';
 import type { FunnelSpec } from './spec';
 import type { FunnelNode } from './types';
 import { FunnelStatus } from './types';
 import { mergePartial } from '../../../utils/common';
 
 /** @internal */
-export function funnelScreenReaderTable(nodes: FunnelNode[], spec: Pick<FunnelSpec, 'labels' | 'valueFormatter'>) {
+export function funnelScreenReaderTable(
+  nodes: FunnelNode[],
+  spec: Pick<FunnelSpec, 'labels' | 'valueFormatter' | 'ratioFormatter'>,
+) {
   const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
   const steps: FunnelNode[][] = [];
   for (const node of nodes) {
@@ -38,8 +41,8 @@ export function funnelScreenReaderTable(nodes: FunnelNode[], spec: Pick<FunnelSp
       return [
         spec.valueFormatter(node.value),
         ...references.map((ref) => {
-          const ratio = node.percentage[ref];
-          return depth > 0 && Number.isFinite(ratio) ? formatPercentage(ratio) : undefined;
+          const ratio = node.ratio[ref];
+          return depth > 0 && Number.isFinite(ratio) ? spec.ratioFormatter(ratio) : undefined;
         }),
       ];
     }),

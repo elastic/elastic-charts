@@ -7,7 +7,7 @@
  */
 
 import type { FunnelSpec } from './spec';
-import type { FunnelNode, FunnelPercentage } from './types';
+import type { FunnelNode, FunnelRatio } from './types';
 import { FunnelStatus } from './types';
 import { getPredicateFn, Predicate } from '../../../common/predicate';
 import type { Accessor, AccessorFn } from '../../../utils/accessor';
@@ -66,7 +66,7 @@ export function funnelTransform<D extends BaseDatum>(
     const label = stepLabel?.(key, datum) ?? String(key ?? '');
     const value = values[depth] ?? 0;
     const prev = values[depth - 1] ?? value;
-    const percentage = (v: number): FunnelPercentage => ({ prev: ratio(v, prev), first: ratio(v, first) });
+    const nodeRatio = (v: number): FunnelRatio => ({ prev: ratio(v, prev), first: ratio(v, first) });
 
     // the retained node comes first: it is the one at the baseline of the stack
     const id = funnelNodeId(depth, FunnelStatus.Retained);
@@ -77,7 +77,7 @@ export function funnelTransform<D extends BaseDatum>(
       label,
       value,
       status: FunnelStatus.Retained,
-      percentage: percentage(value),
+      ratio: nodeRatio(value),
       datum,
       index,
     });
@@ -92,7 +92,7 @@ export function funnelTransform<D extends BaseDatum>(
         label,
         value: dropped,
         status: FunnelStatus.Dropped,
-        percentage: percentage(dropped),
+        ratio: nodeRatio(dropped),
         datum,
         index,
       });

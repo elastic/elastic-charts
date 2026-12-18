@@ -25,6 +25,7 @@ import type { GlobalChartState } from '../../../state/chart_state';
 import type { Rotation } from '../../../utils/common';
 import { getModifierKeys } from '../../../utils/keys';
 import type { Point } from '../../../utils/point';
+import { asPercentage } from '../funnel/format';
 import { funnelScreenReaderTable } from '../funnel/screen_reader_table';
 import type { FunnelSpec } from '../funnel/spec';
 import { FunnelAlign } from '../funnel/types';
@@ -43,6 +44,7 @@ const spec: FunnelSpec = {
   valueAccessor: 'count',
   align: FunnelAlign.Start,
   valueFormatter: String,
+  ratioFormatter: asPercentage,
 };
 
 // With this theme, in a chart of 300 by 100:
@@ -302,6 +304,51 @@ describe('Flow interaction', () => {
         'Lost (From start)',
       ],
     });
+  });
+
+  it('should use ratioFormatter in the tooltip and screen reader table', () => {
+    const ratioFormatter = jest.fn((ratio: number) => `${(ratio * 100).toFixed(1)}%`);
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 300 },
+        { step: 'Signups', count: 100 },
+        { step: 'Purchases', count: 25 },
+      ],
+      ratioFormatter,
+    });
+    hover({ x: 270, y: 10 });
+    const state = store.getState();
+
+    const info = selectors.getTooltipInfo(state)!;
+    const dataColumns = (info.columns ?? []).filter((col) => col.type !== 'color').filter((col) => !col.hidden);
+    expect(info.values.map((item) => dataColumns.map((col) => col.cell(item)))).toEqual([
+      ['Retained', '25', '25.0%', '8.3%'],
+      ['Dropped', '75', '75.0%', '25.0%'],
+    ]);
+    expect(screenReaderTable(state).rows).toEqual([
+      { id: 'retained:0', label: 'Visits', cells: ['300', undefined, undefined, undefined, undefined, undefined] },
+      { id: 'retained:1', label: 'Signups', cells: ['100', '33.3%', '33.3%', '200', '66.7%', '66.7%'] },
+      { id: 'retained:2', label: 'Purchases', cells: ['25', '25.0%', '8.3%', '75', '75.0%', '25.0%'] },
+    ]);
+
+    // non-finite ratios fall back without calling ratioFormatter
+    ratioFormatter.mockClear();
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 0 },
+        { step: 'Signups', count: 10 },
+      ],
+      ratioFormatter,
+    });
+    hover({ x: 250, y: 50 });
+    const zeroState = store.getState();
+    const zeroInfo = selectors.getTooltipInfo(zeroState)!;
+    const prevCol = (zeroInfo.columns ?? []).filter((col) => col.type !== 'color').find((col) => col.id === 'prev')!;
+    expect(prevCol.cell(zeroInfo.values[0]!)).toBe('—');
+    expect(screenReaderTable(zeroState).rows[1]!.cells).toEqual(['10', undefined]);
+    expect(ratioFormatter).not.toHaveBeenCalled();
   });
 
   describe('the color of a node', () => {

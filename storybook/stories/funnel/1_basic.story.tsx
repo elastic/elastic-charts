@@ -53,11 +53,11 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const linkOpacity = number('link opacity', link.opacity, ratio, 'Theme');
   const labelVisible = boolean('label visible', label.visible, 'Theme');
   const labelFontSize = number('label fontSize', label.fontSize, { range: true, min: 8, max: 20, step: 1 }, 'Theme');
-  const percentageVisible = boolean('percentage visible', funnel.percentage.visible, 'Theme');
-  const percentageReference = select(
-    'percentage reference',
+  const ratioVisible = boolean('ratio visible', funnel.ratio.visible, 'Theme');
+  const ratioReference = select(
+    'ratio reference',
     { First: 'first', Previous: 'prev' },
-    funnel.percentage.reference,
+    funnel.ratio.reference,
     'Theme',
   );
 
@@ -73,7 +73,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
             nodeGap,
             link: { opacity: linkOpacity },
             label: { visible: labelVisible, fontSize: labelFontSize },
-            funnel: { percentage: { visible: percentageVisible, reference: percentageReference } },
+            funnel: { ratio: { visible: ratioVisible, reference: ratioReference } },
           },
         }}
         onElementClick={action('onElementClick')}

@@ -33,12 +33,12 @@ test.describe('Funnel stories', () => {
   });
 
   test('should show percentages relative to the previous step', async ({ page }) => {
-    await common.expectChartAtUrlToMatchScreenshot(page)(`${basic}&knob-percentage%20reference_Theme=prev`);
+    await common.expectChartAtUrlToMatchScreenshot(page)(`${basic}&knob-ratio%20reference_Theme=prev`);
   });
 
   test('should render without labels or percentages', async ({ page }) => {
     await common.expectChartAtUrlToMatchScreenshot(page)(
-      `${basic}&knob-label%20visible_Theme=false&knob-percentage%20visible_Theme=false`,
+      `${basic}&knob-label%20visible_Theme=false&knob-ratio%20visible_Theme=false`,
     );
   });
 

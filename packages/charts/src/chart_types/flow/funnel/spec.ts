@@ -8,6 +8,7 @@
 
 import type { ComponentProps } from 'react';
 
+import { asPercentage } from './format';
 import type { FunnelLabels, FunnelNode } from './types';
 import { FunnelAlign } from './types';
 import { ChartType } from '../..';
@@ -61,6 +62,12 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    */
   valueFormatter: ValueFormatter;
   /**
+   * Formats a node ratio (e.g. `0.4` for 40%) in the node labels, the tooltip and the screen reader table.
+   * Only called with finite numbers.
+   * @defaultValue rounds `ratio * 100` to an integer followed by `%`
+   */
+  ratioFormatter: ValueFormatter;
+  /**
    * The screen edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel and
    * the left of a vertical one, and `end` is the opposite edge
    * @defaultValue `start`
@@ -87,6 +94,7 @@ const buildProps = buildSFProps<FunnelSpec>()(
   {
     align: FunnelAlign.Start,
     valueFormatter: String,
+    ratioFormatter: asPercentage,
   },
 );
 
