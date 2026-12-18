@@ -15,6 +15,7 @@ import type { Color } from '../../../common/colors';
 import type { TooltipPortalSettings } from '../../../components/portal/types';
 import type { LogScaleOptions, ScaleContinuousType } from '../../../scales';
 import type { ScaleType } from '../../../scales/constants';
+import type { MarkBuffer } from '../../../specs/settings';
 import type { Spec, SpecType } from '../../../specs/spec_type'; // kept as long-winded import on separate line otherwise import circularity emerges
 import type { AccessorFormat, AccessorFn, Accessor } from '../../../utils/accessor';
 import type { RecursivePartial, Position, Datum } from '../../../utils/common';
@@ -655,6 +656,11 @@ export type BubbleSeriesSpec<D extends BaseDatum = Datum> = BasicSeriesSpec<D, '
    * An optional functional accessor to return custom color or style for point datum
    */
   pointStyleAccessor?: PointStyleAccessor;
+  /**
+   * The min distance from the rendered bubble circumference to highlight a bubble of this series.
+   * Replaces the chart `pointBuffer` setting for this series.
+   */
+  pointBuffer?: MarkBuffer;
 };
 
 /**
