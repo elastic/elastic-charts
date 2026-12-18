@@ -121,9 +121,9 @@ export function stdDeviation<D>(arr: D[], accessor: (d: D) => number | null): nu
 export function firstNonNull<D>(arr: D[], accessor: (d: D) => number | null): number | null {
   for (let i = 0; i < arr.length; i++) {
     const item = arr[i];
-    if (!item) continue;
+    if (item === undefined || item === null) continue;
     const value = accessor(item);
-    if (value) {
+    if (value || value === 0) {
       return value;
     }
   }
@@ -134,9 +134,9 @@ export function firstNonNull<D>(arr: D[], accessor: (d: D) => number | null): nu
 export function lastNonNull<D>(arr: D[], accessor: (d: D) => number | null): number | null {
   for (let i = arr.length - 1; i >= 0; i--) {
     const item = arr[i];
-    if (!item) continue;
+    if (item === undefined || item === null) continue;
     const value = accessor(item);
-    if (value) {
+    if (value || value === 0) {
       return value;
     }
   }
@@ -158,7 +158,7 @@ export function differencePercent<D>(arr: D[], accessor: (d: D) => number | null
   const first = firstNonNull(arr, accessor);
   const last = lastNonNull(arr, accessor);
   if (first !== null && last !== null) {
-    return (last - first) / last;
+    return last === 0 ? null : (last - first) / last;
   }
   return null;
 }
