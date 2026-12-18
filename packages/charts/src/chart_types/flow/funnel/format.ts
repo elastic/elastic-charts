@@ -6,44 +6,19 @@
  * Side Public License, v 1.
  */
 
-import type { FunnelSpec } from './spec';
-import type { FunnelNode } from './types';
-import { FunnelSeries } from './types';
-import type { ValueFormatter } from '../../../utils/common';
-import type { FunnelPercentageStyle } from '../theme';
+import type { FunnelLabels } from './types';
+import { FunnelStatus } from './types';
 
-const SERIES_LABELS: Record<FunnelSeries, string> = {
-  [FunnelSeries.Retained]: 'Retained',
-  [FunnelSeries.Dropped]: 'Dropped',
+/** @internal */
+export const DEFAULT_FUNNEL_LABELS: FunnelLabels = {
+  step: 'Step',
+  status: 'Status',
+  value: 'Value',
+  [FunnelStatus.Retained]: 'Retained',
+  [FunnelStatus.Dropped]: 'Dropped',
+  prev: 'Step %',
+  first: 'Overall %',
 };
 
 /** @internal */
-export const seriesLabel = (series: FunnelSeries, labels?: FunnelSpec['seriesLabels']): string =>
-  labels?.[series] ?? SERIES_LABELS[series];
-
-/** @internal */
 export const formatPercentage = (ratio: number): string => `${Math.round(ratio * 100)}%`;
-
-/** @internal */
-export function formatNode(
-  { value, percentage }: FunnelNode,
-  valueFormatter: ValueFormatter,
-  reference: FunnelPercentageStyle['reference'],
-): string {
-  const ratio = percentage[reference];
-  return Number.isFinite(ratio) ? `${valueFormatter(value)} (${formatPercentage(ratio)})` : valueFormatter(value);
-}
-
-/** @internal */
-export const funnelRow = (
-  node: FunnelNode,
-  { seriesLabels, valueFormatter }: Pick<FunnelSpec, 'seriesLabels' | 'valueFormatter'>,
-  reference: FunnelPercentageStyle['reference'],
-) => ({
-  node,
-  label: seriesLabel(node.series, seriesLabels),
-  formattedValue: formatNode(node, valueFormatter, reference),
-});
-
-/** @internal */
-export type FunnelRow = ReturnType<typeof funnelRow>;

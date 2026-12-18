@@ -12,36 +12,78 @@ import { getLayout } from './get_layout';
 import { getNodeStyles, styleOf } from './get_node_styles';
 import { getPickedNode } from './get_picked_node';
 import type { AnchorPosition } from '../../../../components/portal/types';
+import type { TooltipTableColumn } from '../../../../components/tooltip/components/types';
 import type { TooltipInfo } from '../../../../components/tooltip/types';
 import { TooltipType } from '../../../../specs/constants';
 import { EMPTY_TOOLTIP } from '../../../../state/chart_selectors';
 import { createCustomCachedSelector } from '../../../../state/create_selector';
 import { getActivePointerPosition } from '../../../../state/selectors/get_active_pointer_position';
-import { getChartThemeSelector } from '../../../../state/selectors/get_chart_theme';
 import { getTooltipSpecSelector } from '../../../../state/selectors/get_tooltip_spec';
 import type { TooltipVisibility } from '../../../../state/tooltip_visibility';
-import { LayoutDirection } from '../../../../utils/common';
-import { funnelRow } from '../../funnel/format';
+import { LayoutDirection, mergePartial } from '../../../../utils/common';
+import { DEFAULT_FUNNEL_LABELS, formatPercentage } from '../../funnel/format';
+
+const MISSING = '—';
+
+const formatRatio = (ratio: number | undefined): string =>
+  ratio !== undefined && Number.isFinite(ratio) ? formatPercentage(ratio) : MISSING;
 
 /** @internal */
 export const getTooltipInfo = createCustomCachedSelector(
-  [getPickedNode, getGraph, getFunnelSpec, getNodeStyles, getChartThemeSelector],
-  (picked, { nodes }, spec, nodeStyles, { flow }): TooltipInfo => {
+  [getPickedNode, getGraph, getFunnelSpec, getNodeStyles],
+  (picked, { nodes }, spec, nodeStyles): TooltipInfo => {
     if (!picked || !spec) return EMPTY_TOOLTIP;
     const { id, depth, label } = picked.node;
+    const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
+    const stepNodes = nodes.filter((node) => node.depth === depth);
+    const byId = new Map(stepNodes.map((node) => [node.id, node]));
+    const columns: TooltipTableColumn[] = [
+      { id: 'color', type: 'color' },
+      {
+        id: 'label',
+        type: 'text',
+        header: labels.status,
+        truncate: true,
+        style: { textAlign: 'left' },
+        cell: ({ label: name }) => name,
+      },
+      {
+        id: 'value',
+        type: 'number',
+        header: labels.value,
+        style: { textAlign: 'right' },
+        cell: ({ formattedValue }) => formattedValue,
+      },
+      {
+        id: 'prev',
+        type: 'number',
+        header: labels.prev,
+        hidden: depth < 1,
+        style: { textAlign: 'right' },
+        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.percentage.prev),
+      },
+      {
+        id: 'first',
+        type: 'number',
+        header: labels.first,
+        hidden: depth < 2,
+        style: { textAlign: 'right' },
+        cell: ({ seriesIdentifier }) => formatRatio(byId.get(seriesIdentifier.key)?.percentage.first),
+      },
+    ];
     return {
       header: { value: label, formattedValue: label },
-      values: nodes
-        .filter((node) => node.depth === depth)
-        .map((node) => ({
-          ...funnelRow(node, spec, flow.funnel.percentage.reference),
-          color: styleOf(nodeStyles, node.id).fill,
-          value: node.value,
-          isHighlighted: node.id === id,
-          isVisible: true,
-          seriesIdentifier: { specId: spec.id, key: node.id },
-          datum: node.datum,
-        })),
+      columns,
+      values: stepNodes.map((node) => ({
+        label: labels[node.status],
+        color: styleOf(nodeStyles, node.id).fill,
+        value: node.value,
+        formattedValue: spec.valueFormatter(node.value),
+        isHighlighted: node.id === id,
+        isVisible: true,
+        seriesIdentifier: { specId: spec.id, key: node.id },
+        datum: node.datum,
+      })),
     };
   },
 );

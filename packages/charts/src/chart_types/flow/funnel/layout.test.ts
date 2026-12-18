@@ -171,9 +171,9 @@ describe('layoutFunnel', () => {
   it('should stack the nodes of a depth in the order the graph lists them', () => {
     const graph: FlowGraph = {
       nodes: [
-        { id: 'first', value: 10, depth: 0, label: '', series: '', datum: {} },
-        { id: 'second', value: 30, depth: 0, label: '', series: '', datum: {} },
-        { id: 'third', value: 60, depth: 0, label: '', series: '', datum: {} },
+        { id: 'first', value: 10, depth: 0, label: '', datum: {} },
+        { id: 'second', value: 30, depth: 0, label: '', datum: {} },
+        { id: 'third', value: 60, depth: 0, label: '', datum: {} },
       ],
       links: [],
     };

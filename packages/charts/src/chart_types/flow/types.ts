@@ -22,7 +22,6 @@ export interface FlowNode {
   depth: number;
   value: number;
   label: string;
-  series: string;
   datum: Datum;
 }
 

@@ -13,7 +13,7 @@ The model of nodes, links and depths is general enough for other flows, such as 
 | **graph** | Nodes and the links between them | Built from the rows of the spec |
 | **depth** | The position of a node along the flow, from 0 | The index of the step. The user-facing API says **step** |
 | **value** | The size of a node or a link | The row value, or the amount lost |
-| **series** | What a node counts. Nodes of a series share a label and a default color | `retained` or `dropped` |
+| **status** | What a node counts. Nodes of a status share a label and a default color | `retained` or `dropped` |
 | **percentage** | A node value as a ratio of a reference value | Relative to the first step, or to the previous one |
 | **orientation** | The direction of the flow | From the `Settings` `rotation` |
 | **align** | The screen edge the straight side of the funnel sits on | `start` or `end` |
@@ -78,7 +78,7 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 
 ## Styles
 
-- A node is painted with what the spec `color` returns for it, or with the theme fill of its series.
+- A node is painted with what the spec `color` returns for it, or with the theme fill of its status.
  
 - Links default to a gradient from the color of their source node to the color of their target node.
 
@@ -86,5 +86,5 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 
 - Only nodes are interactive. Links are decorative.
 - Hovering a node highlights it and shows a tooltip with every node of its step.
-- Click and hover events carry the funnel node, including its series, percentages and row.
-- Screen readers get a table with one row per step and one column per series.
+- Click and hover events carry the funnel node, including its status, percentages and row.
+- Screen readers get a table with one row per step and columns for each status's value and percentages.

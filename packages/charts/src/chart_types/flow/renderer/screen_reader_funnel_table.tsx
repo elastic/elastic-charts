@@ -12,7 +12,6 @@ import { connect } from 'react-redux';
 
 import type { GlobalChartState } from '../../../state/chart_state';
 import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibility_config';
-import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import { isNil } from '../../../utils/common';
 import { funnelScreenReaderTable } from '../funnel/screen_reader_table';
@@ -24,21 +23,14 @@ const mapStateToProps = (state: GlobalChartState) => ({
   tableCaption: getA11ySettingsSelector(state).tableCaption,
   nodes: getGraph(state).nodes,
   spec: getFunnelSpec(state),
-  reference: getChartThemeSelector(state).flow.funnel.percentage.reference,
   debug: getSettingsSpecSelector(state).debug,
 });
 
 type ScreenReaderFunnelTableProps = ReturnType<typeof mapStateToProps>;
 
-const ScreenReaderFunnelTableComponent = ({
-  tableCaption,
-  nodes,
-  spec,
-  reference,
-  debug,
-}: ScreenReaderFunnelTableProps) => {
+const ScreenReaderFunnelTableComponent = ({ tableCaption, nodes, spec, debug }: ScreenReaderFunnelTableProps) => {
   if (!spec) return null;
-  const { columns, rows } = funnelScreenReaderTable(nodes, spec, reference);
+  const { header, columns, rows } = funnelScreenReaderTable(nodes, spec);
   return (
     <div
       className={classNames('echScreenReaderOnly', 'echScreenReaderTable', { echScreenReaderOnlyDebug: debug })}
@@ -52,7 +44,7 @@ const ScreenReaderFunnelTableComponent = ({
         </caption>
         <thead>
           <tr>
-            <th scope="col">Step</th>
+            <th scope="col">{header}</th>
             {columns.map((column) => (
               <th scope="col" key={column}>
                 {column}

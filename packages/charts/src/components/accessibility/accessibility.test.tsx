@@ -227,14 +227,22 @@ describe('Accessibility', () => {
         'The table represents the funnel of 3 steps',
       );
       expect(rowTexts()).toEqual([
-        ['Step', 'Retained (% of first step)', 'Dropped (% of first step)'],
-        ['Visits', '1,000 (100%)', ''],
-        ['Signups', '400 (40%)', '600 (60%)'],
-        ['Paid', '100 (10%)', '300 (30%)'],
+        [
+          'Step',
+          'Retained',
+          'Retained (Step %)',
+          'Retained (Overall %)',
+          'Dropped',
+          'Dropped (Step %)',
+          'Dropped (Overall %)',
+        ],
+        ['Visits', '1,000', '', '', '', '', ''],
+        ['Signups', '400', '40%', '40%', '600', '60%', '60%'],
+        ['Paid', '100', '25%', '10%', '300', '75%', '30%'],
       ]);
     });
 
-    it('should use the table caption and the series labels it is given', () => {
+    it('should use the table caption and the custom labels it is given', () => {
       render(
         <Chart size={[300, 200]} id="chart1">
           <Settings rendering="svg" ariaTableCaption="Checkout funnel" />
@@ -243,13 +251,21 @@ describe('Accessibility', () => {
             data={data}
             stepAccessor="step"
             valueAccessor="count"
-            seriesLabels={{ retained: 'Converted', dropped: 'Abandoned' }}
+            labels={{ step: 'Stage', retained: 'Converted', dropped: 'Abandoned', prev: 'Prior %', first: 'Total %' }}
           />
         </Chart>,
       );
       const table = screen.getByTestId('echScreenReaderTable');
       expect(table.querySelector('caption')?.textContent).toBe('Checkout funnel');
-      expect(rowTexts()[0]).toEqual(['Step', 'Converted (% of first step)', 'Abandoned (% of first step)']);
+      expect(rowTexts()[0]).toEqual([
+        'Stage',
+        'Converted',
+        'Converted (Prior %)',
+        'Converted (Total %)',
+        'Abandoned',
+        'Abandoned (Prior %)',
+        'Abandoned (Total %)',
+      ]);
     });
   });
 });

@@ -9,7 +9,7 @@
 import { formatPercentage } from './format';
 import type { FunnelLayoutOptions } from './layout';
 import type { FunnelNode } from './types';
-import { FunnelAlign, FunnelSeries } from './types';
+import { FunnelAlign, FunnelStatus } from './types';
 import { fillTextColor } from '../../../common/fill_text_color';
 import type { Rectangle } from '../../../common/geometry';
 import type { Font } from '../../../common/text_utils';
@@ -70,7 +70,7 @@ export function funnelLabels(
 ): FlowLabels {
   const type = typesetter(label, measure, locale);
   const padding = typeof label.padding === 'number' ? { step: label.padding, stack: label.padding } : label.padding;
-  const retained = layout.nodes.filter(({ node }) => node.series === FunnelSeries.Retained);
+  const retained = layout.nodes.filter(({ node }) => node.status === FunnelStatus.Retained);
 
   const names = retained.flatMap(({ node, ...rect }, index) => {
     const gapRect = gap(rect, retained[index - 1], retained[index + 1], area, orientation, padding);

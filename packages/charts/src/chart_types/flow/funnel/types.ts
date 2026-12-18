@@ -14,15 +14,15 @@ import type { FlowNode } from '../types';
  * What a funnel node counts: the quantity that reached a step, or the quantity lost on the way to it.
  * @alpha
  */
-export const FunnelSeries = Object.freeze({
+export const FunnelStatus = Object.freeze({
   Retained: 'retained' as const,
   Dropped: 'dropped' as const,
 });
 /**
- * The series of a funnel node
+ * The status of a funnel node
  * @alpha
  */
-export type FunnelSeries = $Values<typeof FunnelSeries>;
+export type FunnelStatus = $Values<typeof FunnelStatus>;
 
 /**
  * The screen edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel
@@ -54,8 +54,22 @@ export interface FunnelPercentage {
  * @alpha
  */
 export interface FunnelNode extends FlowNode {
-  series: FunnelSeries;
+  status: FunnelStatus;
   percentage: FunnelPercentage;
   /** The index of `datum` in the spec `data` */
   index: number;
+}
+
+/**
+ * Labels the funnel writes out in the tooltip and screen reader table.
+ * @alpha
+ */
+export interface FunnelLabels {
+  step: string;
+  status: string;
+  value: string;
+  retained: string;
+  dropped: string;
+  prev: string;
+  first: string;
 }

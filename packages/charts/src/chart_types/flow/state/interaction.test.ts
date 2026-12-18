@@ -22,7 +22,6 @@ import { isFunnelElementEvent } from '../../../specs';
 import { SpecType } from '../../../specs/spec_type';
 import { onPointerMove } from '../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../state/chart_state';
-import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme';
 import type { Rotation } from '../../../utils/common';
 import { getModifierKeys } from '../../../utils/keys';
 import type { Point } from '../../../utils/point';
@@ -76,11 +75,7 @@ describe('Flow interaction', () => {
     return getGraph(state).nodes.map(({ id }) => styles.get(id)?.fill);
   };
   const screenReaderTable = (state: GlobalChartState) =>
-    funnelScreenReaderTable(
-      getGraph(state).nodes,
-      getFunnelSpec(state)!,
-      getChartThemeSelector(state).flow.funnel.percentage.reference,
-    );
+    funnelScreenReaderTable(getGraph(state).nodes, getFunnelSpec(state)!);
   const addSpecs = (funnel: FunnelSpec, rotation: Rotation = 0) =>
     MockStore.addSpecs([MockGlobalSpec.settingsNoMargins({ theme, rotation, ...listeners }), funnel], store);
 
@@ -123,7 +118,16 @@ describe('Flow interaction', () => {
     expect(picked()).toBeUndefined();
   });
 
-  it('should show the step of the picked node in the tooltip, beside the node', () => {
+  it('should show the step of the picked node in the tooltip as a table with value, step %, and overall %', () => {
+    const readTable = () => {
+      const info = selectors.getTooltipInfo(store.getState())!;
+      const dataColumns = (info.columns ?? []).filter((col) => col.type !== 'color').filter((col) => !col.hidden);
+      return {
+        headers: dataColumns.map((col) => col.header),
+        rows: info.values.map((item) => dataColumns.map((col) => col.cell(item))),
+      };
+    };
+
     hover(over.dropped);
     const state = store.getState();
 
@@ -132,14 +136,47 @@ describe('Flow interaction', () => {
     expect(selectors.getTooltipInfo(state)).toMatchObject({
       header: { formattedValue: 'Signups' },
       values: [
-        { label: 'Retained', formattedValue: '40 (40%)', isHighlighted: false },
-        { label: 'Dropped', formattedValue: '60 (60%)', isHighlighted: true },
+        { label: 'Retained', formattedValue: '40', isHighlighted: false },
+        { label: 'Dropped', formattedValue: '60', isHighlighted: true },
       ],
+    });
+    // step 1: prev and first are the same, so only Step % is shown
+    expect(readTable()).toEqual({
+      headers: ['Status', 'Value', 'Step %'],
+      rows: [
+        ['Retained', '40', '40%'],
+        ['Dropped', '60', '60%'],
+      ],
+    });
+
+    // step 0: baseline step, so only Value is shown
+    hover(over.visits);
+    expect(readTable()).toEqual({
+      headers: ['Status', 'Value'],
+      rows: [['Retained', '100']],
     });
 
     // hovering in the right buffer of step 0 expands the anchor past the cursor
     hover({ x: 104, y: 50 });
     expect(selectors.getTooltipAnchor(store.getState())).toEqual({ x: 0, y: 50, width: 104, height: 0 });
+
+    // step 2+: Step % and Overall % differ, so both columns are shown
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 100 },
+        { step: 'Signups', count: 40 },
+        { step: 'Purchases', count: 20 },
+      ],
+    });
+    hover({ x: 270, y: 10 });
+    expect(readTable()).toEqual({
+      headers: ['Status', 'Value', 'Step %', 'Overall %'],
+      rows: [
+        ['Retained', '20', '50%', '20%'],
+        ['Dropped', '20', '50%', '20%'],
+      ],
+    });
   });
 
   it('should anchor the tooltip to the pointer along the stack, whatever the rotation', () => {
@@ -187,37 +224,84 @@ describe('Flow interaction', () => {
     expect(selectors.getPointerCursor(store.getState())).toBe(DEFAULT_CSS_CURSOR);
   });
 
-  it('should say in the table what the percentages are relative to', () => {
-    MockStore.addSpecs(
-      [
-        MockGlobalSpec.settingsNoMargins({
-          theme: { ...theme, flow: { ...theme.flow, funnel: { percentage: { reference: 'prev' } } } },
-        }),
-        spec,
-      ],
-      store,
-    );
+  it('should include Step % on a two-step funnel and add Overall % from three steps on', () => {
     expect(screenReaderTable(store.getState()).columns).toEqual([
-      'Retained (% of previous step)',
-      'Dropped (% of previous step)',
+      'Retained',
+      'Retained (Step %)',
+      'Dropped',
+      'Dropped (Step %)',
     ]);
-  });
 
-  it('should leave the dropped column out of the table when no step drops anything', () => {
-    addSpecs({ ...spec, data: [data[0]!] });
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 100 },
+        { step: 'Signups', count: 40 },
+        { step: 'Purchases', count: 20 },
+      ],
+    });
     expect(screenReaderTable(store.getState())).toEqual({
-      columns: ['Retained (% of first step)'],
-      rows: [{ id: 'retained:0', label: 'Visits', cells: ['100 (100%)'] }],
+      header: 'Step',
+      columns: [
+        'Retained',
+        'Retained (Step %)',
+        'Retained (Overall %)',
+        'Dropped',
+        'Dropped (Step %)',
+        'Dropped (Overall %)',
+      ],
+      rows: [
+        { id: 'retained:0', label: 'Visits', cells: ['100', undefined, undefined, undefined, undefined, undefined] },
+        { id: 'retained:1', label: 'Signups', cells: ['40', '40%', '40%', '60', '60%', '60%'] },
+        { id: 'retained:2', label: 'Purchases', cells: ['20', '50%', '20%', '20', '50%', '20%'] },
+      ],
     });
   });
 
-  it('should label the series as the spec does, and keep the default of one it leaves out', () => {
-    addSpecs({ ...spec, seriesLabels: { dropped: 'Lost' } });
-    hover(over.dropped);
+  it('should leave the dropped and percentage columns out of a single-step table', () => {
+    addSpecs({ ...spec, data: [data[0]!] });
+    expect(screenReaderTable(store.getState())).toEqual({
+      header: 'Step',
+      columns: ['Retained'],
+      rows: [{ id: 'retained:0', label: 'Visits', cells: ['100'] }],
+    });
+  });
+
+  it('should use custom labels in the tooltip and table, keeping defaults for omitted keys', () => {
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 100 },
+        { step: 'Signups', count: 40 },
+        { step: 'Purchases', count: 20 },
+      ],
+      labels: {
+        step: 'Stage',
+        status: 'Outcome',
+        value: 'Count',
+        dropped: 'Lost',
+        prev: 'From prior',
+        first: 'From start',
+      },
+    });
+    hover({ x: 270, y: 10 });
     const state = store.getState();
 
-    expect(selectors.getTooltipInfo(state)).toMatchObject({ values: [{ label: 'Retained' }, { label: 'Lost' }] });
-    expect(screenReaderTable(state).columns).toEqual(['Retained (% of first step)', 'Lost (% of first step)']);
+    const info = selectors.getTooltipInfo(state)!;
+    const headers = (info.columns ?? []).filter((col) => col.type !== 'color' && !col.hidden).map((col) => col.header);
+    expect(headers).toEqual(['Outcome', 'Count', 'From prior', 'From start']);
+    expect(info.values.map(({ label }) => label)).toEqual(['Retained', 'Lost']);
+    expect(screenReaderTable(state)).toMatchObject({
+      header: 'Stage',
+      columns: [
+        'Retained',
+        'Retained (From prior)',
+        'Retained (From start)',
+        'Lost',
+        'Lost (From prior)',
+        'Lost (From start)',
+      ],
+    });
   });
 
   describe('the color of a node', () => {

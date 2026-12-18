@@ -8,6 +8,7 @@
 
 import type { ComponentType, ReactNode } from 'react';
 
+import type { TooltipTableColumn } from './components/types';
 import type { SeriesIdentifier } from '../../common/series_id';
 import type { BaseDatum, TooltipValue, TooltipValueFormatter } from '../../specs';
 import type { PointerValue } from '../../state/types';
@@ -27,6 +28,11 @@ export interface TooltipInfo<D extends BaseDatum = Datum, SI extends SeriesIdent
    * On XYAxis chart correspond to the set of y values for each series
    */
   values: TooltipValue<D, SI>[];
+  /**
+   * Internal column definitions for chart types whose default tooltip is tabular.
+   * @internal
+   */
+  columns?: TooltipTableColumn<any, any>[];
   /**
    * Internal flag to disable tooltip actions. Needed for heatmap to hide actions.
    *

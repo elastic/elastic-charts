@@ -1379,8 +1379,6 @@ export interface FlowNode {
     // (undocumented)
     label: string;
     // (undocumented)
-    series: string;
-    // (undocumented)
     value: number;
 }
 
@@ -1464,12 +1462,30 @@ export type FunnelElementEvent = {
 };
 
 // @alpha
+export interface FunnelLabels {
+    // (undocumented)
+    dropped: string;
+    // (undocumented)
+    first: string;
+    // (undocumented)
+    prev: string;
+    // (undocumented)
+    retained: string;
+    // (undocumented)
+    status: string;
+    // (undocumented)
+    step: string;
+    // (undocumented)
+    value: string;
+}
+
+// @alpha
 export interface FunnelNode extends FlowNode {
     index: number;
     // (undocumented)
     percentage: FunnelPercentage;
     // (undocumented)
-    series: FunnelSeries;
+    status: FunnelStatus;
 }
 
 // @alpha
@@ -1491,15 +1507,6 @@ export interface FunnelPercentageStyle {
 export type FunnelProps = ComponentProps<typeof Funnel>;
 
 // @alpha
-export const FunnelSeries: Readonly<{
-    Retained: "retained";
-    Dropped: "dropped";
-}>;
-
-// @alpha
-export type FunnelSeries = $Values<typeof FunnelSeries>;
-
-// @alpha
 export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     align: FunnelAlign;
     // (undocumented)
@@ -1507,7 +1514,7 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     color?: FunnelColorAccessor<D>;
     // (undocumented)
     data: D[];
-    seriesLabels?: Partial<Record<FunnelSeries, string>>;
+    labels?: Partial<FunnelLabels>;
     // (undocumented)
     specType: typeof SpecType.Series;
     stepAccessor: Accessor<D> | AccessorFn<D>;
@@ -1516,6 +1523,15 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
     valueAccessor: Accessor<D> | AccessorFn<D>;
     valueFormatter: ValueFormatter;
 }
+
+// @alpha
+export const FunnelStatus: Readonly<{
+    Retained: "retained";
+    Dropped: "dropped";
+}>;
+
+// @alpha
+export type FunnelStatus = $Values<typeof FunnelStatus>;
 
 // @alpha
 export interface FunnelStyle {

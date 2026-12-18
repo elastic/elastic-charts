@@ -8,7 +8,7 @@
 
 import type { ComponentProps } from 'react';
 
-import type { FunnelNode, FunnelSeries } from './types';
+import type { FunnelLabels, FunnelNode } from './types';
 import { FunnelAlign } from './types';
 import { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
@@ -73,10 +73,10 @@ export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
    */
   color?: FunnelColorAccessor<D>;
   /**
-   * The label of each series, where the chart writes it out: the tooltip and the screen reader text.
-   * @defaultValue `{ retained: 'Retained', dropped: 'Dropped' }`
+   * Labels the chart writes out in the tooltip and the screen reader table.
+   * @defaultValue `{ step: 'Step', status: 'Status', value: 'Value', retained: 'Retained', dropped: 'Dropped', prev: 'Step %', first: 'Overall %' }`
    */
-  seriesLabels?: Partial<Record<FunnelSeries, string>>;
+  labels?: Partial<FunnelLabels>;
 }
 
 const buildProps = buildSFProps<FunnelSpec>()(

@@ -12,7 +12,7 @@ import { boolean, number, select } from '@storybook/addon-knobs';
 import React from 'react';
 
 import type { Rotation } from '@elastic/charts';
-import { Chart, Funnel, FunnelAlign, FunnelSeries, Settings } from '@elastic/charts';
+import { Chart, Funnel, FunnelAlign, FunnelStatus, Settings } from '@elastic/charts';
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
@@ -91,7 +91,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
           colorBy === 'theme'
             ? undefined
             : (node) => {
-                if (node.series !== FunnelSeries.Retained) return undefined;
+                if (node.status !== FunnelStatus.Retained) return undefined;
                 return colorBy === 'categorical' ? vizColors[node.depth % vizColors.length] : sequential[node.depth];
               }
         }

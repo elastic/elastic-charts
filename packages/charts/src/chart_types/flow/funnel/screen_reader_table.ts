@@ -6,38 +6,44 @@
  * Side Public License, v 1.
  */
 
-import type { FunnelRow } from './format';
-import { funnelRow, seriesLabel } from './format';
+import { DEFAULT_FUNNEL_LABELS, formatPercentage } from './format';
 import type { FunnelSpec } from './spec';
 import type { FunnelNode } from './types';
-import { FunnelSeries } from './types';
-import type { FunnelPercentageStyle } from '../theme';
-
-const REFERENCE_TEXT = {
-  first: '% of first step',
-  prev: '% of previous step',
-};
+import { FunnelStatus } from './types';
+import { mergePartial } from '../../../utils/common';
 
 /** @internal */
-export function funnelScreenReaderTable(
-  nodes: FunnelNode[],
-  spec: Pick<FunnelSpec, 'seriesLabels' | 'valueFormatter'>,
-  reference: FunnelPercentageStyle['reference'],
-) {
-  const steps: FunnelRow[][] = [];
+export function funnelScreenReaderTable(nodes: FunnelNode[], spec: Pick<FunnelSpec, 'labels' | 'valueFormatter'>) {
+  const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
+  const steps: FunnelNode[][] = [];
   for (const node of nodes) {
-    (steps[node.depth] ??= []).push(funnelRow(node, spec, reference));
+    (steps[node.depth] ??= []).push(node);
   }
-  const series = Object.values(FunnelSeries).filter((s) => steps.some((rows) => rows.some((r) => r.node.series === s)));
-  return {
-    columns: series.map((s) => `${seriesLabel(s, spec.seriesLabels)} (${REFERENCE_TEXT[reference]})`),
-    rows: steps.map((rows) => ({
-      id: rows[0]?.node.id ?? '',
-      label: rows[0]?.node.label ?? '',
-      cells: series.map((s) => rows.find(({ node }) => node.series === s)?.formattedValue),
-    })),
-  };
-}
+  const statuses = Object.values(FunnelStatus).filter((s) =>
+    steps.some((step) => step.some((node) => node.status === s)),
+  );
+  const references: Array<'prev' | 'first'> = [
+    ...(steps.length >= 2 ? (['prev'] as const) : []),
+    ...(steps.length >= 3 ? (['first'] as const) : []),
+  ];
 
-/** @internal */
-export type FunnelScreenReaderTable = ReturnType<typeof funnelScreenReaderTable>;
+  const columns = statuses.flatMap((s) => [labels[s], ...references.map((ref) => `${labels[s]} (${labels[ref]})`)]);
+
+  const rows = steps.map((step, depth) => ({
+    id: step[0]?.id ?? '',
+    label: step[0]?.label ?? '',
+    cells: statuses.flatMap((s) => {
+      const node = step.find((n) => n.status === s);
+      if (!node) return new Array<string | undefined>(1 + references.length).fill(undefined);
+      return [
+        spec.valueFormatter(node.value),
+        ...references.map((ref) => {
+          const ratio = node.percentage[ref];
+          return depth > 0 && Number.isFinite(ratio) ? formatPercentage(ratio) : undefined;
+        }),
+      ];
+    }),
+  }));
+
+  return { header: labels.step, columns, rows };
+}

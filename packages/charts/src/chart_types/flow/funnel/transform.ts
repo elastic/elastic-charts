@@ -8,7 +8,7 @@
 
 import type { FunnelSpec } from './spec';
 import type { FunnelNode, FunnelPercentage } from './types';
-import { FunnelSeries } from './types';
+import { FunnelStatus } from './types';
 import { getPredicateFn, Predicate } from '../../../common/predicate';
 import type { Accessor, AccessorFn } from '../../../utils/accessor';
 import { getAccessorValue } from '../../../utils/accessor';
@@ -16,9 +16,8 @@ import { isFiniteNumber } from '../../../utils/common';
 import type { BaseDatum } from '../../specs';
 import type { FlowGraph, FlowLink } from '../types';
 
-/** @internal */
-export function funnelNodeId(depth: number, series: FunnelSeries): string {
-  return `${series}:${depth}`;
+function funnelNodeId(depth: number, status: FunnelStatus): string {
+  return `${status}:${depth}`;
 }
 
 /**
@@ -70,14 +69,14 @@ export function funnelTransform<D extends BaseDatum>(
     const percentage = (v: number): FunnelPercentage => ({ prev: ratio(v, prev), first: ratio(v, first) });
 
     // the retained node comes first: it is the one at the baseline of the stack
-    const id = funnelNodeId(depth, FunnelSeries.Retained);
+    const id = funnelNodeId(depth, FunnelStatus.Retained);
 
     nodes.push({
       id,
       depth,
       label,
       value,
-      series: FunnelSeries.Retained,
+      status: FunnelStatus.Retained,
       percentage: percentage(value),
       datum,
       index,
@@ -88,11 +87,11 @@ export function funnelTransform<D extends BaseDatum>(
     const dropped = prev - value;
     if (dropped > 0) {
       nodes.push({
-        id: funnelNodeId(depth, FunnelSeries.Dropped),
+        id: funnelNodeId(depth, FunnelStatus.Dropped),
         depth,
         label,
         value: dropped,
-        series: FunnelSeries.Dropped,
+        status: FunnelStatus.Dropped,
         percentage: percentage(dropped),
         datum,
         index,
@@ -100,7 +99,7 @@ export function funnelTransform<D extends BaseDatum>(
     }
 
     links.push({
-      source: funnelNodeId(depth - 1, FunnelSeries.Retained),
+      source: funnelNodeId(depth - 1, FunnelStatus.Retained),
       target: id,
       value: Math.min(prev, value),
     });

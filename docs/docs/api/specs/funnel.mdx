@@ -97,11 +97,11 @@ The edge the straight side of the funnel sits on: `start` is the top of a horizo
 
 `(node, datum) => Color | undefined`. Returning `undefined` keeps the theme fill: `theme.flow.node.fill` for `retained` nodes and `theme.flow.funnel.dropped.fill` for `dropped` ones. Use it to apply a palette by `node.depth` or `node.percentage`.
 
-### `seriesLabels`
-- Type: <code>seriesLabels?: Partial\<Record\<FunnelSeries, string\>\></code>
-- Default: `{ retained: 'Retained', dropped: 'Dropped' }`
+### `labels`
+- Type: <code>labels?: Partial\<FunnelLabels\></code>
+- Default: `{ step: 'Step', status: 'Status', value: 'Value', retained: 'Retained', dropped: 'Dropped', prev: 'Step %', first: 'Overall %' }`
 
-The series names in the tooltip and the screen reader table.
+Labels used in the tooltip table and the screen reader table. Omit keys to keep their defaults.
 
 ## Theme
 

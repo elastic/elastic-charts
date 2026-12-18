@@ -8,7 +8,7 @@
 
 import type { FunnelColorAccessor } from './spec';
 import type { FunnelNode } from './types';
-import { FunnelSeries } from './types';
+import { FunnelStatus } from './types';
 import { mergePartial } from '../../../utils/common';
 import type { FlowNodeStyle, FunnelStyle } from '../theme';
 
@@ -26,7 +26,7 @@ export function funnelNodeStyles(
   const droppedStyle = mergePartial(nodeStyle, dropped);
   return new Map(
     nodes.map((node) => {
-      const style = node.series === FunnelSeries.Dropped || node.value <= 0 ? droppedStyle : nodeStyle;
+      const style = node.status === FunnelStatus.Dropped || node.value <= 0 ? droppedStyle : nodeStyle;
       return [node.id, { ...style, fill: color?.(node, node.datum) ?? style.fill }];
     }),
   );

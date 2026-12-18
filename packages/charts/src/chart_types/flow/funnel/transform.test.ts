@@ -26,7 +26,7 @@ describe('funnelTransform', () => {
         depth: 0,
         label: 'step 0',
         value: 2500,
-        series: 'retained',
+        status: 'retained',
         percentage: { prev: 1, first: 1 },
         datum: data[0],
         index: 0,
@@ -36,7 +36,7 @@ describe('funnelTransform', () => {
         depth: 1,
         label: 'step 1',
         value: 630,
-        series: 'retained',
+        status: 'retained',
         percentage: { prev: 630 / 2500, first: 630 / 2500 },
         datum: data[1],
         index: 1,
@@ -46,7 +46,7 @@ describe('funnelTransform', () => {
         depth: 1,
         label: 'step 1',
         value: 1870,
-        series: 'dropped',
+        status: 'dropped',
         percentage: { prev: 1870 / 2500, first: 1870 / 2500 },
         datum: data[1],
         index: 1,
@@ -56,7 +56,7 @@ describe('funnelTransform', () => {
         depth: 2,
         label: 'step 2',
         value: 351,
-        series: 'retained',
+        status: 'retained',
         percentage: { prev: 351 / 630, first: 351 / 2500 },
         datum: data[2],
         index: 2,
@@ -66,7 +66,7 @@ describe('funnelTransform', () => {
         depth: 2,
         label: 'step 2',
         value: 279,
-        series: 'dropped',
+        status: 'dropped',
         percentage: { prev: 279 / 630, first: 279 / 2500 },
         datum: data[2],
         index: 2,
@@ -76,7 +76,7 @@ describe('funnelTransform', () => {
         depth: 3,
         label: 'step 3',
         value: 351,
-        series: 'retained',
+        status: 'retained',
         percentage: { prev: 1, first: 351 / 2500 },
         datum: data[3],
         index: 3,
@@ -178,7 +178,7 @@ describe('funnelTransform', () => {
     });
 
     expect(new Set(nodes.map(({ id }) => id)).size).toBe(nodes.length);
-    expect(nodes.filter(({ series }) => series === 'retained').map(({ label }) => label)).toEqual([
+    expect(nodes.filter(({ status }) => status === 'retained').map(({ label }) => label)).toEqual([
       'Any event',
       'Any event',
       '404',
@@ -198,7 +198,7 @@ describe('stepOrder', () => {
   const graph = (steps: Partial<Pick<FunnelSpec<Stage>, 'stepAccessor' | 'stepOrder'>>, data: Stage[] = shuffled) =>
     funnelTransform({ data, ...accessors, stepLabel: (_, { step }) => step, ...steps });
   const retainedLabels = ({ nodes }: ReturnType<typeof funnelTransform>) =>
-    nodes.filter(({ series }) => series === 'retained').map(({ label }) => label);
+    nodes.filter(({ status }) => status === 'retained').map(({ label }) => label);
 
   it('should keep the rows as given by default, whatever the step accessor', () => {
     expect(retainedLabels(graph({}))).toEqual(['Paid', 'Visited', 'Signed up']);
@@ -210,7 +210,7 @@ describe('stepOrder', () => {
 
     expect(retainedLabels({ nodes, links: [] })).toEqual(['Visited', 'Signed up', 'Paid']);
     expect(nodes[0]).toMatchObject({ label: 'Visited', percentage: { first: 1 } });
-    expect(nodes.find(({ label, series }) => label === 'Paid' && series === 'retained')).toMatchObject({
+    expect(nodes.find(({ label, status }) => label === 'Paid' && status === 'retained')).toMatchObject({
       percentage: { first: 0.1 },
     });
     expect(nodes.map(({ label, index }) => [label, index])).toEqual([
