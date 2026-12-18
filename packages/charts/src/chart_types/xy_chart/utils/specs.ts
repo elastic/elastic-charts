@@ -456,7 +456,8 @@ export interface SeriesSpec<D extends BaseDatum = Datum> extends Spec {
   filterSeriesInTooltip?: FilterPredicate;
   /**
    * Shown instead of the default tooltip while a value of this series is under the pointer,
-   * like the custom tooltip of an annotation. When several are, it gets the first `onElementClick` reports.
+   * like the custom tooltip of an annotation. The value it gets is then the only one highlighted and reported
+   * to `onElementClick`.
    * @alpha
    */
   customTooltip?: CustomSeriesTooltip<D>;

@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { action } from '@storybook/addon-actions';
 import { boolean } from '@storybook/addon-knobs';
 import React from 'react';
 
@@ -64,7 +65,12 @@ export const Example: ChartsStory = (_, { title, description }) => {
 
   return (
     <Chart title={title} description={description}>
-      <Settings theme={{ bubbleSeriesStyle: { point: { radius: 5 } } }} baseTheme={useBaseTheme()} />
+      <Settings
+        theme={{ bubbleSeriesStyle: { point: { radius: 5 } } }}
+        baseTheme={useBaseTheme()}
+        pointBuffer={0}
+        onElementClick={action('onElementClick')}
+      />
       <Axis id="bottom" position={Position.Bottom} />
       <Axis id="left" position={Position.Left} />
       <LineSeries
@@ -89,7 +95,9 @@ export const Example: ChartsStory = (_, { title, description }) => {
 };
 
 Example.parameters = {
-  markdown: `A series can show its own tooltip, the way an annotation does, while one of its values is under the pointer.
-    Here a bubble series marks events over a metric: hovering an event shows its details, hovering anywhere else shows the default tooltip.
-    When several values are under the pointer, the custom tooltip gets the first one \`onElementClick\` reports.`,
+  markdown: `A series can show its own tooltip, the way an annotation does,
+    while one of its values is under the pointer.
+    Here a bubble series marks events over a metric: hovering an event shows its details,
+    hovering anywhere else shows the default tooltip.
+    The value shown in the custom tooltip is then the only one highlighted and reported to \`onElementClick\`.`,
 };

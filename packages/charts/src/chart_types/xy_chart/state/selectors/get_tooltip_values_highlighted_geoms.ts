@@ -233,7 +233,8 @@ function getTooltipAndHighlightFromValue(
 
   const topHighlightedGeometries = topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true);
   // picked from the geometries onElementClick receives, as topPoints can drop an overlapped series
-  const seriesTooltip = topHighlightedGeometries.map((geom) => seriesTooltips.get(geom)).find(Boolean);
+  const seriesTooltipGeometry = topHighlightedGeometries.find((geom) => seriesTooltips.has(geom));
+  const seriesTooltip = seriesTooltipGeometry && seriesTooltips.get(seriesTooltipGeometry);
 
   return {
     tooltip: {
@@ -241,8 +242,11 @@ function getTooltipAndHighlightFromValue(
       values: sortedTooltipValues,
       ...(seriesTooltip && { seriesTooltip }),
     },
-    highlightedGeometries: topHighlightedGeometries,
-    highlightedPoints,
+    // a series tooltip shows a single value, so no other value is highlighted or clicked
+    highlightedGeometries: seriesTooltipGeometry ? [seriesTooltipGeometry] : topHighlightedGeometries,
+    highlightedPoints: seriesTooltipGeometry
+      ? highlightedPoints.filter((point) => point === seriesTooltipGeometry)
+      : highlightedPoints,
   };
 }
 

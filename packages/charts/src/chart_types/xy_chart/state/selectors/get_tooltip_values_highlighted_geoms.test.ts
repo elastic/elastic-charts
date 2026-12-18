@@ -152,12 +152,13 @@ describe('Series custom tooltip', () => {
     customTooltip: CustomTooltip,
   });
 
-  it('gets the hovered value that onElementClick reports first', () => {
-    const { tooltip, highlightedGeometries } = hover(storeWith(line, bubbles), 150, 150);
+  it('is the only value highlighted and reported to onElementClick', () => {
+    const { tooltip, highlightedGeometries, highlightedPoints } = hover(storeWith(line, bubbles), 150, 150);
 
     expect(tooltip.seriesTooltip?.component).toBe(CustomTooltip);
-    expect(highlightedGeometries).toHaveLength(2);
+    expect(highlightedGeometries).toHaveLength(1);
     expect(tooltip.seriesTooltip?.hoveredValue.datum).toBe(highlightedGeometries[0]?.value.datum);
+    expect(highlightedPoints).toHaveLength(0);
   });
 
   it('gets the value onElementClick reports when points of several series overlap', () => {
