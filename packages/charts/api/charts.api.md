@@ -892,6 +892,16 @@ export interface CustomLegendProps {
     pointerValue?: PointerValue;
 }
 
+// @alpha
+export type CustomSeriesTooltip<D extends BaseDatum = Datum> = ComponentType<CustomSeriesTooltipProps<D, XYChartSeriesIdentifier>>;
+
+// @alpha
+export interface CustomSeriesTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
+    header: PointerValue<D> | null;
+    hoveredValue: TooltipValue<D, SI>;
+    values: TooltipValue<D, SI>[];
+}
+
 // @public
 export type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = ComponentType<CustomTooltipProps<D, SI>>;
 
@@ -3057,6 +3067,8 @@ export interface SeriesSpec<D extends BaseDatum = Datum> extends Spec {
     // (undocumented)
     chartType: typeof ChartType.XYAxis;
     color?: SeriesColorAccessor;
+    // @alpha
+    customTooltip?: CustomSeriesTooltip<D>;
     data: D[];
     // (undocumented)
     displayValueSettings?: DisplayValueSpec;

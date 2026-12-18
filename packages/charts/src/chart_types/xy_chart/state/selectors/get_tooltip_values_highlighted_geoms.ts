@@ -6,6 +6,8 @@
  * Side Public License, v 1.
  */
 
+import type { ComponentType } from 'react';
+
 import { getComputedScalesSelector } from './get_computed_scales';
 import type { CursorGeometries } from './get_elements_at_cursor_pos';
 import { getCursorGeometriesSelector } from './get_elements_at_cursor_pos';
@@ -14,7 +16,7 @@ import { getProjectedPointerPositionSelector } from './get_projected_pointer_pos
 import { getSiDataSeriesMapSelector } from './get_si_dataseries_map';
 import { getSeriesSpecsSelector, getAxisSpecsSelector } from './get_specs';
 import { hasSingleSeriesSelector } from './has_single_series';
-import type { TooltipInfo } from '../../../../components/tooltip/types';
+import type { CustomSeriesTooltipProps, SeriesTooltipInfo, TooltipInfo } from '../../../../components/tooltip/types';
 import type { PointerEvent, TooltipValue, SettingsSpec, TooltipSpec } from '../../../../specs';
 import { isPointerOutEvent, isFollowTooltipType, getTooltipType } from '../../../../specs';
 import { TooltipType } from '../../../../specs/constants';
@@ -134,6 +136,7 @@ function getTooltipAndHighlightFromValue(
   let isBubbleHeader = false;
   const highlightedGeometries: IndexedGeometry[] = [];
   const highlightedPoints: PointGeometry[] = [];
+  const seriesTooltips = new Map<IndexedGeometry, SeriesTooltipInfo>();
   const xValues = new Set<any>();
   const hideNullValues = !tooltip.showNullValues;
   const values = matchingGeoms
@@ -194,6 +197,14 @@ function getTooltipAndHighlightFromValue(
         yAxis,
       );
 
+      if (isTooltipHighlighted && spec.customTooltip) {
+        seriesTooltips.set(indexedGeometry, {
+          // safe: TooltipInfo types its values with the generic SeriesIdentifier, but they are all built from XY geometries
+          component: spec.customTooltip as ComponentType<CustomSeriesTooltipProps>,
+          hoveredValue: formattedTooltip,
+        });
+      }
+
       // format only one time the x value, which is the x the pointer snapped to: the bubbles next to other series are
       // found by their position and are at an x of their own
       const isBubble = isBubbleSeriesSpec(spec);
@@ -220,13 +231,22 @@ function getTooltipAndHighlightFromValue(
     return tooltipSortFn(a.seriesIdentifier, b.seriesIdentifier);
   });
 
+  const topHighlightedGeometries = topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true);
+  // picked from the geometries onElementClick receives, as topPoints can drop an overlapped series
+  const seriesTooltipGeometry = topHighlightedGeometries.find((geom) => seriesTooltips.has(geom));
+  const seriesTooltip = seriesTooltipGeometry && seriesTooltips.get(seriesTooltipGeometry);
+
   return {
     tooltip: {
       header,
       values: sortedTooltipValues,
+      ...(seriesTooltip && { seriesTooltip }),
     },
-    highlightedGeometries: topPoints(highlightedGeometries, seriesIdentifierDataSeriesMap, true),
-    highlightedPoints,
+    // a series tooltip shows a single value, so no other value is highlighted or clicked
+    highlightedGeometries: seriesTooltipGeometry ? [seriesTooltipGeometry] : topHighlightedGeometries,
+    highlightedPoints: seriesTooltipGeometry
+      ? highlightedPoints.filter((point) => point === seriesTooltipGeometry)
+      : highlightedPoints,
   };
 }
 

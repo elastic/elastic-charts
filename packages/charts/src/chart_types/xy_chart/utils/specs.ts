@@ -6,13 +6,14 @@
  * Side Public License, v 1.
  */
 
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import type { $Values } from 'utility-types';
 
 import type { XYChartSeriesIdentifier, DataSeriesDatum } from './series';
 import type { ChartType } from '../..';
 import type { Color } from '../../../common/colors';
 import type { TooltipPortalSettings } from '../../../components/portal/types';
+import type { CustomSeriesTooltipProps } from '../../../components/tooltip/types';
 import type { LogScaleOptions, ScaleContinuousType } from '../../../scales';
 import type { ScaleType } from '../../../scales/constants';
 import type { MarkBuffer } from '../../../specs/settings';
@@ -112,6 +113,15 @@ export const DEFAULT_GLOBAL_ID = '__global__';
 
 /** @public */
 export type FilterPredicate = (series: XYChartSeriesIdentifier) => boolean;
+
+/**
+ * The react component used to render a series custom tooltip
+ * @alpha
+ */
+export type CustomSeriesTooltip<D extends BaseDatum = Datum> = ComponentType<
+  CustomSeriesTooltipProps<D, XYChartSeriesIdentifier>
+>;
+
 /** @public */
 export type SeriesName = string | number | null;
 /**
@@ -445,6 +455,13 @@ export interface SeriesSpec<D extends BaseDatum = Datum> extends Spec {
    * Hide series in tooltip
    */
   filterSeriesInTooltip?: FilterPredicate;
+  /**
+   * Shown instead of the default tooltip while a value of this series is under the pointer,
+   * like the custom tooltip of an annotation. The value it gets is then the only one highlighted and reported
+   * to `onElementClick`.
+   * @alpha
+   */
+  customTooltip?: CustomSeriesTooltip<D>;
   /**
    * A function called to format every value label.
    * Uses axis `tickFormat` when not provided.
