@@ -8,6 +8,8 @@
 
 import {
   countNonNull,
+  firstNonNull,
+  lastNonNull,
   sum,
   average,
   median,
@@ -54,6 +56,17 @@ const objectArrayWithNull = [
 ];
 
 describe('Aggregations', () => {
+  it('keeps zero at either end of a series', () => {
+    expect(firstNonNull([null, 0, 5], numericAccessorWithNull)).toBe(0);
+    expect(lastNonNull([5, 0, null], numericAccessorWithNull)).toBe(0);
+    expect(difference([{ y: 0 }, { y: 5 }], objArrayAccessor)).toBe(5);
+    expect(difference([{ y: 5 }, { y: 0 }], objArrayAccessor)).toBe(-5);
+    expect(difference([null, null], numericAccessorWithNull)).toBe(null);
+  });
+  it('returns no percentage for a zero denominator', () => {
+    expect(differencePercent([5, 0], numericAccessor)).toBe(null);
+    expect(differencePercent([0, 5], numericAccessor)).toBe(1);
+  });
   it('sum', () => {
     expect(sum(numericArray, numericAccessor).sum).toBe(58.5);
     expect(sum(objectArray, objArrayAccessor).sum).toBe(58.5);
