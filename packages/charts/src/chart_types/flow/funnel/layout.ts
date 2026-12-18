@@ -58,10 +58,11 @@ export function layoutFunnel<N extends FlowNode>(
   { depthPadding, depthBandwidth, nodeGap }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
+  const depthStart = horizontal ? area.left : area.top;
   const depthExtent = horizontal ? area.width : area.height;
   const valueExtent = horizontal ? area.height : area.width;
   const toScreen = (d: number, v: number): Point =>
-    horizontal ? { x: area.left + d, y: area.top + area.height - v } : { x: area.left + v, y: area.top + d };
+    horizontal ? { x: d, y: area.top + area.height - v } : { x: area.left + v, y: d };
   // `start` is the top of a horizontal funnel — the end of its bottom-to-top value axis — and the left
   // of a vertical one, the start of its left-to-right one
   const alignedToAxisStart = horizontal ? align === FunnelAlign.End : align === FunnelAlign.Start;
@@ -74,7 +75,7 @@ export function layoutFunnel<N extends FlowNode>(
   );
   const depths = depthScale(
     stacks.map((_, depth) => depth),
-    [0, depthExtent],
+    [depthStart, depthStart + depthExtent],
     depthBandwidth,
     depthPadding,
     extraGap,

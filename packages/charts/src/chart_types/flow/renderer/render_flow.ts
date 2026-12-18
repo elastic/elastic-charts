@@ -7,7 +7,7 @@
  */
 
 import { link } from './link';
-import type { Color } from '../../../common/colors';
+import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
 import type { Paint, Painter } from '../../../renderers/painter';
@@ -28,19 +28,18 @@ export interface FlowRenderProps {
   /** Everything the chart writes, already positioned and fit */
   labels: FlowLabels;
   linkStyle: FlowLinkStyle;
-  background: Color;
 }
 
 /**
  * Draws the links, then the nodes on top of them, then the labels
  * @internal
  */
-export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkStyle, background }: FlowRenderProps) {
+export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkStyle }: FlowRenderProps) {
   const horizontal = layout.orientation === LayoutDirection.Horizontal;
   const filledDepths = new Set(layout.nodes.filter(({ node }) => node.value > 0).map(({ node }) => node.depth));
 
   withContext(painter, () => {
-    painter.clear(background);
+    painter.clear(Colors.Transparent.keyword);
 
     withContext(painter, () => {
       painter.globalAlpha = linkStyle.opacity;

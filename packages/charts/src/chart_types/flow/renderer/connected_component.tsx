@@ -55,11 +55,10 @@ const Component = (props: Props) => {
     nodeStyles,
     labels,
     linkStyle,
-    background,
   } = props;
   const paint = useCallback(
-    (painter: Painter) => renderFlow(painter, { layout, nodeStyles, labels, linkStyle, background }),
-    [layout, nodeStyles, labels, linkStyle, background],
+    (painter: Painter) => renderFlow(painter, { layout, nodeStyles, labels, linkStyle }),
+    [layout, nodeStyles, labels, linkStyle],
   );
   const onRendered = useCallback(() => dispatch(onChartRendered()), [dispatch]);
 
@@ -97,7 +96,6 @@ const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
     nodeStyles: getNodeStyles(state),
     labels: getLabels(state),
     linkStyle: theme.flow.link,
-    background: theme.background.color,
   };
 };
 

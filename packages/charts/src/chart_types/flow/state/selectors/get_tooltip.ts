@@ -62,8 +62,13 @@ export const getTooltipAnchor = createCustomCachedSelector(
   [getPickedNode, getActivePointerPosition, getLayout],
   (picked, { x, y }, { orientation }): AnchorPosition | null => {
     if (!picked) return null;
-    return orientation === LayoutDirection.Horizontal
-      ? { x: picked.x0, y, width: picked.x1 - picked.x0, height: 0 }
-      : { x, y: picked.y0, width: 0, height: picked.y1 - picked.y0 };
+    if (orientation === LayoutDirection.Horizontal) {
+      const x0 = Math.min(picked.x0, x);
+      const x1 = Math.max(picked.x1, x);
+      return { x: x0, y, width: x1 - x0, height: 0 };
+    }
+    const y0 = Math.min(picked.y0, y);
+    const y1 = Math.max(picked.y1, y);
+    return { x, y: y0, width: 0, height: y1 - y0 };
   },
 );

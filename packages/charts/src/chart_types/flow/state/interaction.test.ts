@@ -93,6 +93,7 @@ describe('Flow interaction', () => {
   });
 
   it('should pick the node under the pointer, and nothing over a link', () => {
+    expect(picked()).toBeUndefined();
     hover(over.visits);
     expect(picked()).toBe('retained:0');
     hover(over.retained);
@@ -104,6 +105,22 @@ describe('Flow interaction', () => {
   it('should pick a single node where two nodes meet', () => {
     hover({ x: 250, y: 40 });
     expect(picked()).toBe('dropped:1');
+  });
+
+  it('should pick the closest node within the hover buffer', () => {
+    // step 2 has retained 20 (y: 0..20) and dropped 20 (y: 20..40) in band [240, 300)
+    addSpecs({
+      ...spec,
+      data: [
+        { step: 'Visits', count: 100 },
+        { step: 'Signups', count: 40 },
+        { step: 'Purchases', count: 20 },
+      ],
+    });
+    hover({ x: 270, y: 45 });
+    expect(picked()).toBe('dropped:2');
+    hover({ x: 270, y: 55 });
+    expect(picked()).toBeUndefined();
   });
 
   it('should show the step of the picked node in the tooltip, beside the node', () => {
@@ -119,6 +136,10 @@ describe('Flow interaction', () => {
         { label: 'Dropped', formattedValue: '60 (60%)', isHighlighted: true },
       ],
     });
+
+    // hovering in the right buffer of step 0 expands the anchor past the cursor
+    hover({ x: 104, y: 50 });
+    expect(selectors.getTooltipAnchor(store.getState())).toEqual({ x: 0, y: 50, width: 104, height: 0 });
   });
 
   it('should anchor the tooltip to the pointer along the stack, whatever the rotation', () => {
