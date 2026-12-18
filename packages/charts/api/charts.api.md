@@ -719,6 +719,7 @@ export const ChartType: Readonly<{
     Wordcloud: "wordcloud";
     Metric: "metric";
     Bullet: "bullet";
+    Flow: "flow";
 }>;
 
 // @public (undocumented)
@@ -1201,13 +1202,17 @@ export interface DomainRange {
     minInterval?: number;
 }
 
+// Warning: (ae-incompatible-release-tags) The symbol "ElementClickListener" is marked as @public, but its signature references "FunnelElementEvent" which is marked as @alpha
+//
 // @public
-export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>, options?: {
+export type ElementClickListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>, options?: {
     keyPressed: KeyPressed;
 }) => void;
 
+// Warning: (ae-incompatible-release-tags) The symbol "ElementOverListener" is marked as @public, but its signature references "FunnelElementEvent" which is marked as @alpha
+//
 // @public (undocumented)
-export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent>) => void;
+export type ElementOverListener = (elements: Array<XYChartElementEvent | PartitionElementEvent | FlameElementEvent | HeatmapElementEvent | WordCloudElementEvent | MetricElementEvent | FunnelElementEvent>) => void;
 
 // @public (undocumented)
 export const entryKey: (input: ArrayEntry) => string;
@@ -1285,10 +1290,10 @@ export type FitConfig = {
     endValue?: number | 'nearest';
 };
 
-// Warning: (ae-forgotten-export) The symbol "buildProps_11" needs to be exported by the entry point index.d.ts
+// Warning: (ae-forgotten-export) The symbol "buildProps_12" needs to be exported by the entry point index.d.ts
 //
 // @public
-export const Flame: <D extends BaseDatum = Datum>(props: SFProps<FlameSpec<D>, keyof (typeof buildProps_11)["overrides"], keyof (typeof buildProps_11)["defaults"], keyof (typeof buildProps_11)["optionals"], keyof (typeof buildProps_11)["requires"]>) => null;
+export const Flame: <D extends BaseDatum = Datum>(props: SFProps<FlameSpec<D>, keyof (typeof buildProps_12)["overrides"], keyof (typeof buildProps_12)["defaults"], keyof (typeof buildProps_12)["optionals"], keyof (typeof buildProps_12)["requires"]>) => null;
 
 // @public
 export type FlameElementEvent = FlameLayerValue;
@@ -1349,11 +1354,207 @@ export interface FlameSpec<D extends BaseDatum = Datum> extends Spec, LegacyAnim
     valueGetter: (datumIndex: number) => number;
 }
 
+// @alpha
+export interface FlowLabelStyle extends Font {
+    // (undocumented)
+    fontSize: Pixels;
+    padding: Pixels | {
+        step: Pixels;
+        stack: Pixels;
+    };
+    valueFont: PartialFont;
+    // (undocumented)
+    visible: boolean;
+}
+
+// @alpha
+export interface FlowLinkStyle {
+    // (undocumented)
+    borderRadius: Pixels;
+    // (undocumented)
+    fill: Color | typeof ColorVariant.Series;
+    // (undocumented)
+    opacity: Ratio;
+    // (undocumented)
+    stroke: Color | typeof ColorVariant.Series;
+    // (undocumented)
+    strokeWidth: number;
+}
+
+// @alpha
+export interface FlowNode {
+    // (undocumented)
+    datum: Datum;
+    // (undocumented)
+    depth: number;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    value: number;
+}
+
+// @alpha
+export interface FlowNodeStyle {
+    // (undocumented)
+    borderRadius: Pixels;
+    // (undocumented)
+    fill: Color;
+    // (undocumented)
+    stroke: Color;
+    // (undocumented)
+    strokeWidth: number;
+}
+
+// @alpha
+export interface FlowStyle {
+    funnel: FunnelStyle;
+    label: FlowLabelStyle;
+    link: FlowLinkStyle;
+    linkGap: Pixels;
+    node: FlowNodeStyle;
+    nodeGap: Pixels;
+    stepBandwidth?: Pixels;
+    stepPadding: RelativeBandsPadding;
+}
+
+// @public
+export interface Font {
+    // (undocumented)
+    fontFamily: FontFamily;
+    // (undocumented)
+    fontStyle: FontStyle;
+    // (undocumented)
+    fontVariant: FontVariant;
+    // (undocumented)
+    fontWeight: FontWeight;
+    // (undocumented)
+    textColor: Color;
+}
+
 // @public (undocumented)
 export const FONT_STYLES: readonly ["normal", "italic", "oblique", "inherit", "initial", "unset"];
 
 // @public (undocumented)
+export const FONT_VARIANTS: readonly ["normal", "small-caps"];
+
+// @public (undocumented)
+export const FONT_WEIGHTS: readonly (100 | 200 | 300 | 400 | 450 | 500 | 600 | 700 | 800 | 900 | "normal" | "bold" | "lighter" | "bolder" | "inherit" | "initial" | "unset")[];
+
+// @public
+export type FontFamily = string;
+
+// @public (undocumented)
 export type FontStyle = (typeof FONT_STYLES)[number];
+
+// @public (undocumented)
+export type FontVariant = (typeof FONT_VARIANTS)[number];
+
+// @public (undocumented)
+export type FontWeight = (typeof FONT_WEIGHTS)[number];
+
+// Warning: (ae-forgotten-export) The symbol "buildProps_10" needs to be exported by the entry point index.d.ts
+//
+// @alpha
+export const Funnel: <D extends BaseDatum = Datum>(props: SFProps<FunnelSpec<D>, keyof (typeof buildProps_10)["overrides"], keyof (typeof buildProps_10)["defaults"], keyof (typeof buildProps_10)["optionals"], keyof (typeof buildProps_10)["requires"]>) => null;
+
+// @alpha
+export const FunnelAlign: Readonly<{
+    Start: "start";
+    End: "end";
+}>;
+
+// @alpha
+export type FunnelAlign = $Values<typeof FunnelAlign>;
+
+// @alpha
+export type FunnelColorAccessor<D extends BaseDatum = Datum> = (node: FunnelNode, datum: D) => Color | undefined;
+
+// @alpha
+export type FunnelElementEvent = {
+    type: 'funnelElementEvent';
+    node: FunnelNode;
+};
+
+// @alpha
+export interface FunnelLabels {
+    // (undocumented)
+    dropped: string;
+    // (undocumented)
+    first: string;
+    // (undocumented)
+    prev: string;
+    // (undocumented)
+    retained: string;
+    // (undocumented)
+    status: string;
+    // (undocumented)
+    step: string;
+    // (undocumented)
+    value: string;
+}
+
+// @alpha
+export interface FunnelNode extends FlowNode {
+    index: number;
+    // (undocumented)
+    ratio: FunnelRatio;
+    // (undocumented)
+    status: FunnelStatus;
+}
+
+// @alpha
+export type FunnelProps = ComponentProps<typeof Funnel>;
+
+// @alpha
+export interface FunnelRatio {
+    // (undocumented)
+    first: number;
+    // (undocumented)
+    prev: number;
+}
+
+// @alpha
+export interface FunnelRatioStyle {
+    reference: 'first' | 'prev';
+    textColor: Color | typeof ColorVariant.Adaptive;
+    visible: boolean;
+}
+
+// @alpha
+export interface FunnelSpec<D extends BaseDatum = Datum> extends Spec {
+    align: FunnelAlign;
+    // (undocumented)
+    chartType: typeof ChartType.Flow;
+    color?: FunnelColorAccessor<D>;
+    // (undocumented)
+    data: D[];
+    labels?: Partial<FunnelLabels>;
+    ratioFormatter: ValueFormatter;
+    // (undocumented)
+    specType: typeof SpecType.Series;
+    stepAccessor: Accessor<D> | AccessorFn<D>;
+    stepLabel?: (step: string | number, datum: D) => string;
+    stepOrder?: Predicate | Array<string | number>;
+    valueAccessor: Accessor<D> | AccessorFn<D>;
+    valueFormatter: ValueFormatter;
+}
+
+// @alpha
+export const FunnelStatus: Readonly<{
+    Retained: "retained";
+    Dropped: "dropped";
+}>;
+
+// @alpha
+export type FunnelStatus = $Values<typeof FunnelStatus>;
+
+// @alpha
+export interface FunnelStyle {
+    dropped: Partial<FlowNodeStyle>;
+    ratio: FunnelRatioStyle;
+}
 
 // @public (undocumented)
 export type GenericDomain = [start: number, end: number];
@@ -1399,10 +1600,10 @@ export type GetData = (dataDemand: DataDemand) => TimeslipDataRows;
 // @public (undocumented)
 export function getNodeName(node: ArrayNode): string;
 
-// Warning: (ae-forgotten-export) The symbol "buildProps_10" needs to be exported by the entry point index.d.ts
+// Warning: (ae-forgotten-export) The symbol "buildProps_11" needs to be exported by the entry point index.d.ts
 //
 // @alpha @deprecated
-export const Goal: (props: SFProps<GoalSpec, keyof (typeof buildProps_10)["overrides"], keyof (typeof buildProps_10)["defaults"], keyof (typeof buildProps_10)["optionals"], keyof (typeof buildProps_10)["requires"]>) => null;
+export const Goal: (props: SFProps<GoalSpec, keyof (typeof buildProps_11)["overrides"], keyof (typeof buildProps_11)["defaults"], keyof (typeof buildProps_11)["optionals"], keyof (typeof buildProps_11)["requires"]>) => null;
 
 // @alpha (undocumented)
 export interface GoalDomainRange {
@@ -1710,8 +1911,6 @@ export interface HeatmapStyle {
     };
     // (undocumented)
     maxLegendHeight?: number;
-    // Warning: (ae-forgotten-export) The symbol "Font" needs to be exported by the entry point index.d.ts
-    //
     // (undocumented)
     xAxisLabel: Font & {
         fontSize: Pixels;
@@ -1808,6 +2007,9 @@ export const INPUT_KEY = "inputIndex";
 
 // @public
 export type IsAny<T, True, False = never> = True | False extends (T extends never ? True : False) ? True : False;
+
+// @alpha
+export function isFunnelElementEvent(e: Parameters<ElementClickListener>[0][0]): e is FunnelElementEvent;
 
 // @public
 export function isMetricElementEvent(e: Parameters<ElementClickListener>[0][0]): e is MetricElementEvent;
@@ -2282,8 +2484,6 @@ export type MetricElementEvent = {
     columnIndex: number;
 };
 
-// Warning: (ae-forgotten-export) The symbol "FontWeight" needs to be exported by the entry point index.d.ts
-//
 // @public
 export type MetricFontWeight = Extract<FontWeight, 'bold' | 'normal' | 500>;
 
@@ -2493,6 +2693,9 @@ export const PARENT_KEY = "parent";
 export function parentAccessor(n: ArrayEntry): ArrayNode;
 
 // @public (undocumented)
+export type PartialFont = Partial<Font>;
+
+// @public (undocumented)
 export type PartialTheme = RecursivePartial<Theme>;
 
 // Warning: (ae-forgotten-export) The symbol "PartitionSpec" needs to be exported by the entry point index.d.ts
@@ -2576,8 +2779,6 @@ export interface PartitionStyle extends FillFontSizeRange {
     emptySizeRatio: SizeRatio;
     // (undocumented)
     fillLabel: PartitionFillLabel;
-    // Warning: (ae-forgotten-export) The symbol "FontFamily" needs to be exported by the entry point index.d.ts
-    //
     // (undocumented)
     fontFamily: FontFamily;
     // (undocumented)
@@ -3402,6 +3603,8 @@ export interface Theme {
     crosshair: CrosshairStyle;
     // @alpha (undocumented)
     flamegraph: FlamegraphStyle;
+    // @alpha
+    flow: FlowStyle;
     goal: GoalStyles;
     heatmap: HeatmapStyle;
     // (undocumented)
@@ -3461,10 +3664,10 @@ export interface TimeScale {
     type: typeof ScaleType.Time;
 }
 
-// Warning: (ae-forgotten-export) The symbol "buildProps_12" needs to be exported by the entry point index.d.ts
+// Warning: (ae-forgotten-export) The symbol "buildProps_13" needs to be exported by the entry point index.d.ts
 //
 // @public
-export const Timeslip: (props: SFProps<TimeslipSpec, keyof (typeof buildProps_12)["overrides"], keyof (typeof buildProps_12)["defaults"], keyof (typeof buildProps_12)["optionals"], keyof (typeof buildProps_12)["requires"]>) => null;
+export const Timeslip: (props: SFProps<TimeslipSpec, keyof (typeof buildProps_13)["overrides"], keyof (typeof buildProps_13)["defaults"], keyof (typeof buildProps_13)["optionals"], keyof (typeof buildProps_13)["requires"]>) => null;
 
 // @public
 export interface TimeslipSpec extends Spec {
@@ -3839,7 +4042,7 @@ export type WeightFn = $Values<typeof WeightFn>;
 export type WillRenderListener = () => void;
 
 // @alpha
-export const Wordcloud: FC<SFProps<WordcloudSpec, "chartType" | "specType", "data" | "padding" | "fontWeight" | "fontFamily" | "fontStyle" | "minFontSize" | "maxFontSize" | "exponent" | "startAngle" | "endAngle" | "angleCount" | "spiral" | "weightFn" | "outOfRoomCallback", never, "id">>;
+export const Wordcloud: FC<SFProps<WordcloudSpec, "chartType" | "specType", "data" | "padding" | "fontWeight" | "fontStyle" | "fontFamily" | "minFontSize" | "maxFontSize" | "exponent" | "startAngle" | "endAngle" | "angleCount" | "spiral" | "weightFn" | "outOfRoomCallback", never, "id">>;
 
 // @public
 export type WordCloudElementEvent = [model: WordModel, seriesIdentifier: SeriesIdentifier];

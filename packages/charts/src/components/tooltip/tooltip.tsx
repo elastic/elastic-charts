@@ -173,7 +173,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
   const isMostlyRTL = hasMostlyRTLItems(info?.values?.map?.(({ label }) => label) ?? []);
   const textDirectionality = isMostlyRTL ? 'rtl' : 'ltr';
 
-  const columns: TooltipTableColumn<D, SI>[] = [
+  const defaultColumns: TooltipTableColumn<D, SI>[] = [
     {
       id: 'color',
       type: 'color',
@@ -219,6 +219,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
         isDefined(markValue) ? <span className="echTooltip__markValue">&nbsp;({formattedMarkValue})</span> : null,
     },
   ];
+  const columns = info?.columns ?? defaultColumns;
 
   // don't show the tooltip if hidden or no TooltipInfo are available
   if (!info || !visible) {
