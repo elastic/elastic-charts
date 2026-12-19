@@ -472,6 +472,7 @@ export type BubbleSeriesSpec<D extends BaseDatum = Datum> = BasicSeriesSpec<D, '
     seriesType: typeof SeriesType.Bubble;
     bubbleSeriesStyle?: RecursivePartial<BubbleSeriesStyle>;
     pointStyleAccessor?: PointStyleAccessor;
+    pointBuffer?: MarkBuffer;
 };
 
 // @public (undocumented)
@@ -889,6 +890,16 @@ export interface CustomLegendProps {
     }[];
     // (undocumented)
     pointerValue?: PointerValue;
+}
+
+// @alpha
+export type CustomSeriesTooltip<D extends BaseDatum = Datum> = ComponentType<CustomSeriesTooltipProps<D, XYChartSeriesIdentifier>>;
+
+// @alpha
+export interface CustomSeriesTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
+    header: PointerValue<D> | null;
+    hoveredValue: TooltipValue<D, SI>;
+    values: TooltipValue<D, SI>[];
 }
 
 // @public
@@ -3056,6 +3067,8 @@ export interface SeriesSpec<D extends BaseDatum = Datum> extends Spec {
     // (undocumented)
     chartType: typeof ChartType.XYAxis;
     color?: SeriesColorAccessor;
+    // @alpha
+    customTooltip?: CustomSeriesTooltip<D>;
     data: D[];
     // (undocumented)
     displayValueSettings?: DisplayValueSpec;

@@ -464,6 +464,7 @@ function renderGeometries(
           ratio: chartTheme.markSizeRatio,
         },
         spec.pointStyleAccessor,
+        spec.pointBuffer,
       );
       geometriesIndex.merge(renderedBubbles.indexedGeometryMap);
       bubbles.push({

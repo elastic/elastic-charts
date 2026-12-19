@@ -16,6 +16,7 @@ import type { Color } from '../common/colors';
 import type { Pixels } from '../common/geometry';
 import type { SeriesKey } from '../common/series_id';
 import type { Fill, Stroke } from '../geoms/types';
+import type { MarkBuffer } from '../specs/settings';
 
 /**
  * The accessor type
@@ -70,6 +71,8 @@ export interface PointGeometry {
   style: PointGeometryStyle;
   panel: Dimensions;
   isolated: boolean;
+  /** The series buffer, which replaces the chart one. */
+  pointBuffer?: MarkBuffer;
 }
 /** @internal */
 export interface PointGeometryStyle {
@@ -167,6 +170,15 @@ export interface BubbleGeometry {
 /** @internal */
 export function isPointGeometry(ig: IndexedGeometry): ig is PointGeometry {
   return ig.hasOwnProperty('radius');
+}
+
+/**
+ * The distance from the point center within which the pointer is on it
+ * @internal
+ */
+export function getPointHitRadius({ radius, pointBuffer }: PointGeometry, chartPointBuffer: MarkBuffer): number {
+  const buffer = pointBuffer ?? chartPointBuffer;
+  return radius + (typeof buffer === 'number' ? buffer : buffer(radius));
 }
 
 /** @internal */

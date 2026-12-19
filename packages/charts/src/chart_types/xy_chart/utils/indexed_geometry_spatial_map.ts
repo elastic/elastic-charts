@@ -11,6 +11,7 @@ import { getDistance, isFiniteNumber } from '../../../utils/common';
 import type { Bounds } from '../../../utils/d3-delaunay';
 import { Delaunay } from '../../../utils/d3-delaunay';
 import type { PointGeometry } from '../../../utils/geometry';
+import { getPointHitRadius } from '../../../utils/geometry';
 import type { Point } from '../../../utils/point';
 
 interface SpatialSite extends Point {
@@ -91,17 +92,16 @@ export class IndexedGeometrySpatialMap {
   }
 
   /** The points under the pointer, each with its own radius and buffer, so also large ones centered far away. */
-  find(point: Point, pointBuffer: MarkBuffer): PointGeometry[] {
+  find(point: Point, chartPointBuffer: MarkBuffer): PointGeometry[] {
     const map = this.getMap();
     if (!map) return [];
 
-    if (!this.hitRadiusCache || this.hitRadiusCache.buffer !== pointBuffer) {
+    if (!this.hitRadiusCache || this.hitRadiusCache.buffer !== chartPointBuffer) {
       let radius = 0;
       this.pointGeometries.forEach((geometry) => {
-        const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-        radius = Math.max(radius, geometry.radius + buffer);
+        radius = Math.max(radius, getPointHitRadius(geometry, chartPointBuffer));
       });
-      this.hitRadiusCache = { buffer: pointBuffer, radius };
+      this.hitRadiusCache = { buffer: chartPointBuffer, radius };
     }
 
     const start = map.delaunay.find(point.x, point.y, this.searchStartIndex);
@@ -115,8 +115,7 @@ export class IndexedGeometrySpatialMap {
       if (!site) continue;
       const distance = getDistance(site, point);
       for (const geometry of site.geometries) {
-        const buffer = typeof pointBuffer === 'number' ? pointBuffer : pointBuffer(geometry.radius);
-        if (distance <= geometry.radius + buffer) result.push(geometry);
+        if (distance <= getPointHitRadius(geometry, chartPointBuffer)) result.push(geometry);
       }
       // A path through the Delaunay graph to any point in this disk stays within it.
       if (distance <= this.hitRadiusCache.radius) {

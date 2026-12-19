@@ -72,8 +72,8 @@ export const DARK_THEME: Theme = {
   bubbleSeriesStyle: {
     point: {
       visible: 'always',
-      strokeWidth: 1,
-      fill: Colors.Black.keyword,
+      strokeWidth: 0,
+      fill: ColorVariant.Series,
       radius: 2,
       opacity: 1,
       dimmed: { opacity: 0.25 },

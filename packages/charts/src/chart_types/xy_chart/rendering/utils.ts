@@ -13,7 +13,7 @@ import type { BasicSeriesSpec, MarkBuffer } from '../../../specs';
 import { isAreaSeriesSpec, isLineSeriesSpec } from '../../../specs';
 import { getDistance, isWithinRange } from '../../../utils/common';
 import type { BarGeometry, ClippedRanges, IndexedGeometry, PointGeometry } from '../../../utils/geometry';
-import { isPointGeometry } from '../../../utils/geometry';
+import { getPointHitRadius, isPointGeometry } from '../../../utils/geometry';
 import type { GeometryStateStyle, SharedGeometryStateStyle } from '../../../utils/themes/theme';
 import type { DataSeriesDatum, FilledValues, XYChartSeriesIdentifier } from '../utils/series';
 
@@ -132,7 +132,6 @@ export function isPointOnGeometry(
 ) {
   const { x, y, transform } = indexedGeometry;
   if (isPointGeometry(indexedGeometry)) {
-    const { radius } = indexedGeometry;
     const distance = getDistance(
       {
         x: xCoordinate,
@@ -144,9 +143,7 @@ export function isPointOnGeometry(
       },
     );
 
-    const radiusBuffer = typeof buffer === 'number' ? buffer : buffer(radius);
-
-    return distance <= radius + radiusBuffer;
+    return distance <= getPointHitRadius(indexedGeometry, buffer);
   }
   const { width, height } = indexedGeometry;
   if (!isWithinRange([x, x + width])(xCoordinate)) return false;

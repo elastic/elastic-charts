@@ -1,3 +1,14 @@
+## [74.2.0](https://github.com/elastic/elastic-charts/compare/v74.1.0...v74.2.0) (2026-12-16)
+
+### Features
+
+* **heatmap:** add support for numeric interval data ([#2961](https://github.com/elastic/elastic-charts/issues/2961)) ([bf1d32d](https://github.com/elastic/elastic-charts/commit/bf1d32d12054185ec5f2adce1016b15826ca9213))
+* **heatmaps:** Add option to remove overlapping labels ([#2934](https://github.com/elastic/elastic-charts/issues/2934)) ([b1c7e1c](https://github.com/elastic/elastic-charts/commit/b1c7e1c95d837d86f7ea05251bd2a2c882a98e5a))
+
+### Bug Fixes
+
+* closer translucent color parity between Canvas and SVG ([#2986](https://github.com/elastic/elastic-charts/issues/2986)) ([5296ae7](https://github.com/elastic/elastic-charts/commit/5296ae76e6a1ffd2f5732b82140258c62f921e3e))
+
 ## [74.1.0](https://github.com/elastic/elastic-charts/compare/v74.0.0...v74.1.0) (2026-12-10)
 
 ### Features
