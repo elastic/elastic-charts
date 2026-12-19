@@ -6,11 +6,12 @@
  * Side Public License, v 1.
  */
 
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { environmentUrl, renderer } from '../e2e_config';
 
-test('refreshes a heatmap axis label after registering an already-loaded font', async ({ page }) => {
+async function setupHeatmap(page: Page) {
   test.skip(renderer !== 'canvas', 'Observes text drawn on the canvas');
   if (!environmentUrl) throw new Error('ENV_URL must be provided');
   await page.addInitScript(() => {
@@ -47,6 +48,7 @@ test('refreshes a heatmap axis label after registering an already-loaded font', 
   url.searchParams.set('knob-Y-axis width', '90');
   url.searchParams.set('knob-X-Axis visible', 'false');
   url.searchParams.set('knob-Use categorical data', 'true');
+  url.searchParams.set('knob-Show font refresh', 'true');
   await page.route('**/*', (route) =>
     route.request().url().startsWith(url.origin) ? route.continue() : route.abort(),
   );
@@ -57,7 +59,26 @@ test('refreshes a heatmap axis label after registering an already-loaded font', 
   await page.mouse.move(point.x, point.y);
   const tooltip = page.locator('.echTooltip__value').first();
   await expect(tooltip).toBeHidden();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  return { root, tooltip };
+}
 
+test('refreshes heatmap labels when a registered font finishes loading', async ({ page }) => {
+  const { root, tooltip } = await setupHeatmap(page);
+  await page.evaluate(async () => {
+    const face = new FontFace('HeatmapLoadingFont', 'url(/fonts/atkinson-hyperlegible-v1-latin-regular.woff2)');
+    document.fonts.add(face);
+    document.documentElement.dataset.testFontRegistered = 'true';
+    await face.load();
+  });
+
+  await expect(root).toHaveAttribute('data-test-axis-label', /…$/);
+  await expect(tooltip).toHaveText('Cardigans');
+});
+
+test('refreshes heatmap labels explicitly after registering a preloaded font', async ({ page }) => {
+  await page.clock.install();
+  const { root, tooltip } = await setupHeatmap(page);
   await page.evaluate(async () => {
     const face = new FontFace('HeatmapPreloadedFont', 'url(/fonts/atkinson-hyperlegible-v1-latin-regular.woff2)');
     await face.load();
@@ -65,6 +86,14 @@ test('refreshes a heatmap axis label after registering an already-loaded font', 
     document.fonts.add(face);
   });
 
+  await page.clock.runFor(500);
+  await expect(root).toHaveAttribute('data-test-axis-label', 'Cardigans');
+  await expect(tooltip).toBeHidden();
+
+  // Invoke the app's refresh without moving the pointer away from the axis label.
+  await page
+    .getByRole('button', { name: 'Refresh font metrics' })
+    .evaluate((button: HTMLButtonElement) => button.click());
   await expect(root).toHaveAttribute('data-test-axis-label', /…$/);
   await expect(tooltip).toHaveText('Cardigans');
 });

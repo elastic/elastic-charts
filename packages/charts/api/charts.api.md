@@ -672,6 +672,7 @@ export class Chart extends React_2.Component<ChartProps, ChartState> {
         blobOrDataUrl: any;
         browser: 'IE11' | 'other';
     } | null;
+    refreshFontMetrics(): void;
     // (undocumented)
     render(): React_2.JSX.Element;
 }

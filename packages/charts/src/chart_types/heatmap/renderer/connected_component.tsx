@@ -65,44 +65,19 @@ class Component extends React.Component<Props> {
   }
 
   private pendingFontLoad?: Promise<FontFaceSet>;
-  private registeredFonts = new Set<FontFace>();
-  private fontRegistrationCheck?: number;
 
   componentDidMount() {
     const { fonts } = document;
-    if (!fonts) return;
-    fonts.forEach((face) => this.registeredFonts.add(face));
-    // Registering an already-loaded face changes metrics without a loading event.
-    this.fontRegistrationCheck = window.setInterval(this.checkFontRegistration, 250);
-    fonts.addEventListener('loading', this.onFontsLoading);
-    if (fonts.status === 'loading') {
+    fonts?.addEventListener('loading', this.onFontsLoading);
+    if (fonts?.status === 'loading') {
       this.onFontsLoading();
     }
   }
 
   componentWillUnmount() {
     document.fonts?.removeEventListener('loading', this.onFontsLoading);
-    window.clearInterval(this.fontRegistrationCheck);
     this.pendingFontLoad = undefined;
   }
-
-  private checkFontRegistration = () => {
-    const { fonts } = document;
-    let needsMeasurement = false;
-    this.registeredFonts.forEach((face) => {
-      if (!fonts.has(face)) {
-        this.registeredFonts.delete(face);
-        needsMeasurement ||= face.status === 'loaded';
-      }
-    });
-    fonts.forEach((face) => {
-      if (!this.registeredFonts.has(face)) {
-        this.registeredFonts.add(face);
-        needsMeasurement ||= face.status === 'loaded';
-      }
-    });
-    if (needsMeasurement) this.props.dispatch(onChartFontsLoaded());
-  };
 
   private onFontsLoading = () => {
     const { ready } = document.fonts;
