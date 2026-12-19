@@ -28,6 +28,7 @@ import { chartTypeSelectors } from '../chart_types/chart_type_selectors';
 import { Colors } from '../common/colors';
 import type { LegendPositionConfig, PointerEvent } from '../specs';
 import { SpecsParser } from '../specs/specs_parser';
+import { onChartFontsLoaded } from '../state/actions/chart';
 import { updateChartTitles, updateParentDimensions, updateRenderer } from '../state/actions/chart_settings';
 import { onExternalPointerEvent } from '../state/actions/events';
 import { onComputedZIndex } from '../state/actions/z_index';
@@ -205,6 +206,14 @@ export class Chart extends React.Component<ChartProps, ChartState> {
   }
 
   getChartContainerRef = () => this.chartContainerRef;
+
+  /**
+   * Recomputes heatmap label layout after the application changes the registered fonts.
+   * Call this on the chart ref after adding an already-loaded face to `document.fonts`.
+   */
+  refreshFontMetrics(): void {
+    this.chartStore.dispatch(onChartFontsLoaded());
+  }
 
   dispatchExternalPointerEvent(event: PointerEvent) {
     this.chartStore.dispatch(onExternalPointerEvent(event));

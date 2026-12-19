@@ -22,6 +22,7 @@ import {
 } from '../../../../common/panel_utils';
 import type { Font } from '../../../../common/text_utils';
 import { maximiseFontSize } from '../../../../common/text_utils';
+import { wrapLines } from '../../../../renderers/canvas/primitives/text';
 import { ScaleType } from '../../../../scales/constants';
 import type { BaseDatum } from '../../../../specs';
 import type { TextMeasure } from '../../../../utils/bbox/canvas_text_bbox_calculator';
@@ -29,7 +30,7 @@ import { roundDateToESInterval } from '../../../../utils/chrono/elasticsearch';
 import type { Datum } from '../../../../utils/common';
 import { clamp, isFiniteNumber, isNil } from '../../../../utils/common';
 import type { ChartDimensions } from '../../../../utils/dimensions';
-import { innerPad, pad } from '../../../../utils/dimensions';
+import { horizontalPad, innerPad, pad } from '../../../../utils/dimensions';
 import { Logger } from '../../../../utils/logger';
 import type { Point } from '../../../../utils/point';
 import type { HeatmapStyle, Theme, Visible } from '../../../../utils/themes/theme';
@@ -52,6 +53,7 @@ import type {
   PickHighlightedArea,
   ShapeViewModel,
   TextBox,
+  YAxisLabel,
 } from '../types/viewmodel_types';
 
 /** @public */
@@ -151,15 +153,27 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
     elementSizes.xAxisTickCadence,
   );
 
+  const { yAxisLabel } = heatmapTheme;
+  const { fontSize } = yAxisLabel;
+  const labelWidth = Math.max(elementSizes.yAxis.width - horizontalPad(yAxisLabel.padding), 0);
   const textYValues = getYTickLabels(
     spec,
-    heatmapTheme.yAxisLabel,
+    yAxisLabel,
     heatmapTable.yTicks,
     panelSize.height,
     chartPaddings,
     isYRaster,
     elementSizes.yAxisTickCadence,
-  );
+  ).map<YAxisLabel>((label) => ({
+    ...label,
+    displayText:
+      yAxisLabel.visible && label.visible
+        ? wrapLines(textMeasure, label.text, yAxisLabel, fontSize, labelWidth, fontSize, {
+            shouldAddEllipsis: true,
+            wrapAtWord: false,
+          }).lines[0] ?? ''
+        : '',
+  }));
 
   const cellWidthInner = cellWidth - gridStrokeWidth;
   const cellHeightInner = cellHeight - gridStrokeWidth;
@@ -311,7 +325,7 @@ export function shapeViewModel<D extends BaseDatum = Datum>(
    * @param x
    * @param y
    */
-  const pickQuads = (x: Pixels, y: Pixels): Array<Cell> | TextBox => {
+  const pickQuads = (x: Pixels, y: Pixels): Array<Cell> | YAxisLabel => {
     if (isPointWithinYLabelArea(x, y)) {
       // look up for a Y axis elements
       const { y: yLabelKey } = getPanelPointCoordinates(x, y);
