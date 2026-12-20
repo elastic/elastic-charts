@@ -16,8 +16,7 @@ import { computeSeriesDomains } from '../utils/utils';
 
 const getDeselectedSeriesSelector = (state: GlobalChartState) => state.interactions.deselectedDataSeries;
 
-/** @internal */
-export const computeSeriesDomainsSelector = createCustomCachedSelector(
+const computeFilteredSeriesDomainsSelector = createCustomCachedSelector(
   [
     getSeriesSpecsSelector,
     getScaleConfigsFromSpecsSelector,
@@ -30,24 +29,24 @@ export const computeSeriesDomainsSelector = createCustomCachedSelector(
 );
 
 /**
- * Returns series domains computed over the full dataset, ignoring any deselected series.
- * When nothing is deselected, reuses the already-memoized result of computeSeriesDomainsSelector
- * at zero extra cost. Only triggers a second computeSeriesDomains call when deselection is active.
- * Used for stable legend width calculation.
+ * Share the full dataset with the chart until a series is deselected. Legend toggles
+ * invalidate only the filtered domains, so the full legend scan stays cached.
  * @internal
  */
 export const computeFullSeriesDomainsSelector = createCustomCachedSelector(
   [
-    computeSeriesDomainsSelector,
-    getDeselectedSeriesSelector,
     getSeriesSpecsSelector,
     getScaleConfigsFromSpecsSelector,
     getAnnotationSpecsSelector,
     getSettingsSpecSelector,
     getSmallMultiplesIndexOrderSelector,
   ],
-  (domains, deselectedSeries, seriesSpecs, scaleConfigs, annotations, settings, smallMultiples) => {
-    if (deselectedSeries.length === 0) return domains;
-    return computeSeriesDomains(seriesSpecs, scaleConfigs, annotations, settings, [], smallMultiples);
-  },
+  (seriesSpecs, scaleConfigs, annotations, settings, smallMultiples) =>
+    computeSeriesDomains(seriesSpecs, scaleConfigs, annotations, settings, [], smallMultiples),
 );
+
+/** @internal */
+export const computeSeriesDomainsSelector = (state: GlobalChartState) =>
+  getDeselectedSeriesSelector(state).length === 0
+    ? computeFullSeriesDomainsSelector(state)
+    : computeFilteredSeriesDomainsSelector(state);

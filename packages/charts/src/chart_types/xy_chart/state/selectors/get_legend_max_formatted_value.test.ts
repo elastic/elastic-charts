@@ -144,6 +144,25 @@ describe('legend current value width', () => {
     expect(getLongestLegendFormattedValueSelector(store.getState())).toBe('7.25');
   });
 
+  it('reuses measurements for equal digit patterns and across legend toggles', () => {
+    const formatter = jest.fn(String);
+    const store = createStore(line([1.25, 2.75], { id: 'wide', tickFormat: formatter }), line([1], { id: 'short' }));
+    const items = computeLegendSelector(store.getState());
+    const wide = items.find((item) => item.seriesIdentifiers[0]?.specId === 'wide')!;
+    measureText.mockClear();
+    expect(getLongestLegendFormattedValueSelector(store.getState())).toBe('1.25');
+    expect(measureText.mock.calls.filter(([label]) => label === '0.00')).toHaveLength(1);
+    for (let i = 0; i < 2; i++) {
+      store.dispatch(onToggleDeselectSeriesAction({ legendItemIds: wide.seriesIdentifiers }));
+      // The reducer formats the last value independently of the width calculation.
+      formatter.mockClear();
+      measureText.mockClear();
+      expect(getLongestLegendFormattedValueSelector(store.getState())).toBe('1.25');
+      expect(formatter).not.toHaveBeenCalled();
+      expect(measureText).not.toHaveBeenCalled();
+    }
+  });
+
   it('does not reformat or measure the dataset on pointer movement', () => {
     const formatter = jest.fn(String);
     const store = createStore(line([3.5, 7.25, 12], { tickFormat: formatter }));
