@@ -73,12 +73,17 @@ export const getLongestLegendFormattedValueSelector = createCustomCachedSelector
       };
 
       const scan = (domains: typeof fullDomains, percentagesOnly = false) => {
-        for (const { spec, data, stackMode } of domains.formattedDataSeries) {
+        for (const { spec, data, rawValues, stackMode } of domains.formattedDataSeries) {
           if (spec.hideInLegend || (percentagesOnly && stackMode !== StackMode.Percentage)) continue;
           const { yAxis } = getAxesSpecForSpecId(axesSpecs, spec.groupId, settings.rotation);
           const formatter = spec.tickFormat ?? yAxis?.tickFormat ?? defaultTickFormatter;
           const options = spec.timeZone ? { timeZone: spec.timeZone } : undefined;
           const banded = isBandedSpec(spec);
+          if (rawValues) {
+            // M4 retains only summary rows in data, but every raw value can appear on hover.
+            for (const value of rawValues.ys) considerValue(value, formatter, options);
+            continue;
+          }
           for (const datum of data) {
             considerValue(getDatumYValue(datum, false, banded, stackMode), formatter, options);
             if (banded) {
