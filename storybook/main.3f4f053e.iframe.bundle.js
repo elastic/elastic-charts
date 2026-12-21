@@ -18041,9 +18041,9 @@ __webpack_require__.r(__webpack_exports__);
 /* eslint-disable */
 // @ts-nocheck
 // @ts-ignore
-var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { action } from '@storybook/addon-actions';\nimport { boolean, number } from '@storybook/addon-knobs';\nimport React from 'react';\n\nimport type { HeatmapStyle, RecursivePartial } from '@elastic/charts';\nimport { Chart, Heatmap, Settings } from '@elastic/charts';\n\nimport { ScaleType } from '../../../packages/charts/src/scales/constants';\nimport { DATA_1, ECOMMERCE_DATA } from '../../../packages/charts/src/utils/data_samples/test_dataset_heatmap';\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const yAxisAutoWidth = boolean('Y-axis auto width', true);\n  const yAxisWidth = number('Y-axis width', 50, { range: true, min: 0, max: 100 });\n  const heatmap: RecursivePartial<HeatmapStyle> = {\n    xAxisLabel: {\n      visible: boolean('X-Axis visible', true),\n      fontSize: number('X-Axis label fontSize', 12, { range: true, min: 5, max: 20 }),\n      padding: number('X-Axis label padding', 6, { range: true, min: 0, max: 15 }),\n      rotation: number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true }),\n    },\n    yAxisLabel: {\n      width: yAxisAutoWidth ? 'auto' : yAxisWidth,\n    },\n  };\n  const useCategoricalDataset = boolean('Use categorical data', false);\n  const dataset = useCategoricalDataset ? ECOMMERCE_DATA : DATA_1.data;\n  const debugState = boolean('Enable debug state', true);\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        onElementClick={action('onElementClick')}\n        showLegend={boolean('Show legend', false)}\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n      />\n      <Heatmap<{ x: number | string; y: string; value: number }>\n        id=\"heatmap2\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 100, color: '#AADC32' },\n            { start: 100, end: 200, color: '#35B779' },\n            { start: 200, end: 300, color: '#24868E' },\n            { start: 300, end: 400, color: '#3B528B' },\n            { start: 400, end: Infinity, color: '#471164' },\n          ],\n        }}\n        xScale={\n          useCategoricalDataset\n            ? {\n                type: ScaleType.Ordinal,\n              }\n            : {\n                type: ScaleType.Time,\n                interval: DATA_1.interval,\n              }\n        }\n        data={dataset}\n        timeZone={DATA_1.timeZone}\n        xAxisLabelFormatter={useCategoricalDataset ? (d) => `${d}` : DATA_1.xFormatter}\n        xAccessor={(d) => d.x}\n        yAccessor={(d) => d.y}\n        valueAccessor={(d) => d.value}\n        valueFormatter={(value) => (Number.isFinite(value) ? value.toFixed(0.2) : '')}\n        xSortPredicate=\"dataIndex\"\n      />\n    </Chart>\n  );\n};\n";
+var __STORY__ = "/*\n * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one\n * or more contributor license agreements. Licensed under the Elastic License\n * 2.0 and the Server Side Public License, v 1; you may not use this file except\n * in compliance with, at your election, the Elastic License 2.0 or the Server\n * Side Public License, v 1.\n */\n\nimport { action } from '@storybook/addon-actions';\nimport { boolean, number } from '@storybook/addon-knobs';\nimport React, { useRef } from 'react';\n\nimport type { HeatmapStyle, RecursivePartial } from '@elastic/charts';\nimport { Chart, Heatmap, Settings } from '@elastic/charts';\n\nimport { ScaleType } from '../../../packages/charts/src/scales/constants';\nimport { DATA_1, ECOMMERCE_DATA } from '../../../packages/charts/src/utils/data_samples/test_dataset_heatmap';\nimport type { ChartsStory } from '../../types';\nimport { useBaseTheme } from '../../use_base_theme';\n\nexport const Example: ChartsStory = (_, { title, description }) => {\n  const chartRef = useRef<Chart>(null);\n  const showFontRefresh = boolean('Show font refresh', false);\n  const yAxisAutoWidth = boolean('Y-axis auto width', true);\n  const yAxisWidth = number('Y-axis width', 50, { range: true, min: 0, max: 100 });\n  const heatmap: RecursivePartial<HeatmapStyle> = {\n    xAxisLabel: {\n      visible: boolean('X-Axis visible', true),\n      fontSize: number('X-Axis label fontSize', 12, { range: true, min: 5, max: 20 }),\n      padding: number('X-Axis label padding', 6, { range: true, min: 0, max: 15 }),\n      rotation: number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true }),\n    },\n    yAxisLabel: {\n      width: yAxisAutoWidth ? 'auto' : yAxisWidth,\n    },\n  };\n  const useCategoricalDataset = boolean('Use categorical data', false);\n  const dataset = useCategoricalDataset ? ECOMMERCE_DATA : DATA_1.data;\n  const debugState = boolean('Enable debug state', true);\n\n  const chart = (\n    <Chart ref={chartRef} title={title} description={description}>\n      <Settings\n        onElementClick={action('onElementClick')}\n        showLegend={boolean('Show legend', false)}\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n      />\n      <Heatmap<{ x: number | string; y: string; value: number }>\n        id=\"heatmap2\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 100, color: '#AADC32' },\n            { start: 100, end: 200, color: '#35B779' },\n            { start: 200, end: 300, color: '#24868E' },\n            { start: 300, end: 400, color: '#3B528B' },\n            { start: 400, end: Infinity, color: '#471164' },\n          ],\n        }}\n        xScale={\n          useCategoricalDataset\n            ? {\n                type: ScaleType.Ordinal,\n              }\n            : {\n                type: ScaleType.Time,\n                interval: DATA_1.interval,\n              }\n        }\n        data={dataset}\n        timeZone={DATA_1.timeZone}\n        xAxisLabelFormatter={useCategoricalDataset ? (d) => `${d}` : DATA_1.xFormatter}\n        xAccessor={(d) => d.x}\n        yAccessor={(d) => d.y}\n        valueAccessor={(d) => d.value}\n        valueFormatter={(value) => (Number.isFinite(value) ? value.toFixed(0.2) : '')}\n        xSortPredicate=\"dataIndex\"\n      />\n    </Chart>\n  );\n  return showFontRefresh ? (\n    <>\n      <button type=\"button\" onClick={() => chartRef.current?.refreshFontMetrics()}>\n        Refresh font metrics\n      </button>\n      {chart}\n    </>\n  ) : (\n    chart\n  );\n};\n";
 // @ts-ignore
-var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 21 }, "endLoc": { "col": 1, "line": 83 }, "startBody": { "col": 36, "line": 21 }, "endBody": { "col": 1, "line": 83 } } };
+var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 21 }, "endLoc": { "col": 1, "line": 95 }, "startBody": { "col": 36, "line": 21 }, "endBody": { "col": 1, "line": 95 } } };
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -18059,6 +18059,8 @@ var __LOCATIONS_MAP__ = { "Example": { "startLoc": { "col": 36, "line": 21 }, "e
 
 
 const Example = (_, { title, description }) => {
+    const chartRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)(null);
+    const showFontRefresh = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Show font refresh', false);
     const yAxisAutoWidth = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Y-axis auto width', true);
     const yAxisWidth = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.number)('Y-axis width', 50, { range: true, min: 0, max: 100 });
     const heatmap = {
@@ -18075,7 +18077,7 @@ const Example = (_, { title, description }) => {
     const useCategoricalDataset = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Use categorical data', false);
     const dataset = useCategoricalDataset ? _packages_charts_src_utils_data_samples_test_dataset_heatmap__WEBPACK_IMPORTED_MODULE_7__.ECOMMERCE_DATA : _packages_charts_src_utils_data_samples_test_dataset_heatmap__WEBPACK_IMPORTED_MODULE_7__.DATA_1.data;
     const debugState = (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Enable debug state', true);
-    return (react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Chart, { title: title, description: description },
+    const chart = (react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_3__.Chart, { ref: chartRef, title: title, description: description },
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_5__.Settings, { onElementClick: (0,_storybook_addon_actions__WEBPACK_IMPORTED_MODULE_0__.action)('onElementClick'), showLegend: (0,_storybook_addon_knobs__WEBPACK_IMPORTED_MODULE_1__.boolean)('Show legend', false), legendPosition: "right", brushAxis: "both", theme: { heatmap }, baseTheme: (0,_use_base_theme__WEBPACK_IMPORTED_MODULE_8__.useBaseTheme)(), debugState: debugState }),
         react__WEBPACK_IMPORTED_MODULE_2__.createElement(_elastic_charts__WEBPACK_IMPORTED_MODULE_4__.Heatmap, { id: "heatmap2", colorScale: {
                 type: 'bands',
@@ -18094,8 +18096,11 @@ const Example = (_, { title, description }) => {
                     type: _packages_charts_src_scales_constants__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Time,
                     interval: _packages_charts_src_utils_data_samples_test_dataset_heatmap__WEBPACK_IMPORTED_MODULE_7__.DATA_1.interval,
                 }, data: dataset, timeZone: _packages_charts_src_utils_data_samples_test_dataset_heatmap__WEBPACK_IMPORTED_MODULE_7__.DATA_1.timeZone, xAxisLabelFormatter: useCategoricalDataset ? (d) => `${d}` : _packages_charts_src_utils_data_samples_test_dataset_heatmap__WEBPACK_IMPORTED_MODULE_7__.DATA_1.xFormatter, xAccessor: (d) => d.x, yAccessor: (d) => d.y, valueAccessor: (d) => d.value, valueFormatter: (value) => (Number.isFinite(value) ? value.toFixed(0.2) : ''), xSortPredicate: "dataIndex" })));
+    return showFontRefresh ? (react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null,
+        react__WEBPACK_IMPORTED_MODULE_2__.createElement("button", { type: "button", onClick: () => chartRef.current?.refreshFontMetrics() }, "Refresh font metrics"),
+        chart)) : (chart);
 };
-Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const yAxisAutoWidth = boolean('Y-axis auto width', true);\n  const yAxisWidth = number('Y-axis width', 50, { range: true, min: 0, max: 100 });\n  const heatmap: RecursivePartial<HeatmapStyle> = {\n    xAxisLabel: {\n      visible: boolean('X-Axis visible', true),\n      fontSize: number('X-Axis label fontSize', 12, { range: true, min: 5, max: 20 }),\n      padding: number('X-Axis label padding', 6, { range: true, min: 0, max: 15 }),\n      rotation: number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true }),\n    },\n    yAxisLabel: {\n      width: yAxisAutoWidth ? 'auto' : yAxisWidth,\n    },\n  };\n  const useCategoricalDataset = boolean('Use categorical data', false);\n  const dataset = useCategoricalDataset ? ECOMMERCE_DATA : DATA_1.data;\n  const debugState = boolean('Enable debug state', true);\n\n  return (\n    <Chart title={title} description={description}>\n      <Settings\n        onElementClick={action('onElementClick')}\n        showLegend={boolean('Show legend', false)}\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n      />\n      <Heatmap<{ x: number | string; y: string; value: number }>\n        id=\"heatmap2\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 100, color: '#AADC32' },\n            { start: 100, end: 200, color: '#35B779' },\n            { start: 200, end: 300, color: '#24868E' },\n            { start: 300, end: 400, color: '#3B528B' },\n            { start: 400, end: Infinity, color: '#471164' },\n          ],\n        }}\n        xScale={\n          useCategoricalDataset\n            ? {\n                type: ScaleType.Ordinal,\n              }\n            : {\n                type: ScaleType.Time,\n                interval: DATA_1.interval,\n              }\n        }\n        data={dataset}\n        timeZone={DATA_1.timeZone}\n        xAxisLabelFormatter={useCategoricalDataset ? (d) => `${d}` : DATA_1.xFormatter}\n        xAccessor={(d) => d.x}\n        yAccessor={(d) => d.y}\n        valueAccessor={(d) => d.value}\n        valueFormatter={(value) => (Number.isFinite(value) ? value.toFixed(0.2) : '')}\n        xSortPredicate=\"dataIndex\"\n      />\n    </Chart>\n  );\n}" }, ...Example.parameters };
+Example.parameters = { storySource: { source: "(_, { title, description }) => {\n  const chartRef = useRef<Chart>(null);\n  const showFontRefresh = boolean('Show font refresh', false);\n  const yAxisAutoWidth = boolean('Y-axis auto width', true);\n  const yAxisWidth = number('Y-axis width', 50, { range: true, min: 0, max: 100 });\n  const heatmap: RecursivePartial<HeatmapStyle> = {\n    xAxisLabel: {\n      visible: boolean('X-Axis visible', true),\n      fontSize: number('X-Axis label fontSize', 12, { range: true, min: 5, max: 20 }),\n      padding: number('X-Axis label padding', 6, { range: true, min: 0, max: 15 }),\n      rotation: number('X-Axis label rotation', 0, { step: 1, min: 0, max: 90, range: true }),\n    },\n    yAxisLabel: {\n      width: yAxisAutoWidth ? 'auto' : yAxisWidth,\n    },\n  };\n  const useCategoricalDataset = boolean('Use categorical data', false);\n  const dataset = useCategoricalDataset ? ECOMMERCE_DATA : DATA_1.data;\n  const debugState = boolean('Enable debug state', true);\n\n  const chart = (\n    <Chart ref={chartRef} title={title} description={description}>\n      <Settings\n        onElementClick={action('onElementClick')}\n        showLegend={boolean('Show legend', false)}\n        legendPosition=\"right\"\n        brushAxis=\"both\"\n        theme={{ heatmap }}\n        baseTheme={useBaseTheme()}\n        debugState={debugState}\n      />\n      <Heatmap<{ x: number | string; y: string; value: number }>\n        id=\"heatmap2\"\n        colorScale={{\n          type: 'bands',\n          bands: [\n            { start: -Infinity, end: 100, color: '#AADC32' },\n            { start: 100, end: 200, color: '#35B779' },\n            { start: 200, end: 300, color: '#24868E' },\n            { start: 300, end: 400, color: '#3B528B' },\n            { start: 400, end: Infinity, color: '#471164' },\n          ],\n        }}\n        xScale={\n          useCategoricalDataset\n            ? {\n                type: ScaleType.Ordinal,\n              }\n            : {\n                type: ScaleType.Time,\n                interval: DATA_1.interval,\n              }\n        }\n        data={dataset}\n        timeZone={DATA_1.timeZone}\n        xAxisLabelFormatter={useCategoricalDataset ? (d) => `${d}` : DATA_1.xFormatter}\n        xAccessor={(d) => d.x}\n        yAccessor={(d) => d.y}\n        valueAccessor={(d) => d.value}\n        valueFormatter={(value) => (Number.isFinite(value) ? value.toFixed(0.2) : '')}\n        xSortPredicate=\"dataIndex\"\n      />\n    </Chart>\n  );\n  return showFontRefresh ? (\n    <>\n      <button type=\"button\" onClick={() => chartRef.current?.refreshFontMetrics()}>\n        Refresh font metrics\n      </button>\n      {chart}\n    </>\n  ) : (\n    chart\n  );\n}" }, ...Example.parameters };
 
 
 /***/ },
@@ -42769,13 +42774,14 @@ function computeScenegraph(spec, chartDimensions, elementSizes, smScales, groupB
 /* harmony import */ var _common_fill_text_color__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../common/fill_text_color */ "../packages/charts/src/common/fill_text_color.ts");
 /* harmony import */ var _common_panel_utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../common/panel_utils */ "../packages/charts/src/common/panel_utils.ts");
 /* harmony import */ var _common_text_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../common/text_utils */ "../packages/charts/src/common/text_utils.ts");
-/* harmony import */ var _scales_constants__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../scales/constants */ "../packages/charts/src/scales/constants.ts");
-/* harmony import */ var _utils_chrono_elasticsearch__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../utils/chrono/elasticsearch */ "../packages/charts/src/utils/chrono/elasticsearch.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_dimensions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../utils/dimensions */ "../packages/charts/src/utils/dimensions.ts");
-/* harmony import */ var _utils_logger__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../utils/logger */ "../packages/charts/src/utils/logger.ts");
-/* harmony import */ var _state_utils_axis__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../state/utils/axis */ "../packages/charts/src/chart_types/heatmap/state/utils/axis.ts");
-/* harmony import */ var _state_utils_raster__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/utils/raster */ "../packages/charts/src/chart_types/heatmap/state/utils/raster.ts");
+/* harmony import */ var _renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../renderers/canvas/primitives/text */ "../packages/charts/src/renderers/canvas/primitives/text.ts");
+/* harmony import */ var _scales_constants__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../scales/constants */ "../packages/charts/src/scales/constants.ts");
+/* harmony import */ var _utils_chrono_elasticsearch__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../utils/chrono/elasticsearch */ "../packages/charts/src/utils/chrono/elasticsearch.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_dimensions__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../utils/dimensions */ "../packages/charts/src/utils/dimensions.ts");
+/* harmony import */ var _utils_logger__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../utils/logger */ "../packages/charts/src/utils/logger.ts");
+/* harmony import */ var _state_utils_axis__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../state/utils/axis */ "../packages/charts/src/chart_types/heatmap/state/utils/axis.ts");
+/* harmony import */ var _state_utils_raster__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../state/utils/raster */ "../packages/charts/src/chart_types/heatmap/state/utils/raster.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -42783,6 +42789,7 @@ function computeScenegraph(spec, chartDimensions, elementSizes, smScales, groupB
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
+
 
 
 
@@ -42807,15 +42814,15 @@ function getRasterValuesInRange(scale, values, range, timeZone) {
     if (range.length < 2 || typeof min !== 'number' || typeof max !== 'number') {
         return values.filter((value) => range.includes(value));
     }
-    return values.filter((bin) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isFiniteNumber)(bin) && bin < max && (bin >= min || (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.addRasterInterval)(scale, bin, timeZone) > min));
+    return values.filter((bin) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isFiniteNumber)(bin) && bin < max && (bin >= min || (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.addRasterInterval)(scale, bin, timeZone) > min));
 }
 function clampWithOffset(value, lowerBound, upperBound, offset) {
-    return (0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.clamp)(value, lowerBound + offset, upperBound + offset) - offset;
+    return (0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.clamp)(value, lowerBound + offset, upperBound + offset) - offset;
 }
 /** @internal */
 function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axisTitle, axisPanelTitle }, background, chartMargins, chartPaddings }, { chartDimensions }, elementSizes, heatmapTable, scales, colorScale, smScales, groupBySpec, bandsToHide) {
     const { table, xValues, xTicks } = heatmapTable;
-    const isYRaster = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.y);
+    const isYRaster = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.isRasterScale)(scales.y);
     const gridStrokeWidth = heatmapTheme.grid.stroke.width;
     const isPointerOverPanel = (0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.isPointerOverPanelFn)(smScales, chartDimensions, gridStrokeWidth);
     const panelSize = (0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.getPanelSize)(smScales);
@@ -42837,12 +42844,23 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
     const cellHeight = yScale.bandwidth();
     // compute the position of each column label
     const textXValues = getXTickLabels(spec, heatmapTheme.xAxisLabel, xTicks, panelSize.width, panelSize.height + gridStrokeWidth / 2 + chartPaddings.bottom, elementSizes.xAxisTickCadence);
-    const textYValues = getYTickLabels(spec, heatmapTheme.yAxisLabel, heatmapTable.yTicks, panelSize.height, chartPaddings, isYRaster, elementSizes.yAxisTickCadence);
+    const { yAxisLabel } = heatmapTheme;
+    const { fontSize } = yAxisLabel;
+    const labelWidth = Math.max(elementSizes.yAxis.width - (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.horizontalPad)(yAxisLabel.padding), 0);
+    const textYValues = getYTickLabels(spec, yAxisLabel, heatmapTable.yTicks, panelSize.height, chartPaddings, isYRaster, elementSizes.yAxisTickCadence).map((label) => ({
+        ...label,
+        displayText: yAxisLabel.visible && label.visible
+            ? (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_6__.wrapLines)(textMeasure, label.text, yAxisLabel, fontSize, labelWidth, fontSize, {
+                shouldAddEllipsis: true,
+                wrapAtWord: false,
+            }).lines[0] ?? ''
+            : '',
+    }));
     const cellWidthInner = cellWidth - gridStrokeWidth;
     const cellHeightInner = cellHeight - gridStrokeWidth;
     if ((0,_common_color_library_wrappers__WEBPACK_IMPORTED_MODULE_2__.colorToRgba)(background.color)[3] < 1) {
         // TODO: centralize this check and bg color fallback across all chart types
-        _utils_logger__WEBPACK_IMPORTED_MODULE_10__.Logger.expected('Text contrast requires a opaque background color, using fallbackColor', 'an opaque color', background.color);
+        _utils_logger__WEBPACK_IMPORTED_MODULE_11__.Logger.expected('Text contrast requires a opaque background color, using fallbackColor', 'an opaque color', background.color);
     }
     let tableMinFontSize = Infinity;
     // compute each available cell position, color and value
@@ -42850,7 +42868,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
         const x = xScale(String(d.x));
         const y = yScale(String(d.y));
         const yIndex = yValues.indexOf(d.y);
-        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isFiniteNumber)(x) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isFiniteNumber)(y) || yIndex === -1) {
+        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isFiniteNumber)(x) || !(0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isFiniteNumber)(y) || yIndex === -1) {
             return acc;
         }
         const cellBackgroundColor = colorScale(d.value);
@@ -42889,14 +42907,14 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
     const getScaledSMValue = (value, scale) => {
         return (0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.hasSMDomain)(smScales[scale]) ? smScales[scale].scale(value) : 0;
     };
-    const getPanelOffset = (value, scale) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isNil)(value) ? 0 : getScaledSMValue(value, scale);
+    const getPanelOffset = (value, scale) => (0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isNil)(value) ? 0 : getScaledSMValue(value, scale);
     // A panel value that is missing or not on this chart cannot be placed. Callers fall back to the full grid.
     const panelOffsetInDomain = (value, axis) => {
         const scale = smScales[axis];
-        if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isNil)(value) || !(0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.hasSMDomain)(scale))
+        if ((0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isNil)(value) || !(0,_common_panel_utils__WEBPACK_IMPORTED_MODULE_4__.hasSMDomain)(scale))
             return;
         const offset = scale.scale(value);
-        return (0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isFiniteNumber)(offset) ? offset : undefined;
+        return (0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isFiniteNumber)(offset) ? offset : undefined;
     };
     const getPanelPointCoordinate = (value, scale) => {
         const category = smScales[scale].invert(value) ?? '';
@@ -42995,11 +43013,11 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
         const endY = yInvertedScale(panelEndY);
         const allXValuesInRange = getValuesInRange(xValues, startX, endX);
         const allYValuesInRange = getValuesInRange(yValues, startY, endY);
-        const invertedXValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.x) && typeof endX === 'number'
-            ? [startX, (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.addRasterInterval)(scales.x, endX, spec.timeZone)]
+        const invertedXValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.isRasterScale)(scales.x) && typeof endX === 'number'
+            ? [startX, (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.addRasterInterval)(scales.x, endX, spec.timeZone)]
             : [...allXValuesInRange];
-        const invertedYValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.y) && typeof startY === 'number'
-            ? [endY, (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.addRasterInterval)(scales.y, startY, spec.timeZone)]
+        const invertedYValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.isRasterScale)(scales.y) && typeof startY === 'number'
+            ? [endY, (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.addRasterInterval)(scales.y, startY, spec.timeZone)]
             : [...allYValuesInRange];
         return {
             allXValuesInRange,
@@ -43038,7 +43056,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
      * @param y
      */
     const pickHighlightedArea = (x, y, smHorizontalAccessorValue, smVerticalAccessorValue) => {
-        const highlightedXValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.x)
+        const highlightedXValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.isRasterScale)(scales.x)
             ? getRasterValuesInRange(scales.x, xValues, x, spec.timeZone)
             : x;
         if (highlightedXValues.length === 0)
@@ -43059,7 +43077,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
         const xStart = chartDimensions.left + startFromScale + panelXOffset;
         // extend the range in case the right boundary has been selected
         const width = endFromScale - startFromScale + (isRightOutOfRange || isLeftOutOfRange ? cellWidth : 0);
-        const highlightedYValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.y)
+        const highlightedYValues = (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.isRasterScale)(scales.y)
             ? getRasterValuesInRange(scales.y, yValues, y, spec.timeZone)
             : y.filter((v) => yValues.includes(v));
         // resolve Y coordinated making sure the order is correct
@@ -43085,13 +43103,13 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
         return pickHighlightedArea(x, y, smHorizontalAccessorValue, smVerticalAccessorValue);
     };
     const getXValueIndex = (x) => {
-        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_8__.isFiniteNumber)(x))
+        if (!(0,_utils_common__WEBPACK_IMPORTED_MODULE_9__.isFiniteNumber)(x))
             return xValues.indexOf(x);
-        if (scales.x.type === _scales_constants__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Time) {
-            return xValues.indexOf((0,_utils_chrono_elasticsearch__WEBPACK_IMPORTED_MODULE_7__.roundDateToESInterval)(x, scales.x.interval, 'start', spec.timeZone));
+        if (scales.x.type === _scales_constants__WEBPACK_IMPORTED_MODULE_7__.ScaleType.Time) {
+            return xValues.indexOf((0,_utils_chrono_elasticsearch__WEBPACK_IMPORTED_MODULE_8__.roundDateToESInterval)(x, scales.x.interval, 'start', spec.timeZone));
         }
-        if (scales.x.type === _scales_constants__WEBPACK_IMPORTED_MODULE_6__.ScaleType.Linear)
-            return (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_12__.findLinearBinIndex)(scales.x, xValues, x);
+        if (scales.x.type === _scales_constants__WEBPACK_IMPORTED_MODULE_7__.ScaleType.Linear)
+            return (0,_state_utils_raster__WEBPACK_IMPORTED_MODULE_13__.findLinearBinIndex)(scales.x, xValues, x);
         return xValues.indexOf(x);
     };
     const pickCursorBand = ({ x, smHorizontalAccessorValue, smVerticalAccessorValue }) => {
@@ -43161,7 +43179,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
             if (primaryColumn && primaryRow) {
                 if (spec.xAxisTitle) {
                     const axisPanelTitleHeight = groupBySpec.horizontal && axisPanelTitle.visible
-                        ? axisPanelTitle.fontSize + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.innerPad)(axisPanelTitle.padding) / 2
+                        ? axisPanelTitle.fontSize + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.innerPad)(axisPanelTitle.padding) / 2
                         : 0;
                     titles.push({
                         origin: {
@@ -43169,7 +43187,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
                             y: chartDimensions.height +
                                 elementSizes.xAxis.height +
                                 axisPanelTitleHeight +
-                                (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.innerPad)(axisTitle.padding) / 2 +
+                                (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.innerPad)(axisTitle.padding) / 2 +
                                 axisTitle.fontSize / 2 +
                                 chartPaddings.bottom,
                         },
@@ -43196,7 +43214,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
                         x: panelSize.width / 2,
                         y: chartDimensions.height +
                             elementSizes.xAxis.height +
-                            (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.innerPad)(axisPanelTitle.padding) +
+                            (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.innerPad)(axisPanelTitle.padding) +
                             axisPanelTitle.fontSize / 2 +
                             chartPaddings.bottom,
                     },
@@ -43206,7 +43224,7 @@ function shapeViewModel(textMeasure, spec, { heatmap: heatmapTheme, axes: { axis
                 });
             }
             if (primaryRow && groupBySpec.vertical) {
-                const axisTitleWidth = axisTitle.visible ? axisTitle.fontSize + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.innerPad)(axisTitle.padding) : 0;
+                const axisTitleWidth = axisTitle.visible ? axisTitle.fontSize + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.innerPad)(axisTitle.padding) : 0;
                 titles.push({
                     origin: {
                         x: -chartDimensions.left + axisTitleWidth + axisPanelTitle.fontSize / 2 + chartMargins.left,
@@ -43263,9 +43281,9 @@ function getXTickLabels(spec, style, ticks, width, top, cadence) {
         value: tick.value,
         isValue: false,
         ...style,
-        y: top + style.fontSize / 2 + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.pad)(style.padding, 'top'),
+        y: top + style.fontSize / 2 + (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.pad)(style.padding, 'top'),
         x: tick.position * width,
-        align: (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getXLabelAlign)(tick, style.rotation),
+        align: (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_12__.getXLabelAlign)(tick, style.rotation),
         visible: i % cadence === 0,
     }));
 }
@@ -43279,10 +43297,10 @@ function getYTickLabels(spec, style, ticks, height, chartPaddings, hasEdgeTick, 
         value: tick.value,
         isValue: false,
         ...style,
-        x: -(0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.pad)(style.padding, 'right') - chartPaddings.left,
+        x: -(0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.pad)(style.padding, 'right') - chartPaddings.left,
         y: tick.position * height,
         align: 'right',
-        baseline: (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getYLabelBaseline)(tick),
+        baseline: (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_12__.getYLabelBaseline)(tick),
         visible: i % cadence === 0 && !(hideEdgeTick && tick === edgeTick),
     }))
         .sort((a, b) => a.y - b.y);
@@ -43293,13 +43311,13 @@ function overlapsYTick(a, b, style, height) {
         return false;
     const extent = (tick) => {
         const y = tick.position * height;
-        const baseline = (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_11__.getYLabelBaseline)(tick);
+        const baseline = (0,_state_utils_axis__WEBPACK_IMPORTED_MODULE_12__.getYLabelBaseline)(tick);
         const top = baseline === 'bottom' ? y - style.fontSize : baseline === 'middle' ? y - style.fontSize / 2 : y;
         return [top, top + style.fontSize];
     };
     const [aTop, aBottom] = extent(a);
     const [bTop, bBottom] = extent(b);
-    const gap = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_9__.pad)(style.padding, 'top');
+    const gap = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_10__.pad)(style.padding, 'top');
     return aBottom + gap > bTop && bBottom + gap > aTop;
 }
 
@@ -43362,6 +43380,33 @@ class Component extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
     shouldComponentUpdate(nextProps) {
         return !(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_11__.deepEqual)(this.props, nextProps);
     }
+    pendingFontLoad;
+    componentDidMount() {
+        const { fonts } = document;
+        fonts?.addEventListener('loading', this.onFontsLoading);
+        if (fonts?.status === 'loading') {
+            this.onFontsLoading();
+        }
+    }
+    componentWillUnmount() {
+        document.fonts?.removeEventListener('loading', this.onFontsLoading);
+        this.pendingFontLoad = undefined;
+    }
+    onFontsLoading = () => {
+        const { ready } = document.fonts;
+        if (this.pendingFontLoad === ready) {
+            return;
+        }
+        this.pendingFontLoad = ready;
+        // WebKit can resolve font readiness without emitting a completion event.
+        void ready.then(() => {
+            if (this.pendingFontLoad !== ready) {
+                return undefined;
+            }
+            this.pendingFontLoad = undefined;
+            return this.props.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_5__.onChartFontsLoaded)());
+        });
+    };
     paint = (painter) => {
         (0,_renderers__WEBPACK_IMPORTED_MODULE_2__.renderHeatmap)(painter, this.props);
     };
@@ -43685,8 +43730,8 @@ const HighlighterFromBrush = (0,react_redux__WEBPACK_IMPORTED_MODULE_0__.connect
 /* harmony import */ var _renderers_canvas_primitives_line__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../renderers/canvas/primitives/line */ "../packages/charts/src/renderers/canvas/primitives/line.ts");
 /* harmony import */ var _renderers_canvas_primitives_rect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../renderers/canvas/primitives/rect */ "../packages/charts/src/renderers/canvas/primitives/rect.ts");
 /* harmony import */ var _renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../renderers/canvas/primitives/text */ "../packages/charts/src/renderers/canvas/primitives/text.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_dimensions__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../utils/dimensions */ "../packages/charts/src/utils/dimensions.ts");
+/* harmony import */ var _utils_bbox_canvas_text_bbox_calculator__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../utils/bbox/canvas_text_bbox_calculator */ "../packages/charts/src/utils/bbox/canvas_text_bbox_calculator.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../utils/common */ "../packages/charts/src/utils/common.tsx");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -43783,15 +43828,9 @@ function renderHeatmap(ctx, props) {
                             baseline: 'middle',
                             align: 'right' /* fixed */,
                         };
-                        const { padding } = theme.yAxisLabel;
-                        const horizontalPadding = (0,_utils_dimensions__WEBPACK_IMPORTED_MODULE_7__.horizontalPad)(padding);
-                        yValues
-                            .filter(({ visible }) => visible)
-                            .forEach(({ x, y, text, baseline = font.baseline }) => {
-                            const textLines = (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.wrapLines)(ctx, text, font, theme.yAxisLabel.fontSize, Math.max(elementSizes.yAxis.width - horizontalPadding, 0), theme.yAxisLabel.fontSize, { shouldAddEllipsis: true, wrapAtWord: false }).lines;
-                            // TODO improve the `wrapLines` code to handle results with short width
-                            if (textLines[0])
-                                (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.renderText)(ctx, { x, y }, textLines[0], { ...font, baseline });
+                        yValues.forEach(({ x, y, displayText, baseline = font.baseline }) => {
+                            if (displayText)
+                                (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.renderText)(ctx, { x, y }, displayText, { ...font, baseline });
                         });
                     });
                 });
@@ -43806,13 +43845,13 @@ function renderHeatmap(ctx, props) {
                         xValues
                             .filter(({ visible }) => visible)
                             .forEach(({ x, y, text, align }) => {
-                            const textLines = (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.wrapLines)(ctx, text, theme.xAxisLabel, theme.xAxisLabel.fontSize, 
+                            const textLines = (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.wrapLines)((0,_utils_bbox_canvas_text_bbox_calculator__WEBPACK_IMPORTED_MODULE_6__.measureText)(ctx), text, theme.xAxisLabel, theme.xAxisLabel.fontSize, 
                             // TODO wrap into multilines
                             Infinity, 16, { shouldAddEllipsis: true, wrapAtWord: false }).lines;
                             if (textLines[0]) {
                                 (0,_renderers_canvas_primitives_text__WEBPACK_IMPORTED_MODULE_5__.renderText)(ctx, { x, y }, textLines[0], { ...theme.xAxisLabel, baseline: 'middle', align }, 
                                 // negative rotation due to the canvas rotation direction
-                                (0,_utils_common__WEBPACK_IMPORTED_MODULE_6__.radToDeg)(-elementSizes.xLabelRotation));
+                                (0,_utils_common__WEBPACK_IMPORTED_MODULE_7__.radToDeg)(-elementSizes.xLabelRotation));
                             }
                         });
                     });
@@ -44241,6 +44280,7 @@ const computeAxesSizesSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MOD
     _state_selectors_get_small_multiples_spec__WEBPACK_IMPORTED_MODULE_7__.getSmallMultiplesSpec,
     _state_selectors_get_internal_sm_domains__WEBPACK_IMPORTED_MODULE_5__.getInternalSmallMultiplesDomains,
     _get_heatmap_scales__WEBPACK_IMPORTED_MODULE_0__.getHeatmapScalesSelector,
+    (state) => state.fontMetricsRevision,
 ], (container, legendSize, { yTicks, xTicks }, { heatmap, axes: { axisTitle: axisTitleStyle, axisPanelTitle: axisPanelTitleStyle }, chartMargins, chartPaddings }, { xAxisTitle, yAxisTitle, xAxisLabelFormatter, yAxisLabelFormatter, xAxisShowOverlappingLabels }, smSpec, { smHDomain }, scales) => {
     const isCategoricalScale = !(0,_utils_raster__WEBPACK_IMPORTED_MODULE_12__.isRasterScale)(scales.x);
     // Left padding and margin are applied again as a chart translation. Axes that skip
@@ -46099,7 +46139,7 @@ const getTooltipInfoSelector = (0,_state_create_selector__WEBPACK_IMPORTED_MODUL
             label: '',
             color: _common_colors__WEBPACK_IMPORTED_MODULE_3__.Colors.Transparent.keyword,
             isHighlighted: false,
-            isVisible: pickedShapes.text.length > 0,
+            isVisible: pickedShapes.visible && pickedShapes.displayText.length > 0 && pickedShapes.displayText !== pickedShapes.text,
             seriesIdentifier: {
                 specId: spec.id,
                 key: spec.id,
@@ -73062,17 +73102,18 @@ const BrushTool = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateT
 /* harmony import */ var _chart_types_chart_type_selectors__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../chart_types/chart_type_selectors */ "../packages/charts/src/chart_types/chart_type_selectors.ts");
 /* harmony import */ var _common_colors__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../common/colors */ "../packages/charts/src/common/colors.tsx");
 /* harmony import */ var _specs_specs_parser__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../specs/specs_parser */ "../packages/charts/src/specs/specs_parser.tsx");
-/* harmony import */ var _state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../state/actions/chart_settings */ "../packages/charts/src/state/actions/chart_settings.ts");
-/* harmony import */ var _state_actions_events__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../state/actions/events */ "../packages/charts/src/state/actions/events.ts");
-/* harmony import */ var _state_actions_z_index__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../state/actions/z_index */ "../packages/charts/src/state/actions/z_index.ts");
-/* harmony import */ var _state_chart_state__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../state/chart_state */ "../packages/charts/src/state/chart_state.ts");
-/* harmony import */ var _state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../state/selectors/chart_container_updates */ "../packages/charts/src/state/selectors/chart_container_updates.ts");
-/* harmony import */ var _state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../state/selectors/get_internal_chart_state */ "../packages/charts/src/state/selectors/get_internal_chart_state.ts");
-/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
-/* harmony import */ var _utils_chart_size__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../utils/chart_size */ "../packages/charts/src/utils/chart_size.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../utils/common */ "../packages/charts/src/utils/common.tsx");
-/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
-/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
+/* harmony import */ var _state_actions_chart__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../state/actions/chart */ "../packages/charts/src/state/actions/chart.ts");
+/* harmony import */ var _state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../state/actions/chart_settings */ "../packages/charts/src/state/actions/chart_settings.ts");
+/* harmony import */ var _state_actions_events__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../state/actions/events */ "../packages/charts/src/state/actions/events.ts");
+/* harmony import */ var _state_actions_z_index__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../state/actions/z_index */ "../packages/charts/src/state/actions/z_index.ts");
+/* harmony import */ var _state_chart_state__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../state/chart_state */ "../packages/charts/src/state/chart_state.ts");
+/* harmony import */ var _state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../state/selectors/chart_container_updates */ "../packages/charts/src/state/selectors/chart_container_updates.ts");
+/* harmony import */ var _state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../state/selectors/get_internal_chart_state */ "../packages/charts/src/state/selectors/get_internal_chart_state.ts");
+/* harmony import */ var _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../state/selectors/get_internal_is_intialized */ "../packages/charts/src/state/selectors/get_internal_is_intialized.ts");
+/* harmony import */ var _utils_chart_size__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../utils/chart_size */ "../packages/charts/src/utils/chart_size.ts");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../utils/fast_deep_equal */ "../packages/charts/src/utils/fast_deep_equal.ts");
+/* harmony import */ var _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../utils/themes/light_theme */ "../packages/charts/src/utils/themes/light_theme.ts");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -73080,6 +73121,7 @@ const BrushTool = (0,react_redux__WEBPACK_IMPORTED_MODULE_1__.connect)(mapStateT
  * in compliance with, at your election, the Elastic License 2.0 or the Server
  * Side Public License, v 1.
  */
+
 
 
 
@@ -73130,24 +73172,24 @@ class Chart extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
         this.chartContainerRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.createRef)();
         this.chartStageRef = (0,react__WEBPACK_IMPORTED_MODULE_1__.createRef)();
         // set up the chart specific selector overrides
-        _state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_21__.chartSelectorsRegistry.setChartSelectors(_chart_types_chart_type_selectors__WEBPACK_IMPORTED_MODULE_13__.chartTypeSelectors);
+        _state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_22__.chartSelectorsRegistry.setChartSelectors(_chart_types_chart_type_selectors__WEBPACK_IMPORTED_MODULE_13__.chartTypeSelectors);
         // set up the redux store
-        const id = props.id ?? (0,_utils_common__WEBPACK_IMPORTED_MODULE_24__.uniqueChartId)();
-        this.chartStore = headless?.store ?? (0,_state_chart_state__WEBPACK_IMPORTED_MODULE_19__.createChartStore)(id, props.title, props.description, props.renderer);
+        const id = props.id ?? (0,_utils_common__WEBPACK_IMPORTED_MODULE_25__.uniqueChartId)();
+        this.chartStore = headless?.store ?? (0,_state_chart_state__WEBPACK_IMPORTED_MODULE_20__.createChartStore)(id, props.title, props.description, props.renderer);
         if (headless?.collect) {
             headless.charts += 1;
             headless.store = this.chartStore;
-            headless.size = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_23__.getFixedChartSize)(this.props.size);
+            headless.size = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_24__.getFixedChartSize)(this.props.size);
         }
         // a store that is already initialized, as in a render without a DOM, is reflected from the first render
         const state = this.chartStore.getState();
         this.state =
-            (0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_22__.getInternalIsInitializedSelector)(state) === _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_22__.InitStatus.Initialized
-                ? (0,_state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_20__.getChartContainerUpdateStateSelector)(state)
+            (0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_23__.getInternalIsInitializedSelector)(state) === _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_23__.InitStatus.Initialized
+                ? (0,_state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_21__.getChartContainerUpdateStateSelector)(state)
                 : {
-                    legendDirection: _utils_common__WEBPACK_IMPORTED_MODULE_24__.LayoutDirection.Vertical,
-                    paddingLeft: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_26__.LIGHT_THEME.chartMargins.left,
-                    paddingRight: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_26__.LIGHT_THEME.chartMargins.right,
+                    legendDirection: _utils_common__WEBPACK_IMPORTED_MODULE_25__.LayoutDirection.Vertical,
+                    paddingLeft: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_27__.LIGHT_THEME.chartMargins.left,
+                    paddingRight: _utils_themes_light_theme__WEBPACK_IMPORTED_MODULE_27__.LIGHT_THEME.chartMargins.right,
                     displayTitles: true,
                 };
         // A render without a DOM draws once from a store that is already filled: nothing would re-render, and
@@ -73158,12 +73200,12 @@ class Chart extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
         }
         this.unsubscribeToStore = this.chartStore.subscribe(() => {
             const state = this.chartStore.getState();
-            const internalChartState = (0,_state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_21__.getInternalChartStateSelector)(state);
-            if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_22__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_22__.InitStatus.Initialized) {
+            const internalChartState = (0,_state_selectors_get_internal_chart_state__WEBPACK_IMPORTED_MODULE_22__.getInternalChartStateSelector)(state);
+            if ((0,_state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_23__.getInternalIsInitializedSelector)(state) !== _state_selectors_get_internal_is_intialized__WEBPACK_IMPORTED_MODULE_23__.InitStatus.Initialized) {
                 return;
             }
-            const newState = (0,_state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_20__.getChartContainerUpdateStateSelector)(state);
-            if (!(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_25__.deepEqual)(this.state, newState))
+            const newState = (0,_state_selectors_chart_container_updates__WEBPACK_IMPORTED_MODULE_21__.getChartContainerUpdateStateSelector)(state);
+            if (!(0,_utils_fast_deep_equal__WEBPACK_IMPORTED_MODULE_26__.deepEqual)(this.state, newState))
                 this.setState(newState);
             if (internalChartState) {
                 internalChartState.eventCallbacks(state);
@@ -73173,7 +73215,7 @@ class Chart extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
     componentDidMount() {
         if (this.chartContainerRef.current) {
             const zIndex = (0,_portal_utils__WEBPACK_IMPORTED_MODULE_11__.getElementZIndex)(this.chartContainerRef.current, document.body);
-            this.chartStore.dispatch((0,_state_actions_z_index__WEBPACK_IMPORTED_MODULE_18__.onComputedZIndex)(zIndex));
+            this.chartStore.dispatch((0,_state_actions_z_index__WEBPACK_IMPORTED_MODULE_19__.onComputedZIndex)(zIndex));
         }
     }
     componentWillUnmount() {
@@ -73181,16 +73223,16 @@ class Chart extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
     }
     componentDidUpdate({ title, description, size, renderer }) {
         if (renderer !== this.props.renderer) {
-            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_16__.updateRenderer)(this.props.renderer ?? 'canvas'));
+            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_17__.updateRenderer)(this.props.renderer ?? 'canvas'));
         }
         if (title !== this.props.title || description !== this.props.description) {
-            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_16__.updateChartTitles)({ title: this.props.title, description: this.props.description }));
+            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_17__.updateChartTitles)({ title: this.props.title, description: this.props.description }));
         }
-        const prevChartSize = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_23__.getChartSize)(size);
-        const newChartSize = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_23__.getFixedChartSize)(this.props.size);
+        const prevChartSize = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_24__.getChartSize)(size);
+        const newChartSize = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_24__.getFixedChartSize)(this.props.size);
         // if the size is specified in pixels then update directly the store
         if (newChartSize && (newChartSize.width !== prevChartSize.width || newChartSize.height !== prevChartSize.height)) {
-            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_16__.updateParentDimensions)({ ...newChartSize, top: 0, left: 0 }));
+            this.chartStore.dispatch((0,_state_actions_chart_settings__WEBPACK_IMPORTED_MODULE_17__.updateParentDimensions)({ ...newChartSize, top: 0, left: 0 }));
         }
     }
     getPNGSnapshot(
@@ -73223,14 +73265,21 @@ class Chart extends react__WEBPACK_IMPORTED_MODULE_1__.Component {
         };
     }
     getChartContainerRef = () => this.chartContainerRef;
+    /**
+     * Recomputes heatmap label layout after the application changes the registered fonts.
+     * Call this on the chart ref after adding an already-loaded face to `document.fonts`.
+     */
+    refreshFontMetrics() {
+        this.chartStore.dispatch((0,_state_actions_chart__WEBPACK_IMPORTED_MODULE_16__.onChartFontsLoaded)());
+    }
     dispatchExternalPointerEvent(event) {
-        this.chartStore.dispatch((0,_state_actions_events__WEBPACK_IMPORTED_MODULE_17__.onExternalPointerEvent)(event));
+        this.chartStore.dispatch((0,_state_actions_events__WEBPACK_IMPORTED_MODULE_18__.onExternalPointerEvent)(event));
     }
     render() {
         const { size, className } = this.props;
-        const containerSizeStyle = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_23__.getChartSize)(size);
+        const containerSizeStyle = (0,_utils_chart_size__WEBPACK_IMPORTED_MODULE_24__.getChartSize)(size);
         const chartContentClassNames = classnames__WEBPACK_IMPORTED_MODULE_0___default()('echChartContent', className, {
-            'echChartContent--column': this.state.legendDirection === _utils_common__WEBPACK_IMPORTED_MODULE_24__.LayoutDirection.Horizontal,
+            'echChartContent--column': this.state.legendDirection === _utils_common__WEBPACK_IMPORTED_MODULE_25__.LayoutDirection.Horizontal,
         });
         // the first pass of a render without a DOM only gathers the specs
         if (this.headless?.collect)
@@ -79601,8 +79650,7 @@ function normalizeRect(rect) {
 /* harmony export */ });
 /* harmony import */ var ___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! .. */ "../packages/charts/src/renderers/canvas/index.ts");
 /* harmony import */ var _common_text_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../common/text_utils */ "../packages/charts/src/common/text_utils.ts");
-/* harmony import */ var _utils_bbox_canvas_text_bbox_calculator__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/bbox/canvas_text_bbox_calculator */ "../packages/charts/src/utils/bbox/canvas_text_bbox_calculator.ts");
-/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../utils/common */ "../packages/charts/src/utils/common.tsx");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/common */ "../packages/charts/src/utils/common.tsx");
 /*
  * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
  * or more contributor license agreements. Licensed under the Elastic License
@@ -79613,14 +79661,13 @@ function normalizeRect(rect) {
 
 
 
-
 /** @internal */
 function renderText(ctx, origin, text, font, angle = 0, translateX = 0, translateY = 0, scale = 1, 
 // optional until all chart types support direction
 direction) {
     (0,___WEBPACK_IMPORTED_MODULE_0__.withContext)(ctx, () => {
         ctx.translate(origin.x, origin.y);
-        ctx.rotate((0,_utils_common__WEBPACK_IMPORTED_MODULE_3__.degToRad)(angle));
+        ctx.rotate((0,_utils_common__WEBPACK_IMPORTED_MODULE_2__.degToRad)(angle));
         ctx.translate(translateX, translateY);
         ctx.scale(scale, scale);
         ctx.fillStyle = font.textColor;
@@ -79640,7 +79687,7 @@ direction) {
     });
 }
 /** @internal */
-function wrapLines(ctx, text, font, fontSize, fixedWidth, fixedHeight, { wrapAtWord, shouldAddEllipsis } = { wrapAtWord: true, shouldAddEllipsis: false }) {
+function wrapLines(measureText, text, font, fontSize, fixedWidth, fixedHeight, { wrapAtWord, shouldAddEllipsis } = { wrapAtWord: true, shouldAddEllipsis: false }) {
     const lineHeight = 1;
     const lines = text.split('\n');
     let textWidth = 0;
@@ -79651,9 +79698,8 @@ function wrapLines(ctx, text, font, fontSize, fixedWidth, fixedHeight, { wrapAtW
     let currentHeightPx = 0;
     const shouldWrap = true;
     const textArr = [];
-    const textMeasureProcessor = (0,_utils_bbox_canvas_text_bbox_calculator__WEBPACK_IMPORTED_MODULE_2__.measureText)(ctx);
     const getTextWidth = (textString) => {
-        return textMeasureProcessor(textString, font, fontSize).width;
+        return measureText(textString, font, fontSize).width;
     };
     const additionalWidth = shouldAddEllipsis ? getTextWidth(_common_text_utils__WEBPACK_IMPORTED_MODULE_1__.ELLIPSIS) : 0;
     for (let i = 0, max = lines.length; i < max; ++i) {
@@ -82176,6 +82222,7 @@ const Tooltip = function (props) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   onChartFontsLoaded: () => (/* binding */ onChartFontsLoaded),
 /* harmony export */   onChartRendered: () => (/* binding */ onChartRendered)
 /* harmony export */ });
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @reduxjs/toolkit */ "../node_modules/.pnpm/@reduxjs+toolkit@2.12.0_react-redux@9.2.0_@types+react@18.3.23_react@18.3.1_redux@5.0.1__react@18.3.1/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs");
@@ -82189,6 +82236,8 @@ const Tooltip = function (props) {
 
 /** @internal */
 const onChartRendered = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('CHART_RENDERED');
+/** @internal */
+const onChartFontsLoaded = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__.createAction)('CHART_FONTS_LOADED');
 
 
 /***/ },
@@ -82656,10 +82705,14 @@ function skipImmerWalkOfSpecData(spec) {
     }
 }
 const handleChartActions = (builder) => {
-    builder.addCase(_actions_chart__WEBPACK_IMPORTED_MODULE_1__.onChartRendered, (state) => {
+    builder
+        .addCase(_actions_chart__WEBPACK_IMPORTED_MODULE_1__.onChartRendered, (state) => {
         const chartRenderedCount = state.chartRendered ? state.chartRenderedCount : state.chartRenderedCount + 1;
         state.chartRendered = true;
         state.chartRenderedCount = chartRenderedCount;
+    })
+        .addCase(_actions_chart__WEBPACK_IMPORTED_MODULE_1__.onChartFontsLoaded, (state) => {
+        state.fontMetricsRevision++;
     });
 };
 const handleChartSettingsActions = (builder) => {
@@ -82977,6 +83030,7 @@ const getInitialState = (chartId, title, description, renderer = 'canvas') => ({
     specParsing: false,
     chartRendered: false,
     chartRenderedCount: 0,
+    fontMetricsRevision: 0,
     specs: {
         [_specs_default_settings_spec__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_SETTINGS_SPEC.id]: _specs_default_settings_spec__WEBPACK_IMPORTED_MODULE_2__.DEFAULT_SETTINGS_SPEC,
     },
@@ -108196,4 +108250,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.c30bc4cd.iframe.bundle.js.map
+//# sourceMappingURL=main.3f4f053e.iframe.bundle.js.map
