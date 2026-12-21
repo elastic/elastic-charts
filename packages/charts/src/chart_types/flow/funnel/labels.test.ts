@@ -7,7 +7,7 @@
  */
 
 import { asPercentage } from './format';
-import type { FunnelLabelDeps } from './labels';
+import type { FunnelLabelInput } from './labels';
 import { funnelLabels } from './labels';
 import { layoutFunnel } from './layout';
 import { funnelTransform } from './transform';
@@ -30,25 +30,19 @@ const style: FlowLabelStyle = {
   fontFamily: 'Inter',
   fontStyle: 'normal',
   fontVariant: 'normal',
-  fontWeight: 700,
+  fontWeight: 600,
   textColor: '#000',
   padding: 5,
   valueFont: { fontWeight: 400 },
 };
-const ratioStyleDefault: FunnelRatioStyle = { visible: true, reference: 'first', textColor: '#fff' };
+const ratioDefault: FunnelRatioStyle = { visible: true, reference: 'first', textColor: '#fff' };
 // fontSize 10 and padding 5: lines advance by 13 and start 5 from the edges. in the row of a vertical
 // label the name sits 8 before the value, and the row keeps the padding off the sides of the area.
 
-const deps: FunnelLabelDeps = {
-  valueFormatter: String,
-  ratioFormatter: asPercentage,
-  nodeStyles: new Map(),
-  background: { color: '#fff', fallbackColor: '#fff' },
-  locale: 'en-US',
-};
+const formatDefault: FunnelLabelInput['format'] = { value: String, ratio: asPercentage };
+const backgroundDefault: FunnelLabelInput['background'] = { color: '#fff', fallbackColor: '#fff' };
 const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0, borderRadius: 0 });
-
-const layoutStyle = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
+const layoutDefault = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
 
 const rows = (...counts: number[]) =>
   counts.map((count, i) => ({ step: String.fromCharCode(65 + i), count })) as { step: string; count: number }[];
@@ -66,22 +60,26 @@ const labels = (
     counts = [100, 40],
     data = rows(...counts),
     area,
-    layout = layoutStyle,
-    labelStyle = style,
-    ratioStyle = ratioStyleDefault,
-    labelDeps = deps,
+    layout = layoutDefault,
+    label = style,
+    ratio = ratioDefault,
+    format,
+    styles = new Map(),
+    background = backgroundDefault,
   }: {
     counts?: number[];
     data?: { step: string; count: number }[];
     area?: Partial<Dimensions>;
     layout?: FlowLayoutStyle;
-    labelStyle?: FlowLabelStyle;
-    ratioStyle?: FunnelRatioStyle;
-    labelDeps?: FunnelLabelDeps;
+    label?: FlowLabelStyle;
+    ratio?: FunnelRatioStyle;
+    format?: Partial<FunnelLabelInput['format']>;
+    styles?: FunnelLabelInput['styles'];
+    background?: FunnelLabelInput['background'];
   } = {},
 ): FlowLabels => {
   const horizontal = orientation === Horizontal;
-  const fullArea: Dimensions = {
+  const full: Dimensions = {
     left: 0,
     top: 0,
     width: horizontal ? 400 : 100,
@@ -90,183 +88,294 @@ const labels = (
   };
   const extraGap = horizontal ? 'trailing' : 'leading';
   const graph = funnelTransform({ data, ...accessors });
-  const flowLayout = layoutFunnel(graph, fullArea, { orientation, align, extraGap }, layout);
-  return funnelLabels(flowLayout, fullArea, { orientation, align }, labelDeps, labelStyle, ratioStyle, measure);
+  const placed = layoutFunnel(graph, full, { orientation, align, extraGap }, layout);
+  return funnelLabels({
+    layout: placed,
+    area: full,
+    orientation,
+    align,
+    label,
+    ratio,
+    format: { ...formatDefault, ...format },
+    styles,
+    background,
+    locale: 'en',
+    measure,
+  });
 };
 
 const textOf = ({ texts }: FlowLabels, text: string): FlowText | undefined => texts.find((t) => t.text === text);
 
 describe('funnelLabels', () => {
-  it('should place gap labels and percentages for a horizontal funnel aligned to the start', () => {
-    const result = labels(Horizontal, Start);
-
-    expect(result.texts).toMatchObject([
-      { text: 'A', x: 105, y: 5, align: 'left', fontSize: 10, font: { fontWeight: 700, textColor: '#000' } },
-      { text: '100', x: 105, y: 18, align: 'left', font: { fontWeight: 400, textColor: '#000' } },
+  it('should place gap labels and on-band ratios in a horizontal funnel', () => {
+    const start = labels(Horizontal, Start);
+    expect(start.texts).toMatchObject([
+      { text: 'A', x: 105, y: 5, align: 'left', fontSize: 10, font: { fontWeight: 600, textColor: '#000' } },
+      { text: '100', x: 105, y: 18, align: 'left', fontSize: 10, font: { fontWeight: 400, textColor: '#000' } },
       { text: 'B', x: 305, y: 5, align: 'left', fontSize: 10 },
       { text: '40', x: 305, y: 18, align: 'left' },
       // no percentage on the first depth; B's retained (0-40) and dropped (40-100) nodes are centered on its band
-      { text: '40%', x: 250, y: 5, align: 'center', fontSize: 10, font: { fontWeight: 700, textColor: '#fff' } },
+      { text: '40%', x: 250, y: 5, align: 'center', fontSize: 10, font: { fontWeight: 600, textColor: '#fff' } },
       { text: '60%', x: 250, y: 45, align: 'center', fontSize: 10 },
     ]);
+
+    const end = labels(Horizontal, End);
+    expect(textOf(end, 'A')).toMatchObject({ x: 105, y: 72 });
+    expect(textOf(end, '100')).toMatchObject({ x: 105, y: 85 });
+    expect(textOf(end, '40%')).toMatchObject({ x: 250, y: 85, align: 'center' });
+    expect(textOf(end, '60%')).toMatchObject({ x: 250, y: 45, align: 'center' });
   });
 
-  it('should pin labels and percentages to the bottom of a horizontal funnel aligned to the end', () => {
-    const result = labels(Horizontal, End);
+  it('should place one-row gap labels in a vertical funnel, prioritizing value over name', () => {
+    const start = labels(Vertical, Start);
+    expect(textOf(start, 'A')).toMatchObject({ x: 5, y: 85, align: 'left' });
+    expect(textOf(start, '100')).toMatchObject({ x: 23, y: 85, align: 'left' });
+    expect(textOf(start, 'B')).toMatchObject({ x: 5, y: 285, align: 'left' });
+    expect(textOf(start, '40')).toMatchObject({ x: 23, y: 285, align: 'left' });
 
-    expect(textOf(result, 'A')).toMatchObject({ x: 105, y: 72 });
-    expect(textOf(result, '100')).toMatchObject({ x: 105, y: 85 });
-    expect(textOf(result, '40%')).toMatchObject({ x: 250, y: 85, align: 'center' });
-    expect(textOf(result, '60%')).toMatchObject({ x: 250, y: 45, align: 'center' });
+    // end pins the row off the right edge while keeping name-then-value reading order
+    const end = labels(Vertical, End);
+    expect(textOf(end, 'A')).toMatchObject({ x: 47, y: 85, align: 'left' });
+    expect(textOf(end, '100')).toMatchObject({ x: 65, y: 85, align: 'left' });
+    expect(textOf(end, 'B')).toMatchObject({ x: 57, y: 285, align: 'left' });
+    expect(textOf(end, '40')).toMatchObject({ x: 75, y: 285, align: 'left' });
+
+    // a 90px value fills the padded row, dropping the name
+    const tight = labels(Vertical, Start, { format: { value: (value: number) => `${value} users!` } });
+    expect(textOf(tight, '40 users!')).toMatchObject({ x: 5, y: 285 });
+    expect(textOf(tight, 'B')).toBeUndefined();
   });
 
-  it('should head each depth of a vertical funnel with one row in the gap above it, padded from the left with start', () => {
-    const result = labels(Vertical, Start);
+  it('should wrap a horizontal name at word boundaries up to two lines without breaking words mid-character', () => {
+    // each 75px gap leaves 65px (6 chars) wide: wraps to at most 2 lines and trims space before the ellipsis
+    const wrapped = labels(Horizontal, Start, {
+      data: [
+        { step: 'Added cart item', count: 100 },
+        { step: 'B', count: 40 },
+      ],
+      area: { width: 300, height: 150 },
+    });
+    expect(textOf(wrapped, 'Added')).toMatchObject({ x: 80, y: 5 });
+    expect(textOf(wrapped, 'cart…')).toMatchObject({ x: 80, y: 18 });
+    expect(textOf(wrapped, '100')).toMatchObject({ x: 80, y: 31 });
 
-    expect(textOf(result, 'A')).toMatchObject({ x: 5, y: 85, align: 'left' });
-    expect(textOf(result, '100')).toMatchObject({ x: 23, y: 85, align: 'left' });
-    expect(textOf(result, 'B')).toMatchObject({ x: 5, y: 285, align: 'left' });
-    expect(textOf(result, '40')).toMatchObject({ x: 23, y: 285, align: 'left' });
+    // 8-char first word cannot fit in 65px: ellipsizes on 1 line rather than breaking mid-word
+    const single = labels(Horizontal, Start, {
+      data: [
+        { step: 'Checkout step', count: 100 },
+        { step: 'B', count: 40 },
+      ],
+      area: { width: 300, height: 150 },
+    });
+    expect(textOf(single, 'Check…')).toMatchObject({ x: 80, y: 5 });
+    expect(textOf(single, 'step')).toBeUndefined();
+    expect(textOf(single, '100')).toMatchObject({ x: 80, y: 18 });
   });
 
-  it('should pin the rows of a vertical funnel at the padding from the right edge with end, keeping their reading order', () => {
-    const result = labels(Vertical, End);
+  it('should drop gap labels when the gap is too tight while keeping ratios', () => {
+    // vertical: 10px tall gaps cannot fit the padded row
+    const shallow = labels(Vertical, Start, {
+      area: { height: 200 },
+      layout: { ...layoutDefault, depthPadding: { inner: 0.1, outer: 0 } },
+    });
+    expect(shallow.texts.map(({ text }) => text)).toEqual(['40%', '60%']);
 
-    // the row of A is 48 wide (name, 8, value) and ends 5 from the right edge of the 100px area
-    expect(textOf(result, 'A')).toMatchObject({ x: 47, y: 85, align: 'left' });
-    expect(textOf(result, '100')).toMatchObject({ x: 65, y: 85, align: 'left' });
-    expect(textOf(result, 'B')).toMatchObject({ x: 57, y: 285, align: 'left' });
-    expect(textOf(result, '40')).toMatchObject({ x: 75, y: 285, align: 'left' });
+    // horizontal: 18px padded gaps are under MIN_CHARS (20px) while 42px bands still fit ratios
+    const narrow = labels(Horizontal, Start, {
+      counts: [100, 60, 50, 40, 30, 20],
+      area: { width: 420 },
+      layout: { ...layoutDefault, depthPadding: { inner: 0.4, outer: 0 } },
+    });
+    expect(textOf(narrow, 'A')).toBeUndefined();
+    expect(textOf(narrow, '100')).toBeUndefined();
+    expect(textOf(narrow, '60%')).toBeDefined();
   });
 
-  it('should give the value of a vertical row priority over the name', () => {
-    // the 90px value fills the padded row, leaving no room for the name next to it
-    const labelDeps = { ...deps, valueFormatter: (value: number) => `${value} users!` };
-    const result = labels(Vertical, Start, { labelDeps });
-
-    expect(textOf(result, '40 users!')).toMatchObject({ x: 5, y: 285 });
-    expect(textOf(result, 'B')).toBeUndefined();
-  });
-
-  it('should show ratios relative to the previous depth with reference prev', () => {
-    const ratioStyle = { ...ratioStyleDefault, reference: 'prev' as const };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 30], ratioStyle });
-
-    // the retained bar of C keeps 75% of B, and its dropped bar holds the 25% that left
-    expect(textOf(result, '75%')).toBeDefined();
-    expect(textOf(result, '25%')).toBeDefined();
-  });
-
-  it('should adapt ratio colors to the node when inside, and to the background when outside', () => {
-    const ratioStyle = { ...ratioStyleDefault, textColor: ColorVariant.Adaptive };
-    const labelDeps = {
-      ...deps,
-      nodeStyles: new Map([
-        ['retained:1', filled('#000')],
-        ['dropped:2', filled('#000')],
-      ]),
-    };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], ratioStyle, labelDeps });
-
-    // 40% sits inside the dark retained node (light text); 2% overflows the dark dropped node onto the white background (dark text)
-    expect(textOf(result, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
-    expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
-  });
-
-  it('should use the background fallbackColor for adaptive ratios on a transparent background', () => {
-    const ratioStyle = { ...ratioStyleDefault, textColor: ColorVariant.Adaptive };
-    const labelDeps = {
-      ...deps,
-      background: { color: 'transparent', fallbackColor: '#fff' },
-      nodeStyles: new Map([['dropped:2', filled('#000')]]),
-    };
-    const result = labels(Horizontal, Start, { counts: [100, 40, 38], ratioStyle, labelDeps });
-
-    // 2% sits outside the node on a transparent background with a white fallback (dark text)
-    expect(textOf(result, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
-  });
-
-  it('should hide only the percentage of a node too short for it, with a node stacked past it', () => {
-    // the retained node of B is 5px thin, under the 17px the padded percentage needs, and its drop-off
-    // sits where the percentage would move to
-    const result = labels(Horizontal, Start, { counts: [100, 5] });
-
-    expect(textOf(result, '5%')).toBeUndefined();
-    expect(textOf(result, '95%')).toBeDefined();
-  });
-
-  it('should hide every percentage once one is wider than its band', () => {
-    // three steps on 180px make 30px bands, under the 34px the padded 40% needs; the 4% would fit, but not alone
-    const result = labels(Horizontal, Start, { counts: [100, 40, 36], area: { width: 180 } });
-
-    expect(result.texts.filter(({ text }) => text.endsWith('%'))).toEqual([]);
-  });
-
-  it('should move a drop-off that does not fit its node just past its outer edge', () => {
-    // the dropped node of C spans 38-40 of the value axis: 2px cannot hold the percentage, so it goes 2 past it
+  it('should overflow short drop-off ratios past their node and hide ratios that cannot fit', () => {
+    // C's 2px drop-off cannot hold "2%", so it moves 2px past the node's outer edge
     const horizontal = labels(Horizontal, Start, { counts: [100, 40, 38], area: { width: 600 } });
     expect(textOf(horizontal, '2%')).toMatchObject({ x: 450, y: 42, align: 'center', fontSize: 10 });
 
     const vertical = labels(Vertical, Start, { counts: [100, 40, 38], area: { height: 600 } });
     expect(textOf(vertical, '2%')).toMatchObject({ x: 42, y: 545, align: 'left', fontSize: 10 });
+
+    // retained node too short with a drop-off stacked past it -> hidden
+    const shortRetained = labels(Horizontal, Start, { counts: [100, 5] });
+    expect(textOf(shortRetained, '5%')).toBeUndefined();
+    expect(textOf(shortRetained, '95%')).toBeDefined();
+
+    // drop-off too short and flush with the area edge -> hidden
+    const edgeDropOff = labels(Horizontal, Start, { counts: [100, 95] });
+    expect(textOf(edgeDropOff, '5%')).toBeUndefined();
+    expect(textOf(edgeDropOff, '95%')).toBeDefined();
   });
 
-  it('should hide only a drop-off that fits neither inside nor past its node', () => {
-    // the dropped node of B spans 95-100, flush with the far edge: no room inside it, none under it
-    const result = labels(Horizontal, Start, { counts: [100, 95] });
+  it('should format ratios by reference, suppress zero values, and respect ratio visibility', () => {
+    const prev = labels(Horizontal, Start, {
+      counts: [100, 40, 30],
+      ratio: { ...ratioDefault, reference: 'prev' },
+    });
+    expect(textOf(prev, '75%')).toBeDefined();
+    expect(textOf(prev, '25%')).toBeDefined();
 
-    expect(textOf(result, '5%')).toBeUndefined();
-    expect(textOf(result, '95%')).toBeDefined();
+    const formatted = labels(Horizontal, Start, {
+      counts: [10000, 5000, 4960, 4956],
+      area: { width: 1200 },
+      format: { ratio: (value: number) => `${(value * 100).toFixed(1)}%` },
+    });
+    expect(textOf(formatted, '50.0%')).toBeDefined();
+    expect(textOf(formatted, '0.4%')).toBeDefined();
+    expect(textOf(formatted, '0.0%')).toBeUndefined();
+
+    // no ratios when reference is 0 or ratio is hidden
+    expect(labels(Horizontal, Start, { counts: [0, 5] }).texts.map(({ text }) => text)).toEqual(['A', '0', 'B', '5']);
+    expect(
+      labels(Horizontal, Start, { ratio: { ...ratioDefault, visible: false } }).texts.map(({ text }) => text),
+    ).toEqual(['A', '100', 'B', '40']);
   });
 
-  it('should wrap a long horizontal name and truncate it to keep room for the value', () => {
-    const result = labels(Horizontal, Start, {
-      data: [
-        { step: 'ABCDEFGHIJKLMNOPQR', count: 100 },
-        { step: 'B', count: 40 },
-      ],
-      area: { width: 300, height: 50 },
+  it('should adapt ratio colors to the node when inside and to the background when outside', () => {
+    const ratio = { ...ratioDefault, textColor: ColorVariant.Adaptive };
+    const styles = new Map([
+      ['retained:1', filled('#000')],
+      ['dropped:2', filled('#000')],
+    ]);
+
+    const opaque = labels(Horizontal, Start, { counts: [100, 40, 38], ratio, styles });
+    expect(textOf(opaque, '40%')!.font.textColor).toBe('rgba(255, 255, 255, 1)');
+    expect(textOf(opaque, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
+
+    const transparent = labels(Horizontal, Start, {
+      counts: [100, 40, 38],
+      ratio,
+      styles,
+      background: { color: 'transparent', fallbackColor: '#fff' },
+    });
+    expect(textOf(transparent, '2%')!.font.textColor).toBe('rgba(0, 0, 0, 1)');
+  });
+
+  describe('off-band ratio fallback', () => {
+    // 20px bands are under the 34px that 3-char horizontal ratios need; 10px bands are under 14px for vertical
+    const narrow = { ...layoutDefault, depthBandwidth: 20 };
+    const thin = { ...layoutDefault, depthBandwidth: 10 };
+
+    it('should move only the ratios that do not fit their band', () => {
+      // 40px bands fit "50%" and "45%" (34px), but not "5.00%" (54px)
+      const result = labels(Horizontal, Start, {
+        counts: [100, 50, 5],
+        area: { width: 600 },
+        layout: { ...layoutDefault, depthBandwidth: 40 },
+        format: { ratio: (value: number) => (value === 0.05 ? '5.00%' : asPercentage(value)) },
+      });
+      expect(textOf(result, '5.00%')).toBeUndefined();
+      expect(textOf(result, '5 (5.00%)')).toBeDefined();
+      expect(textOf(result, '45%')).toMatchObject({ align: 'center' });
+      expect(result.texts.filter(({ text }) => text === '50%')).toHaveLength(2);
+      expect(textOf(result, '50 (50%)')).toBeUndefined();
     });
 
-    // each 75px gap leaves 65px (6 chars) wide and 40px tall: two name lines above the value
-    expect(textOf(result, 'ABCDEF')).toMatchObject({ x: 80, y: 5 });
-    expect(textOf(result, 'GHIJK…')).toMatchObject({ x: 80, y: 18 });
-    expect(textOf(result, '100')).toMatchObject({ x: 80, y: 31 });
-  });
+    it('should show ratios in horizontal gaps, wrapping below the value when inline does not fit', () => {
+      // offset area and distinct paddings: the origin and stack inset apply once
+      const start = labels(Horizontal, Start, {
+        counts: [100, 50],
+        area: { left: 17, top: 23, width: 300, height: 100 },
+        label: { ...style, padding: { step: 5, stack: 9 } },
+        layout: narrow,
+      });
+      expect(textOf(start, '50%')).toBeUndefined();
+      expect(textOf(start, 'B')).toMatchObject({ x: 192, y: 32 });
+      expect(start.texts.filter(({ text }) => text === '50 (50%)')).toMatchObject([
+        { x: 192, y: 45, align: 'left', fontSize: 10, font: { fontWeight: 400, textColor: '#000' } },
+        { x: 192, y: 82, align: 'left', fontSize: 10, font: { fontWeight: 400, textColor: '#000' } },
+      ]);
+      expect(start.lines).toEqual([]);
 
-  it('should drop the gap label of a depth whose gap is too shallow, but keep the percentage, in a vertical funnel', () => {
-    const result = labels(Vertical, Start, {
-      area: { height: 200 },
-      layout: { ...layoutStyle, depthPadding: { inner: 0.1, outer: 0 } },
+      // 60px gaps cannot fit "50 (50%)" (80px) inline
+      const wrapped = labels(Horizontal, Start, {
+        counts: [100, 50],
+        area: { width: 180, height: 100 },
+        layout: narrow,
+      });
+      expect(wrapped.texts.filter(({ text }) => text === '50')).toMatchObject([
+        { x: 115, y: 18 },
+        { x: 115, y: 55 },
+      ]);
+      expect(wrapped.texts.filter(({ text }) => text === '(50%)')).toMatchObject([
+        { x: 115, y: 31 },
+        { x: 115, y: 68 },
+      ]);
+      expect(wrapped.lines).toEqual([]);
     });
 
-    // the gaps are 10px tall and the padded row needs 20: only the in-node percentages survive
-    expect(result.texts.map(({ text }) => text)).toEqual(['40%', '60%']);
-  });
+    it('should separate overlapping horizontal drop-offs and trim or omit when height is tight', () => {
+      const end = labels(Horizontal, End, { counts: [100, 15], area: { width: 300, height: 100 }, layout: narrow });
+      expect(textOf(end, '15 (15%)')).toMatchObject({ x: 175, y: 85 });
+      expect(textOf(end, '85 (85%)')).toMatchObject({ x: 175, y: 53 });
+      expect(end.lines).toEqual([{ x1: 175, y1: 67.5, x2: 255, y2: 67.5 }]);
 
-  it('should not attempt a label in a gap narrower than a few characters, but keep the percentages', () => {
-    // six depths on 500px make 31.67px wide gaps, under the 40px (four font sizes) a readable label needs
-    const result = labels(Horizontal, Start, { counts: [100, 60, 50, 40, 30, 20], area: { width: 500 } });
+      // height 55 fits 1 name line + value + separator + drop-off
+      const trimmed = labels(Horizontal, Start, {
+        data: [
+          { step: 'A', count: 100 },
+          { step: 'Entered shipping address', count: 15 },
+        ],
+        area: { width: 300, height: 55 },
+        layout: narrow,
+      });
+      expect(textOf(trimmed, 'Entered shi…')).toMatchObject({ x: 175, y: 5 });
+      expect(textOf(trimmed, '85 (85%)')).toMatchObject({ x: 175, y: 37 });
+      expect(trimmed.lines).toHaveLength(1);
 
-    expect(textOf(result, 'A')).toBeUndefined();
-    expect(textOf(result, '100')).toBeUndefined();
-    expect(textOf(result, '60%')).toBeDefined();
-  });
+      // height 40 fits name + value only, omitting the drop-off
+      const tight = labels(Horizontal, Start, { counts: [100, 15], area: { width: 300, height: 40 }, layout: narrow });
+      expect(textOf(tight, '15 (15%)')).toBeDefined();
+      expect(textOf(tight, '85 (85%)')).toBeUndefined();
+      expect(tight.lines).toEqual([]);
+    });
 
-  it('should not compare against a reference of 0', () => {
-    const result = labels(Horizontal, Start, { counts: [0, 5] });
+    it('should show ratios in vertical gaps and separate overlapping drop-offs', () => {
+      const start = labels(Vertical, Start, { counts: [100, 60], area: { width: 300, height: 120 }, layout: thin });
+      const row = textOf(start, '60 (60%)')!;
+      expect(textOf(start, '60%')).toBeUndefined();
+      expect(row).toMatchObject({ x: 23, align: 'left', fontSize: 10 });
+      expect(textOf(start, '40 (40%)')).toMatchObject({ x: 180, y: row.y });
+      expect(start.lines).toEqual([]);
 
-    expect(result.texts.map(({ text }) => text)).toEqual(['A', '0', 'B', '5']);
-  });
+      // overlapping drop-offs get a vertical separator
+      const sepEnd = labels(Vertical, End, { counts: [100, 20], area: { width: 300, height: 120 }, layout: thin });
+      const drop = textOf(sepEnd, '80 (80%)')!;
+      expect(drop).toMatchObject({ x: 104 });
+      expect(textOf(sepEnd, 'B')).toMatchObject({ x: 197, y: drop.y });
+      expect(sepEnd.lines).toEqual([{ x1: 190.5, y1: drop.y, x2: 190.5, y2: drop.y + 10 }]);
+    });
 
-  it('should format node ratios with ratioFormatter and hide values that format as zero', () => {
-    const ratioFormatter = (ratio: number) => `${(ratio * 100).toFixed(1)}%`;
-    const labelDeps = { ...deps, ratioFormatter };
-    // C drops 0.4% (formats to "0.4%", overflows below y=50); D drops 0.04% (formats to "0.0%", hidden)
-    const result = labels(Horizontal, Start, { counts: [10000, 5000, 4960, 4956], area: { width: 1200 }, labelDeps });
+    it('should ellipsize a vertical step name for a separated drop-off, or omit the drop-off if the name would vanish', () => {
+      const fitted = labels(Vertical, Start, {
+        data: [
+          { step: 'A', count: 100 },
+          { step: 'Very long step name', count: 20 },
+        ],
+        area: { width: 250, height: 120 },
+        layout: thin,
+      });
+      const name = textOf(fitted, 'Very…')!;
+      expect(name).toMatchObject({ x: 5 });
+      expect(textOf(fitted, '20 (20%)')).toMatchObject({ x: 63, y: name.y });
+      expect(textOf(fitted, '80 (80%)')).toMatchObject({ x: 156, y: name.y });
+      expect(fitted.lines).toHaveLength(1);
 
-    expect(textOf(result, '50.0%')).toBeDefined();
-    expect(textOf(result, '0.4%')).toBeDefined();
-    expect(textOf(result, '0.0%')).toBeUndefined();
+      const tight = labels(Vertical, Start, {
+        data: [
+          { step: 'A', count: 100 },
+          { step: 'Checkout', count: 20 },
+        ],
+        area: { width: 190, height: 120 },
+        layout: thin,
+      });
+      expect(textOf(tight, 'Checkout')).toBeDefined();
+      expect(textOf(tight, '20 (20%)')).toBeDefined();
+      expect(textOf(tight, '80 (80%)')).toBeUndefined();
+      expect(tight.lines).toEqual([]);
+    });
   });
 });

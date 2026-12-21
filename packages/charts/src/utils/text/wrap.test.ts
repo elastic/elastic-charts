@@ -94,4 +94,60 @@ describe('wrapText', () => {
     expect(lines.at(-1)).toBe('c…op');
     expect(lines.join('')).toBe('abc…op');
   });
+
+  describe('breakWord: false', () => {
+    it('wraps at word boundaries and trims trailing whitespace before the ellipsis', () => {
+      const lines = wrapText(
+        'Added cart item',
+        font,
+        fontSize,
+        6,
+        2,
+        monospaceMeasure,
+        'en',
+        'word',
+        'end',
+        undefined,
+        false,
+      );
+      expect([...lines]).toEqual(['Added', 'cart…']);
+      expect(lines.meta.truncated).toBe(true);
+    });
+
+    it('ellipsizes an overflowing word on its line instead of splitting it mid-word', () => {
+      const lines = wrapText(
+        'Checkout step',
+        font,
+        fontSize,
+        6,
+        2,
+        monospaceMeasure,
+        'en',
+        'word',
+        'end',
+        undefined,
+        false,
+      );
+      expect([...lines]).toEqual(['Check…']);
+      expect(lines.meta.truncated).toBe(true);
+    });
+
+    it('marks lines as not truncated when all words fit across lines', () => {
+      const lines = wrapText(
+        'Hello world',
+        font,
+        fontSize,
+        6,
+        2,
+        monospaceMeasure,
+        'en',
+        'word',
+        'end',
+        undefined,
+        false,
+      );
+      expect([...lines]).toEqual(['Hello', 'world']);
+      expect(lines.meta.truncated).toBe(false);
+    });
+  });
 });

@@ -16,6 +16,7 @@ import { Chart, Funnel, FunnelAlign, FunnelStatus, Settings } from '@elastic/cha
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
+import { useIsInterFontReady, withInterFontFamily } from '../utils/inter_font';
 import { customKnobs } from '../utils/knobs';
 
 const data = [
@@ -29,6 +30,7 @@ const sequential = euiPaletteCool(data.length).reverse();
 
 export const Example: ChartsStory = (_, { title, description }) => {
   const baseTheme = useBaseTheme();
+  const isInterReady = useIsInterFontReady();
   const { vizColors } = baseTheme.colors;
 
   const rotation = customKnobs.numberSelect<Rotation>(
@@ -63,6 +65,8 @@ export const Example: ChartsStory = (_, { title, description }) => {
     'Theme',
   );
 
+  if (!isInterReady) return <></>;
+
   return (
     <Chart title={title} description={description}>
       <Settings
@@ -76,7 +80,11 @@ export const Example: ChartsStory = (_, { title, description }) => {
             linkGap,
             node: { borderRadius: rounded ? node.borderRadius : 0 },
             link: { opacity: linkOpacity, borderRadius: rounded ? link.borderRadius : 0 },
-            label: { visible: labelVisible, fontSize: labelFontSize },
+            label: {
+              visible: labelVisible,
+              fontSize: labelFontSize,
+              fontFamily: withInterFontFamily(label.fontFamily),
+            },
             funnel: { ratio: { visible: ratioVisible, reference: ratioReference } },
           },
         }}

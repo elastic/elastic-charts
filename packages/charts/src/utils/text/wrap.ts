@@ -6,10 +6,12 @@
  * Side Public License, v 1.
  */
 
-import { fitText, type Font, type TruncateConfig } from '../../common/text_utils';
+import { ELLIPSIS, fitText, type Font, type TruncateConfig } from '../../common/text_utils';
 import { monotonicHillClimb } from '../../solvers/monotonic_hill_climb';
 import type { TextMeasure } from '../bbox/canvas_text_bbox_calculator';
 import type { Truncate } from '../themes/theme';
+
+const TRAILING_ELLIPSIS = new RegExp(`\\s+${ELLIPSIS}$`);
 
 /** @internal */
 export interface WrapTextLines extends Array<string> {
@@ -32,24 +34,43 @@ export function wrapText(
   granularity: Granularity = 'word',
   truncate: Truncate | false = 'end',
   truncateConfig?: TruncateConfig,
+  breakWord = true,
 ): WrapTextLines {
   if (maxLines <= 0) return Object.assign([], { meta: { truncated: false } });
 
   const cleanedText = text.replaceAll('\n', ' ').replaceAll(/ +(?= )/g, '');
-  const lines = wrapTextLines(cleanedText, font, fontSize, maxLineWidth, measure, locale, granularity);
+  const lines = wrapTextLines(cleanedText, font, fontSize, maxLineWidth, measure, locale, granularity, breakWord);
+  const overflows =
+    lines.length > maxLines ||
+    (!breakWord && lines.some((line) => measure(line.trimEnd(), font, fontSize).width > maxLineWidth));
 
-  if (lines.length <= maxLines) return Object.assign(lines, { meta: { truncated: false } });
+  if (!overflows) {
+    const clean = breakWord ? lines : lines.map((line) => line.trim()).filter(Boolean);
+    return Object.assign(clean, { meta: { truncated: false } });
+  }
+
+  const visibleLines = Math.min(lines.length, maxLines);
 
   if (!truncate) {
-    const head = lines.slice(0, Math.max(0, maxLines - 1));
-    const overflow = lines.slice(Math.max(0, maxLines - 1)).join('');
+    const head = lines.slice(0, Math.max(0, visibleLines - 1));
+    const overflow = lines.slice(Math.max(0, visibleLines - 1)).join('');
     return Object.assign([...head, overflow], { meta: { truncated: false } });
   }
 
   // 'end' and 'start' truncate at a line edge, so we keep the wrapped lines on the visible
   // side intact and only fit the one that shares its line with the ellipsis.
   if (truncate === 'end' || truncate === 'start') {
-    return truncateLinesAtEdge(lines, maxLines, font, fontSize, maxLineWidth, measure, truncate, truncateConfig);
+    return truncateLinesAtEdge(
+      lines,
+      visibleLines,
+      font,
+      fontSize,
+      maxLineWidth,
+      measure,
+      truncate,
+      truncateConfig,
+      breakWord,
+    );
   }
 
   // find the width of the text that will fit within the maxLineWidth * maxLines budget
@@ -105,14 +126,17 @@ function truncateLinesAtEdge(
   measure: TextMeasure,
   edge: 'start' | 'end',
   truncateConfig?: TruncateConfig,
+  breakWord = true,
 ): WrapTextLines {
   const overflow =
     edge === 'end' ? lines.slice(maxLines - 1).join('') : lines.slice(0, lines.length - maxLines + 1).join('');
-  const { text: truncatedLine } = fitText(measure, overflow, maxLineWidth, fontSize, font, edge, truncateConfig);
-  const result =
+  const { text } = fitText(measure, overflow, maxLineWidth, fontSize, font, edge, truncateConfig);
+  const truncatedLine = !breakWord && edge === 'end' ? text.replace(TRAILING_ELLIPSIS, ELLIPSIS) : text;
+  const kept =
     edge === 'end'
       ? [...lines.slice(0, maxLines - 1), truncatedLine]
       : [truncatedLine, ...lines.slice(lines.length - maxLines + 1)];
+  const result = breakWord ? kept : kept.map((line) => line.trim()).filter(Boolean);
   return Object.assign(result, { meta: { truncated: truncatedLine !== overflow } });
 }
 
@@ -152,6 +176,7 @@ function wrapTextLines(
   measure: TextMeasure,
   locale: string,
   granularity: Granularity,
+  breakWord = true,
 ): string[] {
   const lines: string[] = [];
 
@@ -165,6 +190,10 @@ function wrapTextLines(
   for (const segment of segments) {
     // the word is longer then the available space and is not a space
     if (currentLineWidth + segment.width > maxLineWidth && segment.segment.trimStart().length > 0) {
+      if (!breakWord && segment.width > maxLineWidth) {
+        lines.push(cleanedText.slice(segment.index));
+        break;
+      }
       // TODO call breakLongTextIntoLines with the remaining lines
       const multilineText = breakLongTextIntoLines(segment.segment, font, fontSize, maxLineWidth, Infinity, measure);
       // required to break the loop when a word can't fit into the next line. In this case, we don't want to skip that

@@ -73,7 +73,7 @@ Steps always read in order, so `180` and `-90` draw like `0` and `90`. `align` c
 
 - Each step is labeled in the gap next to it: after it when the flow is horizontal, before it when vertical.
 - A label has a name and a formatted value, stacked when horizontal and on one line when vertical.
-- From the second step on, nodes show their formatted ratio, inside the node when it fits.
+- From the second step on, nodes show their formatted ratio, inside the node when it fits. A ratio that no longer fits its band moves into the gap alongside its absolute value; the others stay on their nodes.
 - Text never rotates. It wraps, truncates with an ellipsis, or is left out when it can't fit.
 
 ## Styles

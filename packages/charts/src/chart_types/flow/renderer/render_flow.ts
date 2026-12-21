@@ -12,11 +12,14 @@ import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
 import type { Paint, Painter } from '../../../renderers/painter';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
+import { LIGHT_BORDER_COLORS } from '../../../utils/themes/base_colors';
 import { styleOf } from '../state/selectors/get_node_styles';
 import type { FlowLinkStyle, FlowNodeStyle } from '../theme';
 import type { FlowChartLayout, FlowLabels } from '../types';
 
 const EMPTY_DEPTH_LINE_WIDTH = 2;
+const SEPARATOR_LINE_WIDTH = 1;
+const SEPARATOR_LINE_COLOR = LIGHT_BORDER_COLORS.borderBasePlain;
 
 const linkPaint = (paint: FlowLinkStyle['fill'], gradient: Paint): Paint =>
   paint === ColorVariant.Series ? gradient : paint;
@@ -103,6 +106,16 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
       }
     }
     // labels go on top
+    if (labels.lines.length > 0) {
+      painter.strokeStyle = SEPARATOR_LINE_COLOR;
+      painter.lineWidth = SEPARATOR_LINE_WIDTH;
+      for (const { x1, y1, x2, y2 } of labels.lines) {
+        painter.beginPath();
+        painter.moveTo(x1, y1);
+        painter.lineTo(x2, y2);
+        painter.stroke();
+      }
+    }
     for (const { text, x, y, align, font, fontSize } of labels.texts) {
       renderText(painter, { x, y }, text, { ...font, fontSize, align, baseline: 'top' });
     }

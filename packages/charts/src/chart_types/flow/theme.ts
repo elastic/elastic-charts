@@ -75,7 +75,7 @@ export interface FunnelStyle {
 }
 
 /**
- * How the labels of a flow chart are drawn. The base font is the one of the name, bold by default;
+ * How the labels of a flow chart are drawn. The base font is the one of the name, semibold by default;
  * the value merges `valueFont` over it. Where a label sits is for each chart kind to say.
  * @alpha
  */
@@ -152,7 +152,7 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
       fontFamily: DEFAULT_FONT_FAMILY,
       fontStyle: 'normal',
       fontVariant: 'normal',
-      fontWeight: 700,
+      fontWeight: 600,
       textColor: colors.textColor,
       padding: { step: 8, stack: 8 },
       valueFont: { fontWeight: 400 },
@@ -172,7 +172,7 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
 export const LIGHT_THEME_FLOW_STYLE: FlowStyle = createFlowStyle({
   fill: BOREALIS_LIGHT_DEFAULT_VIS_COLOR,
   stroke: LIGHT_BACKGROUND_COLORS.backgroundBasePlain,
-  textColor: LIGHT_TEXT_COLORS.textParagraph,
+  textColor: LIGHT_TEXT_COLORS.textHeading,
   droppedFill: LIGHT_BACKGROUND_COLORS.backgroundBaseDisabled,
 });
 
@@ -180,6 +180,6 @@ export const LIGHT_THEME_FLOW_STYLE: FlowStyle = createFlowStyle({
 export const DARK_THEME_FLOW_STYLE: FlowStyle = createFlowStyle({
   fill: BOREALIS_DARK_DEFAULT_VIS_COLOR,
   stroke: DARK_BACKGROUND_COLORS.backgroundBasePlain,
-  textColor: DARK_TEXT_COLORS.textParagraph,
+  textColor: DARK_TEXT_COLORS.textHeading,
   droppedFill: DARK_BACKGROUND_COLORS.backgroundBaseDisabled,
 });

@@ -9,6 +9,7 @@
 import type { FlowStyle } from './theme';
 import type { Rectangle } from '../../common/geometry';
 import type { Font } from '../../common/text_utils';
+import type { Line } from '../../geoms/types';
 import type { Datum, LayoutDirection } from '../../utils/common';
 import type { Dimensions } from '../../utils/dimensions';
 import type { Point } from '../../utils/point';
@@ -111,4 +112,5 @@ export interface FlowText {
  */
 export interface FlowLabels {
   texts: FlowText[];
+  lines: Line[];
 }

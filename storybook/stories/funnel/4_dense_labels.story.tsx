@@ -14,6 +14,7 @@ import { Chart, Funnel, Settings } from '@elastic/charts';
 
 import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
+import { useIsInterFontReady, withInterFontFamily } from '../utils/inter_font';
 import { customKnobs } from '../utils/knobs';
 
 const STEPS = [
@@ -34,6 +35,8 @@ const STEPS = [
 const DEFAULT_STEPS = 7;
 
 export const Example: ChartsStory = (_, { title, description }) => {
+  const baseTheme = useBaseTheme();
+  const isInterReady = useIsInterFontReady();
   const rotation = customKnobs.numberSelect<Rotation>(
     'rotation',
     { '0 deg (horizontal)': 0, '90 deg (vertical)': 90 },
@@ -42,9 +45,15 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const stepCount = number('steps', DEFAULT_STEPS, { range: true, min: 1, max: STEPS.length, step: 1 });
   const data = STEPS.slice(0, stepCount).map((step, i) => ({ step, count: Math.round(182340 * 0.62 ** i) }));
 
+  if (!isInterReady) return <></>;
+
   return (
     <Chart title={title} description={description}>
-      <Settings baseTheme={useBaseTheme()} rotation={rotation} />
+      <Settings
+        baseTheme={baseTheme}
+        rotation={rotation}
+        theme={{ flow: { label: { fontFamily: withInterFontFamily(baseTheme.flow.label.fontFamily) } } }}
+      />
       <Funnel
         id="funnel"
         data={data}
