@@ -146,7 +146,7 @@ export class Chart extends React.Component<ChartProps, ChartState> {
 
   componentDidMount() {
     if (this.chartContainerRef.current) {
-      const zIndex = getElementZIndex(this.chartContainerRef.current, document.body);
+      const zIndex = getElementZIndex(this.chartContainerRef.current);
       this.chartStore.dispatch(onComputedZIndex(zIndex));
     }
   }

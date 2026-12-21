@@ -96,8 +96,12 @@ const TooltipPortalComponent = ({
   }, [(anchor as PortalAnchorRef)?.current ?? (anchor as PositionedPortalAnchorRef)?.appendRef?.current]);
 
   const portalNode = useMemo(() => {
-    return getOrCreateNode(`echTooltipPortal${scope}__${chartId}`, 'echTooltipPortal__invisible', undefined, zIndex);
-  }, [chartId, scope, zIndex]);
+    return getOrCreateNode(`echTooltipPortal${scope}__${chartId}`, 'echTooltipPortal__invisible');
+  }, [chartId, scope]);
+
+  useLayoutEffect(() => {
+    portalNode.style.zIndex = `${zIndex}`;
+  }, [portalNode, zIndex]);
 
   /**
    * This must not be removed from DOM throughout life of this component.
