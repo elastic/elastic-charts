@@ -15,6 +15,8 @@ import { Tooltip } from './tooltip';
 import { computeChartDimensionsSelector } from '../../chart_types/heatmap/state/selectors/compute_chart_dimensions';
 import { MockGlobalSpec, MockSeriesSpec } from '../../mocks/specs/specs';
 import { MockStore } from '../../mocks/store/store';
+import * as measure from '../../renderers/measure';
+import { createTableMeasureContext } from '../../renderers/table_measure';
 import { onPointerMove } from '../../state/actions/mouse';
 import { pinTooltip } from '../../state/actions/tooltip';
 import type { GlobalChartState } from '../../state/chart_state';
@@ -36,7 +38,7 @@ jest.mock('@popperjs/core', () => {
 
 const ACTION_PROMPT = 'Right-click to show actions';
 const WIDE_X = 'weekday-bucket-with-a-very-long-name';
-const NARROW_Y = 'A';
+const NARROW_Y = 'Category A';
 
 describe('heatmap tooltip hover sizing', () => {
   let store: Store<GlobalChartState>;
@@ -58,6 +60,8 @@ describe('heatmap tooltip hover sizing', () => {
   };
 
   beforeEach(() => {
+    jest.spyOn(measure, 'getMeasureContext').mockReturnValue(createTableMeasureContext());
+
     const originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
     getBoundingClientRect = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement,
@@ -76,7 +80,8 @@ describe('heatmap tooltip hover sizing', () => {
             heatmap: {
               yAxisLabel: {
                 visible: true,
-                width: 80,
+                width: 45,
+                padding: { left: 5, right: 5 },
               },
             },
           },
@@ -111,7 +116,7 @@ describe('heatmap tooltip hover sizing', () => {
   });
 
   afterEach(() => {
-    getBoundingClientRect.mockRestore();
+    jest.restoreAllMocks();
     document.querySelectorAll('.echTooltipPortal, .echAnchorMainTooltip__heatmap-tooltip').forEach((node) => {
       node.remove();
     });
@@ -179,6 +184,7 @@ describe('heatmap tooltip hover sizing', () => {
     expect(isPinnableTooltip(store.getState())).toBe(true);
 
     hover(axis);
+    expect(screen.getByTestId('echTooltip')).toHaveTextContent(NARROW_Y);
     expect(isPinnableTooltip(store.getState())).toBe(false);
   });
 });

@@ -10,3 +10,6 @@ import { createAction } from '@reduxjs/toolkit';
 
 /** @internal */
 export const onChartRendered = createAction('CHART_RENDERED');
+
+/** @internal */
+export const onChartFontsLoaded = createAction('CHART_FONTS_LOADED');
