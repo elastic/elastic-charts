@@ -54,11 +54,11 @@ const Component = (props: Props) => {
     layout,
     nodeStyles,
     labels,
-    linkStyle,
+    theme,
   } = props;
   const paint = useCallback(
-    (painter: Painter) => renderFlow(painter, { layout, nodeStyles, labels, linkStyle }),
-    [layout, nodeStyles, labels, linkStyle],
+    (painter: Painter) => renderFlow(painter, { layout, nodeStyles, labels, theme }),
+    [layout, nodeStyles, labels, theme],
   );
   const onRendered = useCallback(() => dispatch(onChartRendered()), [dispatch]);
 
@@ -84,20 +84,17 @@ const Component = (props: Props) => {
 };
 Component.displayName = 'Flow';
 
-const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => {
-  const theme = getChartThemeSelector(state);
-  return {
-    chartId: state.chartId,
-    renderer: getRendererSelector(state),
-    chartContainerDimensions: state.parentDimensions,
-    a11ySettings: getA11ySettingsSelector(state),
-    devicePixelRatio: getDevicePixelRatioSelector(state),
-    layout: getLayout(state),
-    nodeStyles: getNodeStyles(state),
-    labels: getLabels(state),
-    linkStyle: theme.flow.link,
-  };
-};
+const mapStateToProps = (state: GlobalChartState): ReactiveChartStateProps => ({
+  chartId: state.chartId,
+  renderer: getRendererSelector(state),
+  chartContainerDimensions: state.parentDimensions,
+  a11ySettings: getA11ySettingsSelector(state),
+  devicePixelRatio: getDevicePixelRatioSelector(state),
+  layout: getLayout(state),
+  nodeStyles: getNodeStyles(state),
+  labels: getLabels(state),
+  theme: getChartThemeSelector(state),
+});
 
 /** @internal */
 export const Flow = connect(mapStateToProps)(Component);

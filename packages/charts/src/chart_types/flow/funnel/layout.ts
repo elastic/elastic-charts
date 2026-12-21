@@ -36,20 +36,6 @@ export interface FunnelLayoutOptions {
  * The flow runs along the depth axis, and values are measured along the value axis.
  * A horizontal funnel flows left to right, and its value axis runs from the bottom of the area to the top.
  * A vertical funnel flows top to bottom, and its value axis runs from the left of the area to the right.
- *
- * - A band scale divides the depth axis into equal steps, one per depth. `style.depthPadding` is the empty
- *   part of the axis, and the nodes of a depth take the rest of its step.
- * - One value scale is shared by all depths, sized so that the depth that needs the most room, its gaps included,
- *   fills the value axis.
- * - `align` names the screen edge the straight side sits on: `start` is the top of a horizontal funnel
- *   and the left of a vertical one. The nodes of a depth stack away from it, in the order the graph lists them.
- * - `extraGap` reserves one more inner gap, before the first depth or after the last, sized like the others.
- * - `style.depthBandwidth` fixes the band of a depth in pixels; the gaps absorb the rest of the area, and
- *   `depthPadding.inner` is ignored.
- * - `style.nodeGap` keeps the nodes of a depth apart. It takes room from the value axis, never from a node,
- *   so every node stays proportional to its value.
- * - A link joins the facing sides of its two nodes, inset along the depth axis by `style.linkGap`,
- *   and spans the full extent of each.
  * @internal
  */
 export function layoutFunnel<N extends FlowNode>(

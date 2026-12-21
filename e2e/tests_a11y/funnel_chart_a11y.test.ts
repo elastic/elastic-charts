@@ -15,12 +15,12 @@ test.describe('Funnel Chart Accessibility', () => {
     await common.testA11ySummary(page)(
       'http://localhost:9001/?path=/story/funnel-alpha--basic',
       'Chart type:Funnel chart The table represents the funnel of 5 steps' +
-        'StepRetained (% of first step)Dropped (% of first step)' +
-        'Visited2,500 (100%)' +
-        'Viewed product1,600 (64%)900 (36%)' +
-        'Added to cart630 (25%)970 (39%)' +
-        'Checkout351 (14%)279 (11%)' +
-        'Paid290 (12%)61 (2%)',
+        'StepRetainedRetained (Step %)Retained (Overall %)DroppedDropped (Step %)Dropped (Overall %)' +
+        'Visited2,500' +
+        'Viewed product1,60064%64%90036%36%' +
+        'Added to cart63039%25%97061%39%' +
+        'Checkout35156%14%27944%11%' +
+        'Paid29083%12%6117%2%',
     );
   });
 });

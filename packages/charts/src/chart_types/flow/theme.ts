@@ -19,6 +19,7 @@ import {
   LIGHT_TEXT_COLORS,
 } from '../../utils/themes/base_colors';
 import { BOREALIS_DARK_DEFAULT_VIS_COLOR, BOREALIS_LIGHT_DEFAULT_VIS_COLOR } from '../../utils/themes/borealis_colors';
+import type { Truncate } from '../../utils/themes/theme';
 
 /**
  * How a node of a flow chart is painted.
@@ -87,6 +88,10 @@ export interface FlowLabelStyle extends Font {
    * and across it, off the edges of the chart (`stack`). A single value applies to both.
    */
   padding: Pixels | { step: Pixels; stack: Pixels };
+  /** Max number of lines a horizontal step name can wrap across. Set to `1` to disable wrapping */
+  wrapLines: number;
+  /** Where a step name is truncated when it exceeds the available space */
+  truncate: Truncate;
   /** What the value line changes about the base font */
   valueFont: PartialFont;
 }
@@ -155,6 +160,8 @@ function createFlowStyle(colors: { fill: Color; stroke: Color; textColor: Color;
       fontWeight: 600,
       textColor: colors.textColor,
       padding: { step: 8, stack: 8 },
+      wrapLines: 2,
+      truncate: 'end',
       valueFont: { fontWeight: 400 },
     },
     funnel: {

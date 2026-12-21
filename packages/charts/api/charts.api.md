@@ -1351,9 +1351,11 @@ export interface FlowLabelStyle extends Font {
         step: Pixels;
         stack: Pixels;
     };
+    truncate: Truncate;
     valueFont: PartialFont;
     // (undocumented)
     visible: boolean;
+    wrapLines: number;
 }
 
 // @alpha

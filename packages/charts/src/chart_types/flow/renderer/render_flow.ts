@@ -12,14 +12,13 @@ import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
 import type { Paint, Painter } from '../../../renderers/painter';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
-import { LIGHT_BORDER_COLORS } from '../../../utils/themes/base_colors';
+import type { Theme } from '../../../utils/themes/theme';
 import { styleOf } from '../state/selectors/get_node_styles';
 import type { FlowLinkStyle, FlowNodeStyle } from '../theme';
 import type { FlowChartLayout, FlowLabels } from '../types';
 
 const EMPTY_DEPTH_LINE_WIDTH = 2;
 const SEPARATOR_LINE_WIDTH = 1;
-const SEPARATOR_LINE_COLOR = LIGHT_BORDER_COLORS.borderBasePlain;
 
 const linkPaint = (paint: FlowLinkStyle['fill'], gradient: Paint): Paint =>
   paint === ColorVariant.Series ? gradient : paint;
@@ -30,14 +29,15 @@ export interface FlowRenderProps {
   nodeStyles: Map<string, FlowNodeStyle>;
   /** Everything the chart writes, already positioned and fit */
   labels: FlowLabels;
-  linkStyle: FlowLinkStyle;
+  theme: Theme;
 }
 
 /**
  * Draws the links, then the nodes on top of them, then the labels
  * @internal
  */
-export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkStyle }: FlowRenderProps) {
+export function renderFlow(painter: Painter, { layout, nodeStyles, labels, theme }: FlowRenderProps) {
+  const linkStyle = theme.flow.link;
   const horizontal = layout.orientation === LayoutDirection.Horizontal;
   const filledDepths = new Set(layout.nodes.filter(({ node }) => node.value > 0).map(({ node }) => node.depth));
 
@@ -107,7 +107,7 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, linkS
     }
     // labels go on top
     if (labels.lines.length > 0) {
-      painter.strokeStyle = SEPARATOR_LINE_COLOR;
+      painter.strokeStyle = theme.axes.axisLine.stroke;
       painter.lineWidth = SEPARATOR_LINE_WIDTH;
       for (const { x1, y1, x2, y2 } of labels.lines) {
         painter.beginPath();
