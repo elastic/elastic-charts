@@ -1,3 +1,14 @@
+## [74.3.0](https://github.com/elastic/elastic-charts/compare/v74.2.0...v74.3.0) (2026-12-21)
+
+### Features
+
+* **xy:** add series custom tooltip ([#2992](https://github.com/elastic/elastic-charts/issues/2992)) ([562779e](https://github.com/elastic/elastic-charts/commit/562779ef9edb13556cc51e59c8d27bf6b2573629))
+* **xy:** allow setting pointBuffer per bubble series ([#2991](https://github.com/elastic/elastic-charts/issues/2991)) ([df4c80e](https://github.com/elastic/elastic-charts/commit/df4c80e551b1eebbee7f6d7ba1deb9ff6fe22b77))
+
+### Bug Fixes
+
+* **heatmap:** show y-axis tooltips only for truncated labels ([#2982](https://github.com/elastic/elastic-charts/issues/2982)) ([0fb953d](https://github.com/elastic/elastic-charts/commit/0fb953dd5d2e6a57f8f32a51dda6900e81f3718e))
+
 ## [74.2.0](https://github.com/elastic/elastic-charts/compare/v74.1.0...v74.2.0) (2026-12-16)
 
 ### Features
