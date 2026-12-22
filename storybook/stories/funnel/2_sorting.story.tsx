@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import { boolean } from '@storybook/addon-knobs';
 import React from 'react';
 
 import { Chart, Funnel, Predicate, Settings } from '@elastic/charts';
@@ -17,7 +16,7 @@ import { customKnobs } from '../utils/knobs';
 
 export const Example: ChartsStory = (_, { title, description }) => {
   const predicate = customKnobs.fromEnum('stepOrder predicate', Predicate, Predicate.NumAsc);
-  const useList = boolean('stepOrder list [0, 2, 4]', false);
+  const list = customKnobs.numbersArray('stepOrder list (empty to use the predicate)', [0, 4, 2]);
 
   return (
     <Chart title={title} description={description}>
@@ -33,7 +32,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
         ]}
         stepAccessor="step"
         valueAccessor="count"
-        stepOrder={useList ? [0, 2, 4] : predicate}
+        stepOrder={list.length > 0 ? list : predicate}
         stepLabel={(_step, datum) => datum.name}
         valueFormatter={(value) => value.toLocaleString('en-US')}
       />

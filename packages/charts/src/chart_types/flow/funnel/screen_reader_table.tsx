@@ -69,6 +69,7 @@ const mapStateToProps = (state: GlobalChartState) => ({
 
 type ScreenReaderFunnelTableProps = ReturnType<typeof mapStateToProps>;
 
+/** @internal */
 const ScreenReaderFunnelTableComponent = ({ tableCaption, nodes, spec, debug }: ScreenReaderFunnelTableProps) => {
   if (!spec) return null;
   const { header, columns, rows } = funnelScreenReaderTable(nodes, spec);

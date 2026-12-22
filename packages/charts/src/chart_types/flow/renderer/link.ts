@@ -9,6 +9,8 @@
 import type { Point } from '../../../utils/point';
 import type { FlowLinkGeometry } from '../types';
 
+const lineTo = (to: Point): string => `L${to.x},${to.y}`;
+
 const arcCorner = (from: Point, vertex: Point, to: Point, r: number): string => {
   if (r <= 0) return '';
   const sweep = (vertex.x - from.x) * (to.y - vertex.y) - (vertex.y - from.y) * (to.x - vertex.x) > 0 ? 1 : 0;
@@ -47,59 +49,49 @@ export function link(
   horizontal: boolean,
   borderRadius = 0,
 ): string {
+  // flow-relative coordinates: `along` follows the flow axis, `across` is perpendicular to it
+  const along = (p: Point) => (horizontal ? p.x : p.y);
+  const across = (p: Point) => (horizontal ? p.y : p.x);
+  const toPoint = (alongValue: number, acrossValue: number): Point =>
+    horizontal ? { x: alongValue, y: acrossValue } : { x: acrossValue, y: alongValue };
+
   const curveTo = (from: Point, to: Point) => {
-    const [c1, c2] = horizontal
-      ? [
-          { x: (from.x + to.x) / 2, y: from.y },
-          { x: (from.x + to.x) / 2, y: to.y },
-        ]
-      : [
-          { x: from.x, y: (from.y + to.y) / 2 },
-          { x: to.x, y: (from.y + to.y) / 2 },
-        ];
+    const mid = (along(from) + along(to)) / 2;
+    const c1 = toPoint(mid, across(from));
+    const c2 = toPoint(mid, across(to));
     return `C${c1.x},${c1.y} ${c2.x},${c2.y} ${to.x},${to.y}`;
   };
 
-  if (borderRadius <= 0) {
-    return `M${s0.x},${s0.y}${curveTo(s0, t0)}L${t1.x},${t1.y}${curveTo(t1, s1)}Z`;
+  const span = Math.abs(along(t0) - along(s0));
+  const clampRadius = (size: number) => Math.max(0, Math.min(borderRadius, size / 2, span / 2));
+  const rs = clampRadius(Math.abs(across(s1) - across(s0)));
+  const rt = clampRadius(Math.abs(across(t1) - across(t0)));
+
+  if (rs === 0 && rt === 0) {
+    return `M${s0.x},${s0.y}${curveTo(s0, t0)}${lineTo(t1)}${curveTo(t1, s1)}Z`;
   }
 
-  const span = Math.abs(horizontal ? t0.x - s0.x : t0.y - s0.y);
-  const sourceSize = Math.abs(horizontal ? s1.y - s0.y : s1.x - s0.x);
-  const targetSize = Math.abs(horizontal ? t1.y - t0.y : t1.x - t0.x);
-  const rs = Math.min(borderRadius, sourceSize / 2, span / 2);
-  const rt = Math.min(borderRadius, targetSize / 2, span / 2);
+  // A corner is rounded `r` from its vertex on both sides
+  const round = (vertex: Point, sibling: Point, opposite: Point, r: number) => ({
+    along: toPoint(along(vertex) + Math.sign(along(opposite) - along(vertex)) * r, across(vertex)),
+    across: toPoint(along(vertex), across(vertex) + Math.sign(across(sibling) - across(vertex)) * r),
+  });
 
-  if (rs <= 0 && rt <= 0) {
-    return `M${s0.x},${s0.y}${curveTo(s0, t0)}L${t1.x},${t1.y}${curveTo(t1, s1)}Z`;
-  }
+  const S0 = round(s0, s1, t0, rs);
+  const S1 = round(s1, s0, t1, rs);
+  const T0 = round(t0, t1, s0, rt);
+  const T1 = round(t1, t0, s1, rt);
 
-  const flowDir = Math.sign(horizontal ? t0.x - s0.x : t0.y - s0.y);
-  const sourceDir = Math.sign(horizontal ? s1.y - s0.y : s1.x - s0.x);
-  const targetDir = Math.sign(horizontal ? t1.y - t0.y : t1.x - t0.x);
-
-  const along = (p: Point, d: number): Point => (horizontal ? { x: p.x + d, y: p.y } : { x: p.x, y: p.y + d });
-  const across = (p: Point, d: number): Point => (horizontal ? { x: p.x, y: p.y + d } : { x: p.x + d, y: p.y });
-
-  const s0In = across(s0, sourceDir * rs);
-  const s0Out = along(s0, flowDir * rs);
-  const t0In = along(t0, -flowDir * rt);
-  const t0Out = across(t0, targetDir * rt);
-  const t1In = across(t1, -targetDir * rt);
-  const t1Out = along(t1, -flowDir * rt);
-  const s1In = along(s1, flowDir * rs);
-  const s1Out = across(s1, -sourceDir * rs);
-
-  const close = rs > 0 ? `L${s0In.x},${s0In.y}${arcCorner(s0In, s0, s0Out, rs)}` : '';
   return [
-    `M${s0Out.x},${s0Out.y}`,
-    curveTo(s0Out, t0In),
-    arcCorner(t0In, t0, t0Out, rt),
-    `L${t1In.x},${t1In.y}`,
-    arcCorner(t1In, t1, t1Out, rt),
-    curveTo(t1Out, s1In),
-    arcCorner(s1In, s1, s1Out, rs),
-    close,
+    `M${S0.along.x},${S0.along.y}`,
+    curveTo(S0.along, T0.along),
+    arcCorner(T0.along, t0, T0.across, rt),
+    lineTo(T1.across),
+    arcCorner(T1.across, t1, T1.along, rt),
+    curveTo(T1.along, S1.along),
+    arcCorner(S1.along, s1, S1.across, rs),
+    lineTo(S0.across),
+    arcCorner(S0.across, s0, S0.along, rs),
     'Z',
   ].join('');
 }
