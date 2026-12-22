@@ -10,6 +10,7 @@ import { renderPoints } from './points';
 import type { MarkSizeOptions } from './utils';
 import type { Color } from '../../../common/colors';
 import type { ScaleBand, ScaleContinuous } from '../../../scales';
+import type { MarkBuffer } from '../../../specs';
 import type { Dimensions } from '../../../utils/dimensions';
 import type { BubbleGeometry } from '../../../utils/geometry';
 import type { BubbleSeriesStyle } from '../../../utils/themes/theme';
@@ -31,6 +32,7 @@ export function renderBubble(
   seriesStyle: BubbleSeriesStyle,
   markSizeOptions: MarkSizeOptions,
   pointStyleAccessor?: PointStyleAccessor,
+  pointBuffer?: MarkBuffer,
 ): {
   bubbleGeometry: BubbleGeometry;
   indexedGeometryMap: IndexedGeometryMap;
@@ -48,6 +50,7 @@ export function renderBubble(
     markSizeOptions,
     true, // bubbles are found by their position, not just by their x
     pointStyleAccessor,
+    pointBuffer,
   );
 
   const bubbleGeometry = {

@@ -56,6 +56,11 @@ export interface TextBox extends Box {
 }
 
 /** @internal */
+export interface YAxisLabel extends TextBox {
+  displayText: string;
+}
+
+/** @internal */
 export type HeatmapTitleConfig = Font &
   Visible & {
     fontSize: number;
@@ -77,7 +82,7 @@ interface HeatmapViewModel extends PerPanelMap {
   cells: Cell[];
   cellFontSize: (c: Cell) => Pixels;
   xValues: Array<TextBox>;
-  yValues: Array<TextBox>;
+  yValues: Array<YAxisLabel>;
   titles: HeatmapTitleConfig[];
 }
 
@@ -86,7 +91,7 @@ export function isPickedCells(v: unknown): v is Cell[] {
   return Array.isArray(v);
 }
 
-type PickFunction = (x: Pixels, y: Pixels) => Cell[] | TextBox;
+type PickFunction = (x: Pixels, y: Pixels) => Cell[] | YAxisLabel;
 
 /** @internal */
 export type PickDragFunction = (points: [start: Point, end: Point]) => HeatmapBrushEvent;

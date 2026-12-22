@@ -8,7 +8,7 @@
 
 import { action } from '@storybook/addon-actions';
 import { boolean, number } from '@storybook/addon-knobs';
-import React from 'react';
+import React, { useRef } from 'react';
 
 import type { HeatmapStyle, RecursivePartial } from '@elastic/charts';
 import { Chart, Heatmap, Settings } from '@elastic/charts';
@@ -19,6 +19,8 @@ import type { ChartsStory } from '../../types';
 import { useBaseTheme } from '../../use_base_theme';
 
 export const Example: ChartsStory = (_, { title, description }) => {
+  const chartRef = useRef<Chart>(null);
+  const showFontRefresh = boolean('Show font refresh', false);
   const yAxisAutoWidth = boolean('Y-axis auto width', true);
   const yAxisWidth = number('Y-axis width', 50, { range: true, min: 0, max: 100 });
   const heatmap: RecursivePartial<HeatmapStyle> = {
@@ -36,8 +38,8 @@ export const Example: ChartsStory = (_, { title, description }) => {
   const dataset = useCategoricalDataset ? ECOMMERCE_DATA : DATA_1.data;
   const debugState = boolean('Enable debug state', true);
 
-  return (
-    <Chart title={title} description={description}>
+  const chart = (
+    <Chart ref={chartRef} title={title} description={description}>
       <Settings
         onElementClick={action('onElementClick')}
         showLegend={boolean('Show legend', false)}
@@ -79,5 +81,15 @@ export const Example: ChartsStory = (_, { title, description }) => {
         xSortPredicate="dataIndex"
       />
     </Chart>
+  );
+  return showFontRefresh ? (
+    <>
+      <button type="button" onClick={() => chartRef.current?.refreshFontMetrics()}>
+        Refresh font metrics
+      </button>
+      {chart}
+    </>
+  ) : (
+    chart
   );
 };

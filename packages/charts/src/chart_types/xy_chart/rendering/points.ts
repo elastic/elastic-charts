@@ -13,6 +13,7 @@ import type { MarkSizeOptions } from './utils';
 import { getY0ScaledValueFn, getY1ScaledValueFn, getYDatumValueFn, isDatumFilled, isYValueDefinedFn } from './utils';
 import type { Color } from '../../../common/colors';
 import type { ScaleBand, ScaleContinuous } from '../../../scales';
+import type { MarkBuffer } from '../../../specs';
 import { getAccessorValue } from '../../../utils/accessor';
 import type { RecursivePartial } from '../../../utils/common';
 import { isFiniteNumber, isNil } from '../../../utils/common';
@@ -46,6 +47,7 @@ export function renderPoints(
   markSizeOptions: MarkSizeOptions,
   useSpatialIndex: boolean,
   styleAccessor?: PointStyleAccessor,
+  pointBuffer?: MarkBuffer,
 ): {
   pointGeometries: PointGeometry[];
   minDistanceBetweenPoints: number;
@@ -120,6 +122,7 @@ export function renderPoints(
         isolated: isPointIsolated,
         seriesType: dataSeries.seriesType,
         ...(useSpatialIndex && { dataIndex }),
+        ...(pointBuffer !== undefined && { pointBuffer }),
       };
       // draw the point only if the yDatum in contained in the current yScale domain
       const isDrawn =

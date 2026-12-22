@@ -1,3 +1,25 @@
+## [74.3.0](https://github.com/elastic/elastic-charts/compare/v74.2.0...v74.3.0) (2026-12-21)
+
+### Features
+
+* **xy:** add series custom tooltip ([#2992](https://github.com/elastic/elastic-charts/issues/2992)) ([562779e](https://github.com/elastic/elastic-charts/commit/562779ef9edb13556cc51e59c8d27bf6b2573629))
+* **xy:** allow setting pointBuffer per bubble series ([#2991](https://github.com/elastic/elastic-charts/issues/2991)) ([df4c80e](https://github.com/elastic/elastic-charts/commit/df4c80e551b1eebbee7f6d7ba1deb9ff6fe22b77))
+
+### Bug Fixes
+
+* **heatmap:** show y-axis tooltips only for truncated labels ([#2982](https://github.com/elastic/elastic-charts/issues/2982)) ([0fb953d](https://github.com/elastic/elastic-charts/commit/0fb953dd5d2e6a57f8f32a51dda6900e81f3718e))
+
+## [74.2.0](https://github.com/elastic/elastic-charts/compare/v74.1.0...v74.2.0) (2026-12-16)
+
+### Features
+
+* **heatmap:** add support for numeric interval data ([#2961](https://github.com/elastic/elastic-charts/issues/2961)) ([bf1d32d](https://github.com/elastic/elastic-charts/commit/bf1d32d12054185ec5f2adce1016b15826ca9213))
+* **heatmaps:** Add option to remove overlapping labels ([#2934](https://github.com/elastic/elastic-charts/issues/2934)) ([b1c7e1c](https://github.com/elastic/elastic-charts/commit/b1c7e1c95d837d86f7ea05251bd2a2c882a98e5a))
+
+### Bug Fixes
+
+* closer translucent color parity between Canvas and SVG ([#2986](https://github.com/elastic/elastic-charts/issues/2986)) ([5296ae7](https://github.com/elastic/elastic-charts/commit/5296ae76e6a1ffd2f5732b82140258c62f921e3e))
+
 ## [74.1.0](https://github.com/elastic/elastic-charts/compare/v74.0.0...v74.1.0) (2026-12-10)
 
 ### Features

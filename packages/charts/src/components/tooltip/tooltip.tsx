@@ -263,7 +263,13 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
           className="echTooltip__outerWrapper"
           style={getStylesFromPlacement(actionable, tooltipTheme, computedPlacement)}
         >
-          {settings?.customTooltip ? (
+          {info.seriesTooltip ? (
+            <info.seriesTooltip.component
+              header={info.header}
+              values={info.values}
+              hoveredValue={info.seriesTooltip.hoveredValue}
+            />
+          ) : settings?.customTooltip ? (
             <settings.customTooltip
               {...info}
               dir={textDirectionality}

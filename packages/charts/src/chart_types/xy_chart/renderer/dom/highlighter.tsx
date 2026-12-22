@@ -135,7 +135,11 @@ class HighlighterComponent extends React.Component<HighlighterProps> {
               RGBATupleToString(geom.style.stroke.color),
               style.point.onHover.stroke,
             );
-            const radius = Math.max(geom.radius, style.point.onHover.radius);
+            // a bubble is its own marker, so its halo extends beyond it as much as the line halo extends beyond the point
+            const radius =
+              geom.seriesType === SeriesType.Bubble
+                ? geom.radius + Math.max(0, style.point.onHover.radius - style.point.radius)
+                : Math.max(geom.radius, style.point.onHover.radius);
             const { d, rotate } = renderPath(geom, radius);
 
             return (

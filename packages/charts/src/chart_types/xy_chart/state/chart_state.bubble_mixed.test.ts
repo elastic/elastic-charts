@@ -23,6 +23,7 @@ import { PointerEventType } from '../../../specs/settings_types';
 import { onExternalPointerEvent } from '../../../state/actions/events';
 import { onMouseDown, onMouseUp, onPointerMove } from '../../../state/actions/mouse';
 import type { GlobalChartState } from '../../../state/chart_state';
+import type { BubbleSeriesSpec } from '../utils/specs';
 
 // a 400 x 100 chart with no margins: 100px per x unit, 10px per y unit, y pointing down
 const LINE_DATA = [
@@ -61,8 +62,9 @@ describe('XYChart - bubble series mixed with a line series', () => {
   const setup = (
     bubbleData: Array<{ x: number; y: number | null; id: string }>,
     lineData: Array<{ x: number; y: number | null }> = LINE_DATA,
-    settings: Pick<Partial<SettingsSpec>, 'xDomain'> = {},
+    settings: Pick<Partial<SettingsSpec>, 'xDomain' | 'pointBuffer'> = {},
     axes: ReturnType<typeof MockGlobalSpec.yAxis>[] = [],
+    bubble: Pick<BubbleSeriesSpec, 'pointBuffer'> = {},
   ) => {
     store = MockStore.default({ width: 400, height: 100, top: 0, left: 0 });
     onElementClick = jest.fn();
@@ -88,6 +90,7 @@ describe('XYChart - bubble series mixed with a line series', () => {
           xScaleType: ScaleType.Linear,
           yScaleType: ScaleType.Linear,
           data: bubbleData,
+          ...bubble,
         }),
       ],
       store,
@@ -190,6 +193,65 @@ describe('XYChart - bubble series mixed with a line series', () => {
       header: 2,
       rows: [row('line', LINE_DATA[2]), row('bubble', BUBBLE_C, true)],
       highlighted: [BUBBLE_C],
+    });
+  });
+
+  describe('with a point buffer on the bubble series', () => {
+    const ALL_BUBBLES = [BUBBLE_A, BUBBLE_B, BUBBLE_C, BUBBLE_D];
+    const setupBuffers = (bubble: BubbleSeriesSpec['pointBuffer'], chart?: SettingsSpec['pointBuffer']) =>
+      setup(ALL_BUBBLES, LINE_DATA, chart === undefined ? {} : { pointBuffer: chart }, [], { pointBuffer: bubble });
+
+    it('shows a bubble only within its radius when the series buffer is 0', () => {
+      setupBuffers(0);
+      expect(hover(100, 25)).toEqual({ header: 1, rows: [row('line', LINE_DATA[1])], highlighted: [] });
+      expect(hover(101, 20)).toEqual({
+        header: 1,
+        rows: [row('line', LINE_DATA[1]), row('bubble', BUBBLE_A, true)],
+        highlighted: [BUBBLE_A],
+      });
+    });
+
+    it('shows nearby bubbles apart when the series buffer is 0', () => {
+      setupBuffers(0);
+      expect(hover(110, 20)).toEqual({ header: 1, rows: [row('line', LINE_DATA[1])], highlighted: [] });
+      expect(hover(120, 20)).toEqual({
+        header: 1,
+        rows: [row('line', LINE_DATA[1]), row('bubble', BUBBLE_D, true)],
+        highlighted: [BUBBLE_D],
+      });
+    });
+
+    it('calls no click listener between bubbles when the series buffer is 0', () => {
+      setupBuffers(0);
+      hover(110, 20);
+      store.dispatch(onMouseDown({ position: { x: 110, y: 20 }, time: 100 }));
+      store.dispatch(onMouseUp({ position: { x: 110, y: 20 }, time: 200 }));
+      expect(onElementClick).not.toHaveBeenCalled();
+    });
+
+    it('keeps the chart buffer for the line points', () => {
+      setupBuffers(0);
+      expect(hover(100, 10)).toEqual({
+        header: 1,
+        rows: [row('line', LINE_DATA[1], true)],
+        highlighted: [LINE_DATA[1]],
+      });
+    });
+
+    it('finds bubbles farther away than the chart buffer when the series buffer is larger', () => {
+      setupBuffers(30, 0);
+      // A and B are 30px away, so the second one is reached only through the larger series buffer
+      expect(hover(100, 50)).toEqual({
+        header: 1,
+        rows: [row('line', LINE_DATA[1]), row('bubble', BUBBLE_A, true), row('bubble', BUBBLE_B, true)],
+        highlighted: [BUBBLE_A, BUBBLE_B],
+      });
+    });
+
+    it('accepts a buffer function of the bubble radius', () => {
+      setupBuffers((radius) => radius);
+      expect(hover(100, 25)).toEqual({ header: 1, rows: [row('line', LINE_DATA[1])], highlighted: [] });
+      expect(hover(100, 23).highlighted).toEqual([BUBBLE_A]);
     });
   });
 
