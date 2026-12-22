@@ -89,17 +89,16 @@ interface Composition {
  * - on-band labels: the ratio of a node, drawn inside it (`onBandLabels`)
  * - off-band labels: one step label per step, in the gap after it (`offBandLabels`)
  *
- * With wide bands, ratios stay on their nodes and the step label shows the name, the retained value, and the
- * drop-off value aligned with its node:
+ * With wide bands, ratios stay on their nodes and the step label is the name and the value:
  *
  *   ┌────────┐          ┌────────┐
  *   │        │ Visits   │  40%   │ Cart
- *   │        │ 100      │        │ 40
- *   │        │          ├────────┤
- *   │        │          │  60%   │ 60
+ *   │        │ 100      ├────────┤ 40
+ *   │        │          │  60%   │
  *   └────────┘          └────────┘
  *
- * When any ratio is wider than its band, the step labels carry them all alongside the values:
+ * When any ratio is wider than its band, the step labels carry them all: the retained ratio joins the value,
+ * and the drop-off gets its own label, aligned with its node:
  *
  *   ┌──┐          ┌──┐
  *   │  │ Visits   │  │ Cart
@@ -271,11 +270,11 @@ function offBandLabels(steps: Step[], onBandRatios: boolean, frame: Frame, type:
 
     if (size.width < type.size * MIN_CHARS) return [];
 
-    const metricOf = (node: StepNode): Metric => (onBandRatios ? { value: node.metric.value } : node.metric);
-    const dropOff = dropped ? metricOf(dropped) : undefined;
+    const metric = onBandRatios ? { value: retained.metric.value } : retained.metric;
+    const dropOff = !onBandRatios && dropped?.metric.ratio ? dropped.metric : undefined;
 
     // measure what fits, then decide where it goes, then translate to chart coordinates
-    const labels = compose(retained.node.label, metricOf(retained), dropOff, size, type);
+    const labels = compose(retained.node.label, metric, dropOff, size, type);
     if (!labels) return [];
     return [layoutStepLabel(labels, dropped, box, frame, type.size)];
   });

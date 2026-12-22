@@ -117,7 +117,6 @@ describe('funnelLabels', () => {
       { text: '100', x: 105, y: 18, align: 'left', fontSize: 10, font: { fontWeight: 400, textColor: '#000' } },
       { text: 'B', x: 305, y: 5, align: 'left', fontSize: 10 },
       { text: '40', x: 305, y: 18, align: 'left' },
-      { text: '60', x: 305, y: 45, align: 'left', fontSize: 10, font: { fontWeight: 400, textColor: '#000' } },
       // no ratio on the first step; B's retained (0-40) and dropped (40-100) nodes are centered on its band
       { text: '40%', x: 250, y: 5, align: 'center', fontSize: 10, font: { fontWeight: 600, textColor: '#fff' } },
       { text: '60%', x: 250, y: 45, align: 'center', fontSize: 10 },
@@ -127,7 +126,6 @@ describe('funnelLabels', () => {
     const end = labels(Horizontal, End);
     expect(textOf(end, 'A')).toMatchObject({ x: 105, y: 72 });
     expect(textOf(end, '100')).toMatchObject({ x: 105, y: 85 });
-    expect(textOf(end, '60')).toMatchObject({ x: 305, y: 45 });
     expect(textOf(end, '40%')).toMatchObject({ x: 250, y: 85, align: 'center' });
     expect(textOf(end, '60%')).toMatchObject({ x: 250, y: 45, align: 'center' });
   });
@@ -138,7 +136,6 @@ describe('funnelLabels', () => {
     expect(textOf(start, '100')).toMatchObject({ x: 23, y: 85, align: 'left' });
     expect(textOf(start, 'B')).toMatchObject({ x: 5, y: 285, align: 'left' });
     expect(textOf(start, '40')).toMatchObject({ x: 23, y: 285, align: 'left' });
-    expect(textOf(start, '60')).toMatchObject({ x: 56, y: 285, align: 'left' });
 
     // end pins the row off the right edge while keeping name-then-value reading order
     const end = labels(Vertical, End);
@@ -146,13 +143,11 @@ describe('funnelLabels', () => {
     expect(textOf(end, '100')).toMatchObject({ x: 65, y: 85, align: 'left' });
     expect(textOf(end, 'B')).toMatchObject({ x: 57, y: 285, align: 'left' });
     expect(textOf(end, '40')).toMatchObject({ x: 75, y: 285, align: 'left' });
-    expect(textOf(end, '60')).toMatchObject({ x: 24, y: 285, align: 'left' });
 
     // a 90px value fills the padded row, dropping the name
     const tight = labels(Vertical, Start, { format: { value: (value: number) => `${value} users!` } });
     expect(textOf(tight, '40 users!')).toMatchObject({ x: 5, y: 285 });
     expect(textOf(tight, 'B')).toBeUndefined();
-    expect(textOf(tight, '60 users!')).toBeUndefined();
   });
 
   it('should keep the step label of a single-step funnel', () => {
@@ -239,7 +234,6 @@ describe('funnelLabels', () => {
       '100',
       'B',
       '40',
-      '60',
     ]);
   });
 
