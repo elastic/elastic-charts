@@ -7,21 +7,35 @@
  */
 
 import { roundedRect } from './rounded_rect';
+import type { Color } from '../../../common/colors';
 import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
 import type { Paint, Painter } from '../../../renderers/painter';
 import { ColorVariant, LayoutDirection } from '../../../utils/common';
+import type { Point } from '../../../utils/point';
 import type { Theme } from '../../../utils/themes/theme';
 import { styleOf } from '../state/selectors/get_node_styles';
 import type { FlowLinkStyle, FlowNodeStyle } from '../theme';
-import type { FlowChartLayout, FlowLabels } from '../types';
+import type { FlowChartLayout, FlowLabels, FlowLink } from '../types';
 
 const EMPTY_DEPTH_LINE_WIDTH = 2;
 const SEPARATOR_LINE_WIDTH = 1;
 
-const linkPaint = (paint: FlowLinkStyle['fill'], gradient: Paint): Paint =>
-  paint === ColorVariant.Series ? gradient : paint;
+/**
+ * The colors of a link for a theme color: that color, or for `Series`, the colors of its source and target nodes,
+ * to fade from one into the other. A single color when both nodes share it.
+ */
+function linkColors(
+  color: FlowLinkStyle['fill'],
+  { source, target }: FlowLink,
+  nodeStyles: Map<string, FlowNodeStyle>,
+): Color | [Color, Color] {
+  if (color !== ColorVariant.Series) return color;
+  const from = styleOf(nodeStyles, source).fill;
+  const to = styleOf(nodeStyles, target).fill;
+  return from === to ? from : [from, to];
+}
 
 /** @internal */
 export interface FlowRenderProps {
@@ -47,21 +61,25 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, theme
     withContext(painter, () => {
       painter.globalAlpha = linkStyle.opacity;
       painter.lineWidth = linkStyle.strokeWidth;
-      for (const geometry of layout.links) {
-        const { source, target } = geometry;
-        // `Series` is a gradient along the flow, from the color of the source node to the one of the target node
-        const gradient = horizontal
-          ? painter.createLinearGradient(source[0].x, 0, target[0].x, 0)
-          : painter.createLinearGradient(0, source[0].y, 0, target[0].y);
-        gradient.addColorStop(0, styleOf(nodeStyles, geometry.link.source).fill);
-        gradient.addColorStop(1, styleOf(nodeStyles, geometry.link.target).fill);
 
-        painter.fillStyle = linkPaint(linkStyle.fill, gradient);
-        painter.fillPath(geometry.path);
+      const paintOf = (color: FlowLinkStyle['fill'], link: FlowLink, source: Point, target: Point): Paint => {
+        const colors = linkColors(color, link, nodeStyles);
+        if (!Array.isArray(colors)) return colors;
+        const gradient = horizontal
+          ? painter.createLinearGradient(source.x, 0, target.x, 0)
+          : painter.createLinearGradient(0, source.y, 0, target.y);
+        gradient.addColorStop(0, colors[0]);
+        gradient.addColorStop(1, colors[1]);
+        return gradient;
+      };
+
+      for (const { link, source, target, path } of layout.links) {
+        painter.fillStyle = paintOf(linkStyle.fill, link, source[0], target[0]);
+        painter.fillPath(path);
         // a canvas ignores a line width of 0 and keeps the previous one
         if (linkStyle.strokeWidth > 0) {
-          painter.strokeStyle = linkPaint(linkStyle.stroke, gradient);
-          painter.strokePath(geometry.path);
+          painter.strokeStyle = paintOf(linkStyle.stroke, link, source[0], target[0]);
+          painter.strokePath(path);
         }
       }
     });

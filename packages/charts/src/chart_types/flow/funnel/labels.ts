@@ -89,16 +89,17 @@ interface Composition {
  * - on-band labels: the ratio of a node, drawn inside it (`onBandLabels`)
  * - off-band labels: one step label per step, in the gap after it (`offBandLabels`)
  *
- * With wide bands, ratios stay on their nodes and the step label is the name and the value:
+ * With wide bands, ratios stay on their nodes and the step label shows the name, the retained value, and the
+ * drop-off value aligned with its node:
  *
  *   ┌────────┐          ┌────────┐
  *   │        │ Visits   │  40%   │ Cart
- *   │        │ 100      ├────────┤ 40
- *   │        │          │  60%   │
+ *   │        │ 100      │        │ 40
+ *   │        │          ├────────┤
+ *   │        │          │  60%   │ 60
  *   └────────┘          └────────┘
  *
- * When any ratio is wider than its band, the step labels carry them all: the retained ratio joins the value,
- * and the drop-off gets its own label, aligned with its node:
+ * When any ratio is wider than its band, the step labels carry them all alongside the values:
  *
  *   ┌──┐          ┌──┐
  *   │  │ Visits   │  │ Cart
@@ -270,11 +271,11 @@ function offBandLabels(steps: Step[], onBandRatios: boolean, frame: Frame, type:
 
     if (size.width < type.size * MIN_CHARS) return [];
 
-    const metric = onBandRatios ? { value: retained.metric.value } : retained.metric;
-    const dropOff = !onBandRatios && dropped?.metric.ratio ? dropped.metric : undefined;
+    const metricOf = (node: StepNode): Metric => (onBandRatios ? { value: node.metric.value } : node.metric);
+    const dropOff = dropped ? metricOf(dropped) : undefined;
 
     // measure what fits, then decide where it goes, then translate to chart coordinates
-    const labels = compose(retained.node.label, metric, dropOff, size, type);
+    const labels = compose(retained.node.label, metricOf(retained), dropOff, size, type);
     if (!labels) return [];
     return [layoutStepLabel(labels, dropped, box, frame, type.size)];
   });
@@ -523,10 +524,10 @@ function onBandLabels(
   /** A text just past the outer edge of a node, or null when it would leave the area */
   function anchorOutside({ x0, y0, x1, y1 }: Rectangle, { width, height }: Size): Anchor | null {
     if (horizontal) {
-      const y = start ? y1 + BAND_PADDING.along : y0 - BAND_PADDING.along - height;
+      const y = start ? y1 + padding.stack : y0 - padding.stack - height;
       return y < area.top || y + height > area.top + area.height ? null : { x: (x0 + x1) / 2, y, align: 'center' };
     }
-    const x = start ? x1 + BAND_PADDING.along : x0 - BAND_PADDING.along;
+    const x = start ? x1 + padding.stack : x0 - padding.stack;
     const outside = start ? x + width > area.left + area.width : x - width < area.left;
     return outside ? null : { x, y: (y0 + y1) / 2 - height / 2, align: start ? 'left' : 'right' };
   }
