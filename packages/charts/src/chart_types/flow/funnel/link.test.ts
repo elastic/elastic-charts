@@ -95,5 +95,39 @@ describe('linkPath', () => {
         'M0,102C0,150 0,150 0,198A2,2 0 0 0 2,200L38,200A2,2 0 0 0 40,198C40,150 100,150 100,102A2,2 0 0 0 98,100L2,100A2,2 0 0 0 0,102Z',
       );
     });
+
+    it('should clamp the radius of each end to half its segment length and half the link span', () => {
+      // source is 100 tall, target is 2 tall -> target radius clamps to 1 while source stays 4
+      const thinTarget: LinkEnds = {
+        source: [
+          { x: 100, y: 0 },
+          { x: 100, y: 100 },
+        ],
+        target: [
+          { x: 200, y: 0 },
+          { x: 200, y: 2 },
+        ],
+      };
+
+      expect(linkPath(thinTarget, true, 4)).toBe(
+        'M104,0C151.5,0 151.5,0 199,0A1,1 0 0 1 200,1L200,1A1,1 0 0 1 199,2C151.5,2 151.5,100 104,100A4,4 0 0 1 100,96L100,4A4,4 0 0 1 104,0Z',
+      );
+
+      // span is 6 -> both ends clamp to 3
+      const narrowSpan: LinkEnds = {
+        source: [
+          { x: 100, y: 0 },
+          { x: 100, y: 100 },
+        ],
+        target: [
+          { x: 106, y: 0 },
+          { x: 106, y: 40 },
+        ],
+      };
+
+      expect(linkPath(narrowSpan, true, 10)).toBe(
+        'M103,0C103,0 103,0 103,0A3,3 0 0 1 106,3L106,37A3,3 0 0 1 103,40C103,40 103,100 103,100A3,3 0 0 1 100,97L100,3A3,3 0 0 1 103,0Z',
+      );
+    });
   });
 });
