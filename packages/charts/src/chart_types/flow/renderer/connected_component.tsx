@@ -12,7 +12,6 @@ import { connect } from 'react-redux';
 
 import type { FlowRenderProps } from './render_flow';
 import { renderFlow } from './render_flow';
-import { ScreenReaderFunnelTable } from './screen_reader_funnel_table';
 import { ScreenReaderSummary } from '../../../components/accessibility';
 import { Stage } from '../../../components/stage';
 import type { Painter, RendererType } from '../../../renderers/painter';
@@ -25,6 +24,7 @@ import { getChartThemeSelector } from '../../../state/selectors/get_chart_theme'
 import { getDevicePixelRatioSelector } from '../../../state/selectors/get_device_pixel_ratio';
 import { getRendererSelector } from '../../../state/selectors/get_renderer';
 import type { Dimensions } from '../../../utils/dimensions';
+import { ScreenReaderFunnelTable } from '../funnel/screen_reader_table';
 import { getLabels } from '../state/selectors/get_labels';
 import { getLayout } from '../state/selectors/get_layout';
 import { getNodeStyles } from '../state/selectors/get_node_styles';
@@ -78,6 +78,7 @@ const Component = (props: Props) => {
         onRendered={onRendered}
       />
       <ScreenReaderSummary />
+      {/* Currently we only have this one, but should render these conditionally based on the chart type later */}
       <ScreenReaderFunnelTable />
     </figure>
   );

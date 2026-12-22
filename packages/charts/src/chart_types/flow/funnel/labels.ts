@@ -26,9 +26,8 @@ import type { FlowLabels, FlowLayout, FlowNodeGeometry, FlowText } from '../type
 const LEADING = 0.3;
 const MIN_CHARS = 2;
 const ROW_GAP = 8;
-const INSET = 2;
+const BAND_PADDING = { across: 1, along: 2 };
 const SEPARATOR = { stroke: 1, vertical: 4, horizontal: 6 };
-
 /** @internal */
 export interface FunnelLabelInput {
   layout: FlowLayout<FunnelNode>;
@@ -149,7 +148,9 @@ export function funnelLabels({
   const onBandRatios = nodes.every(
     ({ metric, x0, y0, x1, y1 }) =>
       !metric.ratio ||
-      (horizontal ? type.width(metric.ratio, type.nameFont) + 2 * INSET <= x1 - x0 : type.size + 2 * INSET <= y1 - y0),
+      (horizontal
+        ? type.width(metric.ratio, type.nameFont) + 2 * BAND_PADDING.across <= x1 - x0
+        : type.size + 2 * BAND_PADDING.across <= y1 - y0),
   );
 
   const steps = groupSteps(nodes);
@@ -489,8 +490,8 @@ function onBandLabels(
       const box = { width: type.width(text, type.nameFont), height: type.size };
       // along the value axis: `padding.stack` from the aligned edge, a small margin past the text
       const inside = horizontal
-        ? geom.y1 - geom.y0 >= padding.stack + box.height + INSET
-        : geom.x1 - geom.x0 >= padding.stack + box.width + INSET;
+        ? geom.y1 - geom.y0 >= padding.stack + box.height + BAND_PADDING.along
+        : geom.x1 - geom.x0 >= padding.stack + box.width + BAND_PADDING.along;
 
       // inside the node, past its outer edge when it's the outermost one, or not at all
       const pos = inside ? anchorInside(geom, box) : geom === outermost ? anchorOutside(geom, box) : null;
@@ -520,10 +521,10 @@ function onBandLabels(
   /** A text just past the outer edge of a node, or null when it would leave the area */
   function anchorOutside({ x0, y0, x1, y1 }: Rectangle, { width, height }: Size): Anchor | null {
     if (horizontal) {
-      const y = start ? y1 + INSET : y0 - INSET - height;
+      const y = start ? y1 + BAND_PADDING.along : y0 - BAND_PADDING.along - height;
       return y < area.top || y + height > area.top + area.height ? null : { x: (x0 + x1) / 2, y, align: 'center' };
     }
-    const x = start ? x1 + INSET : x0 - INSET;
+    const x = start ? x1 + BAND_PADDING.along : x0 - BAND_PADDING.along;
     const outside = start ? x + width > area.left + area.width : x - width < area.left;
     return outside ? null : { x, y: (y0 + y1) / 2 - height / 2, align: start ? 'left' : 'right' };
   }
