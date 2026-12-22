@@ -32,6 +32,10 @@ export function depthScale(
   const extra = extraStep ? 1 : 0;
   const scale = scaleBand<number>().domain(domain);
 
+  if (extent <= 0 || count === 0) {
+    return scale.range([r0, r0]);
+  }
+
   if (bandwidth === undefined || bandwidth <= 0) {
     const bandSteps = Math.max(1, count - inner + 2 * outer);
     const step = extent / (bandSteps + extra * inner);
@@ -44,6 +48,9 @@ export function depthScale(
 
   // the range holds the bands, the gaps between them and the extra one, and the outer padding, a ratio of a step
   const width = Math.min(bandwidth, extent / (count + 2 * outer));
+
+  if (width <= 0) return scale.range([r0, r0]);
+
   const gapCount = count - 1 + extra + 2 * outer;
   const gap = gapCount > 0 ? (extent - width * (count + 2 * outer)) / gapCount : 0;
   const start = r0 + (extraStep === 'leading' ? gap : 0);

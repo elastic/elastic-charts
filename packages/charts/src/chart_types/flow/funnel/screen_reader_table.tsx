@@ -19,18 +19,14 @@ import { getA11ySettingsSelector } from '../../../state/selectors/get_accessibil
 import { getSettingsSpecSelector } from '../../../state/selectors/get_settings_spec';
 import { isNil, mergePartial } from '../../../utils/common';
 import { getFunnelSpec } from '../state/selectors/get_funnel_spec';
-import { getGraph } from '../state/selectors/get_graph';
+import { getNodesByDepth } from '../state/selectors/get_graph';
 
 /** @internal */
 export function funnelScreenReaderTable(
-  nodes: FunnelNode[],
+  steps: FunnelNode[][],
   spec: Pick<FunnelSpec, 'labels' | 'valueFormatter' | 'ratioFormatter'>,
 ) {
   const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
-  const steps: FunnelNode[][] = [];
-  for (const node of nodes) {
-    (steps[node.depth] ??= []).push(node);
-  }
   const statuses = Object.values(FunnelStatus).filter((s) =>
     steps.some((step) => step.some((node) => node.status === s)),
   );
@@ -62,7 +58,7 @@ export function funnelScreenReaderTable(
 
 const mapStateToProps = (state: GlobalChartState) => ({
   tableCaption: getA11ySettingsSelector(state).tableCaption,
-  nodes: getGraph(state).nodes,
+  steps: getNodesByDepth(state),
   spec: getFunnelSpec(state),
   debug: getSettingsSpecSelector(state).debug,
 });
@@ -70,9 +66,9 @@ const mapStateToProps = (state: GlobalChartState) => ({
 type ScreenReaderFunnelTableProps = ReturnType<typeof mapStateToProps>;
 
 /** @internal */
-const ScreenReaderFunnelTableComponent = ({ tableCaption, nodes, spec, debug }: ScreenReaderFunnelTableProps) => {
+const ScreenReaderFunnelTableComponent = ({ tableCaption, steps, spec, debug }: ScreenReaderFunnelTableProps) => {
   if (!spec) return null;
-  const { header, columns, rows } = funnelScreenReaderTable(nodes, spec);
+  const { header, columns, rows } = funnelScreenReaderTable(steps, spec);
   return (
     <div
       className={classNames('echScreenReaderOnly', 'echScreenReaderTable', { echScreenReaderOnlyDebug: debug })}

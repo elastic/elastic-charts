@@ -240,19 +240,21 @@ function gapBox(
 }
 
 function groupSteps(nodes: StepNode[]): Step[] {
+  const dropped = new Map<number, StepNode>();
+  for (const item of nodes) {
+    if (item.node.status === FunnelStatus.Dropped) dropped.set(item.node.depth, item);
+  }
   return nodes
     .filter(({ node }) => node.status === FunnelStatus.Retained)
-    .map((retained) => ({
-      retained,
-      dropped: nodes.find(({ node }) => node.depth === retained.node.depth && node.status === FunnelStatus.Dropped),
-    }));
+    .map((retained) => ({ retained, dropped: dropped.get(retained.node.depth) }));
 }
 
 /** The step labels in the gaps between the bands, carrying the ratios when they're not on the bands */
 function offBandLabels(steps: Step[], onBandRatios: boolean, frame: Frame, type: Typesetter): FlowLabels {
   const horizontal = frame.orientation === LayoutDirection.Horizontal;
   const compose = horizontal ? stacked : inline;
-  const [first, second] = steps.map(({ retained }) => retained);
+  const first = steps[0]?.retained;
+  const second = steps[1]?.retained;
   if (!first) return { texts: [], lines: [] };
 
   const gap = horizontal || second ? gapBox(first, second, frame) : gapBox(undefined, first, frame);

@@ -10,7 +10,7 @@ import type { Store } from '@reduxjs/toolkit';
 
 import { chartSelectorsFactory } from './chart_selectors';
 import { getFunnelSpec } from './selectors/get_funnel_spec';
-import { getGraph } from './selectors/get_graph';
+import { getGraph, getNodesByDepth } from './selectors/get_graph';
 import { getNodeStyles } from './selectors/get_node_styles';
 import { getPickedNode } from './selectors/get_picked_node';
 import { ChartType } from '../..';
@@ -77,7 +77,7 @@ describe('Flow interaction', () => {
     return getGraph(state).nodes.map(({ id }) => styles.get(id)?.fill);
   };
   const screenReaderTable = (state: GlobalChartState) =>
-    funnelScreenReaderTable(getGraph(state).nodes, getFunnelSpec(state)!);
+    funnelScreenReaderTable(getNodesByDepth(state), getFunnelSpec(state)!);
   const addSpecs = (funnel: FunnelSpec, rotation: Rotation = 0) =>
     MockStore.addSpecs([MockGlobalSpec.settingsNoMargins({ theme, rotation, ...listeners }), funnel], store);
 

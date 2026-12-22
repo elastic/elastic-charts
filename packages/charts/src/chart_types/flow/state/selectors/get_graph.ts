@@ -20,3 +20,12 @@ export const getGraph = createCustomCachedSelector(
   [getFunnelSpec, getSettingsSpecSelector],
   (spec, { locale }): FlowGraph<FunnelNode> => (spec ? funnelTransform(spec, locale) : EMPTY_GRAPH),
 );
+
+/** @internal */
+export const getNodesByDepth = createCustomCachedSelector([getGraph], ({ nodes }): FunnelNode[][] => {
+  const depths: FunnelNode[][] = [];
+  for (const node of nodes) {
+    (depths[node.depth] ??= []).push(node);
+  }
+  return depths;
+});

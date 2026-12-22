@@ -7,7 +7,7 @@
  */
 
 import { getFunnelSpec } from './get_funnel_spec';
-import { getGraph } from './get_graph';
+import { getNodesByDepth } from './get_graph';
 import { getLayout } from './get_layout';
 import { getNodeStyles, styleOf } from './get_node_styles';
 import { getPickedNode } from './get_picked_node';
@@ -27,14 +27,14 @@ const MISSING = '—';
 
 /** @internal */
 export const getTooltipInfo = createCustomCachedSelector(
-  [getPickedNode, getGraph, getFunnelSpec, getNodeStyles],
-  (picked, { nodes }, spec, nodeStyles): TooltipInfo => {
+  [getPickedNode, getNodesByDepth, getFunnelSpec, getNodeStyles],
+  (picked, nodesByDepth, spec, nodeStyles): TooltipInfo => {
     if (!picked || !spec) return EMPTY_TOOLTIP;
     const { id, depth, label } = picked.node;
     const labels = mergePartial(DEFAULT_FUNNEL_LABELS, spec.labels);
     const formatRatio = (ratio: number | undefined): string =>
       ratio !== undefined && Number.isFinite(ratio) ? spec.ratioFormatter(ratio) : MISSING;
-    const stepNodes = nodes.filter((node) => node.depth === depth);
+    const stepNodes = nodesByDepth[depth] ?? [];
     const byId = new Map(stepNodes.map((node) => [node.id, node]));
     const columns: TooltipTableColumn[] = [
       { id: 'color', type: 'color' },

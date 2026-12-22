@@ -56,10 +56,9 @@ export function layoutFunnel<N extends FlowNode>(
   /** a position measured from the aligned edge, as a position on the value axis */
   const fromEdge = (v: number) => (alignedToAxisStart ? v : valueExtent - v);
 
-  const depthCount = Math.max(-1, ...nodes.map(({ depth }) => depth)) + 1;
-  const stacks = Array.from({ length: depthCount }, (_, depth) =>
-    nodes.filter((node) => node.depth === depth).map(({ value }) => value),
-  );
+  const depthCount = nodes.reduce((max, { depth }) => Math.max(max, depth), -1) + 1;
+  const stacks: number[][] = Array.from({ length: depthCount }, () => []);
+  for (const { depth, value } of nodes) stacks[depth]?.push(value);
   const depths = depthScale(
     stacks.map((_, depth) => depth),
     [depthStart, depthStart + depthExtent],
