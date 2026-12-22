@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { link, roundedRect } from './link';
+import { roundedRect } from './rounded_rect';
 import { Colors } from '../../../common/colors';
 import { withContext } from '../../../renderers/canvas';
 import { renderText } from '../../../renderers/canvas/primitives/text';
@@ -56,13 +56,12 @@ export function renderFlow(painter: Painter, { layout, nodeStyles, labels, theme
         gradient.addColorStop(0, styleOf(nodeStyles, geometry.link.source).fill);
         gradient.addColorStop(1, styleOf(nodeStyles, geometry.link.target).fill);
 
-        const path = link(geometry, horizontal, linkStyle.borderRadius);
         painter.fillStyle = linkPaint(linkStyle.fill, gradient);
-        painter.fillPath(path);
+        painter.fillPath(geometry.path);
         // a canvas ignores a line width of 0 and keeps the previous one
         if (linkStyle.strokeWidth > 0) {
           painter.strokeStyle = linkPaint(linkStyle.stroke, gradient);
-          painter.strokePath(path);
+          painter.strokePath(geometry.path);
         }
       }
     });

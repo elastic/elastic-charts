@@ -45,6 +45,7 @@ export const getLayout = createCustomCachedSelector(
       depthBandwidth: flow.stepBandwidth,
       nodeGap: flow.nodeGap,
       linkGap: flow.linkGap,
+      linkBorderRadius: flow.link.borderRadius,
     };
     return { ...layoutFunnel(graph, area, { orientation, align: spec.align, extraGap }, style), orientation, area };
   },

@@ -52,6 +52,7 @@ export interface FlowGraph<N extends FlowNode = FlowNode> {
 export interface FlowLayoutStyle extends Pick<FlowStyle, 'nodeGap' | 'linkGap'> {
   depthPadding: FlowStyle['stepPadding'];
   depthBandwidth?: FlowStyle['stepBandwidth'];
+  linkBorderRadius: FlowStyle['link']['borderRadius'];
 }
 
 /**
@@ -63,18 +64,16 @@ export interface FlowNodeGeometry<N extends FlowNode = FlowNode> extends Rectang
 }
 
 /**
- * A link and the two segments it joins, in screen coordinates: `source` is where it leaves its source node
- * and `target` is where it enters its target node. Both list their two ends in the same order.
+ * A link, the two segments it joins, and its resolved SVG path outline, in screen coordinates: `source` is where it
+ * leaves its source node and `target` is where it enters its target node.
  *
- * Each segment runs parallel to the facing side of its node (inset by `linkGap` along the flow), and spans all
- * of the side or a part of it. The two segments can differ in width, so a link can taper (funnel). The center and
- * width of an end are the midpoint of its segment and the distance between its two ends.
  * @internal
  */
 export interface FlowLinkGeometry {
   link: FlowLink;
   source: [Point, Point];
   target: [Point, Point];
+  path: string;
 }
 
 /**

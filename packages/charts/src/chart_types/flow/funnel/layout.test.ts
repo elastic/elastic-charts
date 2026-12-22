@@ -32,7 +32,7 @@ const rect = ({ nodes }: FlowLayout, id: string) => {
 };
 
 // With this padding, two depths split the depth axis in three equal parts: a node, a link, a node.
-const style = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
+const style = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0, linkBorderRadius: 0 };
 
 const area = { left: 0, top: 0, width: 300, height: 100 };
 
@@ -51,7 +51,7 @@ describe('layoutFunnel', () => {
     expect(rect(layout, 'retained:1')).toEqual({ x0: 200, x1: 300, y0: 0, y1: 40 });
     expect(rect(layout, 'dropped:1')).toEqual({ x0: 200, x1: 300, y0: 40, y1: 100 });
     layout.nodes.forEach(({ node }, i) => expect(node).toBe(graph.nodes[i]));
-    expect(layout.links).toEqual([
+    expect(layout.links).toMatchObject([
       {
         link: graph.links[0],
         source: [
@@ -74,7 +74,7 @@ describe('layoutFunnel', () => {
     expect(rect(layout, 'retained:0')).toEqual({ x0: 0, x1: 100, y0: 0, y1: 100 });
     expect(rect(layout, 'retained:1')).toEqual({ x0: 0, x1: 40, y0: 200, y1: 300 });
     expect(rect(layout, 'dropped:1')).toEqual({ x0: 40, x1: 100, y0: 200, y1: 300 });
-    expect(layout.links).toEqual([
+    expect(layout.links).toMatchObject([
       {
         link: graph.links[0],
         source: [
@@ -97,7 +97,7 @@ describe('layoutFunnel', () => {
       expect(rect(layout, 'retained:0')).toMatchObject({ y0: 0, y1: 100 });
       expect(rect(layout, 'retained:1')).toMatchObject({ y0: 60, y1: 100 });
       expect(rect(layout, 'dropped:1')).toMatchObject({ y0: 0, y1: 60 });
-      expect(layout.links).toEqual([
+      expect(layout.links).toMatchObject([
         {
           link: graph.links[0],
           source: [
@@ -169,7 +169,7 @@ describe('layoutFunnel', () => {
       const graph = funnel(100, 40);
       const layout = layoutFunnel(graph, area, horizontal, gapped);
 
-      expect(layout.links).toEqual([
+      expect(layout.links).toMatchObject([
         {
           link: graph.links[0],
           source: [
@@ -188,7 +188,7 @@ describe('layoutFunnel', () => {
       const graph = funnel(100, 40);
       const layout = layoutFunnel(graph, { left: 0, top: 0, width: 100, height: 300 }, vertical, gapped);
 
-      expect(layout.links).toEqual([
+      expect(layout.links).toMatchObject([
         {
           link: graph.links[0],
           source: [

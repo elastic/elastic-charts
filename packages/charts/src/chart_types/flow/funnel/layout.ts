@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import { linkPath } from './link';
 import { FunnelAlign } from './types';
 import { LayoutDirection } from '../../../utils/common';
 import type { Dimensions } from '../../../utils/dimensions';
@@ -42,7 +43,7 @@ export function layoutFunnel<N extends FlowNode>(
   { nodes, links }: FlowGraph<N>,
   area: Dimensions,
   { orientation, align, extraGap }: FunnelLayoutOptions,
-  { depthPadding, depthBandwidth, nodeGap, linkGap }: FlowLayoutStyle,
+  { depthPadding, depthBandwidth, nodeGap, linkGap, linkBorderRadius }: FlowLayoutStyle,
 ): FlowLayout<N> {
   const horizontal = orientation === LayoutDirection.Horizontal;
   const depthStart = horizontal ? area.left : area.top;
@@ -112,11 +113,16 @@ export function layoutFunnel<N extends FlowNode>(
     const targetD = target.d0 - inset;
 
     if (sourceD >= targetD) return [];
+
+    const sourceSegment: [Point, Point] = [toScreen(sourceD, source.v0), toScreen(sourceD, source.v1)];
+    const targetSegment: [Point, Point] = [toScreen(targetD, target.v0), toScreen(targetD, target.v1)];
+
     return [
       {
         link,
-        source: [toScreen(sourceD, source.v0), toScreen(sourceD, source.v1)],
-        target: [toScreen(targetD, target.v0), toScreen(targetD, target.v1)],
+        source: sourceSegment,
+        target: targetSegment,
+        path: linkPath({ source: sourceSegment, target: targetSegment }, horizontal, linkBorderRadius),
       },
     ];
   });

@@ -44,7 +44,7 @@ const ratioDefault: FunnelRatioStyle = { visible: true, reference: 'first', text
 const formatDefault: FunnelLabelInput['format'] = { value: String, ratio: asPercentage };
 const backgroundDefault: FunnelLabelInput['background'] = { color: '#fff', fallbackColor: '#fff' };
 const filled = (fill: string) => ({ fill, stroke: '#fff', strokeWidth: 0, borderRadius: 0 });
-const layoutDefault = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0 };
+const layoutDefault = { depthPadding: { inner: 0.5, outer: 0 }, nodeGap: 0, linkGap: 0, linkBorderRadius: 0 };
 
 const rows = (...counts: number[]) =>
   counts.map((count, i) => ({ step: String.fromCharCode(65 + i), count })) as { step: string; count: number }[];

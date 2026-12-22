@@ -18,34 +18,13 @@ const arcCorner = (from: Point, vertex: Point, to: Point, r: number): string => 
 };
 
 /**
- * The outline of a rounded rectangle as SVG path data, with the radius clamped to half of the shorter side.
+ * The outline of a funnel link, as SVG path data, from the segment on its source node to the segment on its target
+ * node. (The two edges are offset from each other across the flow axis, not across the curve, so the width can change
+ * from one end to the other, that is, the link 'funnels'.)
  * @internal
  */
-export function roundedRect(x: number, y: number, width: number, height: number, radius: number): string {
-  const r = Math.min(Math.max(0, radius), width / 2, height / 2);
-  const x1 = x + width;
-  const y1 = y + height;
-  if (r <= 0) return `M${x},${y}H${x1}V${y1}H${x}Z`;
-  return [
-    `M${x + r},${y}`,
-    `H${x1 - r}A${r},${r} 0 0 1 ${x1},${y + r}`,
-    `V${y1 - r}A${r},${r} 0 0 1 ${x1 - r},${y1}`,
-    `H${x + r}A${r},${r} 0 0 1 ${x},${y1 - r}`,
-    `V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`,
-  ].join('');
-}
-
-/**
- * The outline of a link, as SVG path data, from the segment on its source node to the segment on its target node.
- * Its two long edges are curves that leave and arrive along the direction of the flow.
- *
- * The two edges are offset from each other across the flow axis, not across the curve, so the width can change
- * from one end to the other (funnel), and a sloped link looks thinner than its ends. A Sankey should offset them
- * perpendicular to the curve instead, so that the width of a link stays constant along it.
- * @internal
- */
-export function link(
-  { source: [s0, s1], target: [t0, t1] }: FlowLinkGeometry,
+export function linkPath(
+  { source: [s0, s1], target: [t0, t1] }: Pick<FlowLinkGeometry, 'source' | 'target'>,
   horizontal: boolean,
   borderRadius = 0,
 ): string {
