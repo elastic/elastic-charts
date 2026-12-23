@@ -42,8 +42,8 @@ export const Example: ChartsStory = (_, { title, description }) => {
         xScaleType={ScaleType.Linear}
         yScaleType={ScaleType.Linear}
         xAccessor="x"
-        yAccessors={['y']}
-        data={values.map((y, x) => ({ x, y }))}
+        yAccessors={['values', 'reference']}
+        data={values.map((y, x) => ({ x, values: y, reference: 0 }))}
       />
     </Chart>
   );
