@@ -52,11 +52,6 @@ interface ElementBBox {
   height: number;
 }
 
-type KeyboardKey = {
-  key: string;
-  count: number;
-};
-
 interface ClickOptions {
   /**
    * Defaults to `left`.
@@ -80,8 +75,6 @@ interface ClickOptions {
    */
   waitForDelay?: boolean;
 }
-
-type KeyboardKeys = Array<KeyboardKey>;
 
 /**
  * Used to get position from any value of cursor position
@@ -386,22 +379,6 @@ export class CommonPage {
   };
 
   /**
-   * Press keyboard keys
-   * @param count
-   * @param key
-   */
-  // eslint-disable-next-line class-methods-use-this
-  pressKey = (page: Page) => async (key: string, count: number) => {
-    // capitalize some keys
-    const keyName = ['tab', 'enter'].includes(key) ? `${key.charAt(0).toUpperCase()}${key.slice(1)}` : key;
-    let i = 0;
-    while (i < count) {
-      await page.keyboard.press(keyName);
-      i++;
-    }
-  };
-
-  /**
    * Drag and drop mouse relative to element
    *
    * @param mousePosition
@@ -531,30 +508,24 @@ export class CommonPage {
       });
     };
 
-  /**
-   * Expect a chart given a url from storybook with keyboard events
-   * @param url
-   * @param keyboardEvents
-   * @param options
-   */
-  expectChartWithKeyboardEventsAtUrlToMatchScreenshot =
-    (page: Page) =>
-    async (url: string, keyboardEvents: KeyboardKeys, options?: Omit<ScreenshotElementAtUrlOptions, 'action'>) => {
-      const action = async () => {
-        // click to focus within the chart
+  expectChartWithLegendItemToggled = (page: Page) => async (url: string, labelIndex: number) => {
+    await this.moveMouse(page)(0, 0);
+    await this.expectChartAtUrlToMatchScreenshot(page)(url, {
+      action: async () => {
         await this.clickMouseRelativeToDOMElement(page)({ top: 0, left: 0 }, this.chartSelector);
-        // eslint-disable-next-line no-restricted-syntax
-        for (const actions of keyboardEvents) {
-          await this.pressKey(page)(actions.key, actions.count);
+        // Chromium versions differ in how many tab stops precede the first legend label.
+        const label = page.getByTestId('echLegendItemLabel').nth(labelIndex);
+        for (let i = 0; i < 3; i++) {
+          await page.keyboard.press('Tab');
+          if (await label.evaluate((element) => element === document.activeElement)) break;
         }
+        await expect(label).toBeFocused();
+        await page.keyboard.press(`${await this.getModifierKey(page)()}+Enter`);
+        await expect(label).toHaveAttribute('aria-pressed', 'true');
         await this.moveMouseRelativeToDOMElement(page)({ top: 0, left: 0 }, this.chartSelector);
-      };
-
-      await this.expectChartAtUrlToMatchScreenshot(page)(url, {
-        ...options,
-        action,
-      });
-    };
+      },
+    });
+  };
 
   /**
    * Expect a chart given a url from storybook with mouse move

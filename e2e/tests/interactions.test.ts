@@ -348,20 +348,7 @@ test.describe('Interactions', () => {
   test.describe('legend items with color picker clicking hidden or unhidden', () => {
     // eslint-disable-next-line jest/expect-expect
     test('legend items should not move when color picker series is hidden or unhidden', async ({ page }) => {
-      await common.moveMouse(page)(0, 0);
-      await common.expectChartWithKeyboardEventsAtUrlToMatchScreenshot(page)(
-        'http://localhost:9001/?path=/story/legend--color-picker',
-        [
-          {
-            key: 'tab',
-            count: 2,
-          },
-          {
-            key: `${await common.getModifierKey(page)()}+Enter`,
-            count: 1,
-          },
-        ],
-      );
+      await common.expectChartWithLegendItemToggled(page)('http://localhost:9001/?path=/story/legend--color-picker', 0);
     });
   });
 
