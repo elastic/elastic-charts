@@ -77373,7 +77373,7 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
     const hasHeader = TooltipCustomHeader !== 'none' && info.header;
     const hasBody = TooltipCustomBody !== 'none' && info.values.length > 0;
     // footer is empty by default, so default and none are the same at the moment
-    const hasFooter = TooltipCustomFooter !== 'default' && TooltipCustomFooter !== 'none';
+    const hasFooter = !info.disableActions && TooltipCustomFooter !== 'default' && TooltipCustomFooter !== 'none';
     const headerBottomDividerVisibility = hasHeader && (hasBody || hasFooter);
     const bodyBottomDividerVisibility = hasBody && hasFooter;
     return (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_portal__WEBPACK_IMPORTED_MODULE_22__.TooltipPortal, { scope: "MainTooltip", 
@@ -77386,7 +77386,7 @@ const TooltipComponent = ({ tooltip: { header: TooltipCustomHeader, body: Toolti
                 headerBottomDividerVisibility && react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components__WEBPACK_IMPORTED_MODULE_5__.TooltipDivider, null),
                 TooltipCustomBody === 'none' ? null : TooltipCustomBody === 'default' ? (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components__WEBPACK_IMPORTED_MODULE_6__.TooltipTable, { columns: columns, items: info.values, pinned: pinned, onSelect: toggleSelectedTooltipItem, selected: selected, maxHeight: (0,_components__WEBPACK_IMPORTED_MODULE_6__.computeTableMaxHeight)(pinned, columns, tooltipTheme.maxTableHeight, maxVisibleTooltipItems) })) : (react__WEBPACK_IMPORTED_MODULE_0__.createElement(TooltipCustomBody, { items: info.values, header: info.header })),
                 bodyBottomDividerVisibility && react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components__WEBPACK_IMPORTED_MODULE_5__.TooltipDivider, null),
-                TooltipCustomFooter === 'default' || TooltipCustomFooter === 'none' ? null : (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components__WEBPACK_IMPORTED_MODULE_4__.TooltipFooter, null,
+                hasFooter && (react__WEBPACK_IMPORTED_MODULE_0__.createElement(_components__WEBPACK_IMPORTED_MODULE_4__.TooltipFooter, null,
                     react__WEBPACK_IMPORTED_MODULE_0__.createElement(TooltipCustomFooter, { items: info.values, header: info.header })))))))));
 };
 TooltipComponent.displayName = 'Tooltip';
@@ -108250,4 +108250,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.b2a26185.iframe.bundle.js.map
+//# sourceMappingURL=main.d34cab36.iframe.bundle.js.map
