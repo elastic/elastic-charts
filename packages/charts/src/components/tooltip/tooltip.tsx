@@ -173,7 +173,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
   const isMostlyRTL = hasMostlyRTLItems(info?.values?.map?.(({ label }) => label) ?? []);
   const textDirectionality = isMostlyRTL ? 'rtl' : 'ltr';
 
-  const columns: TooltipTableColumn<D, SI>[] = [
+  const defaultColumns: TooltipTableColumn<D, SI>[] = [
     {
       id: 'color',
       type: 'color',
@@ -219,6 +219,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
         isDefined(markValue) ? <span className="echTooltip__markValue">&nbsp;({formattedMarkValue})</span> : null,
     },
   ];
+  const columns = info?.columns ?? defaultColumns;
 
   // don't show the tooltip if hidden or no TooltipInfo are available
   if (!info || !visible) {
@@ -230,7 +231,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
   const hasHeader = TooltipCustomHeader !== 'none' && info.header;
   const hasBody = TooltipCustomBody !== 'none' && info.values.length > 0;
   // footer is empty by default, so default and none are the same at the moment
-  const hasFooter = TooltipCustomFooter !== 'default' && TooltipCustomFooter !== 'none';
+  const hasFooter = !info.disableActions && TooltipCustomFooter !== 'default' && TooltipCustomFooter !== 'none';
   const headerBottomDividerVisibility = hasHeader && (hasBody || hasFooter);
   const bodyBottomDividerVisibility = hasBody && hasFooter;
 
@@ -263,7 +264,13 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
           className="echTooltip__outerWrapper"
           style={getStylesFromPlacement(actionable, tooltipTheme, computedPlacement)}
         >
-          {settings?.customTooltip ? (
+          {info.seriesTooltip ? (
+            <info.seriesTooltip.component
+              header={info.header}
+              values={info.values}
+              hoveredValue={info.seriesTooltip.hoveredValue}
+            />
+          ) : settings?.customTooltip ? (
             <settings.customTooltip
               {...info}
               dir={textDirectionality}
@@ -313,7 +320,7 @@ export const TooltipComponent = <D extends BaseDatum = Datum, SI extends SeriesI
 
               {bodyBottomDividerVisibility && <TooltipDivider />}
 
-              {TooltipCustomFooter === 'default' || TooltipCustomFooter === 'none' ? null : (
+              {hasFooter && (
                 <TooltipFooter>
                   <TooltipCustomFooter items={info.values} header={info.header} />
                 </TooltipFooter>

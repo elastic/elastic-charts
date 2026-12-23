@@ -1,0 +1,65 @@
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+import type { ScaleBand } from 'd3-scale';
+import { scaleBand } from 'd3-scale';
+
+import type { Pixels } from '../../../common/geometry';
+import type { RelativeBandsPadding } from '../../../specs';
+import { clamp } from '../../../utils/common';
+import type { Range } from '../../../utils/domain';
+
+/**
+ * A d3 band scale with one band per depth, over the whole `range`.
+ * - `extraStep` reserves one more inner padding, before the first band (`leading`) or after the last (`trailing`),
+ *   sized like the others.
+ * @internal
+ */
+export function depthScale(
+  domain: number[],
+  [r0, r1]: Range,
+  bandwidth?: Pixels,
+  { inner, outer }: RelativeBandsPadding = { inner: 0, outer: 0 },
+  extraStep?: 'leading' | 'trailing',
+): ScaleBand<number> {
+  const extent = r1 - r0;
+  const count = domain.length;
+  const extra = extraStep ? 1 : 0;
+  const scale = scaleBand<number>().domain(domain);
+
+  if (extent <= 0 || count === 0) {
+    return scale.range([r0, r0]);
+  }
+
+  if (bandwidth === undefined || bandwidth <= 0) {
+    const bandSteps = Math.max(1, count - inner + 2 * outer);
+    const step = extent / (bandSteps + extra * inner);
+    const start = r0 + (extraStep === 'leading' ? step * inner : 0);
+    return scale
+      .range([start, start + step * bandSteps])
+      .paddingInner(inner)
+      .paddingOuter(outer);
+  }
+
+  // the range holds the bands, the gaps between them and the extra one, and the outer padding, a ratio of a step
+  const width = Math.min(bandwidth, extent / (count + 2 * outer));
+
+  if (width <= 0) return scale.range([r0, r0]);
+
+  const gapCount = count - 1 + extra + 2 * outer;
+  const gap = gapCount > 0 ? (extent - width * (count + 2 * outer)) / gapCount : 0;
+  const start = r0 + (extraStep === 'leading' ? gap : 0);
+  const end = r1 - (extraStep === 'trailing' ? gap : 0);
+  // with a single band, d3 ignores the inner padding: the outer one alone sets the width
+  return count > 1
+    ? scale
+        .range([start, end])
+        .paddingInner(gap / (width + gap))
+        .paddingOuter(outer)
+    : scale.range([start, end]).paddingOuter(clamp(((end - start) / width - 1) / 2, 0, Infinity));
+}

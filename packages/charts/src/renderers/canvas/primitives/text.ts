@@ -10,7 +10,7 @@ import { withContext } from '..';
 import type { Degrees } from '../../../common/geometry';
 import type { Font, TextAlign, TextBaseline } from '../../../common/text_utils';
 import { cssFontShorthand, DASH, ELLIPSIS, SPACE } from '../../../common/text_utils';
-import { measureText } from '../../../utils/bbox/canvas_text_bbox_calculator';
+import type { TextMeasure } from '../../../utils/bbox/canvas_text_bbox_calculator';
 import { degToRad } from '../../../utils/common';
 import type { Point } from '../../../utils/point';
 import type { Ctx2d } from '../../painter';
@@ -68,7 +68,7 @@ interface Options {
 
 /** @internal */
 export function wrapLines(
-  ctx: Ctx2d,
+  measureText: TextMeasure,
   text: string,
   font: Font,
   fontSize: number,
@@ -87,9 +87,8 @@ export function wrapLines(
   let currentHeightPx = 0;
   const shouldWrap = true;
   const textArr: string[] = [];
-  const textMeasureProcessor = measureText(ctx);
   const getTextWidth = (textString: string) => {
-    return textMeasureProcessor(textString, font, fontSize).width;
+    return measureText(textString, font, fontSize).width;
   };
 
   const additionalWidth = shouldAddEllipsis ? getTextWidth(ELLIPSIS) : 0;

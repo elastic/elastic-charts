@@ -47,6 +47,14 @@ export const Example: ChartsStory = (_, { title, description }) => {
     step: 1,
   });
 
+  const hasBubblePointBuffer = boolean('own pointBuffer for the bubbles', false);
+  const bubblePointBuffer = number('bubbles pointBuffer', 0, {
+    range: true,
+    min: 0,
+    max: 50,
+    step: 1,
+  });
+
   const hasScatteredX = boolean('bubbles at random x values', false);
   const hasSameRadius = boolean('same radius for all bubbles', false);
   const radius = number('radius, when the same for all bubbles', 5, {
@@ -84,6 +92,7 @@ export const Example: ChartsStory = (_, { title, description }) => {
         xAccessor="x"
         yAccessors={['y']}
         markSizeAccessor={hasSameRadius ? undefined : 'z'}
+        pointBuffer={hasBubblePointBuffer ? bubblePointBuffer : undefined}
         data={hasScatteredX ? scatteredBubbleData : bubbleData}
       />
       <LineSeries

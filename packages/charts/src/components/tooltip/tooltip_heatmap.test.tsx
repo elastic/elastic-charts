@@ -15,6 +15,9 @@ import { Tooltip } from './tooltip';
 import { computeChartDimensionsSelector } from '../../chart_types/heatmap/state/selectors/compute_chart_dimensions';
 import { MockGlobalSpec, MockSeriesSpec } from '../../mocks/specs/specs';
 import { MockStore } from '../../mocks/store/store';
+import * as measure from '../../renderers/measure';
+import { createTableMeasureContext } from '../../renderers/table_measure';
+import type { TooltipValue } from '../../specs/tooltip';
 import { onPointerMove } from '../../state/actions/mouse';
 import { pinTooltip } from '../../state/actions/tooltip';
 import type { GlobalChartState } from '../../state/chart_state';
@@ -36,7 +39,7 @@ jest.mock('@popperjs/core', () => {
 
 const ACTION_PROMPT = 'Right-click to show actions';
 const WIDE_X = 'weekday-bucket-with-a-very-long-name';
-const NARROW_Y = 'A';
+const NARROW_Y = 'Category A';
 
 describe('heatmap tooltip hover sizing', () => {
   let store: Store<GlobalChartState>;
@@ -58,6 +61,8 @@ describe('heatmap tooltip hover sizing', () => {
   };
 
   beforeEach(() => {
+    jest.spyOn(measure, 'getMeasureContext').mockReturnValue(createTableMeasureContext());
+
     const originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
     getBoundingClientRect = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: HTMLElement,
@@ -69,6 +74,10 @@ describe('heatmap tooltip hover sizing', () => {
     });
 
     store = MockStore.default({ width: 500, height: 300, top: 0, left: 0 }, 'heatmap-tooltip');
+    const tooltipSpec = MockGlobalSpec.tooltip({
+      actions: [{ label: 'Go', onSelect: () => {} }],
+    });
+    tooltipSpec.footer = ({ items }: { items: TooltipValue[] }) => (items.length > 1 ? <span>Cell footer</span> : null);
     MockStore.addSpecs(
       [
         MockGlobalSpec.settingsNoMargins({
@@ -76,14 +85,13 @@ describe('heatmap tooltip hover sizing', () => {
             heatmap: {
               yAxisLabel: {
                 visible: true,
-                width: 80,
+                width: 45,
+                padding: { left: 5, right: 5 },
               },
             },
           },
         }),
-        MockGlobalSpec.tooltip({
-          actions: [{ label: 'Go', onSelect: () => {} }],
-        }),
+        tooltipSpec,
         MockSeriesSpec.heatmap({
           data: [{ x: WIDE_X, y: NARROW_Y, value: 5 }],
         }),
@@ -111,7 +119,7 @@ describe('heatmap tooltip hover sizing', () => {
   });
 
   afterEach(() => {
-    getBoundingClientRect.mockRestore();
+    jest.restoreAllMocks();
     document.querySelectorAll('.echTooltipPortal, .echAnchorMainTooltip__heatmap-tooltip').forEach((node) => {
       node.remove();
     });
@@ -174,11 +182,29 @@ describe('heatmap tooltip hover sizing', () => {
     expect(Number.parseFloat(screen.getByTestId('echTooltip').style.minWidth)).toBe(visibleWidth);
   });
 
+  it('hides the custom footer and its divider on y-axis labels and restores them on cells', () => {
+    hover(cell);
+    expect(screen.getByText('Cell footer')).toBeInTheDocument();
+    expect(document.querySelector('.echTooltipFooter')).toBeInTheDocument();
+    expect(document.querySelectorAll('.echTooltipDivider')).toHaveLength(2);
+
+    hover(axis);
+    expect(screen.queryByText('Cell footer')).not.toBeInTheDocument();
+    expect(document.querySelector('.echTooltipFooter')).not.toBeInTheDocument();
+    expect(document.querySelectorAll('.echTooltipDivider')).toHaveLength(0);
+
+    hover(cell);
+    expect(screen.getByText('Cell footer')).toBeInTheDocument();
+    expect(document.querySelector('.echTooltipFooter')).toBeInTheDocument();
+    expect(document.querySelectorAll('.echTooltipDivider')).toHaveLength(2);
+  });
+
   it('allows pinning a cell and not a y-axis label', () => {
     hover(cell);
     expect(isPinnableTooltip(store.getState())).toBe(true);
 
     hover(axis);
+    expect(screen.getByTestId('echTooltip')).toHaveTextContent(NARROW_Y);
     expect(isPinnableTooltip(store.getState())).toBe(false);
   });
 });

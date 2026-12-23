@@ -18,6 +18,7 @@ import { BOREALIS_DARK_COLORS_PALETTE, BOREALIS_DARK_DEFAULT_VIS_COLOR } from '.
 import type { Theme } from './theme';
 import { DEFAULT_CHART_MARGINS, DEFAULT_CHART_PADDING, DEFAULT_GEOMETRY_STYLES } from './theme_common';
 import { DARK_THEME_BULLET_STYLE } from '../../chart_types/bullet_graph/theme';
+import { DARK_THEME_FLOW_STYLE } from '../../chart_types/flow/theme';
 import { Colors } from '../../common/colors';
 import { TAU } from '../../common/constants';
 import { DEFAULT_FONT_FAMILY } from '../../common/default_theme_attributes';
@@ -72,8 +73,8 @@ export const DARK_THEME: Theme = {
   bubbleSeriesStyle: {
     point: {
       visible: 'always',
-      strokeWidth: 1,
-      fill: Colors.Black.keyword,
+      strokeWidth: 0,
+      fill: ColorVariant.Series,
       radius: 2,
       opacity: 1,
       dimmed: { opacity: 0.25 },
@@ -475,6 +476,7 @@ export const DARK_THEME: Theme = {
     titleWeight: 500,
   },
   bulletGraph: DARK_THEME_BULLET_STYLE,
+  flow: DARK_THEME_FLOW_STYLE,
   tooltip: {
     maxWidth: 500,
     maxTableHeight: 120,

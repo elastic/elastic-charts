@@ -9,7 +9,7 @@
 import type { ActionReducerMapBuilder } from '@reduxjs/toolkit';
 import { configureStore, createReducer } from '@reduxjs/toolkit';
 
-import { onChartRendered } from './actions/chart';
+import { onChartFontsLoaded, onChartRendered } from './actions/chart';
 import {
   updateParentDimensions,
   updateChartTitles,
@@ -66,11 +66,15 @@ function skipImmerWalkOfSpecData(spec: Spec) {
 }
 
 const handleChartActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {
-  builder.addCase(onChartRendered, (state) => {
-    const chartRenderedCount = state.chartRendered ? state.chartRenderedCount : state.chartRenderedCount + 1;
-    state.chartRendered = true;
-    state.chartRenderedCount = chartRenderedCount;
-  });
+  builder
+    .addCase(onChartRendered, (state) => {
+      const chartRenderedCount = state.chartRendered ? state.chartRenderedCount : state.chartRenderedCount + 1;
+      state.chartRendered = true;
+      state.chartRenderedCount = chartRenderedCount;
+    })
+    .addCase(onChartFontsLoaded, (state) => {
+      state.fontMetricsRevision++;
+    });
 };
 
 const handleChartSettingsActions = (builder: ActionReducerMapBuilder<ChartSliceState>) => {

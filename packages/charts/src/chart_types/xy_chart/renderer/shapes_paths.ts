@@ -18,6 +18,26 @@ const cross: SVGPathFn = (r: number) => {
   return `M ${-r} 0 L ${r} 0 M 0 ${r} L 0 ${-r}`;
 };
 
+// a closed outline, unlike cross, so a point is visible when it is only filled
+const crossContour: SVGPathFn = (r: number) => {
+  const t = r / 3;
+  const points = [
+    [-r, -t],
+    [-t, -t],
+    [-t, -r],
+    [t, -r],
+    [t, -t],
+    [r, -t],
+    [r, t],
+    [t, t],
+    [t, r],
+    [-t, r],
+    [-t, t],
+    [-r, t],
+  ];
+  return `M ${points.map(([x, y]) => `${x} ${y}`).join(' L ')} Z`;
+};
+
 const triangle: SVGPathFn = (r: number) => {
   const h = (r * Math.sqrt(3)) / 2;
   const hr = r / 2;
@@ -48,8 +68,8 @@ const line: SVGPathFn = (r: number) => {
 /** @internal */
 export const ShapeRendererFn: Record<PointShape, [SVGPathFn, number]> = {
   [PointShape.Circle]: [circle, 0],
-  [PointShape.X]: [cross, 45],
-  [PointShape.Plus]: [cross, 0],
+  [PointShape.X]: [crossContour, 45],
+  [PointShape.Plus]: [crossContour, 0],
   [PointShape.Diamond]: [square(45), 45],
   [PointShape.Square]: [square(0), 0],
   [PointShape.Triangle]: [triangle, 0],
@@ -58,5 +78,7 @@ export const ShapeRendererFn: Record<PointShape, [SVGPathFn, number]> = {
 /** @internal */
 export const TextureRendererFn: Record<TextureShape, [SVGPathFn, number]> = {
   ...ShapeRendererFn,
+  [TextureShape.X]: [cross, 45],
+  [TextureShape.Plus]: [cross, 0],
   [TextureShape.Line]: [line, 0],
 };

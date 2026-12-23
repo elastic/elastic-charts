@@ -8,6 +8,7 @@
 
 import type { ComponentType, ReactNode } from 'react';
 
+import type { TooltipTableColumn } from './components/types';
 import type { SeriesIdentifier } from '../../common/series_id';
 import type { BaseDatum, TooltipValue, TooltipValueFormatter } from '../../specs';
 import type { PointerValue } from '../../state/types';
@@ -28,12 +29,22 @@ export interface TooltipInfo<D extends BaseDatum = Datum, SI extends SeriesIdent
    */
   values: TooltipValue<D, SI>[];
   /**
+   * Internal column definitions for chart types whose default tooltip is tabular.
+   * @internal
+   */
+  columns?: TooltipTableColumn<any, any>[];
+  /**
    * Internal flag to disable tooltip actions. Needed for heatmap to hide actions.
    *
    * TODO: replace this flag with better internal tooltip info structures
    * @internal
    */
   disableActions?: boolean;
+  /**
+   * The custom tooltip of the hovered series, shown instead of the default one
+   * @internal
+   */
+  seriesTooltip?: SeriesTooltipInfo<D, SI>;
 }
 
 /**
@@ -86,6 +97,35 @@ export interface CustomTooltipProps<D extends BaseDatum = Datum, SI extends Seri
 export type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = ComponentType<
   CustomTooltipProps<D, SI>
 >;
+
+/**
+ * The props of a series custom tooltip
+ * @alpha
+ */
+export interface CustomSeriesTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
+  /**
+   * The header value of the default tooltip
+   */
+  header: PointerValue<D> | null;
+  /**
+   * The values of the default tooltip
+   */
+  values: TooltipValue<D, SI>[];
+  /**
+   * The value of the series under the pointer
+   */
+  hoveredValue: TooltipValue<D, SI>;
+}
+
+/**
+ * The custom tooltip of a series and the value that selected it. One is useless without the
+ * other, so they are set together or not at all.
+ * @internal
+ */
+export interface SeriesTooltipInfo<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
+  component: ComponentType<CustomSeriesTooltipProps>;
+  hoveredValue: TooltipValue<D, SI>;
+}
 
 /**
  * Defines exported component props with union of props **with** `children`

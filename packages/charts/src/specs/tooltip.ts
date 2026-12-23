@@ -197,8 +197,8 @@ export interface TooltipSpec<D extends BaseDatum = Datum, SI extends SeriesIdent
    */
   body: 'default' | 'none' | ComponentType<{ items: TooltipValue<D, SI>[]; header: PointerValue<D> | null }>;
   /**
-   * Custom footer for tooltip. Ignored when used with `customTooltip`.
-   * Note: This is not the table footers but spans the entire tooltip.
+   * Custom footer spanning the entire tooltip. Omitted on heatmap y-axis label
+   * tooltips and ignored when used with `customTooltip`.
    */
   footer: 'default' | 'none' | ComponentType<{ items: TooltipValue<D, SI>[]; header: PointerValue<D> | null }>;
 
