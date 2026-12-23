@@ -9,6 +9,7 @@
 import { render, screen, within } from '@testing-library/react';
 import React from 'react';
 
+import { Funnel } from '../../chart_types/flow/funnel/spec';
 import { Goal } from '../../chart_types/goal_chart/specs';
 import { GoalSubtype } from '../../chart_types/goal_chart/specs/constants';
 import { defaultPartitionValueFormatter } from '../../chart_types/partition_chart/layout/config';
@@ -194,6 +195,83 @@ describe('Accessibility', () => {
       expect(screen.getByTestId('echGoalScreenReaderDescription').textContent).toBe(
         '0 - 200freezing200 - 250chilly250 - 300brisk',
       );
+    });
+  });
+
+  describe('Funnel chart accessibility', () => {
+    const data = [
+      { step: 'Visits', count: 1000 },
+      { step: 'Signups', count: 400 },
+      { step: 'Paid', count: 100 },
+    ];
+    const rowTexts = () =>
+      within(screen.getByTestId('echScreenReaderTable'))
+        .getAllByRole('row')
+        .map((row) => Array.from(row.querySelectorAll('th, td'), (cell) => cell.textContent));
+
+    it('should describe the chart type, then each step in a table', () => {
+      render(
+        <Chart size={[300, 200]} id="chart1">
+          <Settings rendering="svg" />
+          <Funnel
+            id="funnel"
+            data={data}
+            stepAccessor="step"
+            valueAccessor="count"
+            valueFormatter={(v) => v.toLocaleString('en-US')}
+          />
+        </Chart>,
+      );
+      expect(screen.getByTestId('echScreenReaderSummary').textContent).toBe('Chart type:Funnel chart');
+      expect(screen.getByTestId('echScreenReaderTable').querySelector('caption')?.textContent).toBe(
+        'The table represents the funnel of 3 steps',
+      );
+      expect(rowTexts()).toEqual([
+        [
+          'Step',
+          'Retained',
+          'Retained (Step %)',
+          'Retained (Overall %)',
+          'Dropped',
+          'Dropped (Step %)',
+          'Dropped (Overall %)',
+        ],
+        ['Visits', '1,000', '', '', '', '', ''],
+        ['Signups', '400', '40%', '40%', '600', '60%', '60%'],
+        ['Paid', '100', '25%', '10%', '300', '75%', '30%'],
+      ]);
+    });
+
+    it('should use the table caption and the custom labels it is given', () => {
+      render(
+        <Chart size={[300, 200]} id="chart1">
+          <Settings rendering="svg" ariaTableCaption="Checkout funnel" />
+          <Funnel
+            id="funnel"
+            data={data}
+            stepAccessor="step"
+            valueAccessor="count"
+            ratioFormatter={(ratio) => `${(ratio * 100).toFixed(1)}%`}
+            labels={{ step: 'Stage', retained: 'Converted', dropped: 'Abandoned', prev: 'Prior %', first: 'Total %' }}
+          />
+        </Chart>,
+      );
+      const table = screen.getByTestId('echScreenReaderTable');
+      expect(table.querySelector('caption')?.textContent).toBe('Checkout funnel');
+      expect(rowTexts()).toEqual([
+        [
+          'Stage',
+          'Converted',
+          'Converted (Prior %)',
+          'Converted (Total %)',
+          'Abandoned',
+          'Abandoned (Prior %)',
+          'Abandoned (Total %)',
+        ],
+        ['Visits', '1000', '', '', '', '', ''],
+        ['Signups', '400', '40.0%', '40.0%', '600', '60.0%', '60.0%'],
+        ['Paid', '100', '25.0%', '10.0%', '300', '75.0%', '30.0%'],
+      ]);
     });
   });
 });

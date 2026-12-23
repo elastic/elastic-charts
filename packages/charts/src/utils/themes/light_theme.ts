@@ -18,6 +18,7 @@ import { BOREALIS_LIGHT_COLORS_PALETTE, BOREALIS_LIGHT_DEFAULT_VIS_COLOR } from 
 import type { Theme } from './theme';
 import { DEFAULT_CHART_MARGINS, DEFAULT_CHART_PADDING, DEFAULT_GEOMETRY_STYLES } from './theme_common';
 import { LIGHT_THEME_BULLET_STYLE } from '../../chart_types/bullet_graph/theme';
+import { LIGHT_THEME_FLOW_STYLE } from '../../chart_types/flow/theme';
 import { Colors } from '../../common/colors';
 import { TAU } from '../../common/constants';
 import { DEFAULT_FONT_FAMILY } from '../../common/default_theme_attributes';
@@ -474,6 +475,7 @@ export const LIGHT_THEME: Theme = {
     titleWeight: 500,
   },
   bulletGraph: LIGHT_THEME_BULLET_STYLE,
+  flow: LIGHT_THEME_FLOW_STYLE,
   tooltip: {
     maxWidth: 500,
     maxTableHeight: 120,

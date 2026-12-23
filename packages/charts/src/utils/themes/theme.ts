@@ -11,6 +11,7 @@ import type { $Values } from 'utility-types';
 
 import type { PartitionStyle } from './partition';
 import type { BulletStyle } from '../../chart_types/bullet_graph/theme';
+import type { FlowStyle } from '../../chart_types/flow/theme';
 import type { Color } from '../../common/colors';
 import type { Pixels, Radian, Ratio } from '../../common/geometry';
 import type { Font, FontStyle, FontWeight, TextAlign } from '../../common/text_utils';
@@ -551,6 +552,11 @@ export interface Theme {
    * Theme styles for bullet graph types
    */
   bulletGraph: BulletStyle;
+  /**
+   * Theme styles for flow chart types
+   * @alpha
+   */
+  flow: FlowStyle;
   /**
    * Theme styles for tooltip
    */

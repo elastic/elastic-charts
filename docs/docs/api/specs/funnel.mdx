@@ -1,0 +1,118 @@
+---
+id: Funnel
+sidebar_position: 9
+sidebar_label: Funnel
+---
+
+# `Funnel` Spec
+
+Defines a funnel chart: a sequence of steps, where each step shows the quantity that reached it and the quantity lost since the previous step.
+
+:::warning
+The `Funnel` spec is `@alpha`. Its API may change in minor releases.
+:::
+
+## Overview {#overview}
+
+Each row of `data` is one step. A step has a `retained` node holding the row value and, from the second step on, a `dropped` node holding what was lost since the previous step. Links taper between consecutive `retained` nodes.
+
+The direction of the flow comes from the [`Settings`](./global/Settings) `rotation`:
+
+| `rotation` | Flow |
+| --- | --- |
+| `0`, `180` | Horizontal, left to right |
+| `90`, `-90` | Vertical, top to bottom |
+
+Steps always read in order, so `180` and `-90` draw like `0` and `90`. Use [`align`](#align) to choose the edge the funnel sits on.
+
+## Compatible Specs
+
+`Funnel` is a standalone spec and cannot be combined with other specs except for supported global specs.
+
+## Overrides
+
+- `specType` -> `SpecType.Series`
+- `chartType` -> `ChartType.Flow`
+
+## Props {#props}
+
+All props can be found via [`FunnelProps`](/all-types/type-aliases/FunnelProps) type.
+
+{/* TODO find a better way to represent these inherited props */}
+### [`Spec`](./types/Spec) Props
+
+Inherits [`Spec`](./types/Spec) props
+
+### `data`
+- Type: <code>data: D[]</code>
+
+One row per step, of any shape: [`stepAccessor`](#stepaccessor) and [`valueAccessor`](#valueaccessor) read the step key and the value of each row. Rows are not aggregated, so two rows with the same key draw two steps.
+
+The value is the total that reached the step, not what was lost: the funnel computes the `dropped` amount as the difference with the previous step. 
+
+```tsx
+const data = [
+  { step: 'Visited', count: 1000 },
+  { step: 'Signed up', count: 420 },
+  { step: 'Purchased', count: 95 },
+];
+
+<Funnel id="funnel" data={data} stepAccessor="step" valueAccessor="count" />
+```
+
+### `stepAccessor`
+- Type: <code>stepAccessor: Accessor\<D\> | AccessorFn\<D\></code>
+
+The key of the step of a row. [`stepOrder`](#steporder) sorts or selects steps by this key.
+
+### `valueAccessor`
+- Type: <code>valueAccessor: Accessor\<D\> | AccessorFn\<D\></code>
+
+A value that is not a positive finite number counts as `0`.
+
+### `stepLabel`
+- Type: <code>stepLabel?: (step: string | number, datum: D) => string</code>
+- Default: the step key as a string
+
+### `stepOrder`
+- Type: <code>stepOrder?: Predicate | Array\<string | number\></code>
+- Default: `Predicate.DataIndex`
+
+The first step is the reference of every `ratio.first`, and each step is compared to the one before it. A `Predicate` sorts the rows by step key. A list keeps only the steps it names, in that order.
+
+### `valueFormatter`
+- Type: <code>valueFormatter: ValueFormatter</code>
+- Default: `String`
+
+Formats values in the labels, the tooltip and the screen reader table.
+
+### `ratioFormatter`
+- Type: <code>ratioFormatter: ValueFormatter</code>
+- Default: <code>(ratio) =&gt; `${Math.round(ratio * 100)}%`</code>
+
+Formats node ratios (for example `0.4` for 40%) in the node labels, the tooltip and the screen reader table. Only called with finite numbers.
+
+### `align`
+- Type: <code>align: FunnelAlign</code>
+- Default: `'start'`
+
+The edge the straight side of the funnel sits on: `start` is the top of a horizontal funnel and the left of a vertical one, `end` is the opposite edge.
+
+### `color`
+- Type: <code>color?: FunnelColorAccessor\<D\></code>
+
+`(node, datum) => Color | undefined`. Returning `undefined` keeps the theme fill: `theme.flow.node.fill` for `retained` nodes and `theme.flow.funnel.dropped.fill` for `dropped` ones. Use it to apply a palette by `node.depth` or `node.ratio`.
+
+### `labels`
+- Type: <code>labels?: Partial\<FunnelLabels\></code>
+- Default: `{ step: 'Step', status: 'Status', value: 'Value', retained: 'Retained', dropped: 'Dropped', prev: 'Step %', first: 'Overall %' }`
+
+Labels used in the tooltip table and the screen reader table. Omit keys to keep their defaults.
+
+## Theme
+
+Styles live under `theme.flow` ([`FlowStyle`](/all-types/interfaces/FlowStyle)): `stepPadding`, `stepBandwidth`, `nodeGap`, `linkGap`, `node`, `link` and `label`, plus `funnel.dropped` and `funnel.ratio`, which only the funnel reads.
+
+## Events
+
+`onElementClick` and `onElementOver` receive a [`FunnelElementEvent`](/all-types/type-aliases/FunnelElementEvent) (`{ type: 'funnelElementEvent', node }`) for the clicked or hovered node. Use `isFunnelElementEvent` to narrow it. Links are not interactive.
