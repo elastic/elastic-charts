@@ -1,3 +1,13 @@
+## [74.4.0](https://github.com/elastic/elastic-charts/compare/v74.3.0...v74.4.0) (2026-12-23)
+
+### Features
+
+* **funnel:** add funnel chart (alpha) ([#2990](https://github.com/elastic/elastic-charts/issues/2990)) ([a4e58da](https://github.com/elastic/elastic-charts/commit/a4e58da03d661f5bf39c5ca2392dc1f1b6ebaef2))
+
+### Bug Fixes
+
+* **heatmap:** hide custom footers on y-axis label tooltips ([78c8674](https://github.com/elastic/elastic-charts/commit/78c867458e86c92806b5379afa550781a8123853))
+
 ## [74.3.0](https://github.com/elastic/elastic-charts/compare/v74.2.0...v74.3.0) (2026-12-21)
 
 ### Features
