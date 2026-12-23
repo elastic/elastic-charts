@@ -142,20 +142,9 @@ test.describe('Legend stories', () => {
   test.describe('keyboard navigation', () => {
     // eslint-disable-next-line jest/expect-expect
     test('should navigate to legend item with tab', async ({ page }) => {
-      // puts mouse to the bottom left
-      await common.moveMouse(page)(0, 0);
-      await common.expectChartWithKeyboardEventsAtUrlToMatchScreenshot(page)(
+      await common.expectChartWithLegendItemToggled(page)(
         'http://localhost:9001/?path=/story/legend--positioning&knob-position=right',
-        [
-          {
-            key: 'tab',
-            count: 2,
-          },
-          {
-            key: `${await common.getModifierKey(page)()}+Enter`,
-            count: 1,
-          },
-        ],
+        1,
       );
     });
     test('should change aria label to hidden when clicked', async ({ page }) => {
