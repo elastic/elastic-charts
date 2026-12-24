@@ -78,6 +78,49 @@ describe('Scale Continuous', () => {
     });
   });
 
+  describe('the x value on a time scale with a minimum interval of 1ms', () => {
+    const start = new Date('2025-10-27T14:32:00.622Z').valueOf();
+    const data = [start, start + 1, start + 2, start + 5];
+    // 10px per ms
+    const scaleWith = (bandwidth: number) =>
+      new ScaleContinuous(
+        { type: ScaleType.Time, domain: [start, start + 8], range: [0, 80] },
+        { bandwidth, minInterval: 1, timeZone: 'utc' },
+      );
+
+    test.each([1, 5, 9])('is the hovered band, %ipx from its start', (offset) => {
+      const scale = scaleWith(10);
+      const bands = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((band) => {
+        const { value, withinBandwidth } = scale.invertWithStep(band * 10 + offset, data);
+        return [value - start, withinBandwidth];
+      });
+      expect(bands).toEqual([
+        [0, true],
+        [1, true],
+        [2, true],
+        [3, false],
+        [4, false],
+        [5, true],
+        [6, false],
+        [7, false],
+        [8, false],
+      ]);
+    });
+
+    test('is the closest data value when there are no bands', () => {
+      const scale = scaleWith(0);
+      const closest = [1, 4, 6, 9, 11, 14, 16, 24, 34, 36, 49, 56].map(
+        (x) => scale.invertWithStep(x, data).value - start,
+      );
+      expect(closest).toEqual([0, 0, 1, 1, 1, 1, 2, 2, 2, 5, 5, 5]);
+    });
+
+    test('is still a whole number of milliseconds when inverted without a step', () => {
+      expect(scaleWith(10).invert(9)).toBe(start);
+      expect(scaleWith(10).invert(11)).toBe(start + 1);
+    });
+  });
+
   test('can get the right x value on linear scale', () => {
     const domain: ContinuousDomain = [0, 2];
     const data = [0, 0.5, 0.8, 2];
