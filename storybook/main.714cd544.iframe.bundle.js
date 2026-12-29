@@ -83559,7 +83559,9 @@ class ScaleContinuous {
         this.domain = nicePaddedDomain;
         // Returning NaN means that the value is projectable/invertible within the domain or range
         this.project = (d) => d3Scale(d) ?? NaN;
-        this.inverseProject = (d) => d3Scale.invert(d) ?? NaN;
+        // d3 time scales invert to a Date, that drops the fraction of a millisecond. An equivalent linear scale keeps it
+        const inverseScale = type === _constants__WEBPACK_IMPORTED_MODULE_5__.ScaleType.Time ? (0,d3_scale__WEBPACK_IMPORTED_MODULE_1__["default"])().domain(nicePaddedDomain).range(range) : d3Scale;
+        this.inverseProject = (d) => Number(inverseScale.invert(d) ?? NaN);
     }
     scale(value) {
         return typeof value === 'number'
@@ -83574,15 +83576,14 @@ class ScaleContinuous {
     }
     invert(value) {
         const invertedValue = this.inverseProject(value);
-        return this.type === _constants__WEBPACK_IMPORTED_MODULE_5__.ScaleType.Time
-            ? (0,_utils_data_date_time__WEBPACK_IMPORTED_MODULE_9__.getMomentWithTz)(invertedValue, this.timeZone).valueOf()
-            : Number(invertedValue);
+        return this.type === _constants__WEBPACK_IMPORTED_MODULE_5__.ScaleType.Time ? (0,_utils_data_date_time__WEBPACK_IMPORTED_MODULE_9__.getMomentWithTz)(invertedValue, this.timeZone).valueOf() : invertedValue;
     }
     invertWithStep(value, data) {
         if (data.length === 0) {
             return { withinBandwidth: false, value: NaN };
         }
-        const invertedValue = this.invert(value);
+        // not rounded to the millisecond as in `invert`, or the position within a 1ms interval is lost
+        const invertedValue = this.inverseProject(value);
         const bisectValue = this.bandwidth === 0 ? invertedValue + this.minInterval / 2 : invertedValue;
         const leftIndex = (0,d3_array__WEBPACK_IMPORTED_MODULE_0__.bisectLeft)(data, bisectValue);
         if (leftIndex === 0) {
@@ -110638,4 +110639,4 @@ module.exports = /*#__PURE__*/JSON.parse('{"1 passenger ":{"doc_count":975811,"b
 /******/ var __webpack_exports__ = __webpack_require__.O();
 /******/ }
 ]);
-//# sourceMappingURL=main.700d3ea6.iframe.bundle.js.map
+//# sourceMappingURL=main.714cd544.iframe.bundle.js.map
