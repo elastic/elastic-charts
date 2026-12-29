@@ -73,7 +73,7 @@ export class ScaleContinuous {
   readonly isSingleValueHistogram: boolean;
   readonly unit?: string;
   private readonly project: (d: number) => number;
-  private readonly inverseProject: (d: number) => number | Date;
+  private readonly inverseProject: (d: number) => number;
 
   constructor(
     { type: scaleType = ScaleType.Linear, domain: inputDomain, range, nice = false }: ScaleData,
@@ -174,7 +174,9 @@ export class ScaleContinuous {
     this.domain = nicePaddedDomain;
     // Returning NaN means that the value is projectable/invertible within the domain or range
     this.project = (d: number) => d3Scale(d) ?? NaN;
-    this.inverseProject = (d: number) => d3Scale.invert(d) ?? NaN;
+    // d3 time scales invert to a Date, that drops the fraction of a millisecond. An equivalent linear scale keeps it
+    const inverseScale = type === ScaleType.Time ? scaleLinear().domain(nicePaddedDomain).range(range) : d3Scale;
+    this.inverseProject = (d: number) => Number(inverseScale.invert(d) ?? NaN);
   }
 
   scale(value?: PrimitiveValue): number {
@@ -193,9 +195,7 @@ export class ScaleContinuous {
 
   invert(value: number): number {
     const invertedValue = this.inverseProject(value);
-    return this.type === ScaleType.Time
-      ? getMomentWithTz(invertedValue, this.timeZone).valueOf()
-      : Number(invertedValue);
+    return this.type === ScaleType.Time ? getMomentWithTz(invertedValue, this.timeZone).valueOf() : invertedValue;
   }
 
   invertWithStep(
@@ -208,7 +208,8 @@ export class ScaleContinuous {
     if (data.length === 0) {
       return { withinBandwidth: false, value: NaN };
     }
-    const invertedValue = this.invert(value);
+    // not rounded to the millisecond as in `invert`, or the position within a 1ms interval is lost
+    const invertedValue = this.inverseProject(value);
     const bisectValue = this.bandwidth === 0 ? invertedValue + this.minInterval / 2 : invertedValue;
     const leftIndex = bisectLeft(data, bisectValue);
 

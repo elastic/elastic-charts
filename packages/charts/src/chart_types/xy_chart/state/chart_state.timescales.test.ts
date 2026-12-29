@@ -11,8 +11,14 @@ import { DateTime } from 'luxon';
 
 import { computeSeriesGeometriesSelector } from './selectors/compute_series_geometries';
 import { getComputedScalesSelector } from './selectors/get_computed_scales';
-import { getTooltipInfoSelector } from './selectors/get_tooltip_values_highlighted_geoms';
+import { getCursorBandPositionSelector } from './selectors/get_cursor_band';
+import {
+  getTooltipInfoAndGeomsSelector,
+  getTooltipInfoSelector,
+} from './selectors/get_tooltip_values_highlighted_geoms';
 import { ChartType } from '../..';
+import { MockGlobalSpec, MockSeriesSpec } from '../../../mocks/specs';
+import { MockStore } from '../../../mocks/store';
 import type { ScaleContinuous } from '../../../scales';
 import { ScaleType } from '../../../scales/constants';
 import type { SettingsSpec } from '../../../specs';
@@ -261,6 +267,41 @@ describe('Render chart', () => {
       expect(tooltip.header?.formattedValue).toBe(`${date3}`);
       expect(tooltip.values[0]?.value).toBe(6);
       expect(tooltip.values[0]?.formattedValue).toBe(`${6}`);
+    });
+  });
+
+  describe('bar, utc-time, 1ms interval', () => {
+    const start = new Date('2025-10-27T14:32:00.622Z').valueOf();
+    // 29 bars of 10px, only a few of them have data
+    const data = [8, 9, 11, 16].map((ms) => ({ x: start + ms, y: ms }));
+    let store: Store<GlobalChartState>;
+
+    const hoverBar = (bar: number, offset: number) => {
+      store.dispatch(onPointerMove({ position: { x: bar * 10 + offset, y: 50 }, time: bar * 10 + offset }));
+      const { tooltip, highlightedGeometries } = getTooltipInfoAndGeomsSelector(store.getState());
+      return {
+        tooltip: tooltip.values.map(({ value }) => value),
+        highlighted: highlightedGeometries.map(({ value }) => value.x - start),
+        cursorLeft: Math.round(getCursorBandPositionSelector(store.getState())?.x ?? NaN),
+      };
+    };
+
+    beforeEach(() => {
+      store = MockStore.default({ width: 290, height: 100, top: 0, left: 0 });
+      MockStore.addSpecs(
+        [
+          MockGlobalSpec.settingsNoMargins({ xDomain: { min: start, max: start + 28, minInterval: 1 } }),
+          MockSeriesSpec.bar({ xScaleType: ScaleType.Time, yScaleType: ScaleType.Linear, data }),
+        ],
+        store,
+      );
+    });
+
+    test.each([1, 5, 9])('shows and highlights the hovered bar only, %ipx from its left side', (offset) => {
+      for (let bar = 0; bar < 29; bar++) {
+        const values = data.some(({ y }) => y === bar) ? [bar] : [];
+        expect(hoverBar(bar, offset)).toEqual({ tooltip: values, highlighted: values, cursorLeft: bar * 10 });
+      }
     });
   });
 });
